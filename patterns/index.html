@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Patterns we enforce in enterprise code</title>
+  <meta name="claude:search" content="The code patterns we hold enterprise Python to, such as typed models at boundaries, no magic values and one service path for the CLI and the MCP server. Each says whether a check enforces it or it is a convention.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="site">
+    <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="EDLC home" width="132" height="30"></a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../lifecycle/index.html">Lifecycle</a></li>
+        <li><a href="../guardrails/index.html">Guardrails</a></li>
+        <li><a href="../patterns/index.html" aria-current="page">Patterns</a></li>
+        <li><a href="../testing/index.html">Testing</a></li>
+        <li><a href="../lessons/index.html">Lessons</a></li>
+        <li><a href="../tools/index.html">Tools</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main">
+    <h1>Patterns we enforce in enterprise code</h1>
+    <p class="lede">These are the code patterns we hold enterprise Python to. Each entry says what the pattern is, why we want it, and what enforces it today.</p>
+
+    <div class="status">
+      <p>Each pattern carries a tag. <span class="tag runs">runs</span> means a check fails the build when the pattern is broken. <span class="tag convention">convention</span> means the pattern is written in <code>CLAUDE.md</code> or a skill, and a reviewer has to catch a break. Several patterns are part checked and part convention, and the entry says which part is which.</p>
+    </div>
+
+    <h2>1. Typed records at every boundary <span class="tag runs">runs</span></h2>
+    <p>Structured data is a frozen Pydantic model or a frozen dataclass, and never a bare <code>dict</code>. A consumer that reads only part of a larger document models the slice it reads. It validates that slice once with <code>model_validate</code> where the data enters. Outside a model, a plain mapping is allowed only at a true boundary: a wheel's metadata JSON, an index API or a subprocess's output. At those boundaries the code uses one of two named aliases, <code>JsonObject</code> or <code>JsonDocument</code>, declared once in <code>miri_framework/json_types.py</code>.</p>
+    <p>A record whose field names are strings fails in quiet ways. A misspelled key reads as missing, and a renamed field breaks every reader without a type error. A model names each field once and lets the type checker follow it everywhere.</p>
+    <p><strong>Enforced by:</strong> four house rules (<code>raw-json-dict</code> at 0, <code>bare-container-annotation</code>, <code>any-in-annotation</code> and <code>isinstance-shape-test</code> at their ceilings), the isinstance audit and basedpyright. That models are frozen is a convention.</p>
+
+    <h2>2. Named constants instead of bare literals <span class="tag runs">runs</span> <span class="tag convention">convention</span></h2>
+    <p>String and number literals live as typed constants in a constants package, named in capitals with a prefix that says what kind of value each one is, such as <code>FIELD_</code>, <code>ERROR_</code> or <code>DEFAULT_</code>, and annotated <code>Final</code>. A fixed set of values is a <code>StrEnum</code>, and code uses the enum member itself instead of a string copy of it.</p>
+    <p><strong>Enforced by:</strong> three checks. The index-literal audit counts literals used as lookup keys. The dead-constant audit fails on a constant nobody imports. The house rule <code>enum-no-str-alias</code> finds a string constant set to an enum member. How constants are named and where they live are conventions.</p>
+
+    <h2>3. Ask the object <span class="tag runs">runs</span> <span class="tag convention">convention</span></h2>
+    <p>Code asks an object a question instead of comparing its state from outside. In miri, for example, a check's outcome answers <code>passed</code>, <code>failed</code> and <code>skipped</code> itself. A caller therefore writes <code>outcome.passed</code>. A caller's own comparison of the status with an enum member builds a second answer to the same question, and that copy keeps the old meaning when the outcome's meaning changes.</p>
+    <p><strong>Enforced by:</strong> miri-py's own house rule <code>outcome-status-compare</code>, held at 0. The general form of this pattern is a convention, which wayfinder writes down for every enum, model and sentinel.</p>
+
+    <h2>4. One service path for the CLI and the MCP server <span class="tag runs">runs</span></h2>
+    <p>Each command's work lives in its feature's service. The service takes typed arguments and returns the command's JSON payload as a model. It raises <code>ServiceError</code> on failure, reports progress to a <code>ProgressSink</code> and never prints. The CLI command only renders the service's result. The MCP tool calls the same service and returns the same payload. A person at the terminal and an agent over MCP therefore get one answer from one code path.</p>
+    <figure>
+      <svg viewBox="0 0 360 300" style="max-width:30rem" role="img" aria-labelledby="layers-t layers-d">
+        <title id="layers-t">Two front ends over one service layer</title>
+        <desc id="layers-d">At the top, two boxes side by side: the CLI for people and the MCP server for agents. A crossed-out link between them shows that neither front may import the other. Both point down to one box, the feature's service. The service points down to the domain: the feature's engine and the shared core. Nothing below may import anything above it.</desc>
+        <defs>
+          <marker id="layers-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker>
+        </defs>
+        <g font-size="14" text-anchor="middle">
+          <rect class="box" x="10" y="14" width="140" height="58" rx="8"/>
+          <text x="80" y="38" font-weight="700">CLI</text>
+          <text x="80" y="58" font-size="12" class="muted">for people</text>
+          <rect class="box" x="210" y="14" width="140" height="58" rx="8"/>
+          <text x="280" y="38" font-weight="700">MCP server</text>
+          <text x="280" y="58" font-size="12" class="muted">for agents</text>
+          <rect class="strong" x="60" y="122" width="240" height="58" rx="8"/>
+          <text x="180" y="146" font-weight="700">The feature's service</text>
+          <text x="180" y="166" font-size="12" class="muted">typed in, payload model out, never prints</text>
+          <rect class="box" x="60" y="230" width="240" height="58" rx="8"/>
+          <text x="180" y="254" font-weight="700">Domain</text>
+          <text x="180" y="274" font-size="12" class="muted">the feature's engine, and core</text>
+        </g>
+        <g class="line" stroke-width="2">
+          <line x1="80" y1="72" x2="140" y2="120" marker-end="url(#layers-arrow)"/>
+          <line x1="280" y1="72" x2="220" y2="120" marker-end="url(#layers-arrow)"/>
+          <line x1="180" y1="180" x2="180" y2="228" marker-end="url(#layers-arrow)"/>
+          <line x1="150" y1="43" x2="210" y2="43" stroke-dasharray="4 4"/>
+        </g>
+        <g class="proposal-line" stroke-width="3">
+          <line x1="172" y1="35" x2="188" y2="51"/>
+          <line x1="188" y1="35" x2="172" y2="51"/>
+        </g>
+      </svg>
+      <figcaption>Figure 1. The one-path layering. An arrow is an allowed import; the crossed link is forbidden, as is any import upward.</figcaption>
+    </figure>
+    <p><strong>Enforced by:</strong> <code>tests/unit/test_layers.py</code>. The test reads every module's imports and fails on an edge the wrong way.</p>
+
+    <h2>5. One folder per feature <span class="tag runs">runs</span></h2>
+    <p>The package is organised by what it does. Each feature in <code>features/&lt;name&gt;/</code> holds its service, its CLI, its engine and its MCP tool, and <code>core/</code> holds what every feature shares. One feature imports another only along a listed edge. Three of our tools share this layout standard: miri, arghos and wayfinder. A reader who knows one of the three can find their way in the others.</p>
+    <p><strong>Enforced by:</strong> <code>tests/unit/test_layout.py</code> in miri-py, a test that tags every module with its feature. wayfinder holds the same kind of layers with import-linter contracts.</p>
+
+    <h2>6. Guard clauses over nesting <span class="tag runs">runs</span></h2>
+    <p>Inside a loop, a skipped case is a guard clause: <code>if not item.ready: continue</code>. Three nested <code>if</code> statements make a reader hold every condition at once. In that nesting, an edit one indent off changes behaviour while the diff still looks right.</p>
+    <p><strong>Enforced by:</strong> the house rule <code>nested-if-in-loop</code>, a warning held at a ceiling of 3 because it cannot tell a guard from real branching.</p>
+
+    <h2>7. Small files <span class="tag runs">runs</span></h2>
+    <p>No file grows past about 700 lines. A file near the cap is split by responsibility into a package, and the package re-exports its public names so that callers' imports keep working.</p>
+    <p><strong>Enforced by:</strong> <code>scripts/file_size_audit.py --cap 700</code> in miri-py; wayfinder has its own length check.</p>
+
+    <h2>8. Results instead of exceptions for expected failure <span class="tag convention">convention</span></h2>
+    <p>An operation that can fail in an expected way returns a result object with fields such as <code>is_compliant</code>, <code>errors</code>, <code>warnings</code> and <code>suggestions</code>. The CLI formats that result, and an exception is kept for the unexpected. No check enforces this pattern today.</p>
+
+    <h2>9. One reader for each outside input <span class="tag convention">convention</span></h2>
+    <p>Each source of outside data has one module that reads it. In miri-py's scoring engine, <code>context.py</code> is the single reader of the wheel. A scoring check that needs a new fact adds a property there instead of walking the archive itself. According to <code>CLAUDE.md</code>, checks that re-derived the same fact on their own shipped one reachability bug four times.</p>
+
+    <h2>10. Numbers come from the code <span class="tag runs">runs</span> <span class="tag convention">convention</span></h2>
+    <p>A number that someone has to remember to update will be stale. In miri-py, the count of active checks is one such number. The registry computes that count at run time, and no document states the count by hand. The same idea makes the CI dogfood step print its pinned scores from the variables it asserts. Writing every other count from a tool run is a convention, and this site follows that convention.</p>
+
+    <h2>11. Pin what can change a verdict <span class="tag runs">runs</span></h2>
+    <p>A tool that decides pass or fail is pinned. Its verdict then changes only in a reviewed pull request. For that reason house-rules pins ast-grep to one version, a repository pins house-rules to a release tag, and each rule carries a revision that forces a re-baseline when it starts to find more. CI pins each third-party action to a commit SHA.</p>
+
+    <section class="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li><code>CLAUDE.md</code> (code conventions), <code>src/miri_py/core/service.py</code>, <code>miri-framework/src/miri_framework/json_types.py</code></li>
+        <li><code>tests/unit/test_layers.py</code>, <code>tests/unit/test_layout.py</code>, <code>house-rules.toml</code>, <code>house-rules-local/rules/outcome-status-compare.yml</code></li>
+        <li><code>scripts/index_literal_audit.py</code>, <code>scripts/dead_constant_audit.py</code>, <code>scripts/file_size_audit.py</code>, <code>.github/workflows/ci.yml</code></li>
+        <li><code>house-rules/pyproject.toml</code> (the ast-grep pin)</li>
+        <li>wayfinder: <code>CLAUDE.md</code>; arghos: <code>docs/design/layout-standard.md</code></li>
+      </ul>
+    </section>
+  </main>
+  <footer class="site">
+    <p>EDLC, a first draft. Every page ends with its sources. Tags: <span class="tag runs">runs</span> today, <span class="tag proposal">proposal</span> not built, <span class="tag convention">convention</span> written but unchecked.</p>
+  </footer>
+</body>
+</html>
