@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Lessons from auditing our checks</title>
+  <meta name="claude:search" content="General lessons from audits of the quality checks in several repositories: one tool called with different flags, checks that only run as commit hooks, copies that drift, and gates that miss code.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="site">
+    <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="EDLC home" width="132" height="30"></a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../lifecycle/index.html">Lifecycle</a></li>
+        <li><a href="../guardrails/index.html">Guardrails</a></li>
+        <li><a href="../patterns/index.html">Patterns</a></li>
+        <li><a href="../testing/index.html">Testing</a></li>
+        <li><a href="../lessons/index.html" aria-current="page">Lessons</a></li>
+        <li><a href="../tools/index.html">Tools</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main">
+    <h1>Lessons from auditing our checks</h1>
+    <p class="lede">In December 2026 we audited every quality check in four other repositories, and earlier in the year we kept a record of what went wrong in miri-py's own gates. The same few failures came up again and again. This page states them as general lessons.</p>
+
+    <div class="status">
+      <p><strong>Where these come from.</strong> The cross-repository audit was done by four read-only agents, one per repository, which read every hook, make target, CI step and baseline file without running anything. Its counts come from reading files. The miri-py examples come from the comments its own config files keep next to each gate. Both audits are internal. This page carries over their lessons and leaves out the names.</p>
+    </div>
+
+    <h2>1. One tool, scored several ways</h2>
+    <p>The most common failure was a single tool called from three places with three sets of flags. The commit hook, the CI wrapper script and the local regression script each typed their own options for that tool. Those options differed in scope, in baseline, in an enforcement date and in the paths scanned. On one day the commit hook blocked a docstring regression in a tree that the regression script called clean. The shared configuration file even held an enforcement date that no caller read.</p>
+    <figure>
+      <svg viewBox="0 0 360 380" style="max-width:30rem" role="img" aria-labelledby="inv-t inv-d">
+        <title id="inv-t">One tool called three ways, and one command called the same way</title>
+        <desc id="inv-d">Top half, before: a commit hook, a CI script and a regression script each pass their own flags to the same tool, and each reads only part of the config file, so the same tree passes one caller and fails another. Bottom half, after: the commit hook, make audits and CI run one command with no flags of their own, and that command reads the whole config file, so every caller gives the same verdict.</desc>
+        <defs>
+          <marker id="inv-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker>
+        </defs>
+        <text x="8" y="18" font-size="13" class="proposal" font-weight="700">BEFORE: three callers, three sets of flags</text>
+        <g font-size="13" text-anchor="middle">
+          <rect class="box" x="8" y="30" width="106" height="48" rx="7"/>
+          <text x="61" y="50">commit hook</text><text x="61" y="68" font-size="11" class="muted">blocks at +1</text>
+          <rect class="box" x="127" y="30" width="106" height="48" rx="7"/>
+          <text x="180" y="50">CI script</text><text x="180" y="68" font-size="11" class="muted">warns to +5</text>
+          <rect class="box" x="246" y="30" width="106" height="48" rx="7"/>
+          <text x="299" y="50">regression</text><text x="299" y="68" font-size="11" class="muted">pooled, no date</text>
+          <rect class="box" x="100" y="120" width="160" height="40" rx="7"/>
+          <text x="180" y="145">one tool</text>
+        </g>
+        <g class="line" stroke-width="2">
+          <line x1="61" y1="78" x2="140" y2="118" marker-end="url(#inv-arrow)"/>
+          <line x1="180" y1="78" x2="180" y2="118" marker-end="url(#inv-arrow)"/>
+          <line x1="299" y1="78" x2="220" y2="118" marker-end="url(#inv-arrow)"/>
+        </g>
+        <text x="180" y="184" font-size="12" class="muted" text-anchor="middle">the same tree passes one caller and fails another</text>
+        <line class="line" x1="8" y1="200" x2="352" y2="200" stroke-dasharray="3 5"/>
+        <text x="8" y="226" font-size="13" class="run" font-weight="700">AFTER: one command, one config</text>
+        <g font-size="13" text-anchor="middle">
+          <rect class="box" x="8" y="238" width="106" height="40" rx="7"/>
+          <text x="61" y="263">commit hook</text>
+          <rect class="box" x="127" y="238" width="106" height="40" rx="7"/>
+          <text x="180" y="263">make audits</text>
+          <rect class="box" x="246" y="238" width="106" height="40" rx="7"/>
+          <text x="299" y="263">CI</text>
+          <rect class="strong" x="70" y="318" width="220" height="48" rx="7"/>
+          <text x="180" y="338" font-weight="700">house-rules check</text>
+          <text x="180" y="356" font-size="11" class="muted">reads all of house-rules.toml</text>
+        </g>
+        <g class="line" stroke-width="2">
+          <line x1="61" y1="278" x2="130" y2="316" marker-end="url(#inv-arrow)"/>
+          <line x1="180" y1="278" x2="180" y2="316" marker-end="url(#inv-arrow)"/>
+          <line x1="299" y1="278" x2="230" y2="316" marker-end="url(#inv-arrow)"/>
+        </g>
+      </svg>
+      <figcaption>Figure 1. Sharing a tool is half the fix. The callers also have to share one command and read their settings from one config file.</figcaption>
+    </figure>
+    <p><strong>The lesson:</strong> keep one implementation, one invocation and one config file per check. A caller passes no flags of its own, and every setting lives in the file the tool reads. miri-py's <code>house-rules check</code> follows this lesson and takes its paths, exemptions and ceilings from <code>house-rules.toml</code> alone. Its commit hook calls <code>make audits</code>, and the comment on that target says the workflow wins when the two disagree. A test fails when the Stop hook's isinstance ceiling differs from CI's.</p>
+
+    <h2>2. A check that runs only as a commit hook can be skipped</h2>
+    <p>Across the four repositories, the audit found about 30 checks that ran only as commit hooks and had no CI step. A hook is skipped by <code>--no-verify</code>, by a <code>SKIP=</code> variable, by a clone that never installed the hooks and by an edit made on the web. Among the hook-only checks were the newest ratchets, the ones that had just been tightened.</p>
+    <p>miri-py had its own version of this. Until December 23, 2026 its commit-hook config had drifted from CI and was not installed in the clone where most commits were made. Its lint hook passed its own ignore list, switching off five rule classes that the project config enforced, and mypy sat commented out long after its error count reached zero.</p>
+    <p><strong>The lesson:</strong> CI repeats every check that matters. The earlier copies exist for speed, and a check is real only once CI runs it.</p>
+
+    <h2>3. Copies drift</h2>
+    <p>Shared scripts had been copied between repositories and then edited in place. One regression script existed in four copies, and all four differed. A baseline-config reader had three identical copies and one fork, in a repository whose own config said the copies were kept identical on purpose. A shared library already had a reader for the same file, and none of the copies used it.</p>
+    <p><strong>The lesson:</strong> ship a shared check as a versioned package, and pin each repository to a release. house-rules is built that way: one wheel holds the runner and its rules, and a repository installs it from a tag. Before house-rules, miri-py kept one script per audit. Each script had its own parser and its own copy in the Claude hook. Moving to the runner deleted five of those scripts, and a test fails if any of them comes back.</p>
+
+    <h2>4. Gates miss code they were meant to cover</h2>
+    <p>A gate's scope is usually written once, when the code it covers sits in one folder. Several gates in the audit had stopped covering what they claimed. In one repository, six tools never scanned a folder of plugins that the product loads at run time. In another, a hook's file filter named a directory that had held no files for over a year. The code had moved, and commits to it skipped the hook. A multi-line exclude pattern, missing the flag that allows line breaks, was read as one literal string and matched none of thousands of files.</p>
+    <p>miri-py made the same mistake. Every gate was scoped to <code>src/</code>, so a second source tree, <code>miri-framework/src/</code>, was checked by nothing but its own tests for nine releases. When mypy was finally pointed at it, the tree held 21 errors nobody had seen. miri-py had also excluded its test folder from Ruff, and that exclusion hid two tests that never ran because a later test of the same name replaced each one.</p>
+    <p><strong>The lesson:</strong> when a new folder arrives, revisit every gate's scope. A test that counts what a gate scans catches the gap sooner than a reader does.</p>
+
+    <h2>5. A rule nobody checks is a wish</h2>
+    <p>Between 19 and 37 rule documents in each audited repository had no check behind them. Some were reference notes, and some were real rules that agents and people were expected to follow by memory.</p>
+    <p>In miri-py the 700-line file cap was written in <code>CLAUDE.md</code> for months before anything measured it, and two files drifted to 722 and 713 lines. The comment on the audit script now reads: "A cap that is not measured is a preference."</p>
+    <p><strong>The lesson:</strong> each written rule either gets a check or is marked as a convention. This site tags every pattern one way or the other for that reason.</p>
+
+    <h2>6. A finding seen twice becomes a check</h2>
+    <p>Review findings repeat when the standard lives only in a document or a skill. The release proposal turned this into a principle: fix a finding the first time, and write the check that stops a third the second time. miri-py's check-id audit exists because two check ids matched nothing for as long as they existed, and its local house rule <code>outcome-status-compare</code> exists because the same comparison kept coming back after the type sweep removed it.</p>
+
+    <h2>7. Compute numbers; never type them</h2>
+    <p>Any number a person or an agent has to remember to update goes stale. In one audited repository, a plan's progress percentage, typed by hand, still read 39 per cent weeks later. In miri-py's CI, a printed line kept stating old dogfood scores for several commits after the pins moved, because a print cannot fail. The line now prints from the pinned values themselves.</p>
+
+    <h2>8. Agreement between agents is no evidence</h2>
+    <p>Two agents that agree prove nothing on their own. An agent's objection should cite a file and a line in the objector's own repository. We use a <code>/falsify</code> command for claims that matter: a fresh agent tries to disprove the claim, and the agent that wrote the claim is never the one to attack it. A falsify pass on the release proposal refuted two of its eleven claim groups and found six more only partly correct.</p>
+
+    <h2>9. A hook gives way, and CI does not</h2>
+    <p>A Claude Code hook that blocks on its own errors stops work for no reason. house-rules' hooks therefore exit 0 on anything they cannot judge, such as input that is not the hook's JSON or a settings file that does not parse. CI treats the same kind of error as exit 2 and a red job.</p>
+
+    <h2>10. Compare a new rule with the checker it replaces</h2>
+    <p>Pattern rules can be wrong without anyone noticing. In a trial that rewrote five existing checkers as ast-grep rules, two of the drafts were faulty: one raised 3 false alarms and one missed 509 cases. Running each draft beside the checker it replaced exposed both. For the other checks, the counts matched line for line.</p>
+
+    <h2>11. The same tool, configured differently, gives numbers nobody can compare</h2>
+    <p>The audited repositories ran the same linter with a line length of 120 in one and 90 in the others. They failed a dependency audit at different severities, and pinned different versions of shared tools. Because of those differences, a count from one repository meant nothing in another. Shared rules, shared versions and shared settings come first; only then can a team compare repositories.</p>
+
+    <h2>12. The release gate cannot be a subset of CI</h2>
+    <p>miri-py's 0.9.0 was tagged while <code>main</code> was behind the tag. CI never saw the tagged commit, and a consumer installed the artifact before anyone noticed. The release workflow now refuses to build until CI has passed on the exact commit the tag names.</p>
+
+    <h2>Further reading</h2>
+    <p>Lilian Weng's <a href="https://lilianweng.github.io/posts/2026-07-04-harness/">Harness Engineering for Self-Improvement</a> (July 2026) describes a harness as "the system surrounding a base model" that runs its tools, manages its context and evaluates results. Two of the article's patterns match what we do. The first pattern keeps durable state in files instead of in the agent's context. The second runs subagents in parallel and stores their outputs as files and status records so that the parent can recover after an interruption. The guardrails on this site make the evaluation part of that harness deterministic.</p>
+
+    <section class="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li>Two internal write-ups, a checks audit across four repositories and a release coordination proposal, both dated December 22, 2026; and an internal proposal for ast-grep house rules, dated December 23, 2026</li>
+        <li><code>.pre-commit-config.yaml</code> (header), <code>.github/workflows/ci.yml</code>, <code>.github/workflows/release.yml</code>, <code>pyproject.toml</code> (<code>[tool.ruff.lint.per-file-ignores]</code>)</li>
+        <li><code>make/test.mk</code>, <code>house-rules.toml</code>, <code>tests/unit/test_house_rules_gate.py</code>, <code>scripts/file_size_audit.py</code>, <code>.claude/commands/falsify.md</code></li>
+        <li><code>docs/project/house-rules/explained.md</code>, sections 2 and 5 (at commit <code>58d07bd</code>)</li>
+        <li>Lilian Weng, <a href="https://lilianweng.github.io/posts/2026-07-04-harness/">Harness Engineering for Self-Improvement</a>, Lil'Log, July 4, 2026</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="site">
+    <p>EDLC, a first draft. Every page ends with its sources. Tags: <span class="tag runs">runs</span> today, <span class="tag proposal">proposal</span> not built, <span class="tag convention">convention</span> written but unchecked.</p>
+  </footer>
+</body>
+</html>

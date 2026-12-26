@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>wayfinder: measuring how findable an answer is</title>
+  <meta name="claude:search" content="What wayfinder measures in a web app and why it keeps models out of scoring. Also how it shares the layout, the house rules and the miri score with the other tools.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="site">
+    <a class="brand" href="../../index.html"><img src="../../assets/logo.svg" alt="EDLC home" width="132" height="30"></a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../lifecycle/index.html">Lifecycle</a></li>
+        <li><a href="../../guardrails/index.html">Guardrails</a></li>
+        <li><a href="../../patterns/index.html">Patterns</a></li>
+        <li><a href="../../testing/index.html">Testing</a></li>
+        <li><a href="../../lessons/index.html">Lessons</a></li>
+        <li><a href="../../tools/index.html">Tools</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main">
+    <p class="crumbs"><a href="../../index.html">Home</a> / <a href="../../tools/index.html">Tools</a></p>
+    <h1>wayfinder: measuring how findable an answer is</h1>
+    <p class="lede">wayfinder measures how hard a web app makes it to find an answer. A goal is written as a spec, and wayfinder reports how many clicks and seconds the app takes to show the true answer. Its own rule is the same one our guardrails follow: an agent may write files, and deterministic tools judge them.</p>
+
+    <div class="status">
+      <p><span class="tag runs">runs</span> wayfinder is a private repository. This page describes it and does not link to it. It is early: its README says it has every command of its method and has studied one app so far.</p>
+    </div>
+
+    <h2>What it measures</h2>
+    <p>A front end changes every week, and the question "is this easier now?" is usually answered by opinion. wayfinder turns that question into numbers a team can compare from one version to the next. The numbers answer three smaller questions. Can a user find the answer at all, and all of it? How many clicks and seconds does the answer take from the landing page? And what got in the way: a dead link, a cut-off value, or two pages that disagree?</p>
+    <p>The same goal is measured on today's app and on a design's prototype, before anything is built. After the rebuild it is measured again, and the next run shows whether the goal got easier.</p>
+
+    <h2>Three layers, and one step with a model</h2>
+    <figure>
+      <svg viewBox="0 0 360 330" style="max-width:30rem" role="img" aria-labelledby="wf-t wf-d">
+        <title id="wf-t">Spec, explore and replay</title>
+        <desc id="wf-d">Three layers. The spec is a short YAML file per goal: the question, the true answer as a rule, and a budget of clicks and seconds. Explore is the only step with a model: an agent walks toward the goal once with read-only tools, and the best path is saved as a script when two replays agree. Replay walks the script with no model, every run, and measures clicks, seconds and how much of the true answer the last page shows. A line marks that no model is used at replay, in scoring or in deciding whether the answer was right.</desc>
+        <defs>
+          <marker id="wf-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker>
+        </defs>
+        <g font-size="13">
+          <rect class="box" x="10" y="8" width="340" height="66" rx="7"/>
+          <text x="22" y="30" font-weight="700">1. The spec</text>
+          <text x="22" y="48" font-size="11" class="muted">the goal, the true answer as a rule,</text>
+          <text x="22" y="62" font-size="11" class="muted">a budget of clicks and seconds</text>
+          <rect class="strong" x="10" y="100" width="340" height="66" rx="7"/>
+          <text x="22" y="122" font-weight="700">2. Explore: the only step with a model</text>
+          <text x="22" y="140" font-size="11" class="muted">an agent finds a path once, read-only;</text>
+          <text x="22" y="154" font-size="11" class="muted">kept as a script when two replays agree</text>
+          <rect class="box" x="10" y="216" width="340" height="66" rx="7"/>
+          <text x="22" y="238" font-weight="700">3. Replay and measure, every run</text>
+          <text x="22" y="256" font-size="11" class="muted">no model: clicks, seconds, and how much</text>
+          <text x="22" y="270" font-size="11" class="muted">of the true answer the last page shows</text>
+        </g>
+        <g class="line" stroke-width="2">
+          <line x1="330" y1="74" x2="330" y2="98" marker-end="url(#wf-arrow)"/>
+          <line x1="330" y1="166" x2="330" y2="214" marker-end="url(#wf-arrow)"/>
+        </g>
+        <line class="proposal-line" x1="10" y1="190" x2="300" y2="190" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="10" y="206" font-size="11" class="proposal">below this line, no model judges anything</text>
+        <text x="10" y="314" font-size="12" class="muted">Tools judge; the agent only writes files.</text>
+      </svg>
+      <figcaption>Figure 1. wayfinder's three layers. The one step that uses a model never produces a number.</figcaption>
+    </figure>
+    <p>The <strong>spec</strong> says what the user wants to know and never where to click. Its true answer is an oracle, a rule such as "the lowest value in this list". wayfinder reads that answer through the browser on each record's own page. Before any of that, <code>wayfinder check</code> refuses a missing field, an unknown key or a quantity word with no number.</p>
+    <p>In <strong>explore</strong>, an agent walks toward the goal with three read-only tools: look, click and back. A tool, and never the agent, reads each page it reached for the true answer. The agent's best path is saved as a script of clicks, by each control's role and visible name, and the script is kept only when two replays agree.</p>
+    <p>The <strong>replay</strong> walks that script with no model. Every run can therefore be compared with the last. Each run records every click with a screenshot and the accessibility tree, how much of the true answer the last page shows, and the clicks and seconds against the budget.</p>
+
+    <h2>What it shares with the rest of EDLC</h2>
+    <p>wayfinder is a separate product, and it follows the same engineering rules as miri-py.</p>
+    <ul>
+      <li><strong>Deterministic judging.</strong> Its project rule says no model is used at replay time, in scoring, or in deciding whether the answer was right. When one of those needs judgment, the spec is missing something, and the spec gets fixed.</li>
+      <li><strong>The shared layout.</strong> wayfinder, arghos and miri are adopting one shape: one Python package, a command line for people and an MCP server for agents, over one core. wayfinder holds its layers with import-linter contracts in <code>make lint</code> and the commit hook.</li>
+      <li><strong>The house rules.</strong> Its <code>house-rules.toml</code> records six rules. Five are held at zero, and <code>any-in-annotation</code> has a ceiling of 51.</li>
+      <li><strong>A miri score, as a report.</strong> <code>make miri</code> builds the wheel and scores it with a miri-py checkout. It recorded 19 on December 21, 2026. The failing MUST checks suit a library that agents import, and wayfinder is a tool people and agents drive.</li>
+      <li><strong>The same code rules.</strong> Pydantic models at boundaries, typed containers, enums with behaviour on them, a 700-line file cap enforced by a script, and no suppression comment without discussing it first.</li>
+      <li><strong>Skills for judgment, commands for the rest.</strong> Each wayfinder skill ends by running a command. A skill never writes a run record and never decides pass or fail.</li>
+    </ul>
+
+    <h2>Could wayfinder check our documentation? <span class="tag proposal">proposal</span></h2>
+    <p>wayfinder works on any web app through the browser, and a documentation site is a web app. A wayfinder spec could ask how many clicks it takes, from the home page, to find the command that adopts house-rules. Such specs would measure whether this site, or the docs site, makes answers easy to find. Nobody has tried this use yet, and it is listed as a question for the owner.</p>
+
+    <section class="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li>wayfinder: <code>README.md</code>, <code>CLAUDE.md</code>, <code>docs/architecture/method.md</code>, <code>docs/architecture/shared-layout.md</code> (section 1)</li>
+        <li>wayfinder: <code>house-rules.toml</code>, <code>docs/development/miri-score.md</code>, <code>make/Makefile.quality</code></li>
+      </ul>
+    </section>
+  </main>
+  <footer class="site">
+    <p>EDLC, a first draft. Every page ends with its sources. Tags: <span class="tag runs">runs</span> today, <span class="tag proposal">proposal</span> not built, <span class="tag convention">convention</span> written but unchecked.</p>
+  </footer>
+</body>
+</html>
