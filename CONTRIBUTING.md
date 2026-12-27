@@ -54,7 +54,7 @@ figures sit in a `<div class="scroll">`, so they scroll sideways instead of wide
 
 Figures are SVG written inline in the page and drawn as metro maps. Each has a `<title>`, a `<desc>`, `role="img"` and
 `class="map"`, and sits in a `<div class="scroll">`. The `viewBox` is 736 units wide. A figure grows with the page and
-scrolls on a phone. A label takes its size from a class: none for a note, `name` for a station, `area` for a zone, `key`
+scrolls on a phone. A label takes its size from a class: none for a note, `name` for a station, `area` for a zone, `skill` for a skill or command, `key`
 for the legend, with `mid` or `end` to align it. Only coordinates belong in the page.
 
 They draw with classes from `style.css` instead of fixed colours, so they follow the light or dark theme:

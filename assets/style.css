@@ -27,6 +27,7 @@
   --line-tests: light-dark(#1a7e57, #2fae7c);
   --line-release: #de7a11;
   --line-return: light-dark(#6b7480, #8b95a3);
+  --skill: light-dark(#0b6488, #5cc3f0);
   --line-agent: light-dark(#7d4cc2, #a883e6);
 
   /* The rule drawings: the finding, the bug and the fix. */
@@ -502,6 +503,13 @@ figure svg.map .arrowhead {
 
 /* Parts of the figures that are not lines: chips for tools, axes for
    charts, and a cross for what a check refuses. */
+
+/* A skill or command named under a station. */
+
+figure svg .skill {
+  fill: var(--skill);
+  font-style: italic;
+}
 
 figure svg .map-chip {
   fill: var(--paper);

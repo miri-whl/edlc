@@ -18,6 +18,7 @@
         <li><a href="index.html" aria-current="page">Home</a></li>
         <li><a href="lifecycle/index.html">Lifecycle</a></li>
         <li><a href="guardrails/index.html">Guardrails</a></li>
+        <li><a href="skills/index.html">Skills</a></li>
         <li><a href="testing/index.html">Testing</a></li>
         <li><a href="lessons/index.html">Lessons</a></li>
         <li><a href="tools/index.html">Tools</a></li>
@@ -69,16 +70,16 @@
         <rect class="map-stop" x="378" y="120" width="20" height="20" rx="10"/>
         <rect class="map-stop" x="564" y="180" width="20" height="20" rx="10"/>
         <rect class="map-stop" x="672" y="180" width="20" height="20" rx="10"/>
-        <text class="name mid" x="62" y="164">1. Edit</text><text class="muted mid" x="62" y="182">edit hook</text>
-        <text class="name mid" x="168" y="164">2. Turn ends</text><text class="muted mid" x="168" y="182">Stop hook</text>
-        <text class="name mid" x="278" y="164">3. Commit</text><text class="muted mid" x="278" y="182">commit hook</text>
-        <text class="name mid" x="388" y="164">4. Push</text><text class="muted mid" x="388" y="182">make audits</text>
-        <text class="name mid" x="574" y="224">5. Pull request</text><text class="muted mid" x="574" y="242">CI</text>
+        <text class="name mid" x="62" y="164">1. Edit</text><text class="muted mid" x="62" y="182">edit hook</text><text class="skill mid" x="62" y="200">pydantic, testing</text>
+        <text class="name mid" x="168" y="164">2. Turn ends</text><text class="muted mid" x="168" y="182">Stop hook</text><text class="skill mid" x="168" y="200">/falsify</text>
+        <text class="name mid" x="278" y="164">3. Commit</text><text class="muted mid" x="278" y="182">commit hook</text><text class="skill mid" x="278" y="200">/commit-cmd</text>
+        <text class="name mid" x="388" y="164">4. Push</text><text class="muted mid" x="388" y="182">make audits</text><text class="skill mid" x="388" y="200">prose-check</text>
+        <text class="name mid" x="574" y="224">5. Pull request</text><text class="muted mid" x="574" y="242">CI</text><text class="skill mid" x="574" y="260">/reviewpr-*</text>
         <text class="name mid" x="682" y="224">6. Release</text><text class="muted mid" x="682" y="242">tag gate</text>
-        <path class="map-line rules" d="M16 245h16"/><text class="key" x="44" y="250">House rules</text><path class="map-line release" d="M155 245h16"/><text class="key" x="183" y="250">Release gate</text>
+        <path class="map-line rules" d="M16 245h16"/><text class="key" x="44" y="250">House rules</text><path class="map-line release" d="M155 245h16"/><text class="key" x="183" y="250">Release gate</text><text class="skill" x="300" y="250">Blue italics: a skill</text>
       </svg>
       </div>
-      <figcaption>Figure 1. The house rules run at the first five points with one set of ceilings, and a failed check sends the change back to an edit. The <a href="lifecycle/index.html">lifecycle page</a> gives each point in detail.</figcaption>
+      <figcaption>Figure 1. The house rules run at the first five points with one set of ceilings, and a failed check sends the change back to an edit. A <a href="skills/index.html">skill</a> helps with a step, and a guardrail checks it. The <a href="lifecycle/index.html">lifecycle page</a> gives each point in detail.</figcaption>
     </figure>
 
     <h2 id="the-ideas-behind-the-guardrails">The ideas behind the guardrails</h2>
@@ -94,6 +95,7 @@
     <ul class="cards">
       <li><a href="lifecycle/index.html">Lifecycle</a><br>Where each guardrail runs, from an edit to a release, and which steps can be skipped.</li>
       <li><a href="guardrails/index.html">Guardrails</a><br>The catalogue: each check, the bug it stops, where it runs and its evidence.</li>
+      <li><a href="skills/index.html">Skills</a><br>The skills our agents use, how they pair with hooks, where each came from, and how <a href="skills/falsify/index.html">/falsify</a> attacks a claim.</li>
       <li><a href="testing/index.html">Testing</a><br>Randomness as a guardrail: random test order, random inputs with Hypothesis, and the test levels.</li>
       <li><a href="lessons/index.html">Lessons</a><br>What audits of our checks across several repositories taught us.</li>
       <li><a href="tools/index.html">Tools</a><br>One page per tool: miri, house-rules, ast-grep, Ruff, mypy, Claude Code, arghos and wayfinder. The <a href="tools/house-rules/index.html">house-rules page</a> leads to the Python rules and the code patterns.</li>

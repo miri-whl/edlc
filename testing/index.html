@@ -18,6 +18,7 @@
         <li><a href="../index.html">Home</a></li>
         <li><a href="../lifecycle/index.html">Lifecycle</a></li>
         <li><a href="../guardrails/index.html">Guardrails</a></li>
+        <li><a href="../skills/index.html">Skills</a></li>
         <li><a href="../testing/index.html" aria-current="page">Testing</a></li>
         <li><a href="../lessons/index.html">Lessons</a></li>
         <li><a href="../tools/index.html">Tools</a></li>
@@ -178,7 +179,7 @@ poetry run pytest tests miri-framework/tests -n auto --randomly-seed=2758183398<
 
     <h2 id="proving-a-test-can-fail">Proving a test can fail <span class="tag convention">convention</span></h2>
     <p>A test that has never failed proves little. It may test nothing, or test the wrong thing. So when we add a test for a bug, we check that it fails against the old code before we trust it.</p>
-    <p>No check enforces this, but the commit history shows it at work. One fix says its two new tests "both fail without the fix". Another adds a guard that "fails if the enum fix is reverted". A refactor recorded a golden of every check's verdict first. Then it changed one severity default on purpose to show the golden would notice. The <code>/falsify</code> command asks for the same thing as a control: show that the mechanism fails where it should, not only that it passes where you expected.</p>
+    <p>No check enforces this, but the commit history shows it at work. One fix says its two new tests "both fail without the fix". Another adds a guard that "fails if the enum fix is reverted". A refactor recorded a golden of every check's verdict first. Then it changed one severity default on purpose to show the golden would notice. The <a href="../skills/falsify/index.html"><code>/falsify</code></a> command asks for the same thing as a control: show that the mechanism fails where it should, not only that it passes where you expected.</p>
     <p>Some test files pair each bug test with a control test that checks the good case still works. In <code>test_a_rating_nobody_gave_is_not_zero.py</code>, one test checks that a missing rating no longer reads as zero. Its control checks that a real 8 out of 10 still reads as 80 per cent.</p>
 
     <h2 id="where-the-tests-run">Where the tests run</h2>
