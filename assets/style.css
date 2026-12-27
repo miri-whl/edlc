@@ -140,6 +140,13 @@ header.site nav a[aria-current] {
   text-decoration: underline;
 }
 
+/* The pages inside a section. A narrow screen leaves them to the breadcrumb
+   and the cards. */
+
+header.site nav ul ul {
+  display: none;
+}
+
 /* The light and dark switch, added by theme.js. */
 
 header.site .theme {
@@ -723,6 +730,21 @@ figure svg .draw-text.fix {
   header.site nav a[aria-current] {
     background: var(--fig-strong);
     text-decoration: none;
+  }
+
+  header.site nav ul ul {
+    display: flex;
+    margin: 0.1rem 0 0.3rem 0.9rem;
+  }
+
+  header.site nav ul ul a {
+    padding-block: 0.25rem;
+    font-size: 0.9rem;
+  }
+
+  /* A parent of the current page is bold; only the page itself is filled. */
+  header.site nav a[aria-current="true"]:has(+ ul) {
+    background: none;
   }
 
   header.site .theme {

@@ -18,16 +18,25 @@
         <li><a href="../../index.html">Home</a></li>
         <li><a href="../../lifecycle/index.html">Lifecycle</a></li>
         <li><a href="../../guardrails/index.html">Guardrails</a></li>
-        <li><a href="../../patterns/index.html">Patterns</a></li>
-        <li><a href="../../python/index.html">Python</a></li>
         <li><a href="../../testing/index.html">Testing</a></li>
         <li><a href="../../lessons/index.html">Lessons</a></li>
-        <li><a href="../../tools/index.html" aria-current="true">Tools</a></li>
+        <li><a href="../../tools/index.html" aria-current="true">Tools</a>
+          <ul>
+            <li><a href="../../tools/house-rules/index.html">house-rules</a></li>
+            <li><a href="../../tools/miri/index.html">miri</a></li>
+            <li><a href="../../tools/arghos/index.html">arghos</a></li>
+            <li><a href="../../tools/wayfinder/index.html">wayfinder</a></li>
+            <li><a href="../../tools/ast-grep/index.html" aria-current="page">ast-grep</a></li>
+            <li><a href="../../tools/ruff/index.html">Ruff</a></li>
+            <li><a href="../../tools/mypy/index.html">mypy</a></li>
+            <li><a href="../../tools/claude-code/index.html">Claude Code</a></li>
+          </ul>
+        </li>
       </ul>
     </nav>
   </header>
   <main id="main">
-    <p class="crumbs"><a href="../../index.html">Home</a> / <a href="../../tools/index.html">Tools</a></p>
+    <p class="crumbs"><a href="../../index.html">Home</a> / <a href="../../tools/index.html">Tools</a> / <span aria-current="page">ast-grep</span></p>
     <h1>ast-grep: how we add a rule</h1>
     <p class="lede">ast-grep finds code by its structure. A rule is a short YAML file holding a pattern that looks like the code it bans, and every rule has a test file beside it. We write our house rules this way, and house-rules runs them.</p>
 
@@ -110,7 +119,7 @@ rule:
   - "ok = outcome.passed"
 invalid:
   - "ok = outcome.status == OutcomeStatus.FAILED"</code></pre>
-    <p>The <a href="../house-rules/rules/index.html">rule catalogue</a> links to a page for each shipped rule, generated from the rule files.</p>
+    <p>The <a href="../house-rules/python/index.html">rule catalogue</a> links to a page for each shipped rule, generated from the rule files.</p>
 
     <h2 id="changing-a-rule-later">Changing a rule later</h2>
     <p>Raise <code>metadata.revision</code> when a change makes the rule find more: a wider pattern, or a fixed miss. With a new revision, <code>check</code> fails until someone runs <code>house-rules baseline &lt;id&gt;</code>, and the new count arrives in a reviewed pull request. A change that makes the rule find less keeps its revision. The rule's count then falls, and <code>check</code> says to lower the ceiling.</p>

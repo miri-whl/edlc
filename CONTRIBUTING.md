@@ -8,13 +8,15 @@ How to add or change a page. The [README](README.md) covers what the site is, it
 2. Keep the shell as it is: the `<head>` (with its `viewport` and `claude:search` meta tags), the skip link, the
    header with the logo and the nav, and the footer. Fix the relative paths if the depth changed: `../` per level.
 3. Change the `<title>`, the `claude:search` description (two or three plain sentences on what the page covers),
-   the breadcrumb, the `<h1>` and the body.
+   the breadcrumb (every level from Home, ending in the page itself), the `<h1>` and the body.
 4. End the page with a `Sources` section that names every file the page's facts came from. A bare path, such as
    `pyproject.toml`, is relative to the miri-py repository, where the site started. For a file in another
    repository, put the repository's name first: `wayfinder: README.md`.
 5. Give each `<h2>` a short `id`. `assets/toc.js` builds the "On this page" list from the headings that have one.
 6. Link the new page from its section's index page. If it is a new top-level section, add it to the nav in every page:
    the nav block is copied into each page, so search for `<nav aria-label="Sections">` and edit each copy.
+   A new tool page goes in the list under Tools, which only the pages in `tools/` carry. Run `make rules` afterwards, so
+   the Python pages pick up the change.
 
 ## Rules for the content
 
@@ -26,8 +28,8 @@ How to add or change a page. The [README](README.md) covers what the site is, it
 - Name our tools and the standard tools. Name no company, no service repository, no person and no private
   URL or local path. miri-py and the MIRI Standard are public: link them at `https://github.com/miri-whl/miri-py`
   and `https://github.com/miri-whl/miri-standard`.
-- Do not copy what can be generated. `make rules` builds the pages under `python/` from a house-rules release, so edit the
-  rule in miri-py and not the page here. For a new release, change `RULES_TAG` in `make/rules.mk` and run it again.
+- Do not copy what can be generated. `make rules` builds the pages under `tools/house-rules/python/` from a house-rules
+  release, so edit the rule in miri-py and not the page here. For a new release, change `RULES_TAG` in `make/rules.mk` and run it again.
 
 ## Checking a page
 
@@ -42,8 +44,8 @@ arghos lint --clarity-only --json <page>/index.html
 ```
 
 The first must report no findings, and the second must have nothing in the `fail` tier. The second also reports the
-comma-tail and clause-chain rates, and both should stay low. `make lint` skips it for the pages under `python/`, because their wording
-is fixed upstream in miri-py.
+comma-tail and clause-chain rates, and both should stay low. `make lint` skips it for the pages under
+`tools/house-rules/python/`, because their wording is fixed upstream in miri-py.
 
 Then check that the page works on a phone. Every page must read at 375 pixels wide: tables and
 figures sit in a `<div class="scroll">`, so they scroll sideways instead of widening the page.

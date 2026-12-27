@@ -17,14 +17,13 @@ edlc/
   index.html                 the home page: what EDLC is, and what a guardrail means here
   lifecycle/index.html       where each guardrail runs, from an edit to a release
   guardrails/index.html      the catalogue: each guardrail, the risk it stops, where it runs, its evidence
-  patterns/index.html        the code patterns we enforce, and how each is enforced
-  python/index.html          the Python rules; python/<rule>/ has a page for each, built by `make rules`
   testing/index.html         random test order, the test levels, and where tests run
   lessons/index.html         general lessons from audits of our checks
   tools/index.html           how the tools fit together
   tools/<tool>/index.html    one page per tool: miri, house-rules, ast-grep, ruff, mypy,
                              claude-code, arghos, wayfinder
-  tools/house-rules/rules/   the rule catalogue, linking to each rule's generated page
+  tools/house-rules/python/  the Python rules, with a page for each in <rule>/, built by `make rules`
+  tools/house-rules/patterns/  the code patterns we enforce, and how each is enforced
   Makefile, make/            local commands: `make site` serves the site, `make lint` checks its prose
   assets/style.css           the one stylesheet
   assets/theme.js            the light and dark switch

@@ -18,8 +18,6 @@
         <li><a href="../index.html">Home</a></li>
         <li><a href="../lifecycle/index.html">Lifecycle</a></li>
         <li><a href="../guardrails/index.html" aria-current="page">Guardrails</a></li>
-        <li><a href="../patterns/index.html">Patterns</a></li>
-        <li><a href="../python/index.html">Python</a></li>
         <li><a href="../testing/index.html">Testing</a></li>
         <li><a href="../lessons/index.html">Lessons</a></li>
         <li><a href="../tools/index.html">Tools</a></li>
@@ -89,14 +87,14 @@
       <dt>Stops</dt><dd>patterns that type checkers accept without a word, such as a bare <code>dict</code> annotation or a string constant set to an enum member.</dd>
       <dt>Runs</dt><dd>five points: the edit, the end of a turn, the commit, <code>make audits</code> and CI.</dd>
       <dt>Enforced by</dt><dd><code>house-rules check</code>, ten ast-grep rules, nine shipped and one of miri-py's own, each held at a ceiling in <code>house-rules.toml</code>.</dd>
-      <dt>Evidence</dt><dd>every rule has a test file of code it must accept and code it must flag. The <a href="../tools/house-rules/index.html">house-rules page</a> covers the tool, and the <a href="../tools/house-rules/rules/index.html">rule catalogue</a> links to a page for each rule. The next two entries describe the newest rules.</dd>
+      <dt>Evidence</dt><dd>every rule has a test file of code it must accept and code it must flag. The <a href="../tools/house-rules/index.html">house-rules page</a> covers the tool, and the <a href="../tools/house-rules/python/index.html">rule catalogue</a> links to a page for each rule. The next two entries describe the newest rules.</dd>
     </dl>
 
     <h3>State compared from outside its holder</h3>
     <dl class="entry">
       <dt>Stops</dt><dd>a new state that old code does not know about. Each outside comparison, such as <code>job.status in {Status.DONE, Status.FAILED}</code>, repeats part of the list of states. A state added later is missed in every copy, and the type checker reports nothing.</dd>
       <dt>Runs</dt><dd>the same five points as the other house rules.</dd>
-      <dt>Enforced by</dt><dd>the house rule <a href="../python/state-compare/index.html"><code>state-compare</code></a>, a warning held at a ceiling of 8. It covers fields named <code>status</code>, <code>state</code> or <code>phase</code>. An object that reads its own state is never flagged.</dd>
+      <dt>Enforced by</dt><dd>the house rule <a href="../tools/house-rules/python/state-compare/index.html"><code>state-compare</code></a>, a warning held at a ceiling of 8. It covers fields named <code>status</code>, <code>state</code> or <code>phase</code>. An object that reads its own state is never flagged.</dd>
       <dt>Evidence</dt><dd>the rule has a test file, and it counted 8 comparisons in miri-py on December 26, 2026.</dd>
     </dl>
 
@@ -104,7 +102,7 @@
     <dl class="entry">
       <dt>Stops</dt><dd>a write that skips the object's own transition method. Whatever else that method does, such as releasing a lease, then never happens.</dd>
       <dt>Runs</dt><dd>the same five points as the other house rules.</dd>
-      <dt>Enforced by</dt><dd>the house rule <a href="../python/state-write/index.html"><code>state-write</code></a>, a warning held at 0. It finds a plain assignment, <code>setattr</code>, <code>object.__setattr__</code>, <code>replace</code> and <code>model_copy</code> on the same three field names. An object that sets its own state is never flagged.</dd>
+      <dt>Enforced by</dt><dd>the house rule <a href="../tools/house-rules/python/state-write/index.html"><code>state-write</code></a>, a warning held at 0. It finds a plain assignment, <code>setattr</code>, <code>object.__setattr__</code>, <code>replace</code> and <code>model_copy</code> on the same three field names. An object that sets its own state is never flagged.</dd>
       <dt>Evidence</dt><dd>the rule has a test file with a case for each of those forms. It counted 0 in miri-py on December 26, 2026.</dd>
     </dl>
 

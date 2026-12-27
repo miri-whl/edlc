@@ -18,16 +18,25 @@
         <li><a href="../../index.html">Home</a></li>
         <li><a href="../../lifecycle/index.html">Lifecycle</a></li>
         <li><a href="../../guardrails/index.html">Guardrails</a></li>
-        <li><a href="../../patterns/index.html">Patterns</a></li>
-        <li><a href="../../python/index.html">Python</a></li>
         <li><a href="../../testing/index.html">Testing</a></li>
         <li><a href="../../lessons/index.html">Lessons</a></li>
-        <li><a href="../../tools/index.html" aria-current="true">Tools</a></li>
+        <li><a href="../../tools/index.html" aria-current="true">Tools</a>
+          <ul>
+            <li><a href="../../tools/house-rules/index.html">house-rules</a></li>
+            <li><a href="../../tools/miri/index.html">miri</a></li>
+            <li><a href="../../tools/arghos/index.html">arghos</a></li>
+            <li><a href="../../tools/wayfinder/index.html">wayfinder</a></li>
+            <li><a href="../../tools/ast-grep/index.html">ast-grep</a></li>
+            <li><a href="../../tools/ruff/index.html">Ruff</a></li>
+            <li><a href="../../tools/mypy/index.html">mypy</a></li>
+            <li><a href="../../tools/claude-code/index.html" aria-current="page">Claude Code</a></li>
+          </ul>
+        </li>
       </ul>
     </nav>
   </header>
   <main id="main">
-    <p class="crumbs"><a href="../../index.html">Home</a> / <a href="../../tools/index.html">Tools</a></p>
+    <p class="crumbs"><a href="../../index.html">Home</a> / <a href="../../tools/index.html">Tools</a> / <span aria-current="page">Claude Code</span></p>
     <h1>Claude Code: hooks, skills and agents</h1>
     <p class="lede">Claude Code is the coding agent that makes most of the edits in our repositories. Its hooks run our checks inside the agent's own loop, its skills carry the steps that need judgment, and a person still reviews and commits the result.</p>
 
@@ -82,7 +91,7 @@
     <p>Only Claude Code runs these hooks, so an edit made in another editor or by hand skips them; the commit hook and CI catch it later. <span class="tag proposal">proposal</span> The release proposal also notes that a dispatched subagent fires <code>SubagentStop</code> instead of <code>Stop</code>. miri-py wires only <code>Stop</code>, and a <code>SubagentStop</code> entry running the same command would close that gap.</p>
 
     <h2 id="instructions-and-skills">Instructions and skills</h2>
-    <p><code>CLAUDE.md</code> at the root of the repository is loaded in every session. Its section "Code conventions that are actually enforced here" lists the patterns on the <a href="../../patterns/index.html">patterns page</a>, and it points to the skills for anything that needs judgment.</p>
+    <p><code>CLAUDE.md</code> at the root of the repository is loaded in every session. Its section "Code conventions that are actually enforced here" lists the patterns on the <a href="../house-rules/patterns/index.html">patterns page</a>, and it points to the skills for anything that needs judgment.</p>
     <p>A skill is a folder of instructions the agent loads when a task fits it. miri-py ships twelve skills under <code>.claude/skills/</code>. Some of them carry engineering standards (<code>engineering-standards</code>, <code>pydantic</code>, <code>python-enums</code>, <code>testing</code>, <code>oo-design</code>). Others carry a workflow: <code>prose-check</code> runs arghos on any page an agent edits, and <code>parallel-agents</code> runs several agents at once. A skill never replaces a check: the prose skill, for example, is a convention until a hook or CI runs arghos.</p>
 
     <h2 id="commands-and-agents-for-review">Commands and agents for review</h2>

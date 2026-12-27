@@ -18,11 +18,20 @@
         <li><a href="../index.html">Home</a></li>
         <li><a href="../lifecycle/index.html">Lifecycle</a></li>
         <li><a href="../guardrails/index.html">Guardrails</a></li>
-        <li><a href="../patterns/index.html">Patterns</a></li>
-        <li><a href="../python/index.html">Python</a></li>
         <li><a href="../testing/index.html">Testing</a></li>
         <li><a href="../lessons/index.html">Lessons</a></li>
-        <li><a href="../tools/index.html" aria-current="page">Tools</a></li>
+        <li><a href="../tools/index.html" aria-current="page">Tools</a>
+          <ul>
+            <li><a href="../tools/house-rules/index.html">house-rules</a></li>
+            <li><a href="../tools/miri/index.html">miri</a></li>
+            <li><a href="../tools/arghos/index.html">arghos</a></li>
+            <li><a href="../tools/wayfinder/index.html">wayfinder</a></li>
+            <li><a href="../tools/ast-grep/index.html">ast-grep</a></li>
+            <li><a href="../tools/ruff/index.html">Ruff</a></li>
+            <li><a href="../tools/mypy/index.html">mypy</a></li>
+            <li><a href="../tools/claude-code/index.html">Claude Code</a></li>
+          </ul>
+        </li>
       </ul>
     </nav>
   </header>
@@ -34,6 +43,24 @@
       <p><span class="tag runs">runs</span> Every connection on this page exists today. Each one is in a config file or a make target named under Sources.</p>
     </div>
 
+    <h2 id="tools-we-wrote">Tools we wrote</h2>
+    <ul class="cards">
+      <li><a href="house-rules/index.html">house-rules</a>: a small runner that holds ast-grep rules at a ceiling per rule, with hooks for Claude Code. Go straight to its <a href="house-rules/python/index.html">Python rules</a> or the <a href="house-rules/patterns/index.html">code patterns</a>.</li>
+      <li><a href="miri/index.html">miri and the MIRI Standard</a>: a standard for metadata that ships inside a Python wheel, and the tool that generates it and scores a wheel against it.</li>
+      <li><a href="arghos/index.html">arghos</a>: free checks for prose that we run on our documentation, plus a paid editorial panel.</li>
+      <li><a href="wayfinder/index.html">wayfinder</a>: measures how many clicks and seconds a web app takes to show a user an answer.</li>
+    </ul>
+
+    <h2 id="standard-tools-we-build-on">Standard tools we build on</h2>
+    <ul class="cards">
+      <li><a href="ruff/index.html">Ruff</a> lints and formats the code. Its rules and their exceptions live in <code>pyproject.toml</code>.</li>
+      <li><a href="mypy/index.html">mypy</a> is the type checker, held at zero errors. basedpyright runs beside it with three rules only, and the mypy page explains both and a proposed mypy plugin.</li>
+      <li><a href="ast-grep/index.html">ast-grep</a> matches code by its structure from short YAML rules. It is the engine under house-rules.</li>
+      <li><strong>pytest</strong> runs the tests, including the tests that hold the package layout.</li>
+      <li><a href="claude-code/index.html">Claude Code</a> is the coding agent. Its hooks run our checks inside the agent's loop, and its skills carry the steps that take judgment.</li>
+    </ul>
+
+    <h2 id="how-the-tools-connect">How the tools connect</h2>
     <figure>
       <div class="scroll">
       <svg class="map" viewBox="0 0 736 356" role="img" aria-labelledby="stack-t stack-d">
@@ -78,25 +105,6 @@
       </div>
       <figcaption>Figure 1. The three layers. Every tool in the lower two rows runs at one or more of the points in the top row.</figcaption>
     </figure>
-
-    <h2 id="standard-tools-we-build-on">Standard tools we build on</h2>
-    <ul>
-      <li><a href="ruff/index.html">Ruff</a> lints and formats the code. Its rules and their exceptions live in <code>pyproject.toml</code>.</li>
-      <li><a href="mypy/index.html">mypy</a> is the type checker, held at zero errors. basedpyright runs beside it with three rules only, and the mypy page explains both and a proposed mypy plugin.</li>
-      <li><a href="ast-grep/index.html">ast-grep</a> matches code by its structure from short YAML rules. It is the engine under house-rules.</li>
-      <li>pytest runs the tests, including the tests that hold the package layout.</li>
-      <li><a href="claude-code/index.html">Claude Code</a> is the coding agent. Its hooks run our checks inside the agent's loop, and its skills carry the steps that take judgment.</li>
-    </ul>
-
-    <h2 id="tools-we-wrote">Tools we wrote</h2>
-    <ul>
-      <li><a href="miri/index.html">miri and the MIRI Standard</a>: a standard for metadata that ships inside a Python wheel, and the tool that generates it and scores a wheel against it.</li>
-      <li><a href="house-rules/index.html">house-rules</a>: a small runner that holds ast-grep rules at a ceiling per rule, with hooks for Claude Code.</li>
-      <li><a href="arghos/index.html">arghos</a>: free checks for prose that we run on our documentation, plus a paid editorial panel.</li>
-      <li><a href="wayfinder/index.html">wayfinder</a>: measures how many clicks and seconds a web app takes to show a user an answer.</li>
-    </ul>
-
-    <h2 id="how-the-tools-connect">How the tools connect</h2>
     <p>The tools share more than a folder of scripts. Each link below exists in a config file or a make target.</p>
     <div class="scroll">
       <table>
