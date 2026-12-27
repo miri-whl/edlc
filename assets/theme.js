@@ -25,6 +25,6 @@
     });
     system.addEventListener("change", label);
     label();
-    document.querySelector("header.site").append(button);
+    document.querySelector("header.site .brand").after(button);
   });
 })();

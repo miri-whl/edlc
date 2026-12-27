@@ -109,6 +109,10 @@ header.site .brand img {
   width: auto;
 }
 
+header.site nav {
+  flex-basis: 100%;
+}
+
 header.site nav ul {
   list-style: none;
   margin: 0;
@@ -519,6 +523,10 @@ figure svg.map .arrowhead {
     border-right: 1px solid var(--rule);
   }
 
+  header.site nav {
+    flex-basis: auto;
+  }
+
   header.site nav ul {
     flex-direction: column;
     gap: 0.15rem;
@@ -542,7 +550,7 @@ figure svg.map .arrowhead {
   }
 
   header.site .theme {
-    margin: auto 0 0;
+    margin: 0;
   }
 
   main,
