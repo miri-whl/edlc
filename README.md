@@ -19,6 +19,7 @@ edlc/
   guardrails/index.html      the catalogue: each guardrail, the risk it stops, where it runs, its evidence
   skills/index.html          the skills our agents use and where each came from; skills/falsify/ explains /falsify
   skills/sharing/index.html  a proposal for one team set of skills
+  mcp/index.html             the MCP servers our agents use, and the plan for trying Serena
   testing/index.html         random test order, the test levels, and where tests run
   lessons/index.html         general lessons from audits of our checks
   tools/index.html           how the tools fit together

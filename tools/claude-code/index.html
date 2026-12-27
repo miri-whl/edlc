@@ -19,6 +19,7 @@
         <li><a href="../../lifecycle/index.html">Lifecycle</a></li>
         <li><a href="../../guardrails/index.html">Guardrails</a></li>
         <li><a href="../../skills/index.html">Skills</a></li>
+        <li><a href="../../mcp/index.html">MCP servers</a></li>
         <li><a href="../../testing/index.html">Testing</a></li>
         <li><a href="../../lessons/index.html">Lessons</a></li>
         <li><a href="../../tools/index.html" aria-current="true">Tools</a>
@@ -106,7 +107,7 @@
     <p>The <code>parallel-agents</code> skill runs several agents while the owner is away. Each agent works in its own git worktree cut from one commit, builds its own virtual environment and writes nothing to git. Their work comes back into the main checkout one piece at a time, smallest first, and each piece only after the owner has committed the one before. Two tasks that must change the same lines are merged into one agent.</p>
 
     <h2 id="plugins">Plugins</h2>
-    <p>miri ships a Claude Code plugin with two MCP servers, two skills and four event bindings. <code>miri-context</code> serves the metadata of installed packages to the agent, and <code>miri-producer</code> scores the project's wheel and plans each fix. Each write waits for a confirm token that the matching plan returns. A person therefore approves the plan before anything changes. arghos and wayfinder ship Claude Code plugins of their own.</p>
+    <p>miri ships a Claude Code plugin with two MCP servers, two skills and four event bindings. <code>miri-context</code> serves the metadata of installed packages to the agent, and <code>miri-producer</code> scores the project's wheel and plans each fix. Each write waits for a confirm token that the matching plan returns. A person therefore approves the plan before anything changes. arghos and wayfinder ship Claude Code plugins of their own. The <a href="../../mcp/index.html">MCP servers page</a> lists every server we use.</p>
 
     <section class="sources">
       <h2 id="sources">Sources</h2>
