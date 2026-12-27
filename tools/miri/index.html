@@ -7,6 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="../../assets/style.css">
   <script src="../../assets/theme.js"></script>
+  <script src="../../assets/toc.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to the content</a>
@@ -18,6 +19,7 @@
         <li><a href="../../lifecycle/index.html">Lifecycle</a></li>
         <li><a href="../../guardrails/index.html">Guardrails</a></li>
         <li><a href="../../patterns/index.html">Patterns</a></li>
+        <li><a href="../../python/index.html">Python</a></li>
         <li><a href="../../testing/index.html">Testing</a></li>
         <li><a href="../../lessons/index.html">Lessons</a></li>
         <li><a href="../../tools/index.html" aria-current="true">Tools</a></li>
@@ -33,12 +35,12 @@
       <p><span class="tag runs">runs</span> Measured on December 24, 2026 with miri 0.12.0. The check definitions come from MIRI Standard 0.12.0. It defines 45 checks for Python wheels, and 43 of them are active. That count comes from miri-py's registry at run time, and it moves with each release of the standard.</p>
     </div>
 
-    <h2>What the standard asks for</h2>
+    <h2 id="what-the-standard-asks-for">What the standard asks for</h2>
     <p>The standard defines metadata that ships inside the wheel, offline and tied to the exact version of the code. Its core layer, Miri Core, declares the package's identity as a purl. Core also says where to find the package's security advisories and whether the package is still supported. The Full profile adds a structured index of the package's API, usage examples, and rules that keep deprecations consistent so that nothing is removed in silence.</p>
     <p>The standard is public at <a href="https://github.com/miri-whl/miri-standard">miri-whl/miri-standard</a>. One of the standard's six principles is to reuse the existing stack: identity is a purl, advisories are OSV records, and SBOMs follow the existing formats. It defines no format of its own where one already exists.</p>
     <p>The standard groups its checks into families. Its MIRI-PY family judges a Python wheel. MIRI-CLI judges any command-line program, and MIRI-SURFACE judges a discovery server that answers an agent's questions about installed packages. A fourth family, MIRI-MCP, is proposed. A project runs the families that match what it ships.</p>
 
-    <h2>What miri does</h2>
+    <h2 id="what-miri-does">What miri does</h2>
     <p>One command, <code>miri</code>, fronts both halves of the work. Its generator side (<code>miri init</code>, <code>miri generate</code>, <code>miri build</code>) reads the source and writes the agent metadata into the wheel. The linter side (<code>miri score</code>) reads a built wheel and judges it against every active check, without running the package's code unless asked. An agent reaches the same work through MCP: <code>miri serve</code> scores the project's wheel and plans each fix for a person to approve, and <code>miri mcp</code> serves the metadata of installed packages.</p>
     <figure>
       <div class="scroll">
@@ -54,16 +56,16 @@
         <rect class="map-stop" x="200" y="186" width="20" height="20" rx="10"/>
         <rect class="map-stop" x="470" y="80" width="20" height="36" rx="10"/>
         <rect class="map-stop" x="610" y="88" width="20" height="20" rx="10"/>
-        <text x="70" y="124" font-size="14" font-weight="700" text-anchor="middle">Source</text><text x="70" y="142" font-size="13" class="muted" text-anchor="middle">the project</text>
-        <text x="210" y="124" font-size="14" font-weight="700" text-anchor="middle">miri build</text>
-        <text x="340" y="124" font-size="14" font-weight="700" text-anchor="middle">Wheel</text><text x="340" y="142" font-size="13" class="muted" text-anchor="middle">+ agent metadata</text>
-        <text x="210" y="230" font-size="14" font-weight="700" text-anchor="middle">Check definitions</text><text x="210" y="248" font-size="13" class="muted" text-anchor="middle">from the standard</text>
-        <text x="480" y="68" font-size="14" font-weight="700" text-anchor="middle">miri score</text>
-        <text x="620" y="40" font-size="14" font-weight="700" text-anchor="middle">Report</text><text x="620" y="58" font-size="13" class="muted" text-anchor="middle">conformance, health,</text><text x="620" y="76" font-size="13" class="muted" text-anchor="middle">MUST failures</text>
-        <text x="620" y="136" font-size="14" font-weight="700" text-anchor="middle">Three readers:</text>
-        <text x="620" y="156" font-size="13" class="muted" text-anchor="middle">CI asserts pinned scores</text>
-        <text x="620" y="174" font-size="13" class="muted" text-anchor="middle">release stops on a MUST failure</text>
-        <text x="620" y="192" font-size="13" class="muted" text-anchor="middle">sister tools keep the score</text>
+        <text class="name mid" x="70" y="124">Source</text><text class="muted mid" x="70" y="142">the project</text>
+        <text class="name mid" x="210" y="124">miri build</text>
+        <text class="name mid" x="340" y="124">Wheel</text><text class="muted mid" x="340" y="142">+ agent metadata</text>
+        <text class="name mid" x="210" y="230">Check definitions</text><text class="muted mid" x="210" y="248">from the standard</text>
+        <text class="name mid" x="480" y="68">miri score</text>
+        <text class="name mid" x="620" y="40">Report</text><text class="muted mid" x="620" y="58">conformance, health,</text><text class="muted mid" x="620" y="76">MUST failures</text>
+        <text class="name mid" x="620" y="136">Three readers:</text>
+        <text class="muted mid" x="620" y="156">CI asserts pinned scores</text>
+        <text class="muted mid" x="620" y="174">release stops on a MUST failure</text>
+        <text class="muted mid" x="620" y="192">sister tools keep the score</text>
       </svg>
       </div>
       <figcaption>Figure 1. The scoring path. The same report feeds three kinds of gate.</figcaption>
@@ -71,7 +73,7 @@
     <p>Each standard check is bound by a rule file under <code>policy/rules/</code>. A rule names either a declarative operator or a native implementation in Python, and the declarative audit keeps that balance from sliding back toward code. One module, <code>context.py</code>, is the single reader of the wheel, so every check sees the same answer to questions such as "is this file inside the import package?"</p>
     <p>The check definitions are never typed into miri-py. They ship in the standard's own checks package, and <code>make sync-checks</code> pins the release wheel by URL and SHA-256. Each check's identity, level, weight and severity come from there. miri-py's registry also records the commit of the standard that the definitions were read from.</p>
 
-    <h2>miri as a guardrail</h2>
+    <h2 id="miri-as-a-guardrail">miri as a guardrail</h2>
     <p>miri scores other projects, and it also gates its own repository and its sister tools.</p>
     <dl class="entry">
       <dt>In miri-py's CI</dt><dd>A dogfood step builds miri-py's wheel and scores it twice. The step asserts a conformance of 98 with 64 points assessed. When examples run, it asserts 99 with 74 points assessed. Both runs must show a health score of 99.8 and no MUST failure. Both runs also report the grade "undetermined", and the step expects that grade. In the default run, three MUST checks need the package's code to run and go unassessed. In the second run, one MUST check still needs a previous release, and miri-py has not published one.</dd>
@@ -80,11 +82,11 @@
       <dt>For sister tools</dt><dd>arghos and wayfinder each have a <code>make miri</code> target that builds the wheel and scores it as a report, without failing the build. On December 21, 2026, wayfinder recorded a score of 19 and eleven failing MUST checks. Those checks suit a library that agents import, and wayfinder is a tool that people and agents drive.</dd>
     </dl>
 
-    <h2>What is not built yet</h2>
+    <h2 id="what-is-not-built-yet">What is not built yet</h2>
     <p><span class="tag proposal">proposal</span> The MIRI-MCP family is proposed. According to wayfinder's own notes, miri cannot yet check another tool's command line, and wayfinder's plan to gate on MIRI-CLI waits for that. miri-py is private, and wayfinder's CI cannot install it yet. Until it can, wayfinder's score runs on a developer's machine.</p>
 
     <section class="sources">
-      <h2>Sources</h2>
+      <h2 id="sources">Sources</h2>
       <ul>
         <li><code>CLAUDE.md</code> (what the project is, the linter side), <code>docs/project/miri-families.md</code>, <code>plugins/miri/README.md</code></li>
         <li><code>make/lint.mk</code> (target <code>sync-checks</code>), <code>src/miri_py/features/score/engine/</code></li>

@@ -7,6 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="../assets/style.css">
   <script src="../assets/theme.js"></script>
+  <script src="../assets/toc.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to the content</a>
@@ -18,6 +19,7 @@
         <li><a href="../lifecycle/index.html">Lifecycle</a></li>
         <li><a href="../guardrails/index.html" aria-current="page">Guardrails</a></li>
         <li><a href="../patterns/index.html">Patterns</a></li>
+        <li><a href="../python/index.html">Python</a></li>
         <li><a href="../testing/index.html">Testing</a></li>
         <li><a href="../lessons/index.html">Lessons</a></li>
         <li><a href="../tools/index.html">Tools</a></li>
@@ -32,7 +34,7 @@
       <p><span class="tag runs">runs</span> Every entry above the last section ran green on miri-py on December 24, 2026. Each one held the number shown. The house rules were measured again on December 26, with house-rules 0.2.0. The last section lists the guardrails that are proposed and not yet built.</p>
     </div>
 
-    <h2>How a ceiling works</h2>
+    <h2 id="how-a-ceiling-works">How a ceiling works</h2>
     <p>Most of these guardrails hold a number. Such a number is usually a ceiling: the most findings the check allows. The count may fall below its ceiling and never rise above it. When the count falls, the pull request that earned the drop also lowers the ceiling. With a ceiling, a repo can adopt a rule that its old code breaks hundreds of times. From the day of adoption the number only goes down.</p>
     <figure>
       <div class="scroll">
@@ -44,19 +46,19 @@
         <path class="map-line rules" d="M50 50H250V100H430V150H590V190H718"/>
         <path class="map-line tests" d="M50 66H214V116H394V166H554V206H718"/>
         <g class="map-cross"><path d="M470 96l18 18M488 96l-18 18"/></g>
-        <text x="498" y="110" font-size="13">a rise above the ceiling fails</text>
-        <text x="64" y="36" font-size="14" font-weight="700">the ceiling, set on adoption</text>
-        <text x="64" y="96" font-size="14" font-weight="700">the count</text>
-        <text x="24" y="132" font-size="13" class="muted" text-anchor="middle" transform="rotate(-90 24 132)">findings</text>
-        <text x="384" y="272" font-size="13" class="muted" text-anchor="middle">pull requests, over time</text>
-        <path class="map-line rules" d="M16 288h16"/><text x="44" y="293" font-size="14">Ceiling</text><path class="map-line tests" d="M126 288h16"/><text x="154" y="293" font-size="14">Count</text>
+        <text x="498" y="110">a rise above the ceiling fails</text>
+        <text class="name" x="64" y="36">the ceiling, set on adoption</text>
+        <text class="name" x="64" y="96">the count</text>
+        <text class="muted mid" x="24" y="132" transform="rotate(-90 24 132)">findings</text>
+        <text class="muted mid" x="384" y="272">pull requests, over time</text>
+        <path class="map-line rules" d="M16 288h16"/><text class="key" x="44" y="293">Ceiling</text><path class="map-line tests" d="M126 288h16"/><text class="key" x="154" y="293">Count</text>
       </svg>
       </div>
       <figcaption>Figure 1. The ratchet. The ceiling is a number in the config file, and the count is what the check finds. The ceiling steps down after the count.</figcaption>
     </figure>
     <p>A few checks hold a floor instead. Their counts may only rise. The count of declarative rules, for example, stops a rule from turning back into code.</p>
 
-    <h2>Types and data</h2>
+    <h2 id="types-and-data">Types and data</h2>
 
     <h3>mypy at zero errors</h3>
     <dl class="entry">
@@ -94,7 +96,7 @@
     <dl class="entry">
       <dt>Stops</dt><dd>a new state that old code does not know about. Each outside comparison, such as <code>job.status in {Status.DONE, Status.FAILED}</code>, repeats part of the list of states. A state added later is missed in every copy, and the type checker reports nothing.</dd>
       <dt>Runs</dt><dd>the same five points as the other house rules.</dd>
-      <dt>Enforced by</dt><dd>the house rule <code>state-compare</code>, a warning held at a ceiling of 8. It covers fields named <code>status</code>, <code>state</code> or <code>phase</code>. An object that reads its own state is never flagged.</dd>
+      <dt>Enforced by</dt><dd>the house rule <a href="../python/state-compare/index.html"><code>state-compare</code></a>, a warning held at a ceiling of 8. It covers fields named <code>status</code>, <code>state</code> or <code>phase</code>. An object that reads its own state is never flagged.</dd>
       <dt>Evidence</dt><dd>the rule has a test file, and it counted 8 comparisons in miri-py on December 26, 2026.</dd>
     </dl>
 
@@ -102,7 +104,7 @@
     <dl class="entry">
       <dt>Stops</dt><dd>a write that skips the object's own transition method. Whatever else that method does, such as releasing a lease, then never happens.</dd>
       <dt>Runs</dt><dd>the same five points as the other house rules.</dd>
-      <dt>Enforced by</dt><dd>the house rule <code>state-write</code>, a warning held at 0. It finds a plain assignment, <code>setattr</code>, <code>object.__setattr__</code>, <code>replace</code> and <code>model_copy</code> on the same three field names. An object that sets its own state is never flagged.</dd>
+      <dt>Enforced by</dt><dd>the house rule <a href="../python/state-write/index.html"><code>state-write</code></a>, a warning held at 0. It finds a plain assignment, <code>setattr</code>, <code>object.__setattr__</code>, <code>replace</code> and <code>model_copy</code> on the same three field names. An object that sets its own state is never flagged.</dd>
       <dt>Evidence</dt><dd>the rule has a test file with a case for each of those forms. It counted 0 in miri-py on December 26, 2026.</dd>
     </dl>
 
@@ -130,7 +132,7 @@
       <dt>Evidence</dt><dd>two ids, SEC-002 and SEC-005, matched nothing for as long as they existed.</dd>
     </dl>
 
-    <h2>Structure</h2>
+    <h2 id="structure">Structure</h2>
 
     <h3>One service path for the CLI and the MCP server</h3>
     <dl class="entry">
@@ -180,7 +182,7 @@
       <dt>Evidence</dt><dd>each time the floor came down, the CI file records the owner's decision and the reason.</dd>
     </dl>
 
-    <h2>Behaviour and conformance</h2>
+    <h2 id="behaviour-and-conformance">Behaviour and conformance</h2>
 
     <h3>Tests with a coverage floor</h3>
     <dl class="entry">
@@ -230,7 +232,7 @@
       <dt>Evidence</dt><dd>before this step, only whoever happened to build the site locally found those mistakes.</dd>
     </dl>
 
-    <h2>The agent loop</h2>
+    <h2 id="the-agent-loop">The agent loop</h2>
 
     <h3>The edit hook and the Stop hook</h3>
     <dl class="entry">
@@ -240,7 +242,7 @@
       <dt>Evidence</dt><dd><code>tests/unit/test_house_rules_gate.py</code> fails if either hook is unwired, or if a hook runs a script instead of the runner. The <a href="../tools/claude-code/index.html">Claude Code page</a> describes both hooks.</dd>
     </dl>
 
-    <h2>Release and supply chain</h2>
+    <h2 id="release-and-supply-chain">Release and supply chain</h2>
 
     <h3>A release needs a green commit</h3>
     <dl class="entry">
@@ -266,7 +268,7 @@
       <dt>Evidence</dt><dd>the workflow files themselves; no test checks the pins yet.</dd>
     </dl>
 
-    <h2>Prose</h2>
+    <h2 id="prose">Prose</h2>
     <h3>Documentation checked with arghos <span class="tag convention">convention</span></h3>
     <dl class="entry">
       <dt>Stops</dt><dd>pages that read as machine-written, and sentences a reader will misread.</dd>
@@ -275,7 +277,7 @@
       <dt>Evidence</dt><dd>every page of this site passes the two free checks. The <a href="../tools/arghos/index.html">arghos page</a> gives the thresholds.</dd>
     </dl>
 
-    <h2>Proposed guardrails <span class="tag proposal">proposal</span></h2>
+    <h2 id="proposed-guardrails">Proposed guardrails <span class="tag proposal">proposal</span></h2>
     <p>Audits of the checks in several other repositories led to a written proposal for release and testing rails. None of these proposals is built. They are listed here because they extend the same ideas to work that crosses repositories.</p>
     <ul>
       <li><strong>One shared runner per check.</strong> One entry point reads each repository's config, and the commit hook, CI and make all call it the same way.</li>
@@ -289,7 +291,7 @@
     </ul>
 
     <section class="sources">
-      <h2>Sources</h2>
+      <h2 id="sources">Sources</h2>
       <ul>
         <li><code>.github/workflows/ci.yml</code> (the comment above each step), <code>.github/workflows/release.yml</code></li>
         <li><code>make/test.mk</code>, <code>pyproject.toml</code> (<code>[tool.mypy]</code>, <code>[tool.basedpyright]</code>), <code>house-rules.toml</code>, <code>.claude/settings.json</code></li>

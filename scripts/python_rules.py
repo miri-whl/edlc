@@ -1,0 +1,212 @@
+"""Build the Python section from the rule pages house-rules ships.
+
+Reads the pages and drawings at one release tag of miri-py and writes
+python/index.html and python/<rule>/index.html in this site's shell, which it
+takes from patterns/index.html. Standard library only. Run it with `make rules`.
+"""
+
+import html
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+REPO = "https://github.com/miri-whl/miri-py"
+DOCS = "house-rules/src/house_rules/docs"
+
+# How the index groups the rules. A rule missing here stops the build.
+GROUPS = [
+    ("Types that say something", "types", "Raw data and vague annotations turn type checking off, and no error says so.",
+     ["bare-container-annotation", "any-in-annotation", "raw-json-dict", "isinstance-shape-test"]),
+    ("Enums and state", "state", "An enum or the object that holds it answers for its own states. These rules find code that answers for it.",
+     ["enum-no-str-alias", "state-compare", "state-write"]),
+    ("The shape of the code", "shape", "These two find code that a reader or a caller can easily get wrong.",
+     ["nested-if-in-loop", "record-spill"]),
+]
+
+# The drawings' fixed colours, as classes that style.css gives a light and a dark value.
+BOXES = {"#b9852a": "finding", "#d3d5dc": "step", "#c8102e": "bug", "#2d7a4f": "fix"}
+TEXTS = {"#1d1d1f": "", "#7a5410": "finding", "#4a4f5c": "step", "#6b7080": "step", "#c8102e": "bug", "#2d7a4f": "fix"}
+
+
+def source(tag: str) -> Path:
+    """The release's files, cloned once into the ignored .generated folder."""
+    folder = ROOT / ".generated" / tag
+    if not (folder / DOCS).is_dir():
+        subprocess.run(["git", "-c", "advice.detachedHead=false", "clone", "-q", "--depth", "1", "--branch", tag,
+                        f"{REPO}.git", str(folder)], check=True)
+    return folder / DOCS
+
+
+def inline(text: str, tag: str) -> str:
+    """Code spans, bold and links. Code is set aside first, so nothing inside it changes."""
+    spans: list[str] = []
+
+    def keep(match: re.Match[str]) -> str:
+        spans.append(f"<code>{html.escape(match[1], quote=False)}</code>")
+        return f"\0{len(spans) - 1}\0"
+
+    def link(match: re.Match[str]) -> str:
+        name, target = match[1], match[2]
+        if target.startswith("../"):
+            target = f"{REPO}/blob/{tag}/{DOCS}/{target[3:]}"
+        return f'<a href="{target}">{name}</a>'
+
+    text = html.escape(re.sub(r"`([^`]+)`", keep, text), quote=False)
+    text = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", text)
+    text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", link, text)
+    return re.sub(r"\0(\d+)\0", lambda m: spans[int(m[1])], text)
+
+
+def drawing(svg: str, rule: str) -> str:
+    """The rule's drawing, inline, with classes in place of its colours and fonts."""
+    title = re.search(r"<title>(.*?)</title>", svg, re.S)[1]
+    view = re.search(r'viewBox="([^"]+)"', svg)[1]
+    body = svg[svg.index("</title>") + 8:svg.rindex("</svg>")]
+
+    def element(match: re.Match[str]) -> str:
+        name, attrs = match[1], match[2]
+        fill = re.search(r' fill="([^"]+)"', attrs)
+        stroke = re.search(r' stroke="([^"]+)"', attrs)
+        if name == "rect":
+            css = f"draw-box {BOXES[stroke[1]]}"
+        elif name == "path":
+            css = "draw-call"
+        else:
+            css = f"draw-text {TEXTS[fill[1]]}".strip() + (" code" if "monospace" in attrs else "")
+            css += " title" if 'font-weight="700"' in attrs else ""
+            css += " mid" if 'text-anchor="middle"' in attrs else " end" if 'text-anchor="end"' in attrs else ""
+        attrs = re.sub(r' (fill|stroke|stroke-width|font-family|font-size|font-weight|text-anchor)="[^"]*"', "", attrs)
+        return f'<{name} class="{css}"{attrs}'
+
+    body = re.sub(r"<(rect|path|text)((?: [\w-]+=\"[^\"]*\")*)", element, body)
+    body = re.sub(r"\n\s*<text[^>]*></text>", "", body)
+    left = set(re.findall(r"#[0-9a-fA-F]{6}", body))
+    if left:
+        sys.exit(f"{rule}: colours with no class: {sorted(left)}")
+    marker = ('<defs><marker id="call" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" '
+              'orient="auto-start-reverse"><path class="draw-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>')
+    return (f'<figure>\n<div class="scroll">\n<svg class="drawing" viewBox="{view}" role="img" aria-labelledby="draw-t">\n'
+            f'<title id="draw-t">{title}</title>\n{marker}{body.rstrip()}\n</svg>\n</div>\n</figure>')
+
+
+def slug(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", text.lower().replace("'", "")).strip("-")
+
+
+def body(markdown: str, svg: str, rule: str, tag: str) -> str:
+    """The rule pages' own subset of markdown, as HTML."""
+    out: list[str] = []
+    fences = re.split(r"^```(\w*)\n(.*?)^```$", markdown, flags=re.S | re.M)
+    for at in range(0, len(fences), 3):
+        for block in re.split(r"\n\s*\n", fences[at].strip()):
+            block = block.strip()
+            if not block:
+                continue
+            if block.startswith("## "):
+                out.append(f'<h2 id="{slug(block[3:])}">{inline(block[3:], tag)}</h2>')
+            elif block.startswith("!["):
+                out.append(drawing(svg, rule))
+            elif block.startswith("> "):
+                out.append(f"<blockquote><p>{inline(re.sub(r'^> ?', '', block, flags=re.M), tag)}</p></blockquote>")
+            elif block.startswith("- "):
+                items = re.split(r"^- ", block, flags=re.M)[1:]
+                out.append("<ul>\n" + "\n".join(f"<li>{inline(i.strip(), tag)}</li>" for i in items) + "\n</ul>")
+            elif block in ("Flagged:", "Left alone:"):
+                out.append(f'<p class="verdict {"bug" if block == "Flagged:" else "fix"}">{block[:-1]}</p>')
+            else:
+                out.append(f"<p>{inline(block, tag)}</p>")
+        if at + 2 < len(fences):
+            out.append(f"<pre><code>{html.escape(fences[at + 2].rstrip(), quote=False)}</code></pre>")
+    return "\n".join(out)
+
+
+def page(depth: int, title: str, about: str, crumbs: str, main: str) -> str:
+    """One page in the site's shell, with the Python section marked in the nav."""
+    shell = (ROOT / "patterns/index.html").read_text()
+    head, rest = shell.split('<main id="main">')
+    foot = rest[rest.index("</main>"):]
+    head = re.sub(r"<title>.*?</title>", lambda _: f"<title>{html.escape(title)}</title>", head)
+    head = re.sub(r'(name="claude:search" content=")[^"]*', lambda m: m[1] + html.escape(about), head)
+    head = head.replace(' aria-current="page"', "")
+    current = "page" if depth == 1 else "true"
+    head = head.replace('python/index.html">', f'python/index.html" aria-current="{current}">')
+    if depth == 2:
+        head, foot = head.replace('"../', '"../../'), foot.replace('"../', '"../../')
+    note = "<!-- Generated by scripts/python_rules.py. Do not edit: run `make rules`. -->\n"
+    return head.replace("<body>", "<body>\n" + note.rstrip(), 1) + f'<main id="main">\n{crumbs}\n{main}\n' + foot
+
+
+def main() -> None:
+    tag = sys.argv[1]
+    version = tag.removeprefix("house-rules-v")
+    docs = source(tag)
+    rows = dict(re.findall(r"^\| \[`([\w-]+)`\]\([^)]*\) \| (.*) \|$", (docs / "rules.md").read_text(), re.M))
+    order = [rule for *_, rules in GROUPS for rule in rules]
+    if set(order) != set(rows):
+        sys.exit(f"GROUPS and the release disagree on: {sorted(set(order) ^ set(rows))}")
+
+    for at, rule in enumerate(order):
+        text = (docs / f"rules/{rule}.md").read_text()
+        severity, revision = re.search(r"\*\*Severity\*\* (\w+) · \*\*Revision\*\* (\d+)", text).groups()
+        finds = re.search(r"^\*\*Finds:\*\* (.*?)\n\n", text, re.S | re.M)[1]
+        rest = text[text.index("ast-grep prints this message"):]
+        near = [(order[at - 1], "Previous")] if at else []
+        near += [(order[at + 1], "Next")] if at + 1 < len(order) else []
+        links = "\n".join(f'<a href="../{r}/index.html">{label}: <code>{r}</code></a>' for r, label in near)
+        content = f"""<h1><code>{rule}</code></h1>
+<p class="lede">{inline(finds, tag)}</p>
+<p>Severity: {severity}. Revision: {revision}. From house-rules {version}.</p>
+{body(rest, (docs / f"rules/{rule}.svg").read_text(), rule, tag)}
+<nav class="near" aria-label="Other rules">
+{links}
+</nav>
+<section class="sources">
+<h2 id="sources">Sources</h2>
+<ul>
+<li>This page is generated from <a href="{REPO}/blob/{tag}/{DOCS}/rules/{rule}.md"><code>{rule}.md</code></a> and its drawing, at the tag <code>{tag}</code>.</li>
+</ul>
+</section>"""
+        crumbs = '<p class="crumbs"><a href="../../index.html">Home</a> / <a href="../index.html">Python</a></p>'
+        about = f"The house rule {rule}: why it exists, a drawing of the bug it stops, the code it flags and leaves alone, and how to fix a finding."
+        out = ROOT / "python" / rule / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(page(2, f"{rule}: a house rule for Python", about, crumbs, content))
+
+    groups = []
+    for name, anchor, intro, rules in GROUPS:
+        cells = []
+        for rule in rules:
+            severity, finds, why = rows[rule].split(" | ")
+            cells.append(f'<li><a href="{rule}/index.html"><code>{rule}</code></a>\n'
+                         f"<p>{inline(finds, tag)}.</p>\n<p class=\"why\">{inline(why, tag)}.</p></li>")
+        groups.append(f'<h2 id="{anchor}">{name}</h2>\n<p>{intro}</p>\n<ul class="rules">\n' + "\n".join(cells) + "\n</ul>")
+    content = f"""<h1>Python: the rules, explained</h1>
+<p class="lede">Nine rules for Python code that a type checker passes without a word. Each has a page with the reason for it, a drawing of the bug it stops, the code it flags, the code it leaves alone, and the fix.</p>
+<div class="status">
+<p><span class="tag runs">runs</span> These rules ship in house-rules {version}. Their pages are generated from that release, and the examples on them are the cases each rule is tested on.</p>
+</div>
+{chr(10).join(groups)}
+<h2 id="use-them">Use them in your repository</h2>
+<ol>
+<li>Install house-rules as a development dependency, pinned to the tag <code>{tag}</code>.</li>
+<li>Name the folders to scan in <code>house-rules.toml</code>.</li>
+<li>Run <code>house-rules baseline</code>. Today's count for each rule becomes its ceiling, so old code does not block you.</li>
+<li>Run <code>house-rules check</code> before each commit and in CI. A count may fall and never rise.</li>
+</ol>
+<p>The <a href="{REPO}/tree/{tag}/house-rules">house-rules README</a> has the lines to paste for each step. The <a href="../tools/house-rules/index.html">house-rules page</a> explains how the runner works, and the <a href="../tools/ast-grep/index.html">ast-grep page</a> shows how to write a rule of your own.</p>
+<section class="sources">
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="{REPO}/blob/{tag}/{DOCS}/rules.md"><code>rules.md</code></a> and the rule pages beside it, at the tag <code>{tag}</code></li>
+</ul>
+</section>"""
+    about = "The nine house rules for Python, each with its own page: why it exists, a drawing of the bug it stops, examples and the fix."
+    crumbs = '<p class="crumbs"><a href="../index.html">Home</a></p>'
+    (ROOT / "python/index.html").write_text(page(1, "Python: the rules, explained", about, crumbs, content))
+    print(f"python/: {len(order)} rule pages from {tag}")
+
+
+if __name__ == "__main__":
+    main()

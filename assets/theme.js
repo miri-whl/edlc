@@ -1,4 +1,4 @@
-// The light and dark switch, and the site's only script. It loads in the head,
+// The light and dark switch. It loads in the head,
 // so a saved choice applies before the page draws. Without it, or before a
 // reader chooses, the page follows the system setting.
 (() => {

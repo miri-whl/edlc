@@ -7,6 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="../../assets/style.css">
   <script src="../../assets/theme.js"></script>
+  <script src="../../assets/toc.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to the content</a>
@@ -18,6 +19,7 @@
         <li><a href="../../lifecycle/index.html">Lifecycle</a></li>
         <li><a href="../../guardrails/index.html">Guardrails</a></li>
         <li><a href="../../patterns/index.html">Patterns</a></li>
+        <li><a href="../../python/index.html">Python</a></li>
         <li><a href="../../testing/index.html">Testing</a></li>
         <li><a href="../../lessons/index.html">Lessons</a></li>
         <li><a href="../../tools/index.html" aria-current="true">Tools</a></li>
@@ -33,7 +35,7 @@
       <p><span class="tag runs">runs</span> Ruff 0.6.9. On December 24, 2026 both commands passed over the two source trees: all checks passed, and 405 files were already formatted.</p>
     </div>
 
-    <h2>What Ruff does here</h2>
+    <h2 id="what-ruff-does-here">What Ruff does here</h2>
     <p>Ruff does the work of several older tools at once. miri-py selects ten rule prefixes in <code>[tool.ruff.lint]</code>:</p>
     <div class="scroll">
       <table>
@@ -53,7 +55,7 @@
     </div>
     <p>The ignore list has two parts. The first part holds deliberate choices, each with a comment, such as allowing <code>assert</code> in tests. The second part is marked "tracked style debt (burn down; do NOT add new violations)": six codes, including long lines and missing annotations in legacy code. The tests have their own short list of per-file exceptions.</p>
 
-    <h2>Who runs it</h2>
+    <h2 id="who-runs-it">Who runs it</h2>
     <figure>
       <div class="scroll">
       <svg class="map" viewBox="0 0 736 226" role="img" aria-labelledby="ruff-t ruff-d">
@@ -66,11 +68,11 @@
         <rect class="map-stop" x="460" y="30" width="20" height="20" rx="10"/>
         <rect class="map-stop" x="460" y="90" width="20" height="20" rx="10"/>
         <rect class="map-stop" x="460" y="150" width="20" height="20" rx="10"/>
-        <text x="150" y="152" font-size="14" font-weight="700" text-anchor="middle">pyproject.toml</text><text x="150" y="170" font-size="13" class="muted" text-anchor="middle">[tool.ruff], the one config</text>
-        <text x="494" y="36" font-size="14" font-weight="700">Commit hook</text><text x="494" y="54" font-size="13" class="muted">src trees</text>
-        <text x="494" y="96" font-size="14" font-weight="700">CI</text><text x="494" y="114" font-size="13" class="muted">src trees</text>
-        <text x="494" y="156" font-size="14" font-weight="700">make targets</text><text x="494" y="174" font-size="13" class="muted">src and test trees</text>
-        <text x="16" y="216" font-size="13" class="muted">The same rules everywhere; one caller scans a wider set of paths.</text>
+        <text class="name mid" x="150" y="152">pyproject.toml</text><text class="muted mid" x="150" y="170">[tool.ruff], the one config</text>
+        <text class="name" x="494" y="36">Commit hook</text><text class="muted" x="494" y="54">src trees</text>
+        <text class="name" x="494" y="96">CI</text><text class="muted" x="494" y="114">src trees</text>
+        <text class="name" x="494" y="156">make targets</text><text class="muted" x="494" y="174">src and test trees</text>
+        <text class="muted" x="16" y="216">The same rules everywhere; one caller scans a wider set of paths.</text>
       </svg>
       </div>
       <figcaption>Figure 1. Every caller reads one config. The make targets scan more paths than the gates do; see the note below.</figcaption>
@@ -81,7 +83,7 @@ poetry run ruff check src/ miri-framework/src/</code></pre>
     <p>For fixing, <code>make ruff-fix</code> and <code>make format-fix</code> apply Ruff's fixes. The house-rules package has its own Ruff configuration with the same ten prefixes and the same pinned version, 0.6.9.</p>
     <p>One difference between the callers turned up while writing this page. The make targets scan the test folders as well as the source trees, and on December 24, 2026 <code>ruff format --check</code> over that wider scope reported one test file that would be reformatted. The gates do not scan that folder and passed. The fix is small, but the difference itself is the failure the <a href="../../lessons/index.html">lessons page</a> describes first: one tool, called with different scopes.</p>
 
-    <h2>What the history taught us</h2>
+    <h2 id="what-the-history-taught-us">What the history taught us</h2>
     <p>Three Ruff mistakes are recorded in miri-py's own config comments, and each one hid real defects.</p>
     <ul>
       <li><strong>A hook with its own ignore list.</strong> Until December 23, 2026 the commit hook passed its own list of ignored codes. That list switched off five classes the project config enforced: unused imports, undefined names, unused variables, bare <code>except</code> and unused loop variables.</li>
@@ -89,11 +91,11 @@ poetry run ruff check src/ miri-framework/src/</code></pre>
       <li><strong>A scope written for one folder.</strong> Every gate was scoped to <code>src/</code>. When the framework moved to <code>miri-framework/src/</code>, nothing but its own tests checked it for nine releases.</li>
     </ul>
 
-    <h2>What Ruff cannot do for us</h2>
+    <h2 id="what-ruff-cannot-do-for-us">What Ruff cannot do for us</h2>
     <p>Ruff has no interface for third-party rules, and a rule specific to our code cannot live inside it. That gap is why our house rules are ast-grep rules, held by house-rules. A rule Ruff already has is always the first choice; the <a href="../ast-grep/index.html">ast-grep page</a> shows the order in which we look.</p>
 
     <section class="sources">
-      <h2>Sources</h2>
+      <h2 id="sources">Sources</h2>
       <ul>
         <li><code>pyproject.toml</code> (<code>[tool.ruff]</code>, <code>[tool.ruff.lint]</code>, <code>[tool.ruff.lint.per-file-ignores]</code>), <code>house-rules/pyproject.toml</code></li>
         <li><code>.pre-commit-config.yaml</code>, <code>.github/workflows/ci.yml</code> (step "Lint (ruff)"), <code>make/lint.mk</code>, <code>Makefile</code> (<code>LINT_PATHS</code>)</li>

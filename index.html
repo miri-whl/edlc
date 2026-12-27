@@ -7,6 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/theme.js"></script>
+  <script src="assets/toc.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to the content</a>
@@ -18,6 +19,7 @@
         <li><a href="lifecycle/index.html">Lifecycle</a></li>
         <li><a href="guardrails/index.html">Guardrails</a></li>
         <li><a href="patterns/index.html">Patterns</a></li>
+        <li><a href="python/index.html">Python</a></li>
         <li><a href="testing/index.html">Testing</a></li>
         <li><a href="lessons/index.html">Lessons</a></li>
         <li><a href="tools/index.html">Tools</a></li>
@@ -32,11 +34,11 @@
       <p><strong>Status: a first draft, December 24, 2026.</strong> The facts come from miri-py and its sister tools as they stood that day, and each count was produced by running the tool. Every page tags what it describes: <span class="tag runs">runs</span> means it runs today, <span class="tag proposal">proposal</span> means it is written up and not built, and <span class="tag convention">convention</span> means a written rule that no check enforces yet.</p>
     </div>
 
-    <h2>What EDLC is</h2>
+    <h2 id="what-edlc-is">What EDLC is</h2>
     <p>EDLC is the path a change takes from the first edit to a tagged release, together with the checks that run along that path. Most of the edits on that path are now made by a coding agent, and a person reviews and commits them. The checks have to work for both. Our agent is Claude Code, and the same path suits any coding agent that can run hooks.</p>
     <p>The tools fall into two groups. We build on standard tools wherever one already does the job: Ruff for lint and format, mypy and basedpyright for types, ast-grep for pattern rules, pytest for tests, GitHub Actions for CI and Claude Code for the agent. Where nothing existed, we wrote a small tool of our own: the MIRI Standard with miri-py, house-rules, arghos and wayfinder. The <a href="tools/index.html">tools page</a> shows how they connect.</p>
 
-    <h2>Guardrails, made specific</h2>
+    <h2 id="guardrails-made-specific">Guardrails, made specific</h2>
     <p>Everyone agrees that agents need guardrails, and the word usually stops there. On this site a guardrail is a check that has five properties:</p>
     <ol>
       <li><strong>It names the bug it stops.</strong> Each house rule, for example, is documented with the failure it prevents, such as a misspelled key that reads as missing instead of failing.</li>
@@ -54,34 +56,34 @@
         <desc id="home-fig-d">A metro map with six stations. On your machine: an edit, with the edit hook; the end of an agent turn, with the Stop hook; a commit, with the commit hook; and a push, with make audits. On GitHub: a pull request, with CI, and a release, with the tag gate. One line, the house rules, stops at the first five. A return track leads from each of them back to the edit when a check fails.</desc>
         <defs><marker id="fig-arrow" viewBox="0 0 10 10" refX="4" refY="5" markerWidth="2.2" markerHeight="2.2" orient="auto"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
         <rect class="map-zone" x="500" y="0" width="236" height="268"/>
-        <text x="10" y="22" font-size="15" font-weight="700">Your machine</text>
-        <text x="10" y="41" font-size="13" class="muted">fast, can be skipped</text>
-        <text x="724" y="22" font-size="15" font-weight="700" text-anchor="end">GitHub</text>
-        <text x="724" y="41" font-size="13" class="muted" text-anchor="end">strict, cannot be skipped</text>
+        <text class="area" x="10" y="22">Your machine</text>
+        <text class="muted" x="10" y="41">fast, can be skipped</text>
+        <text class="area end" x="724" y="22">GitHub</text>
+        <text class="muted end" x="724" y="41">strict, cannot be skipped</text>
         <path class="map-line release" d="M574 190H682"/>
         <path class="map-line rules" d="M62 130H440l60 60H574"/>
         <path class="map-loop" d="M574 190V84l-10 -10H72l-10 10V102" marker-end="url(#fig-arrow)"/>
         <path class="map-loop" d="M168 130V84l-10 -10M278 130V84l-10 -10M388 130V84l-10 -10"/>
-        <text x="330" y="60" font-size="13" text-anchor="middle">a check fails: fix it and edit again</text>
+        <text class="mid" x="330" y="60">a check fails: fix it and edit again</text>
         <rect class="map-stop" x="52" y="120" width="20" height="20" rx="10"/>
         <rect class="map-stop" x="158" y="120" width="20" height="20" rx="10"/>
         <rect class="map-stop" x="268" y="120" width="20" height="20" rx="10"/>
         <rect class="map-stop" x="378" y="120" width="20" height="20" rx="10"/>
         <rect class="map-stop" x="564" y="180" width="20" height="20" rx="10"/>
         <rect class="map-stop" x="672" y="180" width="20" height="20" rx="10"/>
-        <text x="62" y="164" font-size="14" font-weight="700" text-anchor="middle">1. Edit</text><text x="62" y="182" font-size="13" class="muted" text-anchor="middle">edit hook</text>
-        <text x="168" y="164" font-size="14" font-weight="700" text-anchor="middle">2. Turn ends</text><text x="168" y="182" font-size="13" class="muted" text-anchor="middle">Stop hook</text>
-        <text x="278" y="164" font-size="14" font-weight="700" text-anchor="middle">3. Commit</text><text x="278" y="182" font-size="13" class="muted" text-anchor="middle">commit hook</text>
-        <text x="388" y="164" font-size="14" font-weight="700" text-anchor="middle">4. Push</text><text x="388" y="182" font-size="13" class="muted" text-anchor="middle">make audits</text>
-        <text x="574" y="224" font-size="14" font-weight="700" text-anchor="middle">5. Pull request</text><text x="574" y="242" font-size="13" class="muted" text-anchor="middle">CI</text>
-        <text x="682" y="224" font-size="14" font-weight="700" text-anchor="middle">6. Release</text><text x="682" y="242" font-size="13" class="muted" text-anchor="middle">tag gate</text>
-        <path class="map-line rules" d="M16 245h16"/><text x="44" y="250" font-size="14">House rules</text><path class="map-line release" d="M155 245h16"/><text x="183" y="250" font-size="14">Release gate</text>
+        <text class="name mid" x="62" y="164">1. Edit</text><text class="muted mid" x="62" y="182">edit hook</text>
+        <text class="name mid" x="168" y="164">2. Turn ends</text><text class="muted mid" x="168" y="182">Stop hook</text>
+        <text class="name mid" x="278" y="164">3. Commit</text><text class="muted mid" x="278" y="182">commit hook</text>
+        <text class="name mid" x="388" y="164">4. Push</text><text class="muted mid" x="388" y="182">make audits</text>
+        <text class="name mid" x="574" y="224">5. Pull request</text><text class="muted mid" x="574" y="242">CI</text>
+        <text class="name mid" x="682" y="224">6. Release</text><text class="muted mid" x="682" y="242">tag gate</text>
+        <path class="map-line rules" d="M16 245h16"/><text class="key" x="44" y="250">House rules</text><path class="map-line release" d="M155 245h16"/><text class="key" x="183" y="250">Release gate</text>
       </svg>
       </div>
       <figcaption>Figure 1. The house rules run at the first five points with one set of ceilings, and a failed check sends the change back to an edit. The <a href="lifecycle/index.html">lifecycle page</a> gives each point in detail.</figcaption>
     </figure>
 
-    <h2>The ideas behind the guardrails</h2>
+    <h2 id="the-ideas-behind-the-guardrails">The ideas behind the guardrails</h2>
     <ul>
       <li><strong>A rule that must hold becomes a check.</strong> A skill tells an agent what to do, and the agent may skip it. A hook runs every time, and CI runs even when a hook was skipped. Skills carry judgment only.</li>
       <li><strong>The agent writes files, and deterministic tools judge them.</strong> wayfinder states this as its own rule: no model decides whether a run passed. The same holds for every gate on this site.</li>
@@ -90,10 +92,11 @@
       <li><strong>One command, one configuration, every caller.</strong> The worst failures in our audits came from callers that ran the same tool with different flags.</li>
     </ul>
 
-    <h2>The sections</h2>
+    <h2 id="the-sections">The sections</h2>
     <ul class="cards">
       <li><a href="lifecycle/index.html">Lifecycle</a><br>Where each guardrail runs, from an edit to a release, and which steps can be skipped.</li>
       <li><a href="guardrails/index.html">Guardrails</a><br>The catalogue: each check, the bug it stops, where it runs and its evidence.</li>
+      <li><a href="python/index.html">Python</a><br>Nine rules, each with the bug it stops drawn out, examples and the fix.</li>
       <li><a href="patterns/index.html">Patterns</a><br>The code patterns we enforce, and how each is enforced.</li>
       <li><a href="testing/index.html">Testing</a><br>Randomness as a guardrail: random test order, random inputs with Hypothesis, and the test levels.</li>
       <li><a href="lessons/index.html">Lessons</a><br>What audits of our checks across several repositories taught us.</li>
@@ -101,7 +104,7 @@
     </ul>
 
     <section class="sources">
-      <h2>Sources</h2>
+      <h2 id="sources">Sources</h2>
       <ul>
         <li><code>CLAUDE.md</code>, <code>house-rules.toml</code>, <code>.claude/settings.json</code>, <code>.pre-commit-config.yaml</code>, <code>make/test.mk</code>, <code>.github/workflows/ci.yml</code></li>
         <li><code>docs/project/house-rules/explained.md</code> (at commit <code>58d07bd</code>)</li>

@@ -7,6 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="../../assets/style.css">
   <script src="../../assets/theme.js"></script>
+  <script src="../../assets/toc.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to the content</a>
@@ -18,6 +19,7 @@
         <li><a href="../../lifecycle/index.html">Lifecycle</a></li>
         <li><a href="../../guardrails/index.html">Guardrails</a></li>
         <li><a href="../../patterns/index.html">Patterns</a></li>
+        <li><a href="../../python/index.html">Python</a></li>
         <li><a href="../../testing/index.html">Testing</a></li>
         <li><a href="../../lessons/index.html">Lessons</a></li>
         <li><a href="../../tools/index.html" aria-current="true">Tools</a></li>
@@ -33,7 +35,7 @@
       <p><span class="tag runs">runs</span> mypy 1.14.1 and basedpyright, run on December 24, 2026. mypy reported no issues in 414 source files, and basedpyright reported 0 errors. <span class="tag proposal">proposal</span> The plugin in the last sections is not built in miri-py.</p>
     </div>
 
-    <h2>The mypy configuration, and why each part is there</h2>
+    <h2 id="the-mypy-configuration-and-why-each-part-is-there">The mypy configuration, and why each part is there</h2>
     <p>The settings live in <code>[tool.mypy]</code> in <code>pyproject.toml</code>, and each unusual one has a comment saying why. Three of those settings each carry a lesson.</p>
     <dl class="entry">
       <dt>The Pydantic plugin</dt><dd><code>plugins = ["pydantic.mypy"]</code>. Without it mypy cannot read <code>Field(default=...)</code> and reports every optional field as a missing argument. That was 209 of 378 errors, none of them real.</dd>
@@ -43,7 +45,7 @@
     <p>The rest of the configuration is strict. Untyped and partly typed functions are errors, as are untyped decorators, implicit <code>Optional</code>, redundant casts, unused <code>type: ignore</code> comments, unreachable code and comparisons between types that can never be equal.</p>
     <p>The commit hook runs <code>make mypy-check</code> over both source trees, and CI runs mypy with a ceiling of 0. The CI step also fails if mypy crashes, because a crashed run reports no error count at all.</p>
 
-    <h2>Why basedpyright runs beside it</h2>
+    <h2 id="why-basedpyright-runs-beside-it">Why basedpyright runs beside it</h2>
     <p>basedpyright is a second type checker, and miri-py switches almost all of it off on purpose. Its config says it is "not a second type checker: mypy is that". In that config, <code>typeCheckingMode</code> is off, and only three rules are on:</p>
     <ul>
       <li><code>reportUnnecessaryIsInstance</code>, an <code>isinstance</code> the declared type already answers;</li>
@@ -53,7 +55,7 @@
     <p>mypy cannot report any of these. Each one marks code that re-checks a value instead of trusting its type, and CI holds the count at 0.</p>
     <p>basedpyright also powers the isinstance audit. The audit copies the sources to a temporary folder, wraps the first argument of every <code>isinstance</code> call in <code>reveal_type(...)</code>, type-checks the copy and sorts the calls by the type it reports. That is a house rule that needs real types, and it shows the idea behind the plugin proposal below.</p>
 
-    <h2>The plugin interface <span class="tag proposal">proposal</span></h2>
+    <h2 id="the-plugin-interface">The plugin interface <span class="tag proposal">proposal</span></h2>
     <p>Some rules we want are about the type of a value, and a syntax rule cannot see a type. ast-grep knows an enum only by its naming style. Its rule <code>enum-no-str-alias</code> therefore misses an enum named in capitals and would flag a class that only looks like one. mypy, by contrast, already works out every type while it checks the code. Its plugin interface lets a plugin register a function for a given function or method. mypy calls that function at each use, and the argument types are already inferred.</p>
     <figure>
       <div class="scroll">
@@ -66,11 +68,11 @@
         <rect class="map-stop" x="260" y="50" width="20" height="36" rx="10"/>
         <rect class="map-stop" x="450" y="50" width="20" height="36" rx="10"/>
         <rect class="map-stop" x="640" y="50" width="20" height="36" rx="10"/>
-        <text x="90" y="110" font-size="14" font-weight="700" text-anchor="middle">mypy infers types</text><text x="90" y="128" font-size="13" class="muted" text-anchor="middle">even across files</text>
-        <text x="270" y="110" font-size="14" font-weight="700" text-anchor="middle">The hook runs</text><text x="270" y="128" font-size="13" class="muted" text-anchor="middle">at each call, with</text><text x="270" y="146" font-size="13" class="muted" text-anchor="middle">the types known</text>
-        <text x="460" y="110" font-size="14" font-weight="700" text-anchor="middle">An error</text><text x="460" y="128" font-size="13" class="muted" text-anchor="middle">[house-model-attr], when</text><text x="460" y="146" font-size="13" class="muted" text-anchor="middle">the type is a model</text>
-        <text x="650" y="110" font-size="14" font-weight="700" text-anchor="middle">The mypy gate</text><text x="650" y="128" font-size="13" class="muted" text-anchor="middle">held at 0</text>
-        <path class="map-line types" d="M16 179h16"/><text x="44" y="184" font-size="14">mypy today</text><path class="map-line release" d="M148 179h16"/><text x="176" y="184" font-size="14">The proposed plugin</text>
+        <text class="name mid" x="90" y="110">mypy infers types</text><text class="muted mid" x="90" y="128">even across files</text>
+        <text class="name mid" x="270" y="110">The hook runs</text><text class="muted mid" x="270" y="128">at each call, with</text><text class="muted mid" x="270" y="146">the types known</text>
+        <text class="name mid" x="460" y="110">An error</text><text class="muted mid" x="460" y="128">[house-model-attr], when</text><text class="muted mid" x="460" y="146">the type is a model</text>
+        <text class="name mid" x="650" y="110">The mypy gate</text><text class="muted mid" x="650" y="128">held at 0</text>
+        <path class="map-line types" d="M16 179h16"/><text class="key" x="44" y="184">mypy today</text><path class="map-line release" d="M148 179h16"/><text class="key" x="176" y="184">The proposed plugin</text>
       </svg>
       </div>
       <figcaption>Figure 1. A typed house rule as a mypy plugin. It adds no new tool and no new CI step.</figcaption>
@@ -135,7 +137,7 @@ def plugin(version: str) -&gt; type[Plugin]:
     </ul>
 
     <section class="sources">
-      <h2>Sources</h2>
+      <h2 id="sources">Sources</h2>
       <ul>
         <li><code>pyproject.toml</code> (<code>[tool.mypy]</code>, <code>[tool.basedpyright]</code>), <code>poetry.lock</code>, <code>make/lint.mk</code> (target <code>mypy-check</code>), <code>.github/workflows/ci.yml</code> (step "Types")</li>
         <li><code>scripts/isinstance_audit.py</code> (module docstring)</li>

@@ -7,8 +7,8 @@ both. This site documents those checks: the guardrails, the code patterns they e
 ## Reading the site
 
 Run `make site` and open the address it prints, or open `index.html` in a browser straight from this folder. The site is
-static HTML with no build step and no framework. Its one script is the light and dark switch. It makes no network request
-and works offline.
+static HTML with no build step and no framework. Two small scripts add the light and dark switch and the
+"On this page" list. The site makes no network request and works offline.
 
 ## The layout
 
@@ -18,6 +18,7 @@ edlc/
   lifecycle/index.html       where each guardrail runs, from an edit to a release
   guardrails/index.html      the catalogue: each guardrail, the risk it stops, where it runs, its evidence
   patterns/index.html        the code patterns we enforce, and how each is enforced
+  python/index.html          the Python rules; python/<rule>/ has a page for each, built by `make rules`
   testing/index.html         random test order, the test levels, and where tests run
   lessons/index.html         general lessons from audits of our checks
   tools/index.html           how the tools fit together
@@ -26,7 +27,8 @@ edlc/
   tools/house-rules/rules/   the rule catalogue, linking to each rule's generated page
   Makefile, make/            local commands: `make site` serves the site, `make lint` checks its prose
   assets/style.css           the one stylesheet
-  assets/theme.js            the light and dark switch, the only script
+  assets/theme.js            the light and dark switch
+  assets/toc.js              the "On this page" list, built from each page's headings
   assets/logo.svg            the logo in every page header
 ```
 

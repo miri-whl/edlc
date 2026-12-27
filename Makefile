@@ -4,6 +4,7 @@
 
 include make/site.mk
 include make/lint.mk
+include make/rules.mk
 
 .PHONY: help
 help: ## Show this help
