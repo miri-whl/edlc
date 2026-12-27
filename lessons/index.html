@@ -6,6 +6,7 @@
   <meta name="claude:search" content="General lessons from audits of the quality checks in several repositories: one tool called with different flags, checks that only run as commit hooks, copies that drift, and gates that miss code.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/theme.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to the content</a>
@@ -34,7 +35,7 @@
     <h2>1. One tool, scored several ways</h2>
     <p>The most common failure was a single tool called from three places with three sets of flags. The commit hook, the CI wrapper script and the local regression script each typed their own options for that tool. Those options differed in scope, in baseline, in an enforcement date and in the paths scanned. On one day the commit hook blocked a docstring regression in a tree that the regression script called clean. The shared configuration file even held an enforcement date that no caller read.</p>
     <figure>
-      <svg viewBox="0 0 360 380" style="max-width:30rem" role="img" aria-labelledby="inv-t inv-d">
+      <svg viewBox="0 0 360 380" role="img" aria-labelledby="inv-t inv-d">
         <title id="inv-t">One tool called three ways, and one command called the same way</title>
         <desc id="inv-d">Top half, before: a commit hook, a CI script and a regression script each pass their own flags to the same tool, and each reads only part of the config file, so the same tree passes one caller and fails another. Bottom half, after: the commit hook, make audits and CI run one command with no flags of their own, and that command reads the whole config file, so every caller gives the same verdict.</desc>
         <defs>
@@ -87,7 +88,7 @@
 
     <h2>3. Copies drift</h2>
     <p>Shared scripts had been copied between repositories and then edited in place. One regression script existed in four copies, and all four differed. A baseline-config reader had three identical copies and one fork, in a repository whose own config said the copies were kept identical on purpose. A shared library already had a reader for the same file, and none of the copies used it.</p>
-    <p><strong>The lesson:</strong> ship a shared check as a versioned package, and pin each repository to a release. house-rules is built that way: one wheel holds the runner and its rules, and a repository installs it from a tag. Before house-rules, miri-py kept one script per audit. Each script had its own parser and its own copy in the Claude hook. Moving to the runner deleted five of those scripts, and a test fails if any of them comes back.</p>
+    <p><strong>The lesson:</strong> ship a shared check as a versioned package, and pin each repository to a release. house-rules is built that way: one wheel holds the runner and its rules, and a repository installs it from a tag. Before house-rules, miri-py kept one script per audit. Each script had its own parser and its own copy in the agent hook. Moving to the runner deleted five of those scripts, and a test fails if any of them comes back.</p>
 
     <h2>4. Gates miss code they were meant to cover</h2>
     <p>A gate's scope is usually written once, when the code it covers sits in one folder. Several gates in the audit had stopped covering what they claimed. In one repository, six tools never scanned a folder of plugins that the product loads at run time. In another, a hook's file filter named a directory that had held no files for over a year. The code had moved, and commits to it skipped the hook. A multi-line exclude pattern, missing the flag that allows line breaks, was read as one literal string and matched none of thousands of files.</p>
@@ -109,7 +110,7 @@
     <p>Two agents that agree prove nothing on their own. An agent's objection should cite a file and a line in the objector's own repository. We use a <code>/falsify</code> command for claims that matter: a fresh agent tries to disprove the claim, and the agent that wrote the claim is never the one to attack it. A falsify pass on the release proposal refuted two of its eleven claim groups and found six more only partly correct.</p>
 
     <h2>9. A hook gives way, and CI does not</h2>
-    <p>A Claude Code hook that blocks on its own errors stops work for no reason. house-rules' hooks therefore exit 0 on anything they cannot judge, such as input that is not the hook's JSON or a settings file that does not parse. CI treats the same kind of error as exit 2 and a red job.</p>
+    <p>An agent hook that blocks on its own errors stops work for no reason. house-rules' hooks therefore exit 0 on anything they cannot judge, such as input that is not the hook's JSON or a settings file that does not parse. CI treats the same kind of error as exit 2 and a red job.</p>
 
     <h2>10. Compare a new rule with the checker it replaces</h2>
     <p>Pattern rules can be wrong without anyone noticing. In a trial that rewrote five existing checkers as ast-grep rules, two of the drafts were faulty: one raised 3 false alarms and one missed 509 cases. Running each draft beside the checker it replaced exposed both. For the other checks, the counts matched line for line.</p>
@@ -120,6 +121,11 @@
     <h2>12. The release gate cannot be a subset of CI</h2>
     <p>miri-py's 0.9.0 was tagged while <code>main</code> was behind the tag. CI never saw the tagged commit, and a consumer installed the artifact before anyone noticed. The release workflow now refuses to build until CI has passed on the exact commit the tag names.</p>
 
+    <h2>13. Fix a false alarm in the rule</h2>
+    <p>The house rule <code>record-spill</code> flags a call that passes two fields of one record as separate arguments. wayfinder reported a false alarm on <code>make_archive(..., root_dir=out.parent, base_dir=out.name)</code>. The two values are parts of a path, and the function needs them apart.</p>
+    <p>An ignore comment would have silenced that one line and left the same alarm waiting in every other repository. house-rules 0.2.0 changed the rule: it now skips a pair when both fields are path parts. We ran the old and the new rule on the same two calls. The old one flagged the archive call and a real spill, <code>Person(p.name, p.age)</code>. The new one flags only <code>Person</code>.</p>
+    <p><strong>The lesson:</strong> correct the rule, and add the false alarm to its tests as code it must leave alone. Then check that the rule still finds a real case. Keep ignore comments for a line that breaks the rule on purpose.</p>
+
     <h2>Further reading</h2>
     <p>Lilian Weng's <a href="https://lilianweng.github.io/posts/2026-07-04-harness/">Harness Engineering for Self-Improvement</a> (July 2026) describes a harness as "the system surrounding a base model" that runs its tools, manages its context and evaluates results. Two of the article's patterns match what we do. The first pattern keeps durable state in files instead of in the agent's context. The second runs subagents in parallel and stores their outputs as files and status records so that the parent can recover after an interruption. The guardrails on this site make the evaluation part of that harness deterministic.</p>
 
@@ -129,6 +135,7 @@
         <li>Two internal write-ups, a checks audit across four repositories and a release coordination proposal, both dated December 22, 2026; and an internal proposal for ast-grep house rules, dated December 23, 2026</li>
         <li><code>.pre-commit-config.yaml</code> (header), <code>.github/workflows/ci.yml</code>, <code>.github/workflows/release.yml</code>, <code>pyproject.toml</code> (<code>[tool.ruff.lint.per-file-ignores]</code>)</li>
         <li><code>make/test.mk</code>, <code>house-rules.toml</code>, <code>tests/unit/test_house_rules_gate.py</code>, <code>scripts/file_size_audit.py</code>, <code>.claude/commands/falsify.md</code></li>
+        <li><code>house-rules/CHANGELOG.md</code> (0.1.2 and 0.2.0), <code>house-rules/src/house_rules/rules/record-spill.yml</code> at tags <code>house-rules-v0.1.2</code> and <code>house-rules-v0.2.0</code>, both run on December 26, 2026</li>
         <li><code>docs/project/house-rules/explained.md</code>, sections 2 and 5 (at commit <code>58d07bd</code>)</li>
         <li>Lilian Weng, <a href="https://lilianweng.github.io/posts/2026-07-04-harness/">Harness Engineering for Self-Improvement</a>, Lil'Log, July 4, 2026</li>
       </ul>

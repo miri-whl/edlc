@@ -6,6 +6,7 @@
   <meta name="claude:search" content="An overview of the tools behind EDLC: the standard tools we build on and the tools we wrote. It shows how they connect and links a page for each.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/theme.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to the content</a>
@@ -32,15 +33,15 @@
     </div>
 
     <figure>
-      <svg viewBox="0 0 360 330" style="max-width:32rem" role="img" aria-labelledby="stack-t stack-d">
+      <svg viewBox="0 0 360 330" class="wide" role="img" aria-labelledby="stack-t stack-d">
         <title id="stack-t">The tools in three layers</title>
-        <desc id="stack-d">Three rows. The top row is where checks run: Claude Code, the git hook, make, CI and the release. The middle row is the tools we wrote: house-rules, miri, arghos and wayfinder. The bottom row is the standard tools we build on: ast-grep, Ruff, mypy, basedpyright and pytest. An arrow shows house-rules running on ast-grep.</desc>
+        <desc id="stack-d">Three rows. The top row is where checks run: the agent hook, the git hook, make, CI and the release. The middle row is the tools we wrote: house-rules, miri, arghos and wayfinder. The bottom row is the standard tools we build on: ast-grep, Ruff, mypy, basedpyright and pytest. An arrow shows house-rules running on ast-grep.</desc>
         <defs>
           <marker id="stack-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker>
         </defs>
         <text x="4" y="16" font-size="13" class="muted" font-weight="700">WHERE CHECKS RUN</text>
         <g font-size="12" text-anchor="middle">
-          <rect class="box" x="4" y="26" width="66" height="44" rx="6"/><text x="37" y="44">Claude</text><text x="37" y="60">Code</text>
+          <rect class="box" x="4" y="26" width="66" height="44" rx="6"/><text x="37" y="44">agent</text><text x="37" y="60">hook</text>
           <rect class="box" x="75" y="26" width="66" height="44" rx="6"/><text x="108" y="52">git hook</text>
           <rect class="box" x="146" y="26" width="66" height="44" rx="6"/><text x="179" y="52">make</text>
           <rect class="strong" x="217" y="26" width="66" height="44" rx="6"/><text x="250" y="52">CI</text>
@@ -90,10 +91,10 @@
       <table>
         <thead><tr><th>Tool</th><th>Runs house-rules</th><th>Scored by miri</th><th>Checked by arghos</th><th>Shares the layout standard</th></tr></thead>
         <tbody>
-          <tr><td>miri-py</td><td>yes, 7 rules, in CI</td><td>yes, in CI, with pinned scores</td><td>its docs, through a skill</td><td>yes</td></tr>
+          <tr><td>miri-py</td><td>yes, 10 rules, in CI</td><td>yes, in CI, with pinned scores</td><td>its docs, through a skill</td><td>yes</td></tr>
           <tr><td>house-rules</td><td>it is the runner</td><td>yes, in its own CI job</td><td>not measured</td><td>no; it is one small package</td></tr>
-          <tr><td>arghos</td><td>yes, 6 rules recorded</td><td>yes, as a report (<code>make miri</code>)</td><td>not measured</td><td>yes, the standard is written there</td></tr>
-          <tr><td>wayfinder</td><td>yes, 6 rules recorded</td><td>yes, as a report (<code>make miri</code>)</td><td>not measured</td><td>yes</td></tr>
+          <tr><td>arghos</td><td>yes, 9 rules recorded</td><td>yes, as a report (<code>make miri</code>)</td><td>not measured</td><td>yes, the standard is written there</td></tr>
+          <tr><td>wayfinder</td><td>yes, 9 rules recorded</td><td>yes, as a report (<code>make miri</code>)</td><td>not measured</td><td>yes</td></tr>
         </tbody>
       </table>
     </div>

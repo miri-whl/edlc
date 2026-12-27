@@ -6,6 +6,7 @@
   <meta name="claude:search" content="A catalogue of the guardrails that run today: the bug or risk each one stops, where it runs, how it is enforced and the evidence that it works. Proposed guardrails are listed apart.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/theme.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to the content</a>
@@ -28,13 +29,13 @@
     <p class="lede">Each guardrail on this page runs today. For each one the entry gives the bug or risk it stops, where it runs, how it is enforced and the evidence behind it.</p>
 
     <div class="status">
-      <p><span class="tag runs">runs</span> Every entry above the last section ran green on miri-py on December 24, 2026. Each one held the number shown. The last section lists the guardrails that are proposed and not yet built.</p>
+      <p><span class="tag runs">runs</span> Every entry above the last section ran green on miri-py on December 24, 2026. Each one held the number shown. The house rules were measured again on December 26, with house-rules 0.2.0. The last section lists the guardrails that are proposed and not yet built.</p>
     </div>
 
     <h2>How a ceiling works</h2>
     <p>Most of these guardrails hold a number. Such a number is usually a ceiling: the most findings the check allows. The count may fall below its ceiling and never rise above it. When the count falls, the pull request that earned the drop also lowers the ceiling. With a ceiling, a repo can adopt a rule that its old code breaks hundreds of times. From the day of adoption the number only goes down.</p>
     <figure>
-      <svg viewBox="0 0 360 250" style="max-width:32rem" role="img" aria-labelledby="ratchet-t ratchet-d">
+      <svg viewBox="0 0 360 250" class="wide" role="img" aria-labelledby="ratchet-t ratchet-d">
         <title id="ratchet-t">A ceiling that only falls</title>
         <desc id="ratchet-d">A step chart over time. The ceiling starts at the count measured on the day the rule was adopted. The count falls as old code is fixed, and the ceiling steps down after it in the same pull request. One attempt to rise above the ceiling is marked with a cross: the build fails, and the change does not merge.</desc>
         <line class="line" x1="30" y1="20" x2="30" y2="205" stroke-width="1.5"/>
@@ -86,9 +87,33 @@
     <dl class="entry">
       <dt>Stops</dt><dd>patterns that type checkers accept without a word, such as a bare <code>dict</code> annotation or a string constant set to an enum member.</dd>
       <dt>Runs</dt><dd>five points: the edit, the end of a turn, the commit, <code>make audits</code> and CI.</dd>
-      <dt>Enforced by</dt><dd><code>house-rules check</code>, seven ast-grep rules each held at a ceiling in <code>house-rules.toml</code>.</dd>
-      <dt>Evidence</dt><dd>every rule has a test file of code it must accept and code it must flag. The <a href="../tools/house-rules/index.html">house-rules page</a> covers the tool, and the <a href="../tools/house-rules/rules/index.html">rule catalogue</a> covers each rule.</dd>
+      <dt>Enforced by</dt><dd><code>house-rules check</code>, ten ast-grep rules, nine shipped and one of miri-py's own, each held at a ceiling in <code>house-rules.toml</code>.</dd>
+      <dt>Evidence</dt><dd>every rule has a test file of code it must accept and code it must flag. The <a href="../tools/house-rules/index.html">house-rules page</a> covers the tool, and the <a href="../tools/house-rules/rules/index.html">rule catalogue</a> links to a page for each rule. The next two entries describe the newest rules.</dd>
     </dl>
+
+    <h3>State compared from outside its holder</h3>
+    <dl class="entry">
+      <dt>Stops</dt><dd>a new state that old code does not know about. Each outside comparison, such as <code>job.status in {Status.DONE, Status.FAILED}</code>, repeats part of the list of states. A state added later is missed in every copy, and the type checker reports nothing.</dd>
+      <dt>Runs</dt><dd>the same five points as the other house rules.</dd>
+      <dt>Enforced by</dt><dd>the house rule <code>state-compare</code>, a warning held at a ceiling of 8. It covers fields named <code>status</code>, <code>state</code> or <code>phase</code>. An object that reads its own state is never flagged.</dd>
+      <dt>Evidence</dt><dd>the rule has a test file, and it counted 8 comparisons in miri-py on December 26, 2026.</dd>
+    </dl>
+
+    <h3>State set from outside its holder</h3>
+    <dl class="entry">
+      <dt>Stops</dt><dd>a write that skips the object's own transition method. Whatever else that method does, such as releasing a lease, then never happens.</dd>
+      <dt>Runs</dt><dd>the same five points as the other house rules.</dd>
+      <dt>Enforced by</dt><dd>the house rule <code>state-write</code>, a warning held at 0. It finds a plain assignment, <code>setattr</code>, <code>object.__setattr__</code>, <code>replace</code> and <code>model_copy</code> on the same three field names. An object that sets its own state is never flagged.</dd>
+      <dt>Evidence</dt><dd>the rule has a test file with a case for each of those forms. It counted 0 in miri-py on December 26, 2026.</dd>
+    </dl>
+
+    <h3>What the house rules leave to review <span class="tag convention">convention</span></h3>
+    <p>The two state rules came out of an audit of how objects move between states. That audit also found problems the shipped rules do not cover:</p>
+    <ul>
+      <li><strong>No pattern can see it.</strong> One example is a save that picks its own fields. Another is a branch that forgets a state. Both are left to code review.</li>
+      <li><strong>It belongs to one team.</strong> A breach of a team's own workflow kit needs a local rule in that team's repository.</li>
+    </ul>
+    <p>A clean <code>house-rules check</code> therefore does not mean that the state handling is right. A reviewer still has to read it.</p>
 
     <h3>String literals in lookup position</h3>
     <dl class="entry">
@@ -211,7 +236,7 @@
     <h3>The edit hook and the Stop hook</h3>
     <dl class="entry">
       <dt>Stops</dt><dd>an agent adding a violation and moving on before anyone sees it.</dd>
-      <dt>Runs</dt><dd>inside Claude Code, after each edit and at the end of each turn.</dd>
+      <dt>Runs</dt><dd>inside the coding agent, after each edit and at the end of each turn. Claude Code is the agent wired today.</dd>
       <dt>Enforced by</dt><dd><code>house-rules hook edit</code> and <code>house-rules hook stop</code>, wired in <code>.claude/settings.json</code>.</dd>
       <dt>Evidence</dt><dd><code>tests/unit/test_house_rules_gate.py</code> fails if either hook is unwired, or if a hook runs a script instead of the runner. The <a href="../tools/claude-code/index.html">Claude Code page</a> describes both hooks.</dd>
     </dl>
@@ -271,6 +296,7 @@
         <li><code>make/test.mk</code>, <code>pyproject.toml</code> (<code>[tool.mypy]</code>, <code>[tool.basedpyright]</code>), <code>house-rules.toml</code>, <code>.claude/settings.json</code></li>
         <li><code>scripts/isinstance_audit.py</code>, <code>scripts/index_literal_audit.py</code>, <code>scripts/check_id_audit.py</code>, <code>scripts/import_direction_audit.py</code>, <code>scripts/file_size_audit.py</code>, <code>scripts/dead_constant_audit.py</code>, <code>scripts/declarative_audit.py</code>, <code>scripts/conformance_map_audit.py</code>; each was run on December 24, 2026</li>
         <li><code>tests/unit/test_layers.py</code>, <code>tests/unit/test_layout.py</code>, <code>tests/unit/test_house_rules_gate.py</code></li>
+        <li><code>house-rules/src/house_rules/rules/state-compare.yml</code>, <code>house-rules/src/house_rules/rules/state-write.yml</code>, <code>house-rules/rule-tests/</code>, <code>docs/project/house-rules/plan.md</code> (step H4d); <code>house-rules check</code>, run on December 26, 2026</li>
         <li>The proposed rails come from two internal write-ups, a checks audit and a release coordination proposal, both dated December 22, 2026.</li>
       </ul>
     </section>

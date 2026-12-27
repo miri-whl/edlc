@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <title>house-rules: ast-grep rules held at a ceiling</title>
-  <meta name="claude:search" content="How house-rules turns ast-grep rules into a gate with per-rule ceilings that only fall. Covers the seven rules miri-py runs, the hooks, CI and adoption in another repo.">
+  <meta name="claude:search" content="How house-rules turns ast-grep rules into a gate with per-rule ceilings that only fall. Covers the ten rules miri-py runs, the hooks, CI and adoption in another repo.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="../../assets/style.css">
+  <script src="../../assets/theme.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to the content</a>
@@ -19,7 +20,7 @@
         <li><a href="../../patterns/index.html">Patterns</a></li>
         <li><a href="../../testing/index.html">Testing</a></li>
         <li><a href="../../lessons/index.html">Lessons</a></li>
-        <li><a href="../../tools/index.html">Tools</a></li>
+        <li><a href="../../tools/index.html" aria-current="true">Tools</a></li>
       </ul>
     </nav>
   </header>
@@ -29,7 +30,7 @@
     <p class="lede">house-rules is a small runner around ast-grep. It turns a folder of YAML rules into a gate. It counts what each rule finds and holds each count at a ceiling that may only fall. Its verdict is the same after an agent's edit, at a commit and in CI.</p>
 
     <div class="status">
-      <p><span class="tag runs">runs</span> Measured on December 24, 2026 with house-rules 0.1.0. That release pins ast-grep 0.51.4. miri-py, arghos and wayfinder each have a <code>house-rules.toml</code>. The rule catalogue, with each rule's reason and examples, will be generated from the rule files; see <a href="rules/index.html">the rule catalogue</a>.</p>
+      <p><span class="tag runs">runs</span> Measured on December 26, 2026 with house-rules 0.2.0. That release pins ast-grep 0.51.4. miri-py, arghos and wayfinder each have a <code>house-rules.toml</code>. Each shipped rule has a generated page with its reason and examples; see <a href="rules/index.html">the rule catalogue</a>.</p>
     </div>
 
     <h2>What it adds to ast-grep</h2>
@@ -40,24 +41,25 @@
       <li>a <strong>scope</strong>: the paths to scan, globs to exclude, rules turned off and files exempt from one rule;</li>
       <li>an <strong>ignore-comment policy</strong>, under which a suppressed finding is still listed and a bare ignore that names no rule fails the check;</li>
       <li><strong><code>--base</code></strong>, which marks on a pull request only the findings the target branch lacks;</li>
-      <li>two <strong>Claude Code hooks</strong>, one after each edit and one at the end of each turn.</li>
+      <li>two <strong>agent hooks</strong>, one after each edit and one at the end of each turn, wired for Claude Code today.</li>
     </ul>
-    <p>Before house-rules, miri-py kept one Python script per audit, each with its own parser, its own ceiling and its own copy inside the Claude hook. Moving to the runner deleted five scripts, and <code>tests/unit/test_house_rules_gate.py</code> fails if any of them comes back.</p>
+    <p>Before house-rules, miri-py kept one Python script per audit, each with its own parser, its own ceiling and its own copy inside the agent hook. Moving to the runner deleted five scripts, and <code>tests/unit/test_house_rules_gate.py</code> fails if any of them comes back.</p>
 
     <h2>The commands</h2>
     <div class="scroll">
       <table>
         <thead><tr><th>Command</th><th>What it does</th></tr></thead>
         <tbody>
-          <tr><td><code>house-rules check</code></td><td>Scans, judges each rule against its ceiling and exits 1 on a failure. <code>--format github</code> writes annotations for a pull request, and <code>--format json</code> lists every finding counted and every one an ignore comment hid.</td></tr>
+          <tr><td><code>house-rules check</code></td><td>Scans, judges each rule against its ceiling and exits 1 on a failure. <code>--format github</code> writes annotations for a pull request, and <code>--format json</code> lists every finding counted and every one an ignore comment hid. <code>--all</code> lists every counted finding by file and line.</td></tr>
           <tr><td><code>house-rules baseline &lt;rule&gt;</code></td><td>Records today's count and revision as the rule's ceiling.</td></tr>
           <tr><td><code>house-rules rules</code></td><td>Lists every rule with its origin, state, ceiling, count and revision.</td></tr>
+          <tr><td><code>house-rules rules &lt;id&gt;</code></td><td>Prints one rule's page: why it exists, what it flags and how to fix a finding.</td></tr>
           <tr><td><code>house-rules config</code></td><td>Writes the merged ast-grep config, for one-off searches while shaping a pattern.</td></tr>
-          <tr><td><code>house-rules hook edit|stop</code></td><td>The two Claude Code hooks.</td></tr>
+          <tr><td><code>house-rules hook edit|stop</code></td><td>The two agent hooks, which read Claude Code's event format.</td></tr>
         </tbody>
       </table>
     </div>
-    <p>This is <code>house-rules rules</code> on miri-py, run on December 24, 2026:</p>
+    <p>This is <code>house-rules rules</code> on miri-py, run on December 26, 2026:</p>
     <pre><code>RULE                       ORIGIN   STATE  CEILING  COUNT  REVISION
 any-in-annotation          shipped  on     10       10     1
 bare-container-annotation  shipped  on     34       34     1
@@ -65,12 +67,15 @@ enum-no-str-alias          shipped  on     7        7      1
 isinstance-shape-test      shipped  on     108      108    1
 nested-if-in-loop          shipped  on     3        3      1
 raw-json-dict              shipped  on     0        0      1
+record-spill               shipped  on     72       72     1
+state-compare              shipped  on     8        8      1
+state-write                shipped  on     0        0      1
 outcome-status-compare     local    on     0        0      1</code></pre>
-    <p>Six rules ship in the wheel, and miri-py adds one of its own from <code>house-rules-local/rules/</code>. Each rule exists because a type checker reports success on the code it flags.</p>
+    <p>Nine rules ship in the wheel, and miri-py adds one of its own from <code>.house-rules/rules/</code>. miri-py kept that rule when <code>state-compare</code> arrived, because it also catches a bare name compared with <code>OutcomeStatus</code>. It is also the repository's working example of a local rule. Each rule exists because a type checker reports success on the code it flags.</p>
 
     <h2>Inside one check</h2>
     <figure>
-      <svg viewBox="0 0 360 430" style="max-width:30rem" role="img" aria-labelledby="hr-t hr-d">
+      <svg viewBox="0 0 360 430" role="img" aria-labelledby="hr-t hr-d">
         <title id="hr-t">The six steps of one house-rules check</title>
         <desc id="hr-d">Six boxes from top to bottom: read house-rules.toml; build the rule set from the shipped and local rules; run ast-grep once over every path; sort the findings, dropping exempt files and listing ignored ones; judge each rule's count and revision against its ceiling; write the report as text, GitHub annotations or JSON. The judging step has four verdicts: no ceiling, revision changed, over the ceiling, or at or under it, and only the last passes.</desc>
         <defs>
@@ -129,31 +134,31 @@ nested-if-in-loop = { count = 3, revision = 1 }</code></pre>
     </div>
 
     <h2>Exemptions and ignore comments</h2>
-    <p>Some modules break a rule because breaking it is their job. In miri-py, <code>[exempt]</code> lists the modules where foreign JSON enters for <code>isinstance-shape-test</code>, and the one module that declares the JSON aliases for <code>raw-json-dict</code>. A single deliberate line takes a named comment instead, <code>#&nbsp;ast-grep-ignore:&nbsp;&lt;rule&nbsp;id&gt;</code>. ast-grep drops a suppressed finding without a word, so house-rules scans the file again with the comment switched off and lists what it hid. A bare comment that names no rule fails the check wherever it is.</p>
+    <p>Some modules break a rule because breaking it is their job. In miri-py, <code>[exempt]</code> lists the modules where foreign JSON enters for <code>isinstance-shape-test</code>, and the two modules that declare the JSON aliases for <code>raw-json-dict</code>. A single deliberate line takes a named comment instead, <code>#&nbsp;ast-grep-ignore:&nbsp;&lt;rule&nbsp;id&gt;</code>. ast-grep drops a suppressed finding without a word, so house-rules scans the file again with the comment switched off and lists what it hid. A bare comment that names no rule fails the check wherever it is.</p>
 
     <h2>Adopting it in another repository</h2>
     <ol>
-      <li>Install it pinned to a release tag: <code>house-rules @ git+https://github.com/miri-whl/miri-py.git@house-rules-v0.1.0#subdirectory=house-rules</code>.</li>
+      <li>Install it pinned to a release tag: <code>house-rules @ git+https://github.com/miri-whl/miri-py.git@house-rules-v0.2.0#subdirectory=house-rules</code>.</li>
       <li>Write <code>house-rules.toml</code> with the repository's <code>paths</code>, and <code>exclude</code> for generated code.</li>
       <li>Record today's counts with <code>house-rules baseline</code>, and commit the config file alone so the reviewer sees the starting point.</li>
       <li>Gate it in CI with <code>house-rules check --format github</code>, adding <code>--base origin/&lt;target&gt;</code> on pull requests and a checkout that fetches full history.</li>
       <li>If the repository uses Claude Code, add <code>house-rules hook edit</code> on <code>PostToolUse</code> and <code>house-rules hook stop</code> on <code>Stop</code>.</li>
     </ol>
-    <p>arghos and wayfinder followed these steps. Their configs record six rules each. wayfinder holds five of them at zero, and arghos holds three at zero.</p>
+    <p>arghos and wayfinder followed these steps. Their configs record nine rules each. wayfinder holds seven of them at zero, and arghos holds five at zero. The <a href="../../lifecycle/index.html">lifecycle page</a> gives the steps for a later upgrade.</p>
 
     <h2>What the rules cannot see</h2>
     <p>ast-grep reads syntax, one file at a time, and that sets the limits. A rule knows an enum only by its naming style, cannot tell a guard clause from a real decision, and cannot use a fact from another file. A rule that needs any of those belongs in a type checker, a test or an import contract. The <a href="../mypy/index.html">mypy page</a> proposes a mypy plugin for the house rules that need real types.</p>
 
     <h2>The rule catalogue</h2>
-    <p>Each rule's reason, pattern, fix and examples will be <a href="rules/index.html">generated from the rule files</a>. A generated explanation cannot drift from its rule. The <a href="../ast-grep/index.html">ast-grep page</a> shows how a rule is written and tested.</p>
+    <p>Each rule's reason, fix and examples are on a page <a href="rules/index.html">generated from the rule files</a>. A test fails when a page no longer matches its rule. The <a href="../ast-grep/index.html">ast-grep page</a> shows how a rule is written and tested.</p>
 
     <section class="sources">
       <h2>Sources</h2>
       <ul>
-        <li><code>house-rules/pyproject.toml</code>, <code>house-rules/src/house_rules/manifest.json</code>, <code>house-rules/src/house_rules/docs/</code> (<code>commands.md</code>, <code>configuration.md</code>, <code>ignore-comments.md</code>, <code>claude-code-hooks.md</code>)</li>
-        <li><code>house-rules.toml</code>, <code>house-rules-local/rules/</code>, <code>tests/unit/test_house_rules_gate.py</code></li>
+        <li><code>house-rules/pyproject.toml</code>, <code>house-rules/src/house_rules/manifest.json</code>, <code>house-rules/src/house_rules/docs/</code> (<code>commands.md</code>, <code>configuration.md</code>, <code>ignore-comments.md</code>, <code>claude-code-hooks.md</code>, <code>upgrading.md</code>), <code>house-rules/CHANGELOG.md</code></li>
+        <li><code>house-rules.toml</code>, <code>.house-rules/rules/</code>, <code>tests/unit/test_house_rules_gate.py</code></li>
         <li><code>docs/project/house-rules/explained.md</code>, sections 2, 6, 7, 8 and 9 (at commit <code>58d07bd</code>)</li>
-        <li><code>house-rules --help</code> and <code>house-rules rules</code>, run on December 24, 2026</li>
+        <li><code>house-rules --help</code> and <code>house-rules rules</code>, run on December 26, 2026</li>
         <li>arghos: <code>house-rules.toml</code>; wayfinder: <code>house-rules.toml</code></li>
       </ul>
     </section>
