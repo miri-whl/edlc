@@ -55,30 +55,24 @@
 
     <h2>Who runs it</h2>
     <figure>
-      <svg viewBox="0 0 360 230" role="img" aria-labelledby="ruff-t ruff-d">
+      <div class="scroll">
+      <svg class="map" viewBox="0 0 736 226" role="img" aria-labelledby="ruff-t ruff-d">
         <title id="ruff-t">One configuration, several callers</title>
         <desc id="ruff-d">pyproject.toml holds Ruff's configuration. Three callers read it: the commit hook, CI and the make targets. The commit hook and CI run ruff format --check and ruff check over the two source trees. The make targets also cover the test folders.</desc>
-        <defs>
-          <marker id="ruff-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker>
-        </defs>
-        <g font-size="13" text-anchor="middle">
-          <rect class="strong" x="90" y="10" width="180" height="50" rx="7"/>
-          <text x="180" y="32" font-weight="700">pyproject.toml</text>
-          <text x="180" y="50" font-size="11" class="muted">[tool.ruff], the one config</text>
-          <rect class="box" x="4" y="120" width="110" height="60" rx="7"/>
-          <text x="59" y="144">commit hook</text><text x="59" y="164" font-size="11" class="muted">src trees</text>
-          <rect class="box" x="125" y="120" width="110" height="60" rx="7"/>
-          <text x="180" y="144">CI</text><text x="180" y="164" font-size="11" class="muted">src trees</text>
-          <rect class="box" x="246" y="120" width="110" height="60" rx="7"/>
-          <text x="301" y="144">make targets</text><text x="301" y="164" font-size="11" class="proposal">src + tests</text>
-        </g>
-        <g class="line" stroke-width="2">
-          <line x1="140" y1="60" x2="70" y2="118" marker-end="url(#ruff-arrow)"/>
-          <line x1="180" y1="60" x2="180" y2="118" marker-end="url(#ruff-arrow)"/>
-          <line x1="220" y1="60" x2="290" y2="118" marker-end="url(#ruff-arrow)"/>
-        </g>
-        <text x="4" y="214" font-size="12" class="muted">The same rules everywhere; one caller scans a wider set of paths.</text>
+        <path class="map-line types" d="M150 84H290l44 -44H470"/>
+        <path class="map-line tests" d="M150 100H470"/>
+        <path class="map-line release" d="M150 116H290l44 44H470"/>
+        <rect class="map-stop" x="140" y="74" width="20" height="52" rx="10"/>
+        <rect class="map-stop" x="460" y="30" width="20" height="20" rx="10"/>
+        <rect class="map-stop" x="460" y="90" width="20" height="20" rx="10"/>
+        <rect class="map-stop" x="460" y="150" width="20" height="20" rx="10"/>
+        <text x="150" y="152" font-size="14" font-weight="700" text-anchor="middle">pyproject.toml</text><text x="150" y="170" font-size="13" class="muted" text-anchor="middle">[tool.ruff], the one config</text>
+        <text x="494" y="36" font-size="14" font-weight="700">Commit hook</text><text x="494" y="54" font-size="13" class="muted">src trees</text>
+        <text x="494" y="96" font-size="14" font-weight="700">CI</text><text x="494" y="114" font-size="13" class="muted">src trees</text>
+        <text x="494" y="156" font-size="14" font-weight="700">make targets</text><text x="494" y="174" font-size="13" class="muted">src and test trees</text>
+        <text x="16" y="216" font-size="13" class="muted">The same rules everywhere; one caller scans a wider set of paths.</text>
       </svg>
+      </div>
       <figcaption>Figure 1. Every caller reads one config. The make targets scan more paths than the gates do; see the note below.</figcaption>
     </figure>
     <p>The commit hook and CI run the same two commands:</p>

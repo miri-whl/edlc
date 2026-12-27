@@ -41,45 +41,39 @@
     <h2>Where a new rule belongs</h2>
     <p>ast-grep is the right home for some rules and the wrong one for others. To find a rule's home, we ask four questions in order:</p>
     <figure>
-      <svg viewBox="0 0 360 400" role="img" aria-labelledby="home-t home-d">
+      <div class="scroll">
+      <svg class="map" viewBox="0 0 736 262" role="img" aria-labelledby="home-t home-d">
         <title id="home-t">Choosing where a new rule belongs</title>
-        <desc id="home-d">A ladder of four questions. Does Ruff, mypy or basedpyright already do it? If yes, configure that tool. If no: does it need real types, or facts from several files? If yes, use a type checker, a test or an import contract. If no: can it be written as code that looks like this? If yes, write an ast-grep rule and hold it with house-rules. If no, leave it to code review, and mark it as a convention.</desc>
-        <defs>
-          <marker id="home-arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker>
-        </defs>
-        <g font-size="13">
-          <rect class="box" x="8" y="8" width="196" height="64" rx="7"/>
-          <text x="18" y="32">Does Ruff, mypy or</text><text x="18" y="50">basedpyright already</text><text x="18" y="66" font-size="12">do it?</text>
-          <rect class="strong" x="236" y="18" width="116" height="44" rx="7"/>
-          <text x="294" y="45" text-anchor="middle">configure it</text>
-
-          <rect class="box" x="8" y="104" width="196" height="64" rx="7"/>
-          <text x="18" y="128">Does it need real types,</text><text x="18" y="146">or facts from several</text><text x="18" y="162" font-size="12">files?</text>
-          <rect class="strong" x="236" y="104" width="116" height="64" rx="7"/>
-          <text x="294" y="126" text-anchor="middle">type checker,</text><text x="294" y="143" text-anchor="middle">test or import</text><text x="294" y="160" text-anchor="middle">contract</text>
-
-          <rect class="box" x="8" y="200" width="196" height="64" rx="7"/>
-          <text x="18" y="224">Can it be written as</text><text x="18" y="242">"code that looks</text><text x="18" y="258" font-size="12">like this"?</text>
-          <rect class="strong" x="236" y="200" width="116" height="64" rx="7"/>
-          <text x="294" y="224" text-anchor="middle" font-weight="700">ast-grep rule</text><text x="294" y="244" text-anchor="middle" font-size="12">held by</text><text x="294" y="258" text-anchor="middle" font-size="12">house-rules</text>
-
-          <rect class="box" x="8" y="296" width="196" height="64" rx="7"/>
-          <text x="18" y="322">Leave it to review,</text><text x="18" y="342">marked as a convention</text>
-        </g>
-        <g class="line" stroke-width="2">
-          <line x1="204" y1="40" x2="234" y2="40" marker-end="url(#home-arrow2)"/>
-          <line x1="204" y1="136" x2="234" y2="136" marker-end="url(#home-arrow2)"/>
-          <line x1="204" y1="232" x2="234" y2="232" marker-end="url(#home-arrow2)"/>
-          <line x1="60" y1="72" x2="60" y2="102" marker-end="url(#home-arrow2)"/>
-          <line x1="60" y1="168" x2="60" y2="198" marker-end="url(#home-arrow2)"/>
-          <line x1="60" y1="264" x2="60" y2="294" marker-end="url(#home-arrow2)"/>
-        </g>
-        <g font-size="11" class="muted">
-          <text x="210" y="34">yes</text><text x="210" y="130">yes</text><text x="210" y="226">yes</text>
-          <text x="66" y="92">no</text><text x="66" y="188">no</text><text x="66" y="284">no</text>
-        </g>
-        <text x="8" y="392" font-size="12" class="muted">ast-grep sits between the linters and a checker.</text>
+        <desc id="home-d">A line with four stations, read from left to right. Does Ruff, mypy or basedpyright already do it? If yes, configure that tool. If no: does it need real types, or facts from several files? If yes, use a type checker, a test or an import contract. If no: can it be written as code that looks like this? If yes, write an ast-grep rule and hold it with house-rules. If no, leave it to code review, and mark it as a convention.</desc>
+        <path class="map-line types" d="M90 84H680"/>
+        <path class="map-line tests" d="M90 84l60 60V182"/>
+        <path class="map-line tests" d="M290 84l60 60V182"/>
+        <path class="map-line tests" d="M490 84l60 60V182"/>
+        <rect class="map-stop" x="80" y="74" width="20" height="20" rx="10"/>
+        <rect class="map-stop" x="280" y="74" width="20" height="20" rx="10"/>
+        <rect class="map-stop" x="480" y="74" width="20" height="20" rx="10"/>
+        <rect class="map-stop" x="670" y="74" width="20" height="20" rx="10"/>
+        <rect class="map-stop" x="140" y="172" width="20" height="20" rx="10"/>
+        <rect class="map-stop" x="340" y="172" width="20" height="20" rx="10"/>
+        <rect class="map-stop" x="540" y="172" width="20" height="20" rx="10"/>
+        <text x="220" y="72" font-size="13" class="muted" text-anchor="middle">no</text>
+        <text x="420" y="72" font-size="13" class="muted" text-anchor="middle">no</text>
+        <text x="620" y="72" font-size="13" class="muted" text-anchor="middle">no</text>
+        <text x="138" y="122" font-size="13" class="muted">yes</text>
+        <text x="338" y="122" font-size="13" class="muted">yes</text>
+        <text x="538" y="122" font-size="13" class="muted">yes</text>
+        <text x="90" y="34" font-size="14" font-weight="700" text-anchor="middle">Do Ruff, mypy or</text>
+        <text x="90" y="54" font-size="14" font-weight="700" text-anchor="middle">basedpyright do it?</text>
+        <text x="290" y="34" font-size="14" font-weight="700" text-anchor="middle">Does it need types,</text>
+        <text x="290" y="54" font-size="14" font-weight="700" text-anchor="middle">or several files?</text>
+        <text x="490" y="34" font-size="14" font-weight="700" text-anchor="middle">Can it be written as</text>
+        <text x="490" y="54" font-size="14" font-weight="700" text-anchor="middle">code like this?</text>
+        <text x="150" y="216" font-size="14" font-weight="700" text-anchor="middle">Configure it</text>
+        <text x="350" y="216" font-size="14" font-weight="700" text-anchor="middle">Type checker, test</text><text x="350" y="234" font-size="13" class="muted" text-anchor="middle">or import contract</text>
+        <text x="550" y="216" font-size="14" font-weight="700" text-anchor="middle">ast-grep rule</text><text x="550" y="234" font-size="13" class="muted" text-anchor="middle">held by house-rules</text>
+        <text x="680" y="118" font-size="14" font-weight="700" text-anchor="middle">Code review</text><text x="680" y="136" font-size="13" class="muted" text-anchor="middle">as a convention</text>
       </svg>
+      </div>
       <figcaption>Figure 1. Four questions, asked in order. Most rules stop at the first or the third.</figcaption>
     </figure>
     <p>ast-grep knows no types and sees one file at a time. A rule that needs either belongs further up the ladder. In miri-py two such gates stay in Python: basedpyright's three "unnecessary test" rules, and the isinstance audit that asks basedpyright for each value's declared type.</p>

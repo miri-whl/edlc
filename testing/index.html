@@ -43,35 +43,32 @@ poetry run pytest tests miri-framework/tests -n auto --randomly-seed=2758183398<
     <p>The pytest settings in <code>pyproject.toml</code> back this up. <code>--strict-markers</code> makes a misspelled marker an error rather than a test that silently never runs. <code>--strict-config</code> does the same for a misspelled setting.</p>
 
     <figure>
-      <svg viewBox="0 0 360 290" class="wide" role="img" aria-labelledby="ro-t ro-d">
+      <div class="scroll">
+      <svg class="map" viewBox="0 0 736 302" role="img" aria-labelledby="ro-t ro-d">
         <title id="ro-t">Two runs of the same two tests in different orders</title>
         <desc id="ro-d">In the first run, test A builds some metadata and then test B reads it, and both pass. In the second run, the shuffle puts B first. B finds nothing to read and fails. The run ends by printing its seed, and running pytest with that seed replays the failing order.</desc>
-        <defs>
-          <marker id="ro-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker>
-        </defs>
-        <g font-size="13">
-          <text x="8" y="18" class="muted">SEED 1</text>
-          <rect class="box" x="8" y="26" width="150" height="40" rx="6"/>
-          <text x="18" y="51">A builds metadata</text>
-          <line class="line" x1="160" y1="46" x2="196" y2="46" stroke-width="1.5" marker-end="url(#ro-arrow)"/>
-          <rect class="box" x="200" y="26" width="150" height="40" rx="6"/>
-          <text x="210" y="51">B reads it</text>
-          <text x="8" y="86" class="run">Both pass. B leans on A, and nobody can tell.</text>
-
-          <text x="8" y="120" class="muted">SEED 2</text>
-          <rect class="box" x="8" y="128" width="150" height="40" rx="6"/>
-          <text x="18" y="153">B reads it</text>
-          <line class="line" x1="160" y1="148" x2="196" y2="148" stroke-width="1.5" marker-end="url(#ro-arrow)"/>
-          <rect class="box" x="200" y="128" width="150" height="40" rx="6"/>
-          <text x="210" y="153">A builds metadata</text>
-          <text x="8" y="188" class="proposal">B fails: there is nothing to read yet.</text>
-
-          <rect class="strong" x="8" y="206" width="342" height="44" rx="6"/>
-          <text x="18" y="226">test order: --randomly-seed=2</text>
-          <text x="18" y="242" class="muted">the last line of the run</text>
-          <text x="8" y="276" class="muted">That seed replays the failing order on any machine.</text>
-        </g>
+        <defs><marker id="fig-arrow" viewBox="0 0 10 10" refX="4" refY="5" markerWidth="2.2" markerHeight="2.2" orient="auto"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+        <text x="16" y="34" font-size="15" font-weight="700">Seed 1</text>
+        <path class="map-line tests" d="M130 60H600"/>
+        <rect class="map-stop" x="120" y="50" width="20" height="20" rx="10"/>
+        <rect class="map-stop" x="340" y="50" width="20" height="20" rx="10"/>
+        <rect class="map-stop" x="590" y="50" width="20" height="20" rx="10"/>
+        <text x="130" y="94" font-size="14" font-weight="700" text-anchor="middle">A runs</text><text x="130" y="112" font-size="13" class="muted" text-anchor="middle">builds metadata</text>
+        <text x="350" y="94" font-size="14" font-weight="700" text-anchor="middle">B runs</text><text x="350" y="112" font-size="13" class="muted" text-anchor="middle">reads it</text>
+        <text x="600" y="94" font-size="14" font-weight="700" text-anchor="middle">Both pass</text><text x="600" y="112" font-size="13" class="muted" text-anchor="middle">B leans on A, and nobody can tell</text>
+        <path class="map-axis" d="M16 136H720"/>
+        <text x="16" y="164" font-size="15" font-weight="700">Seed 2</text>
+        <path class="map-line rules" d="M130 236H600"/>
+        <path class="map-loop" d="M600 236V200l-10 -10H140l-10 10V208" marker-end="url(#fig-arrow)"/>
+        <text x="365" y="174" font-size="13" text-anchor="middle">--randomly-seed=2 replays this order on any machine</text>
+        <rect class="map-stop" x="120" y="226" width="20" height="20" rx="10"/>
+        <rect class="map-stop" x="340" y="226" width="20" height="20" rx="10"/>
+        <rect class="map-stop" x="590" y="226" width="20" height="20" rx="10"/>
+        <text x="130" y="270" font-size="14" font-weight="700" text-anchor="middle">B runs</text><text x="130" y="288" font-size="13" class="muted" text-anchor="middle">fails: nothing to read</text>
+        <text x="350" y="270" font-size="14" font-weight="700" text-anchor="middle">A runs</text><text x="350" y="288" font-size="13" class="muted" text-anchor="middle">builds metadata, too late</text>
+        <text x="600" y="270" font-size="14" font-weight="700" text-anchor="middle">The run fails</text><text x="600" y="288" font-size="13" class="muted" text-anchor="middle">its last line prints the seed</text>
       </svg>
+      </div>
       <figcaption>Figure 1. The shuffle turns a hidden dependency into a failure, and the seed makes that failure repeatable.</figcaption>
     </figure>
 
@@ -90,27 +87,25 @@ poetry run pytest tests miri-framework/tests -n auto --randomly-seed=2758183398<
     </ul>
 
     <figure>
-      <svg viewBox="0 0 360 250" class="wide" role="img" aria-labelledby="pb-t pb-d">
+      <div class="scroll">
+      <svg class="map" viewBox="0 0 736 196" role="img" aria-labelledby="pb-t pb-d">
         <title id="pb-t">How a property test finds and keeps a failure</title>
-        <desc id="pb-d">Four steps from top to bottom. A rule states what must hold for every document. Hypothesis generates many documents and runs the rule on each. One fails, and Hypothesis shrinks it to the smallest document that still fails. That example is saved and tried first on the next run.</desc>
-        <defs>
-          <marker id="pb-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker>
-        </defs>
-        <g font-size="13">
-          <rect class="box" x="8" y="8" width="342" height="40" rx="6"/>
-          <text x="18" y="33">1. A rule: the same text gives the same report</text>
-          <line class="line" x1="180" y1="50" x2="180" y2="64" stroke-width="1.5" marker-end="url(#pb-arrow)"/>
-          <rect class="box" x="8" y="66" width="342" height="40" rx="6"/>
-          <text x="18" y="91">2. Generate 60 documents and check each</text>
-          <line class="line" x1="180" y1="108" x2="180" y2="122" stroke-width="1.5" marker-end="url(#pb-arrow)"/>
-          <rect class="box" x="8" y="124" width="342" height="40" rx="6"/>
-          <text x="18" y="149" class="proposal">3. One fails; shrink it to the smallest</text>
-          <line class="line" x1="180" y1="166" x2="180" y2="180" stroke-width="1.5" marker-end="url(#pb-arrow)"/>
-          <rect class="strong" x="8" y="182" width="342" height="40" rx="6"/>
-          <text x="18" y="207">4. Save it; try it first on the next run</text>
-          <text x="8" y="244" class="muted">The saved example is the reproduction.</text>
-        </g>
+        <desc id="pb-d">Four stations from left to right. A rule states what must hold for every document. Hypothesis generates many documents and runs the rule on each. One fails, and Hypothesis shrinks it to the smallest document that still fails. That example is saved, and a return track shows that the next run tries it first.</desc>
+        <defs><marker id="fig-arrow-2" viewBox="0 0 10 10" refX="4" refY="5" markerWidth="2.2" markerHeight="2.2" orient="auto"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+        <path class="map-line types" d="M90 110H450"/>
+        <path class="map-line rules" d="M450 110H650"/>
+        <path class="map-loop" d="M650 110V64l-10 -10H280l-10 10V82" marker-end="url(#fig-arrow-2)"/>
+        <text x="460" y="38" font-size="13" text-anchor="middle">the next run tries it first</text>
+        <rect class="map-stop" x="80" y="100" width="20" height="20" rx="10"/>
+        <rect class="map-stop" x="260" y="100" width="20" height="20" rx="10"/>
+        <rect class="map-stop" x="440" y="100" width="20" height="20" rx="10"/>
+        <rect class="map-stop" x="640" y="100" width="20" height="20" rx="10"/>
+        <text x="90" y="144" font-size="14" font-weight="700" text-anchor="middle">1. A rule</text><text x="90" y="162" font-size="13" class="muted" text-anchor="middle">the same text gives</text><text x="90" y="180" font-size="13" class="muted" text-anchor="middle">the same report</text>
+        <text x="270" y="144" font-size="14" font-weight="700" text-anchor="middle">2. Generate</text><text x="270" y="162" font-size="13" class="muted" text-anchor="middle">60 documents,</text><text x="270" y="180" font-size="13" class="muted" text-anchor="middle">each one checked</text>
+        <text x="450" y="144" font-size="14" font-weight="700" text-anchor="middle">3. One fails</text><text x="450" y="162" font-size="13" class="muted" text-anchor="middle">shrink it to the</text><text x="450" y="180" font-size="13" class="muted" text-anchor="middle">smallest that fails</text>
+        <text x="650" y="144" font-size="14" font-weight="700" text-anchor="middle">4. Save it</text><text x="650" y="162" font-size="13" class="muted" text-anchor="middle">the reproduction</text>
       </svg>
+      </div>
       <figcaption>Figure 2. A property test. arghos runs 60 generated documents per property in its clarity tests.</figcaption>
     </figure>
 

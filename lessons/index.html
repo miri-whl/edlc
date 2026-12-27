@@ -35,48 +35,40 @@
     <h2>1. One tool, scored several ways</h2>
     <p>The most common failure was a single tool called from three places with three sets of flags. The commit hook, the CI wrapper script and the local regression script each typed their own options for that tool. Those options differed in scope, in baseline, in an enforcement date and in the paths scanned. On one day the commit hook blocked a docstring regression in a tree that the regression script called clean. The shared configuration file even held an enforcement date that no caller read.</p>
     <figure>
-      <svg viewBox="0 0 360 380" role="img" aria-labelledby="inv-t inv-d">
+      <div class="scroll">
+      <svg class="map" viewBox="0 0 736 372" role="img" aria-labelledby="inv-t inv-d">
         <title id="inv-t">One tool called three ways, and one command called the same way</title>
         <desc id="inv-d">Top half, before: a commit hook, a CI script and a regression script each pass their own flags to the same tool, and each reads only part of the config file, so the same tree passes one caller and fails another. Bottom half, after: the commit hook, make audits and CI run one command with no flags of their own, and that command reads the whole config file, so every caller gives the same verdict.</desc>
-        <defs>
-          <marker id="inv-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker>
-        </defs>
-        <text x="8" y="18" font-size="13" class="proposal" font-weight="700">BEFORE: three callers, three sets of flags</text>
-        <g font-size="13" text-anchor="middle">
-          <rect class="box" x="8" y="30" width="106" height="48" rx="7"/>
-          <text x="61" y="50">commit hook</text><text x="61" y="68" font-size="11" class="muted">blocks at +1</text>
-          <rect class="box" x="127" y="30" width="106" height="48" rx="7"/>
-          <text x="180" y="50">CI script</text><text x="180" y="68" font-size="11" class="muted">warns to +5</text>
-          <rect class="box" x="246" y="30" width="106" height="48" rx="7"/>
-          <text x="299" y="50">regression</text><text x="299" y="68" font-size="11" class="muted">pooled, no date</text>
-          <rect class="box" x="100" y="120" width="160" height="40" rx="7"/>
-          <text x="180" y="145">one tool</text>
-        </g>
-        <g class="line" stroke-width="2">
-          <line x1="61" y1="78" x2="140" y2="118" marker-end="url(#inv-arrow)"/>
-          <line x1="180" y1="78" x2="180" y2="118" marker-end="url(#inv-arrow)"/>
-          <line x1="299" y1="78" x2="220" y2="118" marker-end="url(#inv-arrow)"/>
-        </g>
-        <text x="180" y="184" font-size="12" class="muted" text-anchor="middle">the same tree passes one caller and fails another</text>
-        <line class="line" x1="8" y1="200" x2="352" y2="200" stroke-dasharray="3 5"/>
-        <text x="8" y="226" font-size="13" class="run" font-weight="700">AFTER: one command, one config</text>
-        <g font-size="13" text-anchor="middle">
-          <rect class="box" x="8" y="238" width="106" height="40" rx="7"/>
-          <text x="61" y="263">commit hook</text>
-          <rect class="box" x="127" y="238" width="106" height="40" rx="7"/>
-          <text x="180" y="263">make audits</text>
-          <rect class="box" x="246" y="238" width="106" height="40" rx="7"/>
-          <text x="299" y="263">CI</text>
-          <rect class="strong" x="70" y="318" width="220" height="48" rx="7"/>
-          <text x="180" y="338" font-weight="700">house-rules check</text>
-          <text x="180" y="356" font-size="11" class="muted">reads all of house-rules.toml</text>
-        </g>
-        <g class="line" stroke-width="2">
-          <line x1="61" y1="278" x2="130" y2="316" marker-end="url(#inv-arrow)"/>
-          <line x1="180" y1="278" x2="180" y2="316" marker-end="url(#inv-arrow)"/>
-          <line x1="299" y1="278" x2="230" y2="316" marker-end="url(#inv-arrow)"/>
-        </g>
+        <text x="16" y="22" font-size="15" font-weight="700">Before: three callers, three sets of flags</text>
+        <path class="map-line rules" d="M170 62H420l32 32H540"/>
+        <text x="150" y="67" font-size="14" font-weight="700" text-anchor="end">commit hook</text>
+        <text x="192" y="51" font-size="13" class="muted">blocks at +1</text>
+        <rect class="map-stop" x="160" y="52" width="20" height="20" rx="10"/>
+        <path class="map-line types" d="M170 110H420H540"/>
+        <text x="150" y="115" font-size="14" font-weight="700" text-anchor="end">CI script</text>
+        <text x="192" y="99" font-size="13" class="muted">warns to +5</text>
+        <rect class="map-stop" x="160" y="100" width="20" height="20" rx="10"/>
+        <path class="map-line release" d="M170 158H420l32 -32H540"/>
+        <text x="150" y="163" font-size="14" font-weight="700" text-anchor="end">regression script</text>
+        <text x="192" y="147" font-size="13" class="muted">pooled, no date</text>
+        <rect class="map-stop" x="160" y="148" width="20" height="20" rx="10"/>
+        <rect class="map-stop" x="530" y="84" width="20" height="52" rx="10"/>
+        <text x="564" y="104" font-size="14" font-weight="700">One tool</text><text x="564" y="122" font-size="13" class="muted">one tree passes one caller</text><text x="564" y="140" font-size="13" class="muted">and fails another</text>
+        <path class="map-axis" d="M16 188H720"/>
+        <text x="16" y="216" font-size="15" font-weight="700">After: one command, one config</text>
+        <path class="map-line tests" d="M170 256H420l32 32H540"/>
+        <text x="150" y="261" font-size="14" font-weight="700" text-anchor="end">commit hook</text>
+        <rect class="map-stop" x="160" y="246" width="20" height="20" rx="10"/>
+        <path class="map-line tests" d="M170 304H420H540"/>
+        <text x="150" y="309" font-size="14" font-weight="700" text-anchor="end">make audits</text>
+        <rect class="map-stop" x="160" y="294" width="20" height="20" rx="10"/>
+        <path class="map-line tests" d="M170 352H420l32 -32H540"/>
+        <text x="150" y="357" font-size="14" font-weight="700" text-anchor="end">CI</text>
+        <rect class="map-stop" x="160" y="342" width="20" height="20" rx="10"/>
+        <rect class="map-stop" x="530" y="278" width="20" height="52" rx="10"/>
+        <text x="564" y="298" font-size="14" font-weight="700">house-rules check</text><text x="564" y="316" font-size="13" class="muted">reads all of</text><text x="564" y="334" font-size="13" class="muted">house-rules.toml</text>
       </svg>
+      </div>
       <figcaption>Figure 1. Sharing a tool is half the fix. The callers also have to share one command and read their settings from one config file.</figcaption>
     </figure>
     <p><strong>The lesson:</strong> keep one implementation, one invocation and one config file per check. A caller passes no flags of its own, and every setting lives in the file the tool reads. miri-py's <code>house-rules check</code> follows this lesson and takes its paths, exemptions and ceilings from <code>house-rules.toml</code> alone. Its commit hook calls <code>make audits</code>, and the comment on that target says the workflow wins when the two disagree. A test fails when the Stop hook's isinstance ceiling differs from CI's.</p>

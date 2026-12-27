@@ -26,6 +26,8 @@
   --line-types: #10aded;
   --line-tests: light-dark(#1a7e57, #2fae7c);
   --line-release: #de7a11;
+  --line-return: light-dark(#6b7480, #8b95a3);
+  --line-agent: light-dark(#7d4cc2, #a883e6);
 
   /* Type. */
   --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -35,10 +37,8 @@
 
   /* Spacing and width. */
   --gap: 1.25rem;
-  --measure: 46rem;
+  --measure: 62rem;
   --sidebar: 13.5rem;
-  --figure: 30rem;       /* widest a figure grows */
-  --figure-wide: 32rem;  /* the same, for class="wide" */
   --radius: 6px;
 }
 
@@ -292,61 +292,18 @@ figure svg {
   height: auto;
   color: var(--ink);
   font-family: var(--font-body);
-  max-width: var(--figure);
-}
-
-figure svg.wide {
-  max-width: var(--figure-wide);
 }
 
 figure svg text {
   fill: currentColor;
 }
 
-figure svg .box {
-  fill: var(--fig-fill);
-  stroke: var(--rule);
-}
-
-figure svg .strong {
-  fill: var(--fig-strong);
-  stroke: var(--accent);
-}
-
-figure svg .line {
-  stroke: var(--muted);
-  fill: none;
-}
-
-figure svg .accent-line {
-  stroke: var(--accent);
-  fill: none;
-}
-
-figure svg .run-line {
-  stroke: var(--run);
-  fill: none;
-}
-
-figure svg .proposal-line {
-  stroke: var(--proposal);
-  fill: none;
-}
-
 figure svg text.muted {
   fill: var(--muted);
 }
 
-figure svg text.run {
-  fill: var(--run);
-}
-
 figure svg text.proposal {
   fill: var(--proposal);
-}
-
-figure svg text.accent {
-  fill: var(--accent);
 }
 
 figure svg .arrowhead {
@@ -442,10 +399,10 @@ dl.entry dd {
 }
 
 /* Metro maps: one coloured line per kind of check, one white station per
-   point where it runs. A map keeps its size and scrolls on a phone. */
+   point where it runs. A map grows with
+   the page and scrolls on a phone. */
 
 figure svg.map {
-  max-width: none;
   min-width: 44rem;
 }
 
@@ -482,20 +439,72 @@ figure svg .map-stop {
   stroke-width: 4;
 }
 
-/* Loops: thin return tracks that lead a failed check back to the edit. */
+/* Loops: return tracks that lead a failed check back to the edit. */
 
 figure svg .map-loop {
   fill: none;
-  stroke: var(--ink);
-  stroke-width: 2.5;
+  stroke: var(--line-return);
+  stroke-width: 11;
+  stroke-linejoin: round;
 }
 
 figure svg .map-loop.agent {
-  stroke: var(--accent);
+  stroke: var(--line-agent);
 }
 
 figure svg.map .arrowhead {
   fill: context-stroke;
+}
+
+/* Parts of the figures that are not lines: chips for tools, axes for
+   charts, and a cross for what a check refuses. */
+
+figure svg .map-chip {
+  fill: var(--paper);
+  stroke: var(--muted);
+  stroke-width: 2;
+}
+
+figure svg .map-chip.rules,
+figure svg .map-chip.types,
+figure svg .map-chip.tests,
+figure svg .map-chip.release {
+  stroke-width: 4;
+}
+
+figure svg .map-chip.rules {
+  stroke: var(--line-rules);
+}
+
+figure svg .map-chip.types {
+  stroke: var(--line-types);
+}
+
+figure svg .map-chip.tests {
+  stroke: var(--line-tests);
+}
+
+figure svg .map-chip.release {
+  stroke: var(--line-release);
+}
+
+figure svg .map-axis {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 2;
+}
+
+figure svg .map-ban {
+  stroke: var(--muted);
+  stroke-width: 2.5;
+  stroke-dasharray: 5 5;
+}
+
+figure svg .map-cross {
+  fill: none;
+  stroke: var(--line-rules);
+  stroke-width: 4;
+  stroke-linecap: round;
 }
 
 /* Sidebar: on a wide screen the header becomes a column on the left that

@@ -39,43 +39,31 @@
 
     <h2>The agent's loop</h2>
     <figure>
-      <svg viewBox="0 0 360 380" role="img" aria-labelledby="cc-t cc-d">
+      <div class="scroll">
+      <svg class="map" viewBox="0 0 736 226" role="img" aria-labelledby="cc-t cc-d">
         <title id="cc-t">The agent's loop with two hooks</title>
         <desc id="cc-d">The agent edits a file. The edit hook compares the file with HEAD; if a rule's count rose it returns exit 2 and the agent fixes the edit, looping back. When the agent ends its turn, the Stop hook runs house-rules check and the type gates; on a first failure the turn continues and the agent fixes it. When the turn ends clean, a person reviews the change and runs the commit, and the commit hook and CI repeat the checks.</desc>
-        <defs>
-          <marker id="cc-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker>
-        </defs>
-        <g font-size="13">
-          <rect class="box" x="10" y="8" width="200" height="44" rx="7"/>
-          <text x="22" y="35" font-weight="700">The agent edits a file</text>
-          <rect class="strong" x="10" y="82" width="200" height="56" rx="7"/>
-          <text x="22" y="104" font-weight="700">Edit hook</text>
-          <text x="22" y="124" font-size="11" class="muted">this file against HEAD</text>
-          <rect class="box" x="10" y="168" width="200" height="44" rx="7"/>
-          <text x="22" y="195" font-weight="700">The agent ends its turn</text>
-          <rect class="strong" x="10" y="242" width="200" height="56" rx="7"/>
-          <text x="22" y="264" font-weight="700">Stop hook</text>
-          <text x="22" y="284" font-size="11" class="muted">house rules + type gates</text>
-          <rect class="box" x="10" y="328" width="200" height="44" rx="7"/>
-          <text x="22" y="349" font-weight="700">A person reviews</text>
-          <text x="22" y="365" font-size="11" class="muted">and commits; hook and CI repeat</text>
-        </g>
-        <g class="line" stroke-width="2">
-          <line x1="110" y1="52" x2="110" y2="80" marker-end="url(#cc-arrow)"/>
-          <line x1="110" y1="138" x2="110" y2="166" marker-end="url(#cc-arrow)"/>
-          <line x1="110" y1="212" x2="110" y2="240" marker-end="url(#cc-arrow)"/>
-          <line x1="110" y1="298" x2="110" y2="326" marker-end="url(#cc-arrow)"/>
-          <path d="M210,110 H262 V30 H214" marker-end="url(#cc-arrow)"/>
-          <path d="M210,270 H300 V30 H262" stroke-dasharray="5 4"/>
-        </g>
-        <g font-size="11">
-          <text x="268" y="74" class="proposal">count rose:</text>
-          <text x="268" y="88" class="proposal">exit 2, fix</text>
-          <text x="306" y="226" class="proposal">first</text>
-          <text x="306" y="240" class="proposal">failure:</text>
-          <text x="306" y="254" class="proposal">keep going</text>
-        </g>
+        <defs><marker id="fig-arrow" viewBox="0 0 10 10" refX="4" refY="5" markerWidth="2.2" markerHeight="2.2" orient="auto"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+        <rect class="map-zone" x="584" y="0" width="152" height="226"/>
+        <text x="10" y="22" font-size="15" font-weight="700">The agent's turn</text>
+        <text x="724" y="22" font-size="15" font-weight="700" text-anchor="end">A person</text>
+        <path class="map-line rules" d="M80 150H660"/>
+        <path class="map-loop agent" d="M506 150V74l-10 -10H76l-10 10V122" marker-end="url(#fig-arrow)"/>
+        <text x="330" y="50" font-size="13" text-anchor="middle">first failure: keep going</text>
+        <path class="map-loop agent" d="M222 150V114l-10 -10H104l-10 10V122" marker-end="url(#fig-arrow)"/>
+        <text x="158" y="133" font-size="13" text-anchor="middle">count rose: fix</text>
+        <rect class="map-stop" x="56" y="140" width="48" height="20" rx="10"/>
+        <rect class="map-stop" x="212" y="140" width="20" height="20" rx="10"/>
+        <rect class="map-stop" x="354" y="140" width="20" height="20" rx="10"/>
+        <rect class="map-stop" x="496" y="140" width="20" height="20" rx="10"/>
+        <rect class="map-stop" x="650" y="140" width="20" height="20" rx="10"/>
+        <text x="80" y="184" font-size="14" font-weight="700" text-anchor="middle">Edit</text><text x="80" y="202" font-size="13" class="muted" text-anchor="middle">a file changes</text>
+        <text x="222" y="184" font-size="14" font-weight="700" text-anchor="middle">Edit hook</text><text x="222" y="202" font-size="13" class="muted" text-anchor="middle">file against HEAD</text>
+        <text x="364" y="184" font-size="14" font-weight="700" text-anchor="middle">Turn ends</text><text x="364" y="202" font-size="13" class="muted" text-anchor="middle">the agent stops</text>
+        <text x="506" y="184" font-size="14" font-weight="700" text-anchor="middle">Stop hook</text><text x="506" y="202" font-size="13" class="muted" text-anchor="middle">rules + type gates</text>
+        <text x="660" y="184" font-size="14" font-weight="700" text-anchor="middle">Review, commit</text><text x="660" y="202" font-size="13" class="muted" text-anchor="middle">hook and CI repeat</text>
       </svg>
+      </div>
       <figcaption>Figure 1. The two hooks send the agent back to fix its own work. A second Stop failure in a row lets the turn end, so an unfixable failure cannot hold the session.</figcaption>
     </figure>
 

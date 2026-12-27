@@ -35,25 +35,24 @@
     <h2>How a ceiling works</h2>
     <p>Most of these guardrails hold a number. Such a number is usually a ceiling: the most findings the check allows. The count may fall below its ceiling and never rise above it. When the count falls, the pull request that earned the drop also lowers the ceiling. With a ceiling, a repo can adopt a rule that its old code breaks hundreds of times. From the day of adoption the number only goes down.</p>
     <figure>
-      <svg viewBox="0 0 360 250" class="wide" role="img" aria-labelledby="ratchet-t ratchet-d">
+      <div class="scroll">
+      <svg class="map" viewBox="0 0 736 300" role="img" aria-labelledby="ratchet-t ratchet-d">
         <title id="ratchet-t">A ceiling that only falls</title>
         <desc id="ratchet-d">A step chart over time. The ceiling starts at the count measured on the day the rule was adopted. The count falls as old code is fixed, and the ceiling steps down after it in the same pull request. One attempt to rise above the ceiling is marked with a cross: the build fails, and the change does not merge.</desc>
-        <line class="line" x1="30" y1="20" x2="30" y2="205" stroke-width="1.5"/>
-        <line class="line" x1="30" y1="205" x2="352" y2="205" stroke-width="1.5"/>
-        <text x="16" y="112" font-size="13" class="muted" transform="rotate(-90 16 112)" text-anchor="middle">findings</text>
-        <text x="191" y="226" font-size="13" class="muted" text-anchor="middle">pull requests, over time</text>
-        <path class="accent-line" stroke-width="3.5" d="M30,45 H130 V85 H220 V125 H300 V155 H352"/>
-        <path class="run-line" stroke-width="2.5" stroke-dasharray="6 4" d="M30,45 H110 V85 H200 V125 H280 V155 H352"/>
-        <g class="proposal-line" stroke-width="3">
-          <line x1="238" y1="96" x2="252" y2="110"/>
-          <line x1="252" y1="96" x2="238" y2="110"/>
-        </g>
-        <text x="258" y="108" font-size="13" class="proposal">a rise fails</text>
-        <text x="36" y="34" font-size="13" class="accent">ceiling, set on adoption</text>
-        <text x="40" y="188" font-size="13" class="run">count (dashed) as code is fixed</text>
-        <text x="30" y="246" font-size="13" class="muted">The ceiling steps down after the count.</text>
+        <rect class="map-zone" x="44" y="14" width="680" height="236"/>
+        <path class="map-axis" d="M44 14V250H724"/>
+        <path class="map-line rules" d="M50 50H250V100H430V150H590V190H718"/>
+        <path class="map-line tests" d="M50 66H214V116H394V166H554V206H718"/>
+        <g class="map-cross"><path d="M470 96l18 18M488 96l-18 18"/></g>
+        <text x="498" y="110" font-size="13">a rise above the ceiling fails</text>
+        <text x="64" y="36" font-size="14" font-weight="700">the ceiling, set on adoption</text>
+        <text x="64" y="96" font-size="14" font-weight="700">the count</text>
+        <text x="24" y="132" font-size="13" class="muted" text-anchor="middle" transform="rotate(-90 24 132)">findings</text>
+        <text x="384" y="272" font-size="13" class="muted" text-anchor="middle">pull requests, over time</text>
+        <path class="map-line rules" d="M16 288h16"/><text x="44" y="293" font-size="14">Ceiling</text><path class="map-line tests" d="M126 288h16"/><text x="154" y="293" font-size="14">Count</text>
       </svg>
-      <figcaption>Figure 1. The ratchet. The solid line is the ceiling in the config file; the dashed line is what the check counts.</figcaption>
+      </div>
+      <figcaption>Figure 1. The ratchet. The ceiling is a number in the config file, and the count is what the check finds. The ceiling steps down after the count.</figcaption>
     </figure>
     <p>A few checks hold a floor instead. Their counts may only rise. The count of declarative rules, for example, stops a rule from turning back into code.</p>
 

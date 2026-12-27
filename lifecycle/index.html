@@ -35,42 +35,41 @@
     <h2>The six points</h2>
     <figure>
       <div class="scroll">
-      <svg class="map" viewBox="0 0 736 372" role="img" aria-labelledby="lc-t lc-d">
+      <svg class="map" viewBox="0 0 736 376" role="img" aria-labelledby="lc-t lc-d">
         <title id="lc-t">The lifecycle of a change, drawn as a metro map with its loops</title>
         <desc id="lc-d">Six stations from left to right. On your machine: an edit, the end of a turn, a commit and a push. On GitHub: a pull request and a release. The house rules line stops at the first five. The types line joins at the end of a turn and the tests line at the commit, and both end at the pull request. The release line runs from the pull request to the release. Two kinds of loop lead back to the edit. In the short ones the agent fixes what the edit hook or the Stop hook found. In the long one a failure at the commit, the push or the pull request sends the change back to be edited again.</desc>
-        <defs><marker id="lc-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
-        <rect class="map-zone" x="500" y="0" width="236" height="372"/>
-        <g font-size="15" font-weight="700"><text x="10" y="22">Your machine</text><text x="724" y="22" text-anchor="end">GitHub</text></g>
-        <g font-size="13"><text x="10" y="41" class="muted">can be skipped</text><text x="724" y="41" class="muted" text-anchor="end">cannot be skipped</text></g>
-        <path class="map-line release" d="M574 266H682"/>
-        <path class="map-line rules" d="M62 160H432l90 90H574"/>
-        <path class="map-line types" d="M168 176H425.4l90 90H574"/>
-        <path class="map-line tests" d="M278 192H418.8l90 90H574"/>
-        <path class="map-loop" d="M574 240V84l-10 -10H72l-10 10V146" marker-end="url(#lc-arrow)"/>
-        <path class="map-loop" d="M278 150V84l-10 -10M388 150V84l-10 -10"/>
-        <path class="map-loop agent" d="M168 150V122l-10 -10H110L73 149" marker-end="url(#lc-arrow)"/>
-        <path class="map-loop agent" d="M51 168C16 186 16 134 49 153" marker-end="url(#lc-arrow)"/>
-        <text x="330" y="65" font-size="13" text-anchor="middle">a check fails: fix it and edit again</text>
-        <text x="134" y="104" font-size="13" class="accent" text-anchor="middle">agent fixes it</text>
-        <rect class="map-stop" x="52" y="150" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="158" y="150" width="20" height="36" rx="10"/>
-        <rect class="map-stop" x="268" y="150" width="20" height="52" rx="10"/>
-        <rect class="map-stop" x="378" y="150" width="20" height="52" rx="10"/>
-        <rect class="map-stop" x="564" y="240" width="20" height="52" rx="10"/>
-        <rect class="map-stop" x="672" y="256" width="20" height="20" rx="10"/>
-        <text x="62" y="224" font-size="14" font-weight="700" text-anchor="middle">1. Edit</text><text x="62" y="242" font-size="13" class="muted" text-anchor="middle">hook edit</text>
-        <text x="168" y="224" font-size="14" font-weight="700" text-anchor="middle">2. Turn ends</text><text x="168" y="242" font-size="13" class="muted" text-anchor="middle">hook stop</text>
-        <text x="278" y="224" font-size="14" font-weight="700" text-anchor="middle">3. Commit</text><text x="278" y="242" font-size="13" class="muted" text-anchor="middle">pre-commit</text>
-        <text x="388" y="224" font-size="14" font-weight="700" text-anchor="middle">4. Push</text><text x="388" y="242" font-size="13" class="muted" text-anchor="middle">make audits</text>
-        <text x="574" y="314" font-size="14" font-weight="700" text-anchor="middle">5. Pull request</text><text x="574" y="332" font-size="13" class="muted" text-anchor="middle">CI</text>
-        <text x="682" y="314" font-size="14" font-weight="700" text-anchor="middle">6. Release</text><text x="682" y="332" font-size="13" class="muted" text-anchor="middle">tag gate</text>
-        <path class="map-line rules" d="M16 350h16"/><text x="44" y="355" font-size="14">House rules</text>
-        <path class="map-line types" d="M142 350h16"/><text x="170" y="355" font-size="14">Types</text>
-        <path class="map-line tests" d="M232 350h16"/><text x="260" y="355" font-size="14">Tests</text>
-        <path class="map-line release" d="M322 350h16"/><text x="350" y="355" font-size="14">Release</text>
+        <defs><marker id="fig-arrow" viewBox="0 0 10 10" refX="4" refY="5" markerWidth="2.2" markerHeight="2.2" orient="auto"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+        <rect class="map-zone" x="508" y="0" width="228" height="376"/>
+        <text x="10" y="22" font-size="15" font-weight="700">Your machine</text>
+        <text x="10" y="41" font-size="13" class="muted">can be skipped</text>
+        <text x="724" y="22" font-size="15" font-weight="700" text-anchor="end">GitHub</text>
+        <text x="724" y="41" font-size="13" class="muted" text-anchor="end">cannot be skipped</text>
+        <path class="map-line release" d="M586 278H688"/>
+        <path class="map-line rules" d="M102 172H464l90 90H586"/>
+        <path class="map-line types" d="M222 188H457.4l90 90H586"/>
+        <path class="map-line tests" d="M326 204H450.8l90 90H586"/>
+        <path class="map-loop" d="M586 262V88l-10 -10H98l-10 10V144" marker-end="url(#fig-arrow)"/>
+        <path class="map-loop" d="M326 172V88l-10 -10M428 172V88l-10 -10"/>
+        <path class="map-loop agent" d="M222 172V128l-10 -10H126l-10 10V144" marker-end="url(#fig-arrow)"/>
+        <path class="map-loop agent" d="M90 172V188l-10 10H54l-10 -10V182l10 -10H61" marker-end="url(#fig-arrow)"/>
+        <text x="350" y="64" font-size="13" text-anchor="middle">a check fails: fix it and edit again</text>
+        <text x="169" y="148" font-size="13" text-anchor="middle">agent fixes it</text>
+        <rect class="map-stop" x="78" y="162" width="48" height="20" rx="10"/>
+        <rect class="map-stop" x="212" y="162" width="20" height="36" rx="10"/>
+        <rect class="map-stop" x="316" y="162" width="20" height="52" rx="10"/>
+        <rect class="map-stop" x="418" y="162" width="20" height="52" rx="10"/>
+        <rect class="map-stop" x="576" y="252" width="20" height="52" rx="10"/>
+        <rect class="map-stop" x="678" y="268" width="20" height="20" rx="10"/>
+        <text x="102" y="236" font-size="14" font-weight="700" text-anchor="middle">1. Edit</text><text x="102" y="254" font-size="13" class="muted" text-anchor="middle">hook edit</text>
+        <text x="222" y="236" font-size="14" font-weight="700" text-anchor="middle">2. Turn ends</text><text x="222" y="254" font-size="13" class="muted" text-anchor="middle">hook stop</text>
+        <text x="326" y="236" font-size="14" font-weight="700" text-anchor="middle">3. Commit</text><text x="326" y="254" font-size="13" class="muted" text-anchor="middle">pre-commit</text>
+        <text x="428" y="236" font-size="14" font-weight="700" text-anchor="middle">4. Push</text><text x="428" y="254" font-size="13" class="muted" text-anchor="middle">make audits</text>
+        <text x="586" y="326" font-size="14" font-weight="700" text-anchor="middle">5. Pull request</text><text x="586" y="344" font-size="13" class="muted" text-anchor="middle">CI</text>
+        <text x="688" y="326" font-size="14" font-weight="700" text-anchor="middle">6. Release</text><text x="688" y="344" font-size="13" class="muted" text-anchor="middle">tag gate</text>
+        <path class="map-line rules" d="M16 355h16"/><text x="44" y="360" font-size="14">House rules</text><path class="map-line types" d="M155 355h16"/><text x="183" y="360" font-size="14">Types</text><path class="map-line tests" d="M250 355h16"/><text x="278" y="360" font-size="14">Tests</text><path class="map-line release" d="M345 355h16"/><text x="373" y="360" font-size="14">Release</text>
       </svg>
       </div>
-      <figcaption>Figure 1. Each coloured line is a kind of check, and each station is a point where it runs. The arrows are the loops: a failed check sends the change back to an edit. The short loops belong to the agent. Ruff is not drawn; it runs at the commit and in CI.</figcaption>
+      <figcaption>Figure 1. Each coloured line is a kind of check, and each station is a point where it runs. The arrows are the loops: a failed check sends the change back to an edit. The purple loops belong to the agent. Ruff is not drawn; it runs at the commit and in CI.</figcaption>
     </figure>
 
     <h2>Agent hooks: Claude Code today, any agent in principle</h2>

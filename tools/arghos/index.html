@@ -59,39 +59,28 @@ arghos lint --clarity-only --json &lt;file&gt;</code></pre>
 
     <h2>How a page gets fixed</h2>
     <figure>
-      <svg viewBox="0 0 360 330" role="img" aria-labelledby="ar-t ar-d">
+      <div class="scroll">
+      <svg class="map" viewBox="0 0 736 246" role="img" aria-labelledby="ar-t ar-d">
         <title id="ar-t">From a draft to a checked page</title>
         <desc id="ar-d">A draft goes through the free pass: arghos lint, then the clarity check. Findings are fixed from the top down: structure first, then paragraphs, then sentences. The free pass runs again. When it is clean, a short page is done. A long or public piece goes on to the paid checks: a brief check that asks whether a cold reader gets the point, and an editorial panel review.</desc>
-        <defs>
-          <marker id="ar-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker>
-        </defs>
-        <g font-size="13">
-          <rect class="box" x="10" y="8" width="210" height="44" rx="7"/>
-          <text x="22" y="35" font-weight="700">A draft</text>
-          <rect class="strong" x="10" y="82" width="210" height="56" rx="7"/>
-          <text x="22" y="104" font-weight="700">The free pass</text>
-          <text x="22" y="124" font-size="11" class="muted">lint, then clarity; no model, no cost</text>
-          <rect class="box" x="10" y="168" width="210" height="56" rx="7"/>
-          <text x="22" y="190" font-weight="700">Fix from the top down</text>
-          <text x="22" y="210" font-size="11" class="muted">structure, paragraphs, sentences</text>
-          <rect class="box" x="10" y="262" width="160" height="56" rx="7"/>
-          <text x="22" y="284" font-weight="700">Done</text>
-          <text x="22" y="304" font-size="11" class="muted">a short page</text>
-          <rect class="strong" x="190" y="262" width="160" height="56" rx="7"/>
-          <text x="202" y="284" font-weight="700">Paid checks</text>
-          <text x="202" y="304" font-size="11" class="muted">long or public pieces</text>
-        </g>
-        <g class="line" stroke-width="2">
-          <line x1="110" y1="52" x2="110" y2="80" marker-end="url(#ar-arrow)"/>
-          <line x1="110" y1="138" x2="110" y2="166" marker-end="url(#ar-arrow)"/>
-          <path d="M220,196 H280 V110 H224" marker-end="url(#ar-arrow)"/>
-          <line x1="80" y1="224" x2="80" y2="260" marker-end="url(#ar-arrow)"/>
-          <line x1="160" y1="224" x2="250" y2="260" marker-end="url(#ar-arrow)"/>
-        </g>
-        <text x="286" y="150" font-size="11" class="muted">run</text>
-        <text x="286" y="164" font-size="11" class="muted">again</text>
+        <defs><marker id="fig-arrow" viewBox="0 0 10 10" refX="4" refY="5" markerWidth="2.2" markerHeight="2.2" orient="auto"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+        <path class="map-line types" d="M80 100H270"/>
+        <path class="map-line tests" d="M270 100H620"/>
+        <path class="map-line release" d="M270 116H390l70 70H620"/>
+        <path class="map-loop" d="M270 100V54l-10 -10H90l-10 10V72" marker-end="url(#fig-arrow)"/>
+        <text x="200" y="28" font-size="13" text-anchor="middle">findings: fix, then run it again</text>
+        <rect class="map-stop" x="70" y="90" width="20" height="20" rx="10"/>
+        <rect class="map-stop" x="260" y="90" width="20" height="36" rx="10"/>
+        <rect class="map-stop" x="610" y="90" width="20" height="20" rx="10"/>
+        <rect class="map-stop" x="610" y="176" width="20" height="20" rx="10"/>
+        <text x="80" y="134" font-size="14" font-weight="700" text-anchor="middle">A draft</text>
+        <text x="270" y="150" font-size="14" font-weight="700" text-anchor="middle">The free pass</text><text x="270" y="168" font-size="13" class="muted" text-anchor="middle">lint, then clarity;</text><text x="270" y="186" font-size="13" class="muted" text-anchor="middle">no model, no cost</text>
+        <text x="620" y="134" font-size="14" font-weight="700" text-anchor="middle">Done</text><text x="620" y="152" font-size="13" class="muted" text-anchor="middle">a short page</text>
+        <text x="620" y="220" font-size="14" font-weight="700" text-anchor="middle">Paid checks</text><text x="620" y="238" font-size="13" class="muted" text-anchor="middle">long or public pieces</text>
+        <text x="445" y="88" font-size="13" class="muted" text-anchor="middle">clean</text>
       </svg>
-      <figcaption>Figure 1. The free pass runs until it is clean. The paid checks are for long or public pieces, and only after the free pass passes.</figcaption>
+      </div>
+      <figcaption>Figure 1. The free pass runs until it is clean. Fix structure first, then paragraphs, then sentences. The paid checks are for long or public pieces, and only after the free pass passes.</figcaption>
     </figure>
     <p>Fixes go from the top down, because sentence fixes made one at a time make flow worse. Each section should do one job, and each paragraph should move its section forward. Only then come the sentences: the <code>fail</code> tier first, then a reread of the <code>read</code> tier. The skill also warns against gaming the measure: adding "This" to the front of every sentence lowers the jump count and makes the prose worse.</p>
     <p>Two rules protect the facts while the words change. The first is that a fix never changes a number, a version, a command or a check id to make a sentence read better. The second is that text quoting the standard keeps its exact wording, even when the clarity rules flag it.</p>
