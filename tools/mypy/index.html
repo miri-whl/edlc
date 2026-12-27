@@ -56,32 +56,23 @@
     <h2>The plugin interface <span class="tag proposal">proposal</span></h2>
     <p>Some rules we want are about the type of a value, and a syntax rule cannot see a type. ast-grep knows an enum only by its naming style. Its rule <code>enum-no-str-alias</code> therefore misses an enum named in capitals and would flag a class that only looks like one. mypy, by contrast, already works out every type while it checks the code. Its plugin interface lets a plugin register a function for a given function or method. mypy calls that function at each use, and the argument types are already inferred.</p>
     <figure>
-      <svg viewBox="0 0 360 300" role="img" aria-labelledby="plug-t plug-d">
+      <div class="scroll">
+      <svg class="map" viewBox="0 0 736 196" role="img" aria-labelledby="plug-t plug-d">
         <title id="plug-t">How a mypy plugin would check a typed house rule</title>
         <desc id="plug-d">mypy reads the source and infers the type of every expression. At each call to a function the plugin registered, such as hasattr, mypy calls the plugin's hook with the inferred argument types. The hook reports an error with its own error code when the first argument is a Pydantic model. The error goes through the same mypy step that CI already holds at zero.</desc>
-        <defs>
-          <marker id="plug-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker>
-        </defs>
-        <g font-size="13">
-          <rect class="box" x="10" y="8" width="340" height="50" rx="7"/>
-          <text x="22" y="30" font-weight="700">mypy infers every type</text>
-          <text x="22" y="48" font-size="11" class="muted">including values that cross files</text>
-          <rect class="strong" x="10" y="84" width="340" height="62" rx="7"/>
-          <text x="22" y="106" font-weight="700">The plugin's hook runs at each call</text>
-          <text x="22" y="124" font-size="11" class="muted">get_function_hook("builtins.hasattr"),</text>
-          <text x="22" y="138" font-size="11" class="muted">with the argument types already known</text>
-          <rect class="box" x="10" y="172" width="340" height="50" rx="7"/>
-          <text x="22" y="194" font-weight="700">An error with its own code</text>
-          <text x="22" y="212" font-size="11" class="muted">[house-model-attr], when the type is a model</text>
-          <rect class="box" x="10" y="248" width="340" height="44" rx="7"/>
-          <text x="22" y="275" font-weight="700">The same mypy gate, at 0</text>
-        </g>
-        <g class="line" stroke-width="2">
-          <line x1="330" y1="58" x2="330" y2="82" marker-end="url(#plug-arrow)"/>
-          <line x1="330" y1="146" x2="330" y2="170" marker-end="url(#plug-arrow)"/>
-          <line x1="330" y1="222" x2="330" y2="246" marker-end="url(#plug-arrow)"/>
-        </g>
+        <path class="map-line types" d="M90 60H650"/>
+        <path class="map-line release" d="M270 76H650"/>
+        <rect class="map-stop" x="80" y="50" width="20" height="20" rx="10"/>
+        <rect class="map-stop" x="260" y="50" width="20" height="36" rx="10"/>
+        <rect class="map-stop" x="450" y="50" width="20" height="36" rx="10"/>
+        <rect class="map-stop" x="640" y="50" width="20" height="36" rx="10"/>
+        <text x="90" y="110" font-size="14" font-weight="700" text-anchor="middle">mypy infers types</text><text x="90" y="128" font-size="13" class="muted" text-anchor="middle">even across files</text>
+        <text x="270" y="110" font-size="14" font-weight="700" text-anchor="middle">The hook runs</text><text x="270" y="128" font-size="13" class="muted" text-anchor="middle">at each call, with</text><text x="270" y="146" font-size="13" class="muted" text-anchor="middle">the types known</text>
+        <text x="460" y="110" font-size="14" font-weight="700" text-anchor="middle">An error</text><text x="460" y="128" font-size="13" class="muted" text-anchor="middle">[house-model-attr], when</text><text x="460" y="146" font-size="13" class="muted" text-anchor="middle">the type is a model</text>
+        <text x="650" y="110" font-size="14" font-weight="700" text-anchor="middle">The mypy gate</text><text x="650" y="128" font-size="13" class="muted" text-anchor="middle">held at 0</text>
+        <path class="map-line types" d="M16 179h16"/><text x="44" y="184" font-size="14">mypy today</text><path class="map-line release" d="M148 179h16"/><text x="176" y="184" font-size="14">The proposed plugin</text>
       </svg>
+      </div>
       <figcaption>Figure 1. A typed house rule as a mypy plugin. It adds no new tool and no new CI step.</figcaption>
     </figure>
 

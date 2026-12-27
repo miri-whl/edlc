@@ -43,24 +43,28 @@ arghos lint --clarity-only --json <page>/index.html
 The first must report no findings, and the second must have nothing in the `fail` tier. The second also reports the
 comma-tail and clause-chain rates, and both should stay low.
 
-Then check that the page works on a phone. Every page must read at 375 pixels wide: tables sit in a
-`<div class="scroll">` so they scroll sideways, and figures scale to the page width.
+Then check that the page works on a phone. Every page must read at 375 pixels wide: tables and
+figures sit in a `<div class="scroll">`, so they scroll sideways instead of widening the page.
 
 ## Figures
 
-Figures are SVG written inline in the page. Each has a `<title>`, a `<desc>` and `role="img"`. They draw with the
-classes in `style.css` (`box`, `strong`, `line`, `muted` and the rest) instead of fixed colours. A figure drawn that way
-follows the page's light or dark theme. Keep the `viewBox` about 360 units wide and the text at 11 units or more, and
-the figure stays readable on a phone.
+Figures are SVG written inline in the page and drawn as metro maps. Each has a `<title>`, a `<desc>`, `role="img"` and
+`class="map"`, and sits in a `<div class="scroll">`. The `viewBox` is 736 units wide. A figure grows with the page and
+scrolls on a phone. Keep the text at 13 units or more.
 
-A metro map (`class="map"`, as on the lifecycle page) is the exception to that width. It is 736 units wide and sits in a
-`<div class="scroll">`, so it scrolls on a phone. Each coloured line is a kind of check, each `map-stop` is a point where
-it runs, and a `map-loop` leads a failed check back to the step that fixes it. The line colours are in `style.css`.
+They draw with classes from `style.css` instead of fixed colours, so they follow the light or dark theme:
+
+- `map-line` is a coloured line, with `rules`, `types`, `tests` or `release` for its colour. Bends are 45 degrees.
+- `map-stop` is a station. Make it taller or wider when several lines meet there.
+- `map-loop` is a return track that leads back to an earlier step. Add `agent` when the agent does the work.
+- `map-zone` shades an area, such as the part that runs on GitHub.
+- `map-chip`, `map-axis`, `map-ban` and `map-cross` draw what is not a path: a tool, a chart's axis, a forbidden link
+  and a refusal.
 
 ## The stylesheet and the logo
 
 `assets/style.css` starts with one block of custom properties: colours (each a `light-dark()` pair), fonts and
-spacing, including how wide a figure grows. A rebrand changes that block. Keep all styling there: no `style` attribute and
+spacing. A rebrand changes that block. Keep all styling there: no `style` attribute and
 no `<style>` block in a page. The site follows the reader's light or dark setting until they press the
 switch in the header. `assets/theme.js` then saves the choice and sets `data-theme` on the `<html>` element. Check a new page
 in both themes.

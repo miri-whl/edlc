@@ -41,33 +41,31 @@
     <h2>What miri does</h2>
     <p>One command, <code>miri</code>, fronts both halves of the work. Its generator side (<code>miri init</code>, <code>miri generate</code>, <code>miri build</code>) reads the source and writes the agent metadata into the wheel. The linter side (<code>miri score</code>) reads a built wheel and judges it against every active check, without running the package's code unless asked. An agent reaches the same work through MCP: <code>miri serve</code> scores the project's wheel and plans each fix for a person to approve, and <code>miri mcp</code> serves the metadata of installed packages.</p>
     <figure>
-      <svg viewBox="0 0 360 330" role="img" aria-labelledby="miri-t miri-d">
+      <div class="scroll">
+      <svg class="map" viewBox="0 0 736 262" role="img" aria-labelledby="miri-t miri-d">
         <title id="miri-t">From source to a score, and the gates that read it</title>
         <desc id="miri-d">The project's source goes into miri build, which writes a wheel carrying agent metadata. miri score reads the wheel and the standard's check definitions and writes a report with a conformance score, a health score and the MUST failures. Three gates read the report: miri-py's CI asserts pinned scores, the release build stops on a MUST failure, and sister tools keep the score as a report.</desc>
-        <defs>
-          <marker id="miri-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker>
-        </defs>
-        <g font-size="13" text-anchor="middle">
-          <rect class="box" x="10" y="10" width="140" height="44" rx="7"/><text x="80" y="37">project source</text>
-          <rect class="box" x="210" y="10" width="140" height="44" rx="7"/><text x="280" y="30">check definitions</text><text x="280" y="46" font-size="11" class="muted">from the standard</text>
-          <rect class="strong" x="10" y="94" width="140" height="44" rx="7"/><text x="80" y="121" font-weight="700">miri build</text>
-          <rect class="box" x="10" y="178" width="140" height="44" rx="7"/><text x="80" y="198">wheel</text><text x="80" y="214" font-size="11" class="muted">+ agent metadata</text>
-          <rect class="strong" x="210" y="178" width="140" height="44" rx="7"/><text x="280" y="205" font-weight="700">miri score</text>
-          <rect class="box" x="130" y="262" width="220" height="56" rx="7"/><text x="240" y="284">report</text><text x="240" y="302" font-size="11" class="muted">conformance, health, MUST failures</text>
-        </g>
-        <g class="line" stroke-width="2">
-          <line x1="80" y1="54" x2="80" y2="92" marker-end="url(#miri-arrow)"/>
-          <line x1="80" y1="138" x2="80" y2="176" marker-end="url(#miri-arrow)"/>
-          <line x1="150" y1="200" x2="208" y2="200" marker-end="url(#miri-arrow)"/>
-          <line x1="280" y1="54" x2="280" y2="176" marker-end="url(#miri-arrow)"/>
-          <line x1="280" y1="222" x2="280" y2="260" marker-end="url(#miri-arrow)"/>
-        </g>
-        <g font-size="11" class="muted">
-          <text x="10" y="252">read by: CI pins,</text>
-          <text x="10" y="268">release --verify,</text>
-          <text x="10" y="284">sister tools' reports</text>
-        </g>
+        <path class="map-line types" d="M70 90H480"/>
+        <path class="map-line release" d="M210 196H380l90 -90H480"/>
+        <path class="map-line tests" d="M480 98H620"/>
+        <rect class="map-stop" x="60" y="80" width="20" height="20" rx="10"/>
+        <rect class="map-stop" x="200" y="80" width="20" height="20" rx="10"/>
+        <rect class="map-stop" x="330" y="80" width="20" height="20" rx="10"/>
+        <rect class="map-stop" x="200" y="186" width="20" height="20" rx="10"/>
+        <rect class="map-stop" x="470" y="80" width="20" height="36" rx="10"/>
+        <rect class="map-stop" x="610" y="88" width="20" height="20" rx="10"/>
+        <text x="70" y="124" font-size="14" font-weight="700" text-anchor="middle">Source</text><text x="70" y="142" font-size="13" class="muted" text-anchor="middle">the project</text>
+        <text x="210" y="124" font-size="14" font-weight="700" text-anchor="middle">miri build</text>
+        <text x="340" y="124" font-size="14" font-weight="700" text-anchor="middle">Wheel</text><text x="340" y="142" font-size="13" class="muted" text-anchor="middle">+ agent metadata</text>
+        <text x="210" y="230" font-size="14" font-weight="700" text-anchor="middle">Check definitions</text><text x="210" y="248" font-size="13" class="muted" text-anchor="middle">from the standard</text>
+        <text x="480" y="68" font-size="14" font-weight="700" text-anchor="middle">miri score</text>
+        <text x="620" y="40" font-size="14" font-weight="700" text-anchor="middle">Report</text><text x="620" y="58" font-size="13" class="muted" text-anchor="middle">conformance, health,</text><text x="620" y="76" font-size="13" class="muted" text-anchor="middle">MUST failures</text>
+        <text x="620" y="136" font-size="14" font-weight="700" text-anchor="middle">Three readers:</text>
+        <text x="620" y="156" font-size="13" class="muted" text-anchor="middle">CI asserts pinned scores</text>
+        <text x="620" y="174" font-size="13" class="muted" text-anchor="middle">release stops on a MUST failure</text>
+        <text x="620" y="192" font-size="13" class="muted" text-anchor="middle">sister tools keep the score</text>
       </svg>
+      </div>
       <figcaption>Figure 1. The scoring path. The same report feeds three kinds of gate.</figcaption>
     </figure>
     <p>Each standard check is bound by a rule file under <code>policy/rules/</code>. A rule names either a declarative operator or a native implementation in Python, and the declarative audit keeps that balance from sliding back toward code. One module, <code>context.py</code>, is the single reader of the wheel, so every check sees the same answer to questions such as "is this file inside the import package?"</p>

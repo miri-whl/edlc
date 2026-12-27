@@ -39,34 +39,26 @@
 
     <h2>Three layers, and one step with a model</h2>
     <figure>
-      <svg viewBox="0 0 360 330" role="img" aria-labelledby="wf-t wf-d">
+      <div class="scroll">
+      <svg class="map" viewBox="0 0 736 232" role="img" aria-labelledby="wf-t wf-d">
         <title id="wf-t">Spec, explore and replay</title>
-        <desc id="wf-d">Three layers. The spec is a short YAML file per goal: the question, the true answer as a rule, and a budget of clicks and seconds. Explore is the only step with a model: an agent walks toward the goal once with read-only tools, and the best path is saved as a script when two replays agree. Replay walks the script with no model, every run, and measures clicks, seconds and how much of the true answer the last page shows. A line marks that no model is used at replay, in scoring or in deciding whether the answer was right.</desc>
-        <defs>
-          <marker id="wf-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker>
-        </defs>
-        <g font-size="13">
-          <rect class="box" x="10" y="8" width="340" height="66" rx="7"/>
-          <text x="22" y="30" font-weight="700">1. The spec</text>
-          <text x="22" y="48" font-size="11" class="muted">the goal, the true answer as a rule,</text>
-          <text x="22" y="62" font-size="11" class="muted">a budget of clicks and seconds</text>
-          <rect class="strong" x="10" y="100" width="340" height="66" rx="7"/>
-          <text x="22" y="122" font-weight="700">2. Explore: the only step with a model</text>
-          <text x="22" y="140" font-size="11" class="muted">an agent finds a path once, read-only;</text>
-          <text x="22" y="154" font-size="11" class="muted">kept as a script when two replays agree</text>
-          <rect class="box" x="10" y="216" width="340" height="66" rx="7"/>
-          <text x="22" y="238" font-weight="700">3. Replay and measure, every run</text>
-          <text x="22" y="256" font-size="11" class="muted">no model: clicks, seconds, and how much</text>
-          <text x="22" y="270" font-size="11" class="muted">of the true answer the last page shows</text>
-        </g>
-        <g class="line" stroke-width="2">
-          <line x1="330" y1="74" x2="330" y2="98" marker-end="url(#wf-arrow)"/>
-          <line x1="330" y1="166" x2="330" y2="214" marker-end="url(#wf-arrow)"/>
-        </g>
-        <line class="proposal-line" x1="10" y1="190" x2="300" y2="190" stroke-width="2" stroke-dasharray="6 4"/>
-        <text x="10" y="206" font-size="11" class="proposal">below this line, no model judges anything</text>
-        <text x="10" y="314" font-size="12" class="muted">Tools judge; the agent only writes files.</text>
+        <desc id="wf-d">Three stations. The spec is a short YAML file per goal: the question, the true answer as a rule, and a budget of clicks and seconds. Explore is the only step with a model: an agent walks toward the goal once with read-only tools, and the best path is saved as a script when two replays agree. Replay walks the script with no model, every run, and measures clicks, seconds and how much of the true answer the last page shows. A shaded zone around the replay marks that no model judges anything there.</desc>
+        <defs><marker id="fig-arrow" viewBox="0 0 10 10" refX="4" refY="5" markerWidth="2.2" markerHeight="2.2" orient="auto"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+        <rect class="map-zone" x="440" y="0" width="296" height="232"/>
+        <text x="724" y="22" font-size="15" font-weight="700" text-anchor="end">No model judges anything</text>
+        <path class="map-line release" d="M110 120H310"/>
+        <path class="map-line tests" d="M310 120H590"/>
+        <path class="map-loop" d="M604 120V86l-10 -10H586l-10 10V92" marker-end="url(#fig-arrow)"/>
+        <text x="590" y="60" font-size="13" text-anchor="middle">every run</text>
+        <rect class="map-stop" x="100" y="110" width="20" height="20" rx="10"/>
+        <rect class="map-stop" x="300" y="110" width="20" height="20" rx="10"/>
+        <rect class="map-stop" x="566" y="110" width="48" height="20" rx="10"/>
+        <text x="110" y="154" font-size="14" font-weight="700" text-anchor="middle">1. The spec</text><text x="110" y="172" font-size="13" class="muted" text-anchor="middle">the goal, the true answer</text><text x="110" y="190" font-size="13" class="muted" text-anchor="middle">as a rule, a budget</text>
+        <text x="310" y="154" font-size="14" font-weight="700" text-anchor="middle">2. Explore</text><text x="310" y="172" font-size="13" class="muted" text-anchor="middle">the only step with a model:</text><text x="310" y="190" font-size="13" class="muted" text-anchor="middle">an agent finds a path once</text>
+        <text x="590" y="154" font-size="14" font-weight="700" text-anchor="middle">3. Replay and measure</text><text x="590" y="172" font-size="13" class="muted" text-anchor="middle">clicks, seconds, and how much of</text><text x="590" y="190" font-size="13" class="muted" text-anchor="middle">the true answer the last page shows</text>
+        <text x="310" y="222" font-size="13" class="muted" text-anchor="middle">kept when two replays agree</text>
       </svg>
+      </div>
       <figcaption>Figure 1. wayfinder's three layers. The one step that uses a model never produces a number.</figcaption>
     </figure>
     <p>The <strong>spec</strong> says what the user wants to know and never where to click. Its true answer is an oracle, a rule such as "the lowest value in this list". wayfinder reads that answer through the browser on each record's own page. Before any of that, <code>wayfinder check</code> refuses a missing field, an unknown key or a quantity word with no number.</p>

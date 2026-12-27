@@ -49,38 +49,26 @@
     <h2>4. One service path for the CLI and the MCP server <span class="tag runs">runs</span></h2>
     <p>Each command's work lives in its feature's service. The service takes typed arguments and returns the command's JSON payload as a model. It raises <code>ServiceError</code> on failure, reports progress to a <code>ProgressSink</code> and never prints. The CLI command only renders the service's result. The MCP tool calls the same service and returns the same payload. A person at the terminal and an agent over MCP therefore get one answer from one code path.</p>
     <figure>
-      <svg viewBox="0 0 360 300" role="img" aria-labelledby="layers-t layers-d">
+      <div class="scroll">
+      <svg class="map" viewBox="0 0 736 250" role="img" aria-labelledby="layers-t layers-d">
         <title id="layers-t">Two front ends over one service layer</title>
-        <desc id="layers-d">At the top, two boxes side by side: the CLI for people and the MCP server for agents. A crossed-out link between them shows that neither front may import the other. Both point down to one box, the feature's service. The service points down to the domain: the feature's engine and the shared core. Nothing below may import anything above it.</desc>
-        <defs>
-          <marker id="layers-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker>
-        </defs>
-        <g font-size="14" text-anchor="middle">
-          <rect class="box" x="10" y="14" width="140" height="58" rx="8"/>
-          <text x="80" y="38" font-weight="700">CLI</text>
-          <text x="80" y="58" font-size="12" class="muted">for people</text>
-          <rect class="box" x="210" y="14" width="140" height="58" rx="8"/>
-          <text x="280" y="38" font-weight="700">MCP server</text>
-          <text x="280" y="58" font-size="12" class="muted">for agents</text>
-          <rect class="strong" x="60" y="122" width="240" height="58" rx="8"/>
-          <text x="180" y="146" font-weight="700">The feature's service</text>
-          <text x="180" y="166" font-size="12" class="muted">typed in, payload model out, never prints</text>
-          <rect class="box" x="60" y="230" width="240" height="58" rx="8"/>
-          <text x="180" y="254" font-weight="700">Domain</text>
-          <text x="180" y="274" font-size="12" class="muted">the feature's engine, and core</text>
-        </g>
-        <g class="line" stroke-width="2">
-          <line x1="80" y1="72" x2="140" y2="120" marker-end="url(#layers-arrow)"/>
-          <line x1="280" y1="72" x2="220" y2="120" marker-end="url(#layers-arrow)"/>
-          <line x1="180" y1="180" x2="180" y2="228" marker-end="url(#layers-arrow)"/>
-          <line x1="150" y1="43" x2="210" y2="43" stroke-dasharray="4 4"/>
-        </g>
-        <g class="proposal-line" stroke-width="3">
-          <line x1="172" y1="35" x2="188" y2="51"/>
-          <line x1="188" y1="35" x2="172" y2="51"/>
-        </g>
+        <desc id="layers-d">Two lines start at the left: the CLI for people and the MCP server for agents. A crossed-out link between them shows that neither front may import the other. Both lines meet at one station, the feature's service, and go on to the domain: the feature's engine and the shared core. Nothing may import anything to its left.</desc>
+        <path class="map-line rules" d="M80 60H250l52 52H620"/>
+        <path class="map-line types" d="M80 180H250l52 -52H620"/>
+        <path class="map-ban" d="M80 74V166"/>
+        <g class="map-cross"><path d="M71 111l18 18M89 111l-18 18"/></g>
+        <text x="100" y="125" font-size="13">never import each other</text>
+        <rect class="map-stop" x="70" y="50" width="20" height="20" rx="10"/>
+        <rect class="map-stop" x="70" y="170" width="20" height="20" rx="10"/>
+        <rect class="map-stop" x="390" y="102" width="20" height="36" rx="10"/>
+        <rect class="map-stop" x="610" y="102" width="20" height="36" rx="10"/>
+        <text x="80" y="18" font-size="14" font-weight="700" text-anchor="middle">CLI</text><text x="80" y="36" font-size="13" class="muted" text-anchor="middle">for people</text>
+        <text x="80" y="212" font-size="14" font-weight="700" text-anchor="middle">MCP server</text><text x="80" y="230" font-size="13" class="muted" text-anchor="middle">for agents</text>
+        <text x="400" y="162" font-size="14" font-weight="700" text-anchor="middle">The feature's service</text><text x="400" y="180" font-size="13" class="muted" text-anchor="middle">typed in, payload model out,</text><text x="400" y="198" font-size="13" class="muted" text-anchor="middle">never prints</text>
+        <text x="620" y="162" font-size="14" font-weight="700" text-anchor="middle">Domain</text><text x="620" y="180" font-size="13" class="muted" text-anchor="middle">the feature's engine,</text><text x="620" y="198" font-size="13" class="muted" text-anchor="middle">and core</text>
       </svg>
-      <figcaption>Figure 1. The one-path layering. An arrow is an allowed import; the crossed link is forbidden, as is any import upward.</figcaption>
+      </div>
+      <figcaption>Figure 1. The one-path layering. Imports run from left to right only. The crossed link is forbidden, and so is any import back to the left.</figcaption>
     </figure>
     <p><strong>Enforced by:</strong> <code>tests/unit/test_layers.py</code>. The test reads every module's imports and fails on an edge the wrong way.</p>
 
