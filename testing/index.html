@@ -6,6 +6,7 @@
   <meta name="claude:search" content="How we use randomness in testing: random test order with pytest-randomly, random inputs with Hypothesis property tests in arghos and a proposal for miri-py and house-rules, a real order-dependent bug, the test levels from unit to end-to-end, and where each test run sits in the lifecycle.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/theme.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to the content</a>
@@ -42,7 +43,7 @@ poetry run pytest tests miri-framework/tests -n auto --randomly-seed=2758183398<
     <p>The pytest settings in <code>pyproject.toml</code> back this up. <code>--strict-markers</code> makes a misspelled marker an error rather than a test that silently never runs. <code>--strict-config</code> does the same for a misspelled setting.</p>
 
     <figure>
-      <svg viewBox="0 0 360 290" style="max-width:32rem" role="img" aria-labelledby="ro-t ro-d">
+      <svg viewBox="0 0 360 290" class="wide" role="img" aria-labelledby="ro-t ro-d">
         <title id="ro-t">Two runs of the same two tests in different orders</title>
         <desc id="ro-d">In the first run, test A builds some metadata and then test B reads it, and both pass. In the second run, the shuffle puts B first. B finds nothing to read and fails. The run ends by printing its seed, and running pytest with that seed replays the failing order.</desc>
         <defs>
@@ -89,7 +90,7 @@ poetry run pytest tests miri-framework/tests -n auto --randomly-seed=2758183398<
     </ul>
 
     <figure>
-      <svg viewBox="0 0 360 250" style="max-width:32rem" role="img" aria-labelledby="pb-t pb-d">
+      <svg viewBox="0 0 360 250" class="wide" role="img" aria-labelledby="pb-t pb-d">
         <title id="pb-t">How a property test finds and keeps a failure</title>
         <desc id="pb-d">Four steps from top to bottom. A rule states what must hold for every document. Hypothesis generates many documents and runs the rule on each. One fails, and Hypothesis shrinks it to the smallest document that still fails. That example is saved and tried first on the next run.</desc>
         <defs>
@@ -168,7 +169,7 @@ poetry run pytest tests miri-framework/tests -n auto --randomly-seed=2758183398<
     <ul>
       <li><code>test_layers.py</code> fails if a service imports a front end, or if a domain package imports a front end or a service.</li>
       <li><code>test_layout.py</code> tags every module with the feature it serves and holds the import rules between features.</li>
-      <li><code>test_house_rules_gate.py</code> reads CI, <code>make audits</code> and the Claude Code hooks. It fails when one of them drifts, for example a gate that names a deleted script or a Stop hook that holds a different ceiling than CI.</li>
+      <li><code>test_house_rules_gate.py</code> reads CI, <code>make audits</code> and the agent hooks. It fails when one of them drifts, for example a gate that names a deleted script or a Stop hook that holds a different ceiling than CI.</li>
       <li><code>test_ci_parity.py</code> reads <code>ci.yml</code> and <code>make/test.mk</code> and fails if <code>make test-ci</code> stops matching CI's test job. Editing one file without the other fails the build.</li>
     </ul>
 

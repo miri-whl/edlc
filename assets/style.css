@@ -21,6 +21,12 @@
   --fig-fill: light-dark(#eef3f9, #1b2430);
   --fig-strong: light-dark(#dbe7f5, #23344a);
 
+  /* Metro map lines, in the logo's four tile colours. */
+  --line-rules: #e11c17;
+  --line-types: #10aded;
+  --line-tests: light-dark(#1a7e57, #2fae7c);
+  --line-release: #de7a11;
+
   /* Type. */
   --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-code: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -30,6 +36,9 @@
   /* Spacing and width. */
   --gap: 1.25rem;
   --measure: 46rem;
+  --sidebar: 13.5rem;
+  --figure: 30rem;       /* widest a figure grows */
+  --figure-wide: 32rem;  /* the same, for class="wide" */
   --radius: 6px;
 }
 
@@ -100,6 +109,10 @@ header.site .brand img {
   width: auto;
 }
 
+header.site nav {
+  flex-basis: 100%;
+}
+
 header.site nav ul {
   list-style: none;
   margin: 0;
@@ -114,9 +127,27 @@ header.site nav a {
   white-space: nowrap;
 }
 
-header.site nav a[aria-current="page"] {
+header.site nav a[aria-current] {
   font-weight: 700;
   text-decoration: underline;
+}
+
+/* The light and dark switch, added by theme.js. */
+
+header.site .theme {
+  margin-left: auto;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+header.site .theme:hover {
+  background: var(--fig-fill);
 }
 
 main {
@@ -258,10 +289,14 @@ figure {
 figure svg {
   display: block;
   width: 100%;
-  max-width: 100%;
   height: auto;
   color: var(--ink);
   font-family: var(--font-body);
+  max-width: var(--figure);
+}
+
+figure svg.wide {
+  max-width: var(--figure-wide);
 }
 
 figure svg text {
@@ -403,5 +438,128 @@ dl.entry dd {
 
   dl.entry dd {
     margin-bottom: 0.4rem;
+  }
+}
+
+/* Metro maps: one coloured line per kind of check, one white station per
+   point where it runs. A map keeps its size and scrolls on a phone. */
+
+figure svg.map {
+  max-width: none;
+  min-width: 44rem;
+}
+
+figure svg .map-zone {
+  fill: var(--panel);
+}
+
+figure svg .map-line {
+  fill: none;
+  stroke-width: 11;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+figure svg .map-line.rules {
+  stroke: var(--line-rules);
+}
+
+figure svg .map-line.types {
+  stroke: var(--line-types);
+}
+
+figure svg .map-line.tests {
+  stroke: var(--line-tests);
+}
+
+figure svg .map-line.release {
+  stroke: var(--line-release);
+}
+
+figure svg .map-stop {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+
+/* Loops: thin return tracks that lead a failed check back to the edit. */
+
+figure svg .map-loop {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+figure svg .map-loop.agent {
+  stroke: var(--accent);
+}
+
+figure svg.map .arrowhead {
+  fill: context-stroke;
+}
+
+/* Sidebar: on a wide screen the header becomes a column on the left that
+   stays in view. Below this width it is the bar at the top. */
+
+@media (min-width: 62rem) {
+  body {
+    display: grid;
+    grid-template-columns: var(--sidebar) minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    min-height: 100vh;
+  }
+
+  header.site {
+    grid-row: 1 / span 2;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    flex-flow: column nowrap;
+    align-items: stretch;
+    gap: 1.5rem;
+    padding: 1.5rem var(--gap);
+    border-bottom: 0;
+    border-right: 1px solid var(--rule);
+  }
+
+  header.site nav {
+    flex-basis: auto;
+  }
+
+  header.site nav ul {
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  header.site nav a {
+    display: block;
+    margin: 0 -0.6rem;
+    padding: 0.35rem 0.6rem;
+    border-radius: var(--radius);
+    color: var(--ink);
+  }
+
+  header.site nav a:hover {
+    background: var(--fig-fill);
+  }
+
+  header.site nav a[aria-current] {
+    background: var(--fig-strong);
+    text-decoration: none;
+  }
+
+  header.site .theme {
+    margin: 0;
+  }
+
+  main,
+  footer.site {
+    grid-column: 2;
+    width: 100%;
+    max-width: calc(var(--measure) + 2 * 3rem);
+    margin: 0;
+    padding-left: 3rem;
+    padding-right: 3rem;
   }
 }

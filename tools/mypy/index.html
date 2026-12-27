@@ -6,6 +6,7 @@
   <meta name="claude:search" content="Our mypy configuration and why each part is there, the narrow job basedpyright does beside it, and a proposal for a mypy plugin that checks house rules needing real types.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="../../assets/style.css">
+  <script src="../../assets/theme.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to the content</a>
@@ -19,7 +20,7 @@
         <li><a href="../../patterns/index.html">Patterns</a></li>
         <li><a href="../../testing/index.html">Testing</a></li>
         <li><a href="../../lessons/index.html">Lessons</a></li>
-        <li><a href="../../tools/index.html">Tools</a></li>
+        <li><a href="../../tools/index.html" aria-current="true">Tools</a></li>
       </ul>
     </nav>
   </header>
@@ -55,7 +56,7 @@
     <h2>The plugin interface <span class="tag proposal">proposal</span></h2>
     <p>Some rules we want are about the type of a value, and a syntax rule cannot see a type. ast-grep knows an enum only by its naming style. Its rule <code>enum-no-str-alias</code> therefore misses an enum named in capitals and would flag a class that only looks like one. mypy, by contrast, already works out every type while it checks the code. Its plugin interface lets a plugin register a function for a given function or method. mypy calls that function at each use, and the argument types are already inferred.</p>
     <figure>
-      <svg viewBox="0 0 360 300" style="max-width:30rem" role="img" aria-labelledby="plug-t plug-d">
+      <svg viewBox="0 0 360 300" role="img" aria-labelledby="plug-t plug-d">
         <title id="plug-t">How a mypy plugin would check a typed house rule</title>
         <desc id="plug-d">mypy reads the source and infers the type of every expression. At each call to a function the plugin registered, such as hasattr, mypy calls the plugin's hook with the inferred argument types. The hook reports an error with its own error code when the first argument is a Pydantic model. The error goes through the same mypy step that CI already holds at zero.</desc>
         <defs>

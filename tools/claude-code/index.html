@@ -6,6 +6,7 @@
   <meta name="claude:search" content="How Claude Code fits into the lifecycle: the hooks that run house rules after each edit and at the end of a turn, the skills that carry judgment, and the commands for review and parallel work.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="../../assets/style.css">
+  <script src="../../assets/theme.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to the content</a>
@@ -19,7 +20,7 @@
         <li><a href="../../patterns/index.html">Patterns</a></li>
         <li><a href="../../testing/index.html">Testing</a></li>
         <li><a href="../../lessons/index.html">Lessons</a></li>
-        <li><a href="../../tools/index.html">Tools</a></li>
+        <li><a href="../../tools/index.html" aria-current="true">Tools</a></li>
       </ul>
     </nav>
   </header>
@@ -34,10 +35,11 @@
 
     <h2>Why the agent needs hooks</h2>
     <p>A skill or a line in <code>CLAUDE.md</code> tells the agent what to do, and the agent may still skip it. A hook, by contrast, runs every time. An agent hears about a problem from a hook while it still holds the context to fix it, and the commit hook and CI repeat the same check later for anyone who skipped the hook. In this lifecycle a hook is the fast copy of a gate, and CI is the copy nobody can skip.</p>
+    <p>None of that is special to Claude Code. The <a href="../../lifecycle/index.html">lifecycle page</a> lists what any coding agent needs in order to run the same hooks. This page covers the setup we use.</p>
 
     <h2>The agent's loop</h2>
     <figure>
-      <svg viewBox="0 0 360 380" style="max-width:30rem" role="img" aria-labelledby="cc-t cc-d">
+      <svg viewBox="0 0 360 380" role="img" aria-labelledby="cc-t cc-d">
         <title id="cc-t">The agent's loop with two hooks</title>
         <desc id="cc-d">The agent edits a file. The edit hook compares the file with HEAD; if a rule's count rose it returns exit 2 and the agent fixes the edit, looping back. When the agent ends its turn, the Stop hook runs house-rules check and the type gates; on a first failure the turn continues and the agent fixes it. When the turn ends clean, a person reviews the change and runs the commit, and the commit hook and CI repeat the checks.</desc>
         <defs>

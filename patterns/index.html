@@ -6,6 +6,7 @@
   <meta name="claude:search" content="The code patterns we hold enterprise Python to, such as typed models at boundaries, no magic values and one service path for the CLI and the MCP server. Each says whether a check enforces it or it is a convention.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/theme.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to the content</a>
@@ -34,7 +35,7 @@
     <h2>1. Typed records at every boundary <span class="tag runs">runs</span></h2>
     <p>Structured data is a frozen Pydantic model or a frozen dataclass, and never a bare <code>dict</code>. A consumer that reads only part of a larger document models the slice it reads. It validates that slice once with <code>model_validate</code> where the data enters. Outside a model, a plain mapping is allowed only at a true boundary: a wheel's metadata JSON, an index API or a subprocess's output. At those boundaries the code uses one of two named aliases, <code>JsonObject</code> or <code>JsonDocument</code>, declared once in <code>miri_framework/json_types.py</code>.</p>
     <p>A record whose field names are strings fails in quiet ways. A misspelled key reads as missing, and a renamed field breaks every reader without a type error. A model names each field once and lets the type checker follow it everywhere.</p>
-    <p><strong>Enforced by:</strong> four house rules (<code>raw-json-dict</code> at 0, <code>bare-container-annotation</code>, <code>any-in-annotation</code> and <code>isinstance-shape-test</code> at their ceilings), the isinstance audit and basedpyright. That models are frozen is a convention.</p>
+    <p><strong>Enforced by:</strong> five house rules (<code>raw-json-dict</code> at 0, <code>bare-container-annotation</code>, <code>any-in-annotation</code>, <code>isinstance-shape-test</code> and <code>record-spill</code> at their ceilings), the isinstance audit and basedpyright. That models are frozen is a convention.</p>
 
     <h2>2. Named constants instead of bare literals <span class="tag runs">runs</span> <span class="tag convention">convention</span></h2>
     <p>String and number literals live as typed constants in a constants package, named in capitals with a prefix that says what kind of value each one is, such as <code>FIELD_</code>, <code>ERROR_</code> or <code>DEFAULT_</code>, and annotated <code>Final</code>. A fixed set of values is a <code>StrEnum</code>, and code uses the enum member itself instead of a string copy of it.</p>
@@ -42,12 +43,13 @@
 
     <h2>3. Ask the object <span class="tag runs">runs</span> <span class="tag convention">convention</span></h2>
     <p>Code asks an object a question instead of comparing its state from outside. In miri, for example, a check's outcome answers <code>passed</code>, <code>failed</code> and <code>skipped</code> itself. A caller therefore writes <code>outcome.passed</code>. A caller's own comparison of the status with an enum member builds a second answer to the same question, and that copy keeps the old meaning when the outcome's meaning changes.</p>
-    <p><strong>Enforced by:</strong> miri-py's own house rule <code>outcome-status-compare</code>, held at 0. The general form of this pattern is a convention, which wayfinder writes down for every enum, model and sentinel.</p>
+    <p>The same holds for a change of state: move state through its transition. A caller writes <code>job.finish()</code> and never <code>job.status = Status.DONE</code>. The method does everything that goes with the move, such as releasing a lease, and a direct write skips all of it.</p>
+    <p><strong>Enforced by:</strong> three house rules. <code>state-compare</code> flags a <code>status</code>, <code>state</code> or <code>phase</code> compared from outside its object, at a ceiling of 8. <code>state-write</code> flags the same fields set from outside, at 0. miri-py's own <code>outcome-status-compare</code>, also at 0, catches a bare name compared with <code>OutcomeStatus</code> as well. For any other field the pattern is a convention, which wayfinder writes down for every enum, model and sentinel.</p>
 
     <h2>4. One service path for the CLI and the MCP server <span class="tag runs">runs</span></h2>
     <p>Each command's work lives in its feature's service. The service takes typed arguments and returns the command's JSON payload as a model. It raises <code>ServiceError</code> on failure, reports progress to a <code>ProgressSink</code> and never prints. The CLI command only renders the service's result. The MCP tool calls the same service and returns the same payload. A person at the terminal and an agent over MCP therefore get one answer from one code path.</p>
     <figure>
-      <svg viewBox="0 0 360 300" style="max-width:30rem" role="img" aria-labelledby="layers-t layers-d">
+      <svg viewBox="0 0 360 300" role="img" aria-labelledby="layers-t layers-d">
         <title id="layers-t">Two front ends over one service layer</title>
         <desc id="layers-d">At the top, two boxes side by side: the CLI for people and the MCP server for agents. A crossed-out link between them shows that neither front may import the other. Both point down to one box, the feature's service. The service points down to the domain: the feature's engine and the shared core. Nothing below may import anything above it.</desc>
         <defs>
@@ -110,7 +112,7 @@
       <h2>Sources</h2>
       <ul>
         <li><code>CLAUDE.md</code> (code conventions), <code>src/miri_py/core/service.py</code>, <code>miri-framework/src/miri_framework/json_types.py</code></li>
-        <li><code>tests/unit/test_layers.py</code>, <code>tests/unit/test_layout.py</code>, <code>house-rules.toml</code>, <code>house-rules-local/rules/outcome-status-compare.yml</code></li>
+        <li><code>tests/unit/test_layers.py</code>, <code>tests/unit/test_layout.py</code>, <code>house-rules.toml</code>, <code>.house-rules/rules/outcome-status-compare.yml</code>, <code>house-rules/src/house_rules/rules/</code></li>
         <li><code>scripts/index_literal_audit.py</code>, <code>scripts/dead_constant_audit.py</code>, <code>scripts/file_size_audit.py</code>, <code>.github/workflows/ci.yml</code></li>
         <li><code>house-rules/pyproject.toml</code> (the ast-grep pin)</li>
         <li>wayfinder: <code>CLAUDE.md</code>; arghos: <code>docs/design/layout-standard.md</code></li>

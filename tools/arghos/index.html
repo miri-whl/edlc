@@ -6,6 +6,7 @@
   <meta name="claude:search" content="How we check the prose of our documentation with arghos: the free lint and clarity checks, the thresholds, and the paid panel review used for long pieces.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="../../assets/style.css">
+  <script src="../../assets/theme.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to the content</a>
@@ -19,7 +20,7 @@
         <li><a href="../../patterns/index.html">Patterns</a></li>
         <li><a href="../../testing/index.html">Testing</a></li>
         <li><a href="../../lessons/index.html">Lessons</a></li>
-        <li><a href="../../tools/index.html">Tools</a></li>
+        <li><a href="../../tools/index.html" aria-current="true">Tools</a></li>
       </ul>
     </nav>
   </header>
@@ -58,7 +59,7 @@ arghos lint --clarity-only --json &lt;file&gt;</code></pre>
 
     <h2>How a page gets fixed</h2>
     <figure>
-      <svg viewBox="0 0 360 330" style="max-width:30rem" role="img" aria-labelledby="ar-t ar-d">
+      <svg viewBox="0 0 360 330" role="img" aria-labelledby="ar-t ar-d">
         <title id="ar-t">From a draft to a checked page</title>
         <desc id="ar-d">A draft goes through the free pass: arghos lint, then the clarity check. Findings are fixed from the top down: structure first, then paragraphs, then sentences. The free pass runs again. When it is clean, a short page is done. A long or public piece goes on to the paid checks: a brief check that asks whether a cold reader gets the point, and an editorial panel review.</desc>
         <defs>

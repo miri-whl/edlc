@@ -25,10 +25,13 @@ How to add or change a page. The [README](README.md) covers what the site is, it
 - Name our tools and the standard tools. Name no company, no service repository, no person and no private
   URL or local path. miri-py and the MIRI Standard are public: link them at `https://github.com/miri-whl/miri-py`
   and `https://github.com/miri-whl/miri-standard`.
-- Do not copy what can be generated. The house-rules catalogue will be generated from the rule files; link to it
-  instead of describing each rule by hand.
+- Do not copy what can be generated. house-rules generates a page for each rule from the rule files; link to it
+  instead of describing each rule in full by hand.
 
 ## Checking a page
+
+`make site` serves the site at `http://localhost:8010/`; pass `PORT=` for another port. `make lint` runs both checks below
+on every page.
 
 Every page must pass the free arghos checks. Both run offline and call no model:
 
@@ -50,11 +53,17 @@ classes in `style.css` (`box`, `strong`, `line`, `muted` and the rest) instead o
 follows the page's light or dark theme. Keep the `viewBox` about 360 units wide and the text at 11 units or more, and
 the figure stays readable on a phone.
 
+A metro map (`class="map"`, as on the lifecycle page) is the exception to that width. It is 736 units wide and sits in a
+`<div class="scroll">`, so it scrolls on a phone. Each coloured line is a kind of check, each `map-stop` is a point where
+it runs, and a `map-loop` leads a failed check back to the step that fixes it. The line colours are in `style.css`.
+
 ## The stylesheet and the logo
 
 `assets/style.css` starts with one block of custom properties: colours (each a `light-dark()` pair), fonts and
-spacing. A rebrand changes that block. The site follows the reader's light or dark setting. A viewer can force one theme
-with `data-theme="light"` or `data-theme="dark"` on the `<html>` element.
+spacing, including how wide a figure grows. A rebrand changes that block. Keep all styling there: no `style` attribute and
+no `<style>` block in a page. The site follows the reader's light or dark setting until they press the
+switch in the header. `assets/theme.js` then saves the choice and sets `data-theme` on the `<html>` element. Check a new page
+in both themes.
 
 `assets/logo.svg` is the logo: four rounded tiles spelling EDLC, with the letters in Baloo 2 ExtraBold (SIL Open Font
 License 1.1). The letters are drawn as outlines, because an image loaded with `<img>` cannot load a web font. Each

@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <title>The house rules: the rule catalogue</title>
-  <meta name="claude:search" content="A placeholder for the house-rules rule catalogue. The catalogue will be generated from the real rule files, so each rule&#x27;s reason, pattern and examples stay in step with the rule itself.">
+  <meta name="claude:search" content="The nine rules that ship with house-rules 0.2.0, each linked to its generated page, and miri-py&#x27;s one local rule. Says how the pages are built from the rule files and tested.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="../../../assets/style.css">
+  <script src="../../../assets/theme.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to the content</a>
@@ -19,34 +20,56 @@
         <li><a href="../../../patterns/index.html">Patterns</a></li>
         <li><a href="../../../testing/index.html">Testing</a></li>
         <li><a href="../../../lessons/index.html">Lessons</a></li>
-        <li><a href="../../../tools/index.html">Tools</a></li>
+        <li><a href="../../../tools/index.html" aria-current="true">Tools</a></li>
       </ul>
     </nav>
   </header>
   <main id="main">
     <p class="crumbs"><a href="../../../index.html">Home</a> / <a href="../../../tools/index.html">Tools</a> / <a href="../../../tools/house-rules/index.html">house-rules</a></p>
     <h1>The house rules: the rule catalogue</h1>
-    <p class="lede">This page will list every house rule, with the bug it stops, its pattern, the fix and its examples.</p>
+    <p class="lede">Nine rules ship with house-rules. Each has its own page, with the bug it stops, the code it flags, the code it leaves alone and the fix.</p>
 
-    <div class="status proposal">
-      <p><span class="tag proposal">proposal</span> The catalogue is not written by hand. A later job will generate one page per rule from the real files: the rule's YAML file, its test file of valid and invalid examples, and the wheel's <code>manifest.json</code>. The explanation then lives beside the rule, and the two cannot drift apart. Until that job lands, this page holds the place.</p>
+    <div class="status">
+      <p><span class="tag runs">runs</span> This page lists the rules in house-rules 0.2.0, as of December 26, 2026. The rule pages are generated from the rule files and live in the miri-py repository. The links below open them at that release.</p>
     </div>
 
-    <p>Each generated page is expected to show what the files already hold. The rule's id, severity and revision come from <code>manifest.json</code>. Its message, its note on how to fix a finding and its pattern come from the rule's YAML file. The examples come from the rule's test file: the code under <code>valid</code> that the rule must leave alone, and the code under <code>invalid</code> that it must flag. Because <code>ast-grep test</code> already runs those examples in CI, every example on a generated page is one the rule has been tested against.</p>
-    <p>A hand-written page per rule would be a second copy of each rule. The first change to a rule's pattern or message would leave that copy wrong, and nothing would fail. Generating the pages removes the copy, which is the same lesson the <a href="../../../lessons/index.html">lessons page</a> draws about scripts copied between repositories.</p>
-    <p>The rules live in four places today:</p>
+    <h2>The shipped rules</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Rule</th><th>Severity</th><th>What it finds</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://github.com/miri-whl/miri-py/blob/house-rules-v0.2.0/house-rules/src/house_rules/docs/rules/bare-container-annotation.md"><code>bare-container-annotation</code></a></td><td>error</td><td>A container in an annotation with no parameters, such as <code>-&gt; dict</code></td></tr>
+          <tr><td><a href="https://github.com/miri-whl/miri-py/blob/house-rules-v0.2.0/house-rules/src/house_rules/docs/rules/any-in-annotation.md"><code>any-in-annotation</code></a></td><td>error</td><td>An annotation that names <code>Any</code> or <code>object</code></td></tr>
+          <tr><td><a href="https://github.com/miri-whl/miri-py/blob/house-rules-v0.2.0/house-rules/src/house_rules/docs/rules/raw-json-dict.md"><code>raw-json-dict</code></a></td><td>error</td><td>A raw JSON dict type written out, such as <code>dict[str, Any]</code></td></tr>
+          <tr><td><a href="https://github.com/miri-whl/miri-py/blob/house-rules-v0.2.0/house-rules/src/house_rules/docs/rules/isinstance-shape-test.md"><code>isinstance-shape-test</code></a></td><td>error</td><td><code>isinstance(x, dict)</code> or <code>isinstance(x, list)</code></td></tr>
+          <tr><td><a href="https://github.com/miri-whl/miri-py/blob/house-rules-v0.2.0/house-rules/src/house_rules/docs/rules/enum-no-str-alias.md"><code>enum-no-str-alias</code></a></td><td>error</td><td>A <code>str</code> constant set to an enum member</td></tr>
+          <tr><td><a href="https://github.com/miri-whl/miri-py/blob/house-rules-v0.2.0/house-rules/src/house_rules/docs/rules/nested-if-in-loop.md"><code>nested-if-in-loop</code></a></td><td>warning</td><td>An <code>if</code> three deep inside a loop</td></tr>
+          <tr><td><a href="https://github.com/miri-whl/miri-py/blob/house-rules-v0.2.0/house-rules/src/house_rules/docs/rules/record-spill.md"><code>record-spill</code></a></td><td>warning</td><td>A call that passes two or more fields of one object as separate arguments</td></tr>
+          <tr><td><a href="https://github.com/miri-whl/miri-py/blob/house-rules-v0.2.0/house-rules/src/house_rules/docs/rules/state-compare.md"><code>state-compare</code></a></td><td>warning</td><td>A <code>status</code>, <code>state</code> or <code>phase</code> compared with an enum member from outside its holder</td></tr>
+          <tr><td><a href="https://github.com/miri-whl/miri-py/blob/house-rules-v0.2.0/house-rules/src/house_rules/docs/rules/state-write.md"><code>state-write</code></a></td><td>warning</td><td>A <code>status</code>, <code>state</code> or <code>phase</code> set from outside its holder</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The same pages ship in the wheel. <code>house-rules rules &lt;id&gt;</code> prints the page for the version a repository has installed, and <code>house-rules rules</code> lists every rule with its count and ceiling.</p>
+
+    <h2>How the pages are made</h2>
+    <p>The script <code>house-rules/scripts/rule_docs.py</code> builds each page from three sources:</p>
     <ul>
-      <li>The rules that ship in the wheel: <code>house-rules/src/house_rules/rules/</code>, one YAML file per rule.</li>
-      <li>Their tests: <code>house-rules/rule-tests/</code>, one test file per rule.</li>
-      <li>The list of shipped rules, with each one's revision and severity: <code>house-rules/src/house_rules/manifest.json</code>.</li>
-      <li>miri-py's own rule: <code>house-rules-local/rules/</code>, with its test in <code>house-rules-local/rule-tests/</code>.</li>
+      <li>The rule's YAML file in <code>house-rules/src/house_rules/rules/</code> gives the message, the reason and the fix.</li>
+      <li>Its test file in <code>house-rules/rule-tests/</code> gives the examples, so every example is one the rule is tested on.</li>
+      <li><code>house-rules/src/house_rules/manifest.json</code> gives the severity and the revision.</li>
     </ul>
-    <p>To see every rule and its standing now, run <code>house-rules rules</code>. The <a href="../index.html">house-rules page</a> explains the runner, and the <a href="../../ast-grep/index.html">ast-grep page</a> shows how to write a rule.</p>
+    <p>Beside each page is a drawing of the flagged code, the bug it leads to and the fix. One test fails when a page no longer matches its sources. Another checks that the flagged code in each drawing really is flagged and that its fix is not.</p>
+    <p>A page written by hand would be a second copy of the rule, and nothing would fail when the two drifted apart. The <a href="../../../lessons/index.html">lessons page</a> tells what such copies cost us.</p>
+
+    <h2>Local rules</h2>
+    <p>A repository can add rules of its own in <code>.house-rules/rules/</code>, with their tests in <code>.house-rules/rule-tests/</code>. miri-py has one, <code>outcome-status-compare</code>. The <a href="../index.html">house-rules page</a> explains the runner, and the <a href="../../ast-grep/index.html">ast-grep page</a> shows how to write a rule.</p>
 
     <section class="sources">
       <h2>Sources</h2>
       <ul>
-        <li><code>house-rules/src/house_rules/rules/</code>, <code>house-rules/rule-tests/</code>, <code>house-rules/src/house_rules/manifest.json</code>, <code>house-rules-local/</code></li>
+        <li><code>house-rules/src/house_rules/rules/</code>, <code>house-rules/rule-tests/</code>, <code>house-rules/src/house_rules/manifest.json</code>, <code>house-rules/src/house_rules/docs/rules/</code></li>
+        <li><code>house-rules/scripts/rule_docs.py</code>, <code>house-rules/tests/test_rule_docs.py</code>, <code>.house-rules/rules/outcome-status-compare.yml</code></li>
       </ul>
     </section>
   </main>

@@ -6,8 +6,9 @@ both. This site documents those checks: the guardrails, the code patterns they e
 
 ## Reading the site
 
-Open `index.html` in a browser straight from this folder. The site is static HTML with no build step, no framework and
-no script. It makes no network request and works offline.
+Run `make site` and open the address it prints, or open `index.html` in a browser straight from this folder. The site is
+static HTML with no build step and no framework. Its one script is the light and dark switch. It makes no network request
+and works offline.
 
 ## The layout
 
@@ -22,8 +23,10 @@ edlc/
   tools/index.html           how the tools fit together
   tools/<tool>/index.html    one page per tool: miri, house-rules, ast-grep, ruff, mypy,
                              claude-code, arghos, wayfinder
-  tools/house-rules/rules/   the rule catalogue, to be generated from the rule files
+  tools/house-rules/rules/   the rule catalogue, linking to each rule's generated page
+  Makefile, make/            local commands: `make site` serves the site, `make lint` checks its prose
   assets/style.css           the one stylesheet
+  assets/theme.js            the light and dark switch, the only script
   assets/logo.svg            the logo in every page header
 ```
 

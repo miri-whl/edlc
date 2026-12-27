@@ -1,0 +1,10 @@
+# Makefile for the EDLC site. The targets live in make/, one file per topic.
+
+.DEFAULT_GOAL := help
+
+include make/site.mk
+include make/lint.mk
+
+.PHONY: help
+help: ## Show this help
+	@grep -hE '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  %-8s %s\n", $$1, $$2}'
