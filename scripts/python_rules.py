@@ -1,8 +1,8 @@
 """Build the Python section from the rule pages house-rules ships.
 
 Reads the pages and drawings at one release tag of miri-py and writes
-tools/house-rules/python/index.html, and <rule>/index.html beside it, in this
-site's shell, which it takes from tools/house-rules/index.html. Standard library only. Run it with `make rules`.
+docs/tools/house-rules/python/index.html, and <rule>/index.html beside it, in this
+site's shell, which it takes from docs/tools/house-rules/index.html. Standard library only. Run it with `make rules`.
 """
 
 import html
@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 REPO = "https://github.com/miri-whl/miri-py"
 DOCS = "house-rules/src/house_rules/docs"
-PARENT = ROOT / "tools/house-rules"
+PARENT = ROOT / "docs/tools/house-rules"
 SECTION = PARENT / "python"
 
 # How the index groups the rules. A rule missing here stops the build.
