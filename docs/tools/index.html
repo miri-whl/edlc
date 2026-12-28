@@ -66,44 +66,44 @@
     <h2 id="how-the-tools-connect">How the tools connect</h2>
     <figure>
       <div class="scroll">
-      <svg class="map" viewBox="0 0 736 356" role="img" aria-labelledby="stack-t stack-d">
-        <title id="stack-t">The tools in three layers</title>
-        <desc id="stack-d">Three rows. The top row is where checks run: the agent hook, the git hook, make, CI and the release. The middle row is the tools we wrote: house-rules, miri, arghos and wayfinder. The bottom row is the standard tools we build on: ast-grep, Ruff, mypy, basedpyright and pytest. An arrow shows house-rules running on ast-grep.</desc>
-        <defs><marker id="fig-arrow" viewBox="0 0 10 10" refX="4" refY="5" markerWidth="2.2" markerHeight="2.2" orient="auto"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+      <svg class="map" viewBox="0 0 736 356" role="img" aria-labelledby="figure-1-title figure-1-desc">
+        <title id="figure-1-title">The tools in three layers</title>
+        <desc id="figure-1-desc">Three rows. The top row is where checks run: the agent hook, the git hook, make, CI and the release. The middle row is the tools we wrote: house-rules, miri, arghos and wayfinder. The bottom row is the standard tools we build on: ast-grep, Ruff, mypy, basedpyright and pytest. An arrow shows house-rules running on ast-grep.</desc>
+        <defs><marker id="arrow-1" viewBox="0 0 10 10" refX="4" refY="5" markerWidth="2.2" markerHeight="2.2" orient="auto"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
         <text class="area" x="16" y="20">Where checks run</text>
-        <path class="map-line types" d="M86 56H650"/>
-        <rect class="map-stop" x="76" y="46" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="217" y="46" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="358" y="46" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="499" y="46" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="640" y="46" width="20" height="20" rx="10"/>
-        <text class="name mid" x="86" y="90">agent hook</text>
-        <text class="name mid" x="227" y="90">git hook</text>
-        <text class="name mid" x="368" y="90">make</text>
-        <text class="name mid" x="509" y="90">CI</text>
-        <text class="name mid" x="650" y="90">release</text>
-        <text class="area" x="16" y="136">Tools we wrote</text>
-        <rect class="map-chip rules" x="16" y="150" width="167" height="60" rx="10"/>
-        <text class="name mid" x="100" y="177.0">house-rules</text><text class="muted mid" x="100" y="195.0">code patterns</text>
-        <rect class="map-chip types" x="195" y="150" width="167" height="60" rx="10"/>
-        <text class="name mid" x="278" y="177.0">miri</text><text class="muted mid" x="278" y="195.0">+ the standard</text>
-        <rect class="map-chip tests" x="374" y="150" width="167" height="60" rx="10"/>
-        <text class="name mid" x="458" y="177.0">arghos</text><text class="muted mid" x="458" y="195.0">prose</text>
-        <rect class="map-chip release" x="553" y="150" width="167" height="60" rx="10"/>
-        <text class="name mid" x="636" y="177.0">wayfinder</text><text class="muted mid" x="636" y="195.0">findability</text>
-        <path class="map-loop" d="M81 212V280" marker-end="url(#fig-arrow)"/>
-        <text x="104" y="254">adds ceilings to</text>
-        <text class="area" x="262" y="284">Standard tools we build on</text>
-        <rect class="map-chip " x="16" y="296" width="131.2" height="44" rx="10"/>
-        <text class="name mid" x="82" y="323.0">ast-grep</text>
-        <rect class="map-chip " x="159.2" y="296" width="131.2" height="44" rx="10"/>
-        <text class="name mid" x="225" y="323.0">Ruff</text>
-        <rect class="map-chip " x="302.4" y="296" width="131.2" height="44" rx="10"/>
-        <text class="name mid" x="368" y="323.0">mypy</text>
-        <rect class="map-chip " x="445.6" y="296" width="131.2" height="44" rx="10"/>
-        <text class="name mid" x="511" y="323.0">basedpyright</text>
-        <rect class="map-chip " x="588.8" y="296" width="131.2" height="44" rx="10"/>
-        <text class="name mid" x="654" y="323.0">pytest</text>
+      <path class="map-line types" d="M86 56H650"/>
+      <rect class="map-stop" x="76" y="46" width="20" height="20" rx="10"/>
+      <rect class="map-stop" x="217" y="46" width="20" height="20" rx="10"/>
+      <rect class="map-stop" x="358" y="46" width="20" height="20" rx="10"/>
+      <rect class="map-stop" x="499" y="46" width="20" height="20" rx="10"/>
+      <rect class="map-stop" x="640" y="46" width="20" height="20" rx="10"/>
+      <text class="name mid" x="86" y="90">agent hook</text>
+      <text class="name mid" x="227" y="90">git hook</text>
+      <text class="name mid" x="368" y="90">make</text>
+      <text class="name mid" x="509" y="90">CI</text>
+      <text class="name mid" x="650" y="90">release</text>
+      <text class="area" x="16" y="136">Tools we wrote</text>
+      <rect class="map-chip rules" x="16" y="150" width="167" height="60" rx="10"/>
+      <text class="name mid" x="100" y="177.0">house-rules</text><text class="muted mid" x="100" y="195.0">code patterns</text>
+      <rect class="map-chip types" x="195" y="150" width="167" height="60" rx="10"/>
+      <text class="name mid" x="278" y="177.0">miri</text><text class="muted mid" x="278" y="195.0">+ the standard</text>
+      <rect class="map-chip tests" x="374" y="150" width="167" height="60" rx="10"/>
+      <text class="name mid" x="458" y="177.0">arghos</text><text class="muted mid" x="458" y="195.0">prose</text>
+      <rect class="map-chip release" x="553" y="150" width="167" height="60" rx="10"/>
+      <text class="name mid" x="636" y="177.0">wayfinder</text><text class="muted mid" x="636" y="195.0">findability</text>
+      <path class="map-loop" d="M81 212V280" marker-end="url(#arrow-1)"/>
+      <text x="104" y="254">adds ceilings to</text>
+      <text class="area" x="262" y="284">Standard tools we build on</text>
+      <rect class="map-chip " x="16" y="296" width="131.2" height="44" rx="10"/>
+      <text class="name mid" x="82" y="323.0">ast-grep</text>
+      <rect class="map-chip " x="159.2" y="296" width="131.2" height="44" rx="10"/>
+      <text class="name mid" x="225" y="323.0">Ruff</text>
+      <rect class="map-chip " x="302.4" y="296" width="131.2" height="44" rx="10"/>
+      <text class="name mid" x="368" y="323.0">mypy</text>
+      <rect class="map-chip " x="445.6" y="296" width="131.2" height="44" rx="10"/>
+      <text class="name mid" x="511" y="323.0">basedpyright</text>
+      <rect class="map-chip " x="588.8" y="296" width="131.2" height="44" rx="10"/>
+      <text class="name mid" x="654" y="323.0">pytest</text>
       </svg>
       </div>
       <figcaption>Figure 1. The three layers. Every tool in the lower two rows runs at one or more of the points in the top row.</figcaption>

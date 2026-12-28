@@ -71,20 +71,20 @@
     <p>Some rules we want are about the type of a value, and a syntax rule cannot see a type. ast-grep knows an enum only by its naming style. Its rule <code>enum-no-str-alias</code> therefore misses an enum named in capitals and would flag a class that only looks like one. mypy, by contrast, already works out every type while it checks the code. Its plugin interface lets a plugin register a function for a given function or method. mypy calls that function at each use, and the argument types are already inferred.</p>
     <figure>
       <div class="scroll">
-      <svg class="map" viewBox="0 0 736 196" role="img" aria-labelledby="plug-t plug-d">
-        <title id="plug-t">How a mypy plugin would check a typed house rule</title>
-        <desc id="plug-d">mypy reads the source and infers the type of every expression. At each call to a function the plugin registered, such as hasattr, mypy calls the plugin's hook with the inferred argument types. The hook reports an error with its own error code when the first argument is a Pydantic model. The error goes through the same mypy step that CI already holds at zero.</desc>
+      <svg class="map" viewBox="0 0 736 196" role="img" aria-labelledby="figure-1-title figure-1-desc">
+        <title id="figure-1-title">How a mypy plugin would check a typed house rule</title>
+        <desc id="figure-1-desc">mypy reads the source and infers the type of every expression. At each call to a function the plugin registered, such as hasattr, mypy calls the plugin's hook with the inferred argument types. The hook reports an error with its own error code when the first argument is a Pydantic model. The error goes through the same mypy step that CI already holds at zero.</desc>
         <path class="map-line types" d="M90 60H650"/>
-        <path class="map-line release" d="M270 76H650"/>
-        <rect class="map-stop" x="80" y="50" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="260" y="50" width="20" height="36" rx="10"/>
-        <rect class="map-stop" x="450" y="50" width="20" height="36" rx="10"/>
-        <rect class="map-stop" x="640" y="50" width="20" height="36" rx="10"/>
-        <text class="name mid" x="90" y="110">mypy infers types</text><text class="muted mid" x="90" y="128">even across files</text>
-        <text class="name mid" x="270" y="110">The hook runs</text><text class="muted mid" x="270" y="128">at each call, with</text><text class="muted mid" x="270" y="146">the types known</text>
-        <text class="name mid" x="460" y="110">An error</text><text class="muted mid" x="460" y="128">[house-model-attr], when</text><text class="muted mid" x="460" y="146">the type is a model</text>
-        <text class="name mid" x="650" y="110">The mypy gate</text><text class="muted mid" x="650" y="128">held at 0</text>
-        <path class="map-line types" d="M16 179h16"/><text class="key" x="44" y="184">mypy today</text><path class="map-line release" d="M148 179h16"/><text class="key" x="176" y="184">The proposed plugin</text>
+      <path class="map-line release" d="M270 76H650"/>
+      <rect class="map-stop" x="80" y="50" width="20" height="20" rx="10"/>
+      <rect class="map-stop" x="260" y="50" width="20" height="36" rx="10"/>
+      <rect class="map-stop" x="450" y="50" width="20" height="36" rx="10"/>
+      <rect class="map-stop" x="640" y="50" width="20" height="36" rx="10"/>
+      <text class="name mid" x="90" y="110">mypy infers types</text><text class="muted mid" x="90" y="128">even across files</text>
+      <text class="name mid" x="270" y="110">The hook runs</text><text class="muted mid" x="270" y="128">at each call, with</text><text class="muted mid" x="270" y="146">the types known</text>
+      <text class="name mid" x="460" y="110">An error</text><text class="muted mid" x="460" y="128">[house-model-attr], when</text><text class="muted mid" x="460" y="146">the type is a model</text>
+      <text class="name mid" x="650" y="110">The mypy gate</text><text class="muted mid" x="650" y="128">held at 0</text>
+      <path class="map-line types" d="M16 179h16"/><text class="key" x="44" y="184">mypy today</text><path class="map-line release" d="M148 179h16"/><text class="key" x="176" y="184">The proposed plugin</text>
       </svg>
       </div>
       <figcaption>Figure 1. A typed house rule as a mypy plugin. It adds no new tool and no new CI step.</figcaption>

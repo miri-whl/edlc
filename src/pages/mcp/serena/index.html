@@ -6,9 +6,9 @@
     <h1>Serena: editing Python by symbol</h1>
     <p class="lede">Serena lets a coding agent find, edit, rename and delete Python by symbol, where a text search sees only words. We set it up in miri-py so that every clone gets the same configuration, proved that it works before trusting it, and built tools for what it cannot do.</p>
 
-    <div class="status">
-      <p>{{ tag("runs") }} In miri-py, on a branch that is not merged, as of December 27, 2026. The <code>serena</code> and <code>refactor</code> commands on this page are not in a house-rules release yet, and no other repository uses them.</p>
-    </div>
+    {% call status() %}
+    {{ tag("runs") }} In miri-py, on a branch that is not merged, as of December 27, 2026. The <code>serena</code> and <code>refactor</code> commands on this page are not in a house-rules release yet, and no other repository uses them.
+    {% endcall %}
 
     <h2 id="what-serena-is">What Serena is</h2>
     <p><a href="https://github.com/oraios/serena">Serena</a> is a public MCP server from Oraios. It asks a language server, the kind of program an editor uses, which class an attribute belongs to and which calls are real. We use version 2.1.0. The application is under GPL-3.0-or-later.</p>
@@ -25,60 +25,45 @@ caller = "src/miri_py/features/score/service/score.py"</code></pre>
 
     <h2 id="the-hooks">The hooks that keep the agent on it</h2>
     <p>Telling the agent to use Serena was not enough, so a hook now enforces it. The guard hook runs before <code>Edit</code>, <code>Write</code> and shell commands. It refuses a change to a Python file that already exists, including one made with <code>sed -i</code>, and its message names the Serena call to use.</p>
-    <figure>
-      <div class="scroll">
-      <svg class="map" viewBox="0 0 736 236" role="img" aria-labelledby="sg-t sg-d">
-        <title id="sg-t">How a change to existing Python reaches a commit</title>
-        <desc id="sg-d">A short line runs from the built-in edit tools to the guard hook and ends there. The guard sends the agent down to a second line, which starts at a Serena edit and stops at the edit hook, the Stop hook, and commit and CI. A return track leads from each of those three checks back to the Serena edit when a check fails.</desc>
-        {{ arrowhead() }}
-        <path class="map-line rules" d="M80 70H250"/>
-        <path class="map-line types" d="M250 150H650"/>
-        <path class="map-loop agent" d="M250 80V122" marker-end="url(#fig-arrow)"/>
-        <path class="map-loop agent" d="M650 160V190l-10 10H260l-10 -10V178" marker-end="url(#fig-arrow)"/>
-        <path class="map-loop agent" d="M390 160V190l-10 10M520 160V190l-10 10"/>
-        <text class="mid" x="450" y="224">a check fails: fix it through Serena</text>
-        <rect class="map-stop" x="70" y="60" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="240" y="60" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="240" y="140" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="380" y="140" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="510" y="140" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="640" y="140" width="20" height="20" rx="10"/>
-        <text class="name mid" x="80" y="40">Edit, Write, sed</text>
-        <text class="name mid" x="250" y="40">Guard hook</text><text class="muted" x="272" y="75">refuses, and names the Serena call</text>
-        <text class="name end" x="222" y="155">Serena edit</text>
-        <text class="name mid" x="390" y="126">Edit hook</text>
-        <text class="name mid" x="520" y="126">Stop hook</text>
-        <text class="name mid" x="650" y="126">Commit, CI</text>
-      </svg>
-      </div>
-      <figcaption>Figure 1. A built-in edit of existing Python goes no further than the guard. The house rules then check the Serena edit at three points.</figcaption>
-    </figure>
+    {% call figure(236,
+         title="How a change to existing Python reaches a commit",
+         desc="A short line runs from the built-in edit tools to the guard hook and ends there. The guard sends the agent down to a second line, which starts at a Serena edit and stops at the edit hook, the Stop hook, and commit and CI. A return track leads from each of those three checks back to the Serena edit when a check fails.",
+         caption="A built-in edit of existing Python goes no further than the guard. The house rules then check the Serena edit at three points.") %}
+      {{ line("rules", "M80 70H250") }}
+      {{ line("types", "M250 150H650") }}
+      {{ loop("M250 80V122", agent=true) }}
+      {{ loop("M650 160V190l-10 10H260l-10 -10V178", agent=true) }}
+      {{ loop("M390 160V190l-10 10M520 160V190l-10 10", agent=true, arrow=false) }}
+      {{ note(450, 224, "a check fails: fix it through Serena") }}
+      {{ stop(80, 70) }}
+      {{ stop(250, 70) }}
+      {{ stop(250, 150) }}
+      {{ stop(390, 150) }}
+      {{ stop(520, 150) }}
+      {{ stop(650, 150) }}
+      {{ label(80, 40, "Edit, Write, sed") }}
+      {{ label(250, 40, "Guard hook") }}{{ note(272, 75, "refuses, and names the Serena call", "muted") }}
+      {{ label(222, 155, "Serena edit", align="end") }}
+      {{ label(390, 126, "Edit hook") }}
+      {{ label(520, 126, "Stop hook") }}
+      {{ label(650, 126, "Commit, CI") }}
+    {% endcall %}
     <p>Four hooks work together:</p>
-    <div class="scroll">
-      <table>
-        <thead><tr><th>Hook</th><th>When</th><th>What it does</th></tr></thead>
-        <tbody>
-          <tr><td><code>serena guard</code></td><td>Before an edit or a shell command</td><td>Refuses a change to existing Python that goes around Serena</td></tr>
-          <tr><td><code>serena remind</code></td><td>Before every tool call</td><td>Suggests Serena at the third read or search of Python in a row</td></tr>
-          <tr><td><code>hook edit</code></td><td>After an edit, Serena's included</td><td>Blocks a change that adds a house-rule finding</td></tr>
-          <tr><td><code>hook stop</code></td><td>At the end of a turn</td><td>Runs the house rules and the type gates</td></tr>
-        </tbody>
-      </table>
-    </div>
+    {% call table("Hook", "When", "What it does") %}
+    <code>serena guard</code> | Before an edit or a shell command | Refuses a change to existing Python that goes around Serena
+    <code>serena remind</code> | Before every tool call | Suggests Serena at the third read or search of Python in a row
+    <code>hook edit</code> | After an edit, Serena's included | Blocks a change that adds a house-rule finding
+    <code>hook stop</code> | At the end of a turn | Runs the house rules and the type gates
+    {% endcall %}
     <p>The guard allows new files, files that are not Python, and the worktrees that agents use. The two <code>serena</code> hooks do nothing until the setup has passed in that checkout, so nobody needs Serena to work on miri-py.</p>
 
     <h3 id="the-gap-we-closed">The gap we closed</h3>
     <p>The edit hook in house-rules 0.2.0 does not see a Serena edit. It starts only after <code>Edit</code>, <code>Write</code> and <code>MultiEdit</code>, and it needs the name of the changed file. Serena's default interface runs Python code and names no file.</p>
     <p>On the branch, the hook also starts after Serena's tool. When a call names no file, it checks each file that differs from the last commit and was written in the past minute. We gave both versions the same bad change on a scratch project:</p>
-    <div class="scroll">
-      <table>
-        <thead><tr><th>Edit hook</th><th>Made with <code>Edit</code></th><th>Made through Serena</th></tr></thead>
-        <tbody>
-          <tr><td>house-rules 0.2.0</td><td>Blocked</td><td>Let through</td></tr>
-          <tr><td>The branch</td><td>Blocked</td><td>Blocked</td></tr>
-        </tbody>
-      </table>
-    </div>
+    {% call table("Edit hook", "Made with <code>Edit</code>", "Made through Serena") %}
+    house-rules 0.2.0 | Blocked | Let through
+    The branch | Blocked | Blocked
+    {% endcall %}
     <p>We wrote the hook's input by hand for this test. arghos still runs the released hook, so there the Stop hook is the first check to see a Serena edit.</p>
 
     <h2 id="what-it-cannot-see">What Serena cannot see</h2>
@@ -93,50 +78,40 @@ caller = "src/miri_py/features/score/service/score.py"</code></pre>
 
     <h2 id="the-tools-we-added">The tools we added</h2>
     <p>Serena 2.1.0 has no call that shows a class's family tree with its free language servers, and none that moves a file. <a href="https://pyrefly.org">Pyrefly</a>, a free type checker, can do both, so we call it directly. It also finds calls that go through a protocol, which pyright missed in our comparison. The commands live in <a href="../../tools/house-rules/index.html">house-rules</a>, our shared package.</p>
-    <div class="scroll">
-      <table>
-        <thead><tr><th>Command</th><th>What it does</th></tr></thead>
-        <tbody>
-          <tr><td><code>house-rules serena init</code></td><td>Writes the shared settings, hooks and skill, once per repository</td></tr>
-          <tr><td><code>house-rules serena setup</code></td><td>Prepares one checkout, proves that Serena finds the known caller, then turns the hooks on</td></tr>
-          <tr><td><code>house-rules serena check</code></td><td>Asks the same question and changes nothing</td></tr>
-          <tr><td><code>house-rules refactor uses</code></td><td>Lists every use of a function, class or method, including calls through a protocol</td></tr>
-          <tr><td><code>house-rules refactor tree</code></td><td>Lists the classes built on a class</td></tr>
-          <tr><td><code>house-rules refactor move</code></td><td>Moves a file and fixes its imports. It only shows the plan until you add <code>--apply</code></td></tr>
-        </tbody>
-      </table>
-    </div>
+    {% call table("Command", "What it does") %}
+    <code>house-rules serena init</code> | Writes the shared settings, hooks and skill, once per repository
+    <code>house-rules serena setup</code> | Prepares one checkout, proves that Serena finds the known caller, then turns the hooks on
+    <code>house-rules serena check</code> | Asks the same question and changes nothing
+    <code>house-rules refactor uses</code> | Lists every use of a function, class or method, including calls through a protocol
+    <code>house-rules refactor tree</code> | Lists the classes built on a class
+    <code>house-rules refactor move</code> | Moves a file and fixes its imports. It only shows the plan until you add <code>--apply</code>
+    {% endcall %}
     <p>A skill, <code>serena-refactor</code>, tells the agent which tool fits which job. Serena is for renames, deletions and common names such as <code>failed</code>. Pyrefly is for moves and family trees. Plain grep is for a unique name, or one in Markdown or a template.</p>
 
     <h2 id="the-refactoring-cycle">The refactoring cycle</h2>
     <p>A refactor changes how code is written and leaves what it does alone. Six steps help us choose one worth doing and then show that nothing else changed. Each target gets its own commit.</p>
-    <figure>
-      <div class="scroll">
-      <svg class="map" viewBox="0 0 736 176" role="img" aria-labelledby="rc-t rc-d">
-        <title id="rc-t">The six steps of a refactor</title>
-        <desc id="rc-d">Six stations from left to right: pick, map, record, change, prove and lock. A short return track leads from prove back to change when the output differs. A long return track leads from lock back to pick for the next target.</desc>
-        {{ arrowhead("fig-arrow-2") }}
-        <path class="map-line types" d="M62 116H672"/>
-        <path class="map-loop agent" d="M550 106V80l-10 -10H438l-10 10V88" marker-end="url(#fig-arrow-2)"/>
-        <path class="map-loop" d="M672 106V42l-10 -10H72l-10 10V88" marker-end="url(#fig-arrow-2)"/>
-        <text class="mid" x="367" y="20">next target, next commit</text>
-        <text class="mid" x="489" y="60">output differs: fix it</text>
-        <rect class="map-stop" x="52" y="106" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="174" y="106" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="296" y="106" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="418" y="106" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="540" y="106" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="662" y="106" width="20" height="20" rx="10"/>
-        <text class="name mid" x="62" y="150">1. Pick</text><text class="muted mid" x="62" y="168">by evidence</text>
-        <text class="name mid" x="184" y="150">2. Map</text><text class="muted mid" x="184" y="168">the callers</text>
-        <text class="name mid" x="306" y="150">3. Record</text><text class="muted mid" x="306" y="168">today's output</text>
-        <text class="name mid" x="428" y="150">4. Change</text><text class="muted mid" x="428" y="168">with Serena</text>
-        <text class="name mid" x="550" y="150">5. Prove</text><text class="muted mid" x="550" y="168">same output</text>
-        <text class="name mid" x="672" y="150">6. Lock</text><text class="muted mid" x="672" y="168">lower a limit</text>
-      </svg>
-      </div>
-      <figcaption>Figure 2. The recording from step 3 is what makes step 5 a proof.</figcaption>
-    </figure>
+    {% call figure(176,
+         title="The six steps of a refactor",
+         desc="Six stations from left to right: pick, map, record, change, prove and lock. A short return track leads from prove back to change when the output differs. A long return track leads from lock back to pick for the next target.",
+         caption="The recording from step 3 is what makes step 5 a proof.") %}
+      {{ line("types", "M62 116H672") }}
+      {{ loop("M550 106V80l-10 -10H438l-10 10V88", agent=true) }}
+      {{ loop("M672 106V42l-10 -10H72l-10 10V88") }}
+      {{ note(367, 20, "next target, next commit") }}
+      {{ note(489, 60, "output differs: fix it") }}
+      {{ stop(62, 116) }}
+      {{ stop(184, 116) }}
+      {{ stop(306, 116) }}
+      {{ stop(428, 116) }}
+      {{ stop(550, 116) }}
+      {{ stop(672, 116) }}
+      {{ label(62, 150, "1. Pick", "by evidence") }}
+      {{ label(184, 150, "2. Map", "the callers") }}
+      {{ label(306, 150, "3. Record", "today's output") }}
+      {{ label(428, 150, "4. Change", "with Serena") }}
+      {{ label(550, 150, "5. Prove", "same output") }}
+      {{ label(672, 150, "6. Lock", "lower a limit") }}
+    {% endcall %}
     <ol>
       <li><strong>Pick</strong> the target from evidence, such as its length, its complexity and how often it changes.</li>
       <li><strong>Map</strong> its callers, and the places that name it as text.</li>
@@ -148,15 +123,10 @@ caller = "src/miri_py/features/score/service/score.py"</code></pre>
 
     <h2 id="the-first-full-run">The first full run</h2>
     <p>The first target was <code>_render_symbols</code>, a function of 336 lines that prints part of miri-py's command-line output. A ranking by length found it. The house rule we had been following never pointed at it.</p>
-    <div class="scroll">
-      <table>
-        <thead><tr><th>Measure</th><th>Before</th><th>After</th></tr></thead>
-        <tbody>
-          <tr><td>Highest complexity in that section</td><td>33</td><td>4</td></tr>
-          <tr><td>Highest complexity in the repository</td><td>33</td><td>23</td></tr>
-        </tbody>
-      </table>
-    </div>
+    {% call table("Measure", "Before", "After") %}
+    Highest complexity in that section | 33 | 4
+    Highest complexity in the repository | 33 | 23
+    {% endcall %}
     <ul>
       <li><strong>The output did not change.</strong> We rendered 757 real inputs at two widths. All 1,514 outputs matched byte for byte.</li>
       <li><strong>The comparison can fail.</strong> We broke one marker on purpose, and 726 outputs changed.</li>
@@ -180,13 +150,10 @@ claude mcp add --scope user serena -- serena start-mcp-server --context claude-c
       <li><strong>The paid option.</strong> Serena can use a JetBrains editor through a paid plugin, which promises more kinds of refactoring. We have not tested it.</li>
     </ul>
 
-    <section class="sources">
-      <h2 id="sources">Sources</h2>
-      <ul>
-        <li><code>house-rules/src/house_rules/docs/serena/</code>, <code>house-rules/src/house_rules/docs/refactor/</code>, <code>house-rules/src/house_rules/serena/guard.py</code>, <code>house-rules/src/house_rules/hooks.py</code>, <code>.claude/settings.json</code>, <code>house-rules.toml</code> (at commit <code>fb7c22d</code>, on a branch)</li>
-        <li><code>docs/project/serena/plan.md</code>, for the first full run, with changes not yet committed on December 27, 2026</li>
-        <li>The guard, the edit hook, <code>serena check</code>, <code>refactor uses</code> and <code>refactor tree</code> were run for this page on December 27, 2026</li>
-        <li>Serena: <a href="https://github.com/oraios/serena">README</a>, <a href="https://oraios.github.io/serena/02-usage/030_clients.html">client setup</a>, <a href="https://oraios.github.io/serena/02-usage/050_configuration.html">configuration</a> and <a href="https://oraios.github.io/serena/02-usage/070_security.html">security</a></li>
-      </ul>
-    </section>
+    {% call sources() %}
+    <code>house-rules/src/house_rules/docs/serena/</code>, <code>house-rules/src/house_rules/docs/refactor/</code>, <code>house-rules/src/house_rules/serena/guard.py</code>, <code>house-rules/src/house_rules/hooks.py</code>, <code>.claude/settings.json</code>, <code>house-rules.toml</code> (at commit <code>fb7c22d</code>, on a branch)
+    <code>docs/project/serena/plan.md</code>, for the first full run, with changes not yet committed on December 27, 2026
+    The guard, the edit hook, <code>serena check</code>, <code>refactor uses</code> and <code>refactor tree</code> were run for this page on December 27, 2026
+    Serena: <a href="https://github.com/oraios/serena">README</a>, <a href="https://oraios.github.io/serena/02-usage/030_clients.html">client setup</a>, <a href="https://oraios.github.io/serena/02-usage/050_configuration.html">configuration</a> and <a href="https://oraios.github.io/serena/02-usage/070_security.html">security</a>
+    {% endcall %}
 {% endblock %}

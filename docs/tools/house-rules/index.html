@@ -103,25 +103,25 @@ outcome-status-compare     local    on     0        0      1</code></pre>
     <h2 id="inside-one-check">Inside one check</h2>
     <figure>
       <div class="scroll">
-      <svg class="map" viewBox="0 0 736 204" role="img" aria-labelledby="hr-t hr-d">
-        <title id="hr-t">The six steps of one house-rules check</title>
-        <desc id="hr-d">Six stations from left to right: read house-rules.toml; build the rule set from the shipped and local rules; run ast-grep once over every path; sort the findings, dropping exempt files and listing ignored ones; judge each rule's count and revision against its ceiling; write the report as text, GitHub annotations or JSON. After the judging the line splits in two: pass, at or under the ceiling, and fail, over it, with no ceiling, or with a changed revision.</desc>
+      <svg class="map" viewBox="0 0 736 204" role="img" aria-labelledby="figure-1-title figure-1-desc">
+        <title id="figure-1-title">The six steps of one house-rules check</title>
+        <desc id="figure-1-desc">Six stations from left to right: read house-rules.toml; build the rule set from the shipped and local rules; run ast-grep once over every path; sort the findings, dropping exempt files and listing ignored ones; judge each rule's count and revision against its ceiling; write the report as text, GitHub annotations or JSON. After the judging the line splits in two: pass, at or under the ceiling, and fail, over it, with no ceiling, or with a changed revision.</desc>
         <path class="map-line types" d="M66 60H546"/>
-        <path class="map-line tests" d="M546 52H674"/>
-        <path class="map-line rules" d="M546 68H674"/>
-        <rect class="map-stop" x="56" y="50" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="176" y="50" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="296" y="50" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="416" y="50" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="536" y="42" width="20" height="36" rx="10"/>
-        <rect class="map-stop" x="664" y="42" width="20" height="36" rx="10"/>
-        <text class="name mid" x="66" y="102">1. Config</text><text class="muted mid" x="66" y="120">house-rules.toml</text>
-        <text class="name mid" x="186" y="102">2. Rule set</text><text class="muted mid" x="186" y="120">shipped + local,</text><text class="muted mid" x="186" y="138">minus those off</text>
-        <text class="name mid" x="306" y="102">3. ast-grep</text><text class="muted mid" x="306" y="120">one run,</text><text class="muted mid" x="306" y="138">every path</text>
-        <text class="name mid" x="426" y="102">4. Sort</text><text class="muted mid" x="426" y="120">exempt files out,</text><text class="muted mid" x="426" y="138">ignored lines listed</text>
-        <text class="name mid" x="546" y="102">5. Judge</text><text class="muted mid" x="546" y="120">count, revision</text>
-        <text class="name mid" x="674" y="102">6. Report</text><text class="muted mid" x="674" y="120">text, GitHub</text><text class="muted mid" x="674" y="138">or JSON</text>
-        <path class="map-line tests" d="M16 183h16"/><text class="key" x="44" y="188">Pass: at or under the ceiling</text><path class="map-line rules" d="M289 183h16"/><text class="key" x="317" y="188">Fail: over, no ceiling, or revision changed</text>
+      <path class="map-line tests" d="M546 52H674"/>
+      <path class="map-line rules" d="M546 68H674"/>
+      <rect class="map-stop" x="56" y="50" width="20" height="20" rx="10"/>
+      <rect class="map-stop" x="176" y="50" width="20" height="20" rx="10"/>
+      <rect class="map-stop" x="296" y="50" width="20" height="20" rx="10"/>
+      <rect class="map-stop" x="416" y="50" width="20" height="20" rx="10"/>
+      <rect class="map-stop" x="536" y="42" width="20" height="36" rx="10"/>
+      <rect class="map-stop" x="664" y="42" width="20" height="36" rx="10"/>
+      <text class="name mid" x="66" y="102">1. Config</text><text class="muted mid" x="66" y="120">house-rules.toml</text>
+      <text class="name mid" x="186" y="102">2. Rule set</text><text class="muted mid" x="186" y="120">shipped + local,</text><text class="muted mid" x="186" y="138">minus those off</text>
+      <text class="name mid" x="306" y="102">3. ast-grep</text><text class="muted mid" x="306" y="120">one run,</text><text class="muted mid" x="306" y="138">every path</text>
+      <text class="name mid" x="426" y="102">4. Sort</text><text class="muted mid" x="426" y="120">exempt files out,</text><text class="muted mid" x="426" y="138">ignored lines listed</text>
+      <text class="name mid" x="546" y="102">5. Judge</text><text class="muted mid" x="546" y="120">count, revision</text>
+      <text class="name mid" x="674" y="102">6. Report</text><text class="muted mid" x="674" y="120">text, GitHub</text><text class="muted mid" x="674" y="138">or JSON</text>
+      <path class="map-line tests" d="M16 183h16"/><text class="key" x="44" y="188">Pass: at or under the ceiling</text><path class="map-line rules" d="M289 183h16"/><text class="key" x="317" y="188">Fail: over, no ceiling, or revision changed</text>
       </svg>
       </div>
       <figcaption>Figure 1. One <code>house-rules check</code>. The hooks and CI all run these same steps.</figcaption>

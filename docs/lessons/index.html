@@ -39,37 +39,37 @@
     <p>The most common failure was a single tool called from three places with three sets of flags. The commit hook, the CI wrapper script and the local regression script each typed their own options for that tool. Those options differed in scope, in baseline, in an enforcement date and in the paths scanned. On one day the commit hook blocked a docstring regression in a tree that the regression script called clean. The shared configuration file even held an enforcement date that no caller read.</p>
     <figure>
       <div class="scroll">
-      <svg class="map" viewBox="0 0 736 372" role="img" aria-labelledby="inv-t inv-d">
-        <title id="inv-t">One tool called three ways, and one command called the same way</title>
-        <desc id="inv-d">Top half, before: a commit hook, a CI script and a regression script each pass their own flags to the same tool, and each reads only part of the config file, so the same tree passes one caller and fails another. Bottom half, after: the commit hook, make audits and CI run one command with no flags of their own, and that command reads the whole config file, so every caller gives the same verdict.</desc>
+      <svg class="map" viewBox="0 0 736 372" role="img" aria-labelledby="figure-1-title figure-1-desc">
+        <title id="figure-1-title">One tool called three ways, and one command called the same way</title>
+        <desc id="figure-1-desc">Top half, before: a commit hook, a CI script and a regression script each pass their own flags to the same tool, and each reads only part of the config file, so the same tree passes one caller and fails another. Bottom half, after: the commit hook, make audits and CI run one command with no flags of their own, and that command reads the whole config file, so every caller gives the same verdict.</desc>
         <text class="area" x="16" y="22">Before: three callers, three sets of flags</text>
-        <path class="map-line rules" d="M170 62H420l32 32H540"/>
-        <text class="name end" x="150" y="67">commit hook</text>
-        <text class="muted" x="192" y="51">blocks at +1</text>
-        <rect class="map-stop" x="160" y="52" width="20" height="20" rx="10"/>
-        <path class="map-line types" d="M170 110H420H540"/>
-        <text class="name end" x="150" y="115">CI script</text>
-        <text class="muted" x="192" y="99">warns to +5</text>
-        <rect class="map-stop" x="160" y="100" width="20" height="20" rx="10"/>
-        <path class="map-line release" d="M170 158H420l32 -32H540"/>
-        <text class="name end" x="150" y="163">regression script</text>
-        <text class="muted" x="192" y="147">pooled, no date</text>
-        <rect class="map-stop" x="160" y="148" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="530" y="84" width="20" height="52" rx="10"/>
-        <text class="name" x="564" y="104">One tool</text><text class="muted" x="564" y="122">one tree passes one caller</text><text class="muted" x="564" y="140">and fails another</text>
-        <path class="map-axis" d="M16 188H720"/>
-        <text class="area" x="16" y="216">After: one command, one config</text>
-        <path class="map-line tests" d="M170 256H420l32 32H540"/>
-        <text class="name end" x="150" y="261">commit hook</text>
-        <rect class="map-stop" x="160" y="246" width="20" height="20" rx="10"/>
-        <path class="map-line tests" d="M170 304H420H540"/>
-        <text class="name end" x="150" y="309">make audits</text>
-        <rect class="map-stop" x="160" y="294" width="20" height="20" rx="10"/>
-        <path class="map-line tests" d="M170 352H420l32 -32H540"/>
-        <text class="name end" x="150" y="357">CI</text>
-        <rect class="map-stop" x="160" y="342" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="530" y="278" width="20" height="52" rx="10"/>
-        <text class="name" x="564" y="298">house-rules check</text><text class="muted" x="564" y="316">reads all of</text><text class="muted" x="564" y="334">house-rules.toml</text>
+      <path class="map-line rules" d="M170 62H420l32 32H540"/>
+      <text class="name end" x="150" y="67">commit hook</text>
+      <text class="muted" x="192" y="51">blocks at +1</text>
+      <rect class="map-stop" x="160" y="52" width="20" height="20" rx="10"/>
+      <path class="map-line types" d="M170 110H420H540"/>
+      <text class="name end" x="150" y="115">CI script</text>
+      <text class="muted" x="192" y="99">warns to +5</text>
+      <rect class="map-stop" x="160" y="100" width="20" height="20" rx="10"/>
+      <path class="map-line release" d="M170 158H420l32 -32H540"/>
+      <text class="name end" x="150" y="163">regression script</text>
+      <text class="muted" x="192" y="147">pooled, no date</text>
+      <rect class="map-stop" x="160" y="148" width="20" height="20" rx="10"/>
+      <rect class="map-stop" x="530" y="84" width="20" height="52" rx="10"/>
+      <text class="name" x="564" y="104">One tool</text><text class="muted" x="564" y="122">one tree passes one caller</text><text class="muted" x="564" y="140">and fails another</text>
+      <path class="map-axis" d="M16 188H720"/>
+      <text class="area" x="16" y="216">After: one command, one config</text>
+      <path class="map-line tests" d="M170 256H420l32 32H540"/>
+      <text class="name end" x="150" y="261">commit hook</text>
+      <rect class="map-stop" x="160" y="246" width="20" height="20" rx="10"/>
+      <path class="map-line tests" d="M170 304H420H540"/>
+      <text class="name end" x="150" y="309">make audits</text>
+      <rect class="map-stop" x="160" y="294" width="20" height="20" rx="10"/>
+      <path class="map-line tests" d="M170 352H420l32 -32H540"/>
+      <text class="name end" x="150" y="357">CI</text>
+      <rect class="map-stop" x="160" y="342" width="20" height="20" rx="10"/>
+      <rect class="map-stop" x="530" y="278" width="20" height="52" rx="10"/>
+      <text class="name" x="564" y="298">house-rules check</text><text class="muted" x="564" y="316">reads all of</text><text class="muted" x="564" y="334">house-rules.toml</text>
       </svg>
       </div>
       <figcaption>Figure 1. Sharing a tool is half the fix. The callers also have to share one command and read their settings from one config file.</figcaption>

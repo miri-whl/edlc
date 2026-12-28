@@ -6,9 +6,9 @@
     <h1>arghos: checking our documentation</h1>
     <p class="lede">arghos checks prose. Its free checks need no model call. They find the marks of machine-written text and the sentences a reader will misread. Its paid checks put a document in front of a panel of editorial lenses. We run the free checks on every page we write, this site included.</p>
 
-    <div class="status">
-      <p>{{ tag("runs") }} arghos 0.10.1, on December 24, 2026. {{ tag("convention") }} In miri-py, arghos runs through the <code>prose-check</code> skill, and no commit hook or CI step runs it yet.</p>
-    </div>
+    {% call status() %}
+    {{ tag("runs") }} arghos 0.10.1, on December 24, 2026. {{ tag("convention") }} In miri-py, arghos runs through the <code>prose-check</code> skill, and no commit hook or CI step runs it yet.
+    {% endcall %}
 
     <h2 id="why-we-check-prose-at-all">Why we check prose at all</h2>
     <p>Readers stop trusting a page once it reads as machine-written, however good its content. Much of our documentation is now drafted by an agent, and no writer can grade their own work. arghos measures the patterns that give a machine away. With those measures, neither the agent nor the person reviewing has to judge by feel. Each arghos finding is a hypothesis about a defect, and the writer checks it against the text before acting on it.</p>
@@ -19,46 +19,36 @@
 arghos lint --clarity-only --json &lt;file&gt;</code></pre>
     <p>The first finds mechanical tells: em dashes, a list of overused words, throat-clearing openers, and constructions such as a page narrating itself. Those rules are written in the skill's <code>writing-rules.md</code>. Of the two flags, <code>--ban-em-dash</code> makes every em dash a finding, and <code>--allow harness</code> keeps a word miri-py needs for its real test harness.</p>
     <p>The second reads each sentence on a dependency parse. It sorts findings into three tiers. The <code>fail</code> tier marks a sentence a reader will misread, such as a figure of speech or a clause used as a subject. The <code>read</code> tier asks the writer to reread a sentence. The <code>info</code> tier is counted and hidden. The same pass measures flow and cadence across the whole page.</p>
-    <div class="scroll">
-      <table>
-        <thead><tr><th>Measure</th><th>Ceiling</th><th>What it means</th></tr></thead>
-        <tbody>
-          <tr><td>Findings in the <code>fail</code> tier</td><td>0</td><td>A sentence a reader will misread</td></tr>
-          <tr><td><code>jumps_per_100</code></td><td>25</td><td>How often a sentence starts from nothing the one before set up</td></tr>
-          <tr><td><code>comma_tail_rate</code></td><td>5</td><td>Sentences that trail into an extra comma clause</td></tr>
-          <tr><td><code>paragraph_closers</code></td><td>1</td><td>Paragraphs that end on a summing-up line</td></tr>
-          <tr><td><code>echo_openers</code></td><td>0</td><td>A sentence that opens by repeating the last one's words</td></tr>
-          <tr><td><code>clause_chain_rate</code></td><td>1</td><td>Sentences built from three or more chained clauses</td></tr>
-        </tbody>
-      </table>
-    </div>
+    {% call table("Measure", "Ceiling", "What it means") %}
+    Findings in the <code>fail</code> tier | 0 | A sentence a reader will misread
+    <code>jumps_per_100</code> | 25 | How often a sentence starts from nothing the one before set up
+    <code>comma_tail_rate</code> | 5 | Sentences that trail into an extra comma clause
+    <code>paragraph_closers</code> | 1 | Paragraphs that end on a summing-up line
+    <code>echo_openers</code> | 0 | A sentence that opens by repeating the last one's words
+    <code>clause_chain_rate</code> | 1 | Sentences built from three or more chained clauses
+    {% endcall %}
     <p>Flow means little on a short page or a reference page. Under about 15 sentence pairs the skill says to ignore <code>jumps_per_100</code>, and a page made mostly of tables will always score high there.</p>
 
     <h2 id="how-a-page-gets-fixed">How a page gets fixed</h2>
-    <figure>
-      <div class="scroll">
-      <svg class="map" viewBox="0 0 736 246" role="img" aria-labelledby="ar-t ar-d">
-        <title id="ar-t">From a draft to a checked page</title>
-        <desc id="ar-d">A draft goes through the free pass: arghos lint, then the clarity check. Findings are fixed from the top down: structure first, then paragraphs, then sentences. The free pass runs again. When it is clean, a short page is done. A long or public piece goes on to the paid checks: a brief check that asks whether a cold reader gets the point, and an editorial panel review.</desc>
-        {{ arrowhead() }}
-        <path class="map-line types" d="M80 100H270"/>
-        <path class="map-line tests" d="M270 100H620"/>
-        <path class="map-line release" d="M270 116H390l70 70H620"/>
-        <path class="map-loop" d="M270 100V54l-10 -10H90l-10 10V72" marker-end="url(#fig-arrow)"/>
-        <text class="mid" x="200" y="28">findings: fix, then run it again</text>
-        <rect class="map-stop" x="70" y="90" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="260" y="90" width="20" height="36" rx="10"/>
-        <rect class="map-stop" x="610" y="90" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="610" y="176" width="20" height="20" rx="10"/>
-        <text class="name mid" x="80" y="134">A draft</text>
-        <text class="name mid" x="270" y="150">The free pass</text><text class="muted mid" x="270" y="168">lint, then clarity;</text><text class="muted mid" x="270" y="186">no model, no cost</text>
-        <text class="name mid" x="620" y="134">Done</text><text class="muted mid" x="620" y="152">a short page</text>
-        <text class="name mid" x="620" y="220">Paid checks</text><text class="muted mid" x="620" y="238">long or public pieces</text>
-        <text class="muted mid" x="445" y="88">clean</text>
-      </svg>
-      </div>
-      <figcaption>Figure 1. The free pass runs until it is clean. Fix structure first, then paragraphs, then sentences. The paid checks are for long or public pieces, and only after the free pass passes.</figcaption>
-    </figure>
+    {% call figure(246,
+         title="From a draft to a checked page",
+         desc="A draft goes through the free pass: arghos lint, then the clarity check. Findings are fixed from the top down: structure first, then paragraphs, then sentences. The free pass runs again. When it is clean, a short page is done. A long or public piece goes on to the paid checks: a brief check that asks whether a cold reader gets the point, and an editorial panel review.",
+         caption="The free pass runs until it is clean. Fix structure first, then paragraphs, then sentences. The paid checks are for long or public pieces, and only after the free pass passes.") %}
+      {{ line("types", "M80 100H270") }}
+      {{ line("tests", "M270 100H620") }}
+      {{ line("release", "M270 116H390l70 70H620") }}
+      {{ loop("M270 100V54l-10 -10H90l-10 10V72") }}
+      {{ note(200, 28, "findings: fix, then run it again") }}
+      {{ stop(80, 100) }}
+      {{ stop(270, 100, lines=2) }}
+      {{ stop(620, 100) }}
+      {{ stop(620, 186) }}
+      {{ label(80, 134, "A draft") }}
+      {{ label(270, 150, "The free pass", ["lint, then clarity;", "no model, no cost"]) }}
+      {{ label(620, 134, "Done", "a short page") }}
+      {{ label(620, 220, "Paid checks", "long or public pieces") }}
+      {{ note(445, 88, "clean", "muted mid") }}
+    {% endcall %}
     <p>Fixes go from the top down, because sentence fixes made one at a time make flow worse. Each section should do one job, and each paragraph should move its section forward. Only then come the sentences: the <code>fail</code> tier first, then a reread of the <code>read</code> tier. The skill also warns against gaming the measure: adding "This" to the front of every sentence lowers the jump count and makes the prose worse.</p>
     <p>Two rules protect the facts while the words change. The first is that a fix never changes a number, a version, a command or a check id to make a sentence read better. The second is that text quoting the standard keeps its exact wording, even when the clarity rules flag it.</p>
 
@@ -73,12 +63,9 @@ arghos lint --clarity-only --json &lt;file&gt;</code></pre>
     <p>Every page of this site was checked with both free commands before it was published here. The owner's bar for each page is no lint findings and nothing in the <code>fail</code> tier. Comma tails and clause chains stay low. The report that came with this first draft lists each page's numbers.</p>
     <p>{{ tag("proposal") }} A short step in CI could run <code>arghos check --require sentences,flow</code> over changed docs. That step would turn prose checking from a convention into a gate.</p>
 
-    <section class="sources">
-      <h2 id="sources">Sources</h2>
-      <ul>
-        <li><code>.claude/skills/prose-check/SKILL.md</code>, <code>.claude/skills/prose-check/writing-rules.md</code>, <code>CLAUDE.md</code> (Checking prose)</li>
-        <li><code>arghos --version</code> and both free commands, run on every page on December 24, 2026</li>
-        <li>arghos: <code>README.md</code> (What it can check)</li>
-      </ul>
-    </section>
+    {% call sources() %}
+    <code>.claude/skills/prose-check/SKILL.md</code>, <code>.claude/skills/prose-check/writing-rules.md</code>, <code>CLAUDE.md</code> (Checking prose)
+    <code>arghos --version</code> and both free commands, run on every page on December 24, 2026
+    arghos: <code>README.md</code> (What it can check)
+    {% endcall %}
 {% endblock %}

@@ -57,28 +57,28 @@ caller = "src/miri_py/features/score/service/score.py"</code></pre>
     <p>Telling the agent to use Serena was not enough, so a hook now enforces it. The guard hook runs before <code>Edit</code>, <code>Write</code> and shell commands. It refuses a change to a Python file that already exists, including one made with <code>sed -i</code>, and its message names the Serena call to use.</p>
     <figure>
       <div class="scroll">
-      <svg class="map" viewBox="0 0 736 236" role="img" aria-labelledby="sg-t sg-d">
-        <title id="sg-t">How a change to existing Python reaches a commit</title>
-        <desc id="sg-d">A short line runs from the built-in edit tools to the guard hook and ends there. The guard sends the agent down to a second line, which starts at a Serena edit and stops at the edit hook, the Stop hook, and commit and CI. A return track leads from each of those three checks back to the Serena edit when a check fails.</desc>
-        <defs><marker id="fig-arrow" viewBox="0 0 10 10" refX="4" refY="5" markerWidth="2.2" markerHeight="2.2" orient="auto"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+      <svg class="map" viewBox="0 0 736 236" role="img" aria-labelledby="figure-1-title figure-1-desc">
+        <title id="figure-1-title">How a change to existing Python reaches a commit</title>
+        <desc id="figure-1-desc">A short line runs from the built-in edit tools to the guard hook and ends there. The guard sends the agent down to a second line, which starts at a Serena edit and stops at the edit hook, the Stop hook, and commit and CI. A return track leads from each of those three checks back to the Serena edit when a check fails.</desc>
+        <defs><marker id="arrow-1" viewBox="0 0 10 10" refX="4" refY="5" markerWidth="2.2" markerHeight="2.2" orient="auto"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
         <path class="map-line rules" d="M80 70H250"/>
-        <path class="map-line types" d="M250 150H650"/>
-        <path class="map-loop agent" d="M250 80V122" marker-end="url(#fig-arrow)"/>
-        <path class="map-loop agent" d="M650 160V190l-10 10H260l-10 -10V178" marker-end="url(#fig-arrow)"/>
-        <path class="map-loop agent" d="M390 160V190l-10 10M520 160V190l-10 10"/>
-        <text class="mid" x="450" y="224">a check fails: fix it through Serena</text>
-        <rect class="map-stop" x="70" y="60" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="240" y="60" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="240" y="140" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="380" y="140" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="510" y="140" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="640" y="140" width="20" height="20" rx="10"/>
-        <text class="name mid" x="80" y="40">Edit, Write, sed</text>
-        <text class="name mid" x="250" y="40">Guard hook</text><text class="muted" x="272" y="75">refuses, and names the Serena call</text>
-        <text class="name end" x="222" y="155">Serena edit</text>
-        <text class="name mid" x="390" y="126">Edit hook</text>
-        <text class="name mid" x="520" y="126">Stop hook</text>
-        <text class="name mid" x="650" y="126">Commit, CI</text>
+      <path class="map-line types" d="M250 150H650"/>
+      <path class="map-loop agent" d="M250 80V122" marker-end="url(#arrow-1)"/>
+      <path class="map-loop agent" d="M650 160V190l-10 10H260l-10 -10V178" marker-end="url(#arrow-1)"/>
+      <path class="map-loop agent" d="M390 160V190l-10 10M520 160V190l-10 10"/>
+      <text class="mid" x="450" y="224">a check fails: fix it through Serena</text>
+      <rect class="map-stop" x="70" y="60" width="20" height="20" rx="10"/>
+      <rect class="map-stop" x="240" y="60" width="20" height="20" rx="10"/>
+      <rect class="map-stop" x="240" y="140" width="20" height="20" rx="10"/>
+      <rect class="map-stop" x="380" y="140" width="20" height="20" rx="10"/>
+      <rect class="map-stop" x="510" y="140" width="20" height="20" rx="10"/>
+      <rect class="map-stop" x="640" y="140" width="20" height="20" rx="10"/>
+      <text class="name mid" x="80" y="40">Edit, Write, sed</text>
+      <text class="name mid" x="250" y="40">Guard hook</text><text class="muted" x="272" y="75">refuses, and names the Serena call</text>
+      <text class="name end" x="222" y="155">Serena edit</text>
+      <text class="name mid" x="390" y="126">Edit hook</text>
+      <text class="name mid" x="520" y="126">Stop hook</text>
+      <text class="name mid" x="650" y="126">Commit, CI</text>
       </svg>
       </div>
       <figcaption>Figure 1. A built-in edit of existing Python goes no further than the guard. The house rules then check the Serena edit at three points.</figcaption>
@@ -142,27 +142,27 @@ caller = "src/miri_py/features/score/service/score.py"</code></pre>
     <p>A refactor changes how code is written and leaves what it does alone. Six steps help us choose one worth doing and then show that nothing else changed. Each target gets its own commit.</p>
     <figure>
       <div class="scroll">
-      <svg class="map" viewBox="0 0 736 176" role="img" aria-labelledby="rc-t rc-d">
-        <title id="rc-t">The six steps of a refactor</title>
-        <desc id="rc-d">Six stations from left to right: pick, map, record, change, prove and lock. A short return track leads from prove back to change when the output differs. A long return track leads from lock back to pick for the next target.</desc>
-        <defs><marker id="fig-arrow-2" viewBox="0 0 10 10" refX="4" refY="5" markerWidth="2.2" markerHeight="2.2" orient="auto"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+      <svg class="map" viewBox="0 0 736 176" role="img" aria-labelledby="figure-2-title figure-2-desc">
+        <title id="figure-2-title">The six steps of a refactor</title>
+        <desc id="figure-2-desc">Six stations from left to right: pick, map, record, change, prove and lock. A short return track leads from prove back to change when the output differs. A long return track leads from lock back to pick for the next target.</desc>
+        <defs><marker id="arrow-2" viewBox="0 0 10 10" refX="4" refY="5" markerWidth="2.2" markerHeight="2.2" orient="auto"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
         <path class="map-line types" d="M62 116H672"/>
-        <path class="map-loop agent" d="M550 106V80l-10 -10H438l-10 10V88" marker-end="url(#fig-arrow-2)"/>
-        <path class="map-loop" d="M672 106V42l-10 -10H72l-10 10V88" marker-end="url(#fig-arrow-2)"/>
-        <text class="mid" x="367" y="20">next target, next commit</text>
-        <text class="mid" x="489" y="60">output differs: fix it</text>
-        <rect class="map-stop" x="52" y="106" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="174" y="106" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="296" y="106" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="418" y="106" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="540" y="106" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="662" y="106" width="20" height="20" rx="10"/>
-        <text class="name mid" x="62" y="150">1. Pick</text><text class="muted mid" x="62" y="168">by evidence</text>
-        <text class="name mid" x="184" y="150">2. Map</text><text class="muted mid" x="184" y="168">the callers</text>
-        <text class="name mid" x="306" y="150">3. Record</text><text class="muted mid" x="306" y="168">today's output</text>
-        <text class="name mid" x="428" y="150">4. Change</text><text class="muted mid" x="428" y="168">with Serena</text>
-        <text class="name mid" x="550" y="150">5. Prove</text><text class="muted mid" x="550" y="168">same output</text>
-        <text class="name mid" x="672" y="150">6. Lock</text><text class="muted mid" x="672" y="168">lower a limit</text>
+      <path class="map-loop agent" d="M550 106V80l-10 -10H438l-10 10V88" marker-end="url(#arrow-2)"/>
+      <path class="map-loop" d="M672 106V42l-10 -10H72l-10 10V88" marker-end="url(#arrow-2)"/>
+      <text class="mid" x="367" y="20">next target, next commit</text>
+      <text class="mid" x="489" y="60">output differs: fix it</text>
+      <rect class="map-stop" x="52" y="106" width="20" height="20" rx="10"/>
+      <rect class="map-stop" x="174" y="106" width="20" height="20" rx="10"/>
+      <rect class="map-stop" x="296" y="106" width="20" height="20" rx="10"/>
+      <rect class="map-stop" x="418" y="106" width="20" height="20" rx="10"/>
+      <rect class="map-stop" x="540" y="106" width="20" height="20" rx="10"/>
+      <rect class="map-stop" x="662" y="106" width="20" height="20" rx="10"/>
+      <text class="name mid" x="62" y="150">1. Pick</text><text class="muted mid" x="62" y="168">by evidence</text>
+      <text class="name mid" x="184" y="150">2. Map</text><text class="muted mid" x="184" y="168">the callers</text>
+      <text class="name mid" x="306" y="150">3. Record</text><text class="muted mid" x="306" y="168">today's output</text>
+      <text class="name mid" x="428" y="150">4. Change</text><text class="muted mid" x="428" y="168">with Serena</text>
+      <text class="name mid" x="550" y="150">5. Prove</text><text class="muted mid" x="550" y="168">same output</text>
+      <text class="name mid" x="672" y="150">6. Lock</text><text class="muted mid" x="672" y="168">lower a limit</text>
       </svg>
       </div>
       <figcaption>Figure 2. The recording from step 3 is what makes step 5 a proof.</figcaption>

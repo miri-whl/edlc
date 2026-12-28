@@ -6,9 +6,9 @@
     <h1>ast-grep: how we add a rule</h1>
     <p class="lede">ast-grep finds code by its structure. A rule is a short YAML file holding a pattern that looks like the code it bans, and every rule has a test file beside it. We write our house rules this way, and house-rules runs them.</p>
 
-    <div class="status">
-      <p>{{ tag("runs") }} ast-grep 0.51.4, pinned by house-rules 0.2.0. The steps below are the ones miri-py follows for its own rule in <code>.house-rules/</code>.</p>
-    </div>
+    {% call status() %}
+    {{ tag("runs") }} ast-grep 0.51.4, pinned by house-rules 0.2.0. The steps below are the ones miri-py follows for its own rule in <code>.house-rules/</code>.
+    {% endcall %}
 
     <h2 id="why-ast-grep">Why ast-grep</h2>
     <p>ast-grep parses each file into a syntax tree and matches patterns against that tree. A pattern therefore skips comments and strings and ignores line breaks, two things a grep for text cannot do. A name that starts with <code>$</code> matches any code in that position, <code>$$$</code> matches any run of arguments, and <code>constraints</code> narrow what each name may be.</p>
@@ -17,42 +17,38 @@
 
     <h2 id="where-a-new-rule-belongs">Where a new rule belongs</h2>
     <p>ast-grep is the right home for some rules and the wrong one for others. To find a rule's home, we ask four questions in order:</p>
-    <figure>
-      <div class="scroll">
-      <svg class="map" viewBox="0 0 736 262" role="img" aria-labelledby="home-t home-d">
-        <title id="home-t">Choosing where a new rule belongs</title>
-        <desc id="home-d">A line with four stations, read from left to right. Does Ruff, mypy or basedpyright already do it? If yes, configure that tool. If no: does it need real types, or facts from several files? If yes, use a type checker, a test or an import contract. If no: can it be written as code that looks like this? If yes, write an ast-grep rule and hold it with house-rules. If no, leave it to code review, and mark it as a convention.</desc>
-        <path class="map-line types" d="M90 84H680"/>
-        <path class="map-line tests" d="M90 84l60 60V182"/>
-        <path class="map-line tests" d="M290 84l60 60V182"/>
-        <path class="map-line tests" d="M490 84l60 60V182"/>
-        <rect class="map-stop" x="80" y="74" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="280" y="74" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="480" y="74" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="670" y="74" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="140" y="172" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="340" y="172" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="540" y="172" width="20" height="20" rx="10"/>
-        <text class="muted mid" x="220" y="72">no</text>
-        <text class="muted mid" x="420" y="72">no</text>
-        <text class="muted mid" x="620" y="72">no</text>
-        <text class="muted" x="138" y="122">yes</text>
-        <text class="muted" x="338" y="122">yes</text>
-        <text class="muted" x="538" y="122">yes</text>
-        <text class="name mid" x="90" y="34">Do Ruff, mypy or</text>
-        <text class="name mid" x="90" y="54">basedpyright do it?</text>
-        <text class="name mid" x="290" y="34">Does it need types,</text>
-        <text class="name mid" x="290" y="54">or several files?</text>
-        <text class="name mid" x="490" y="34">Can it be written as</text>
-        <text class="name mid" x="490" y="54">code like this?</text>
-        <text class="name mid" x="150" y="216">Configure it</text>
-        <text class="name mid" x="350" y="216">Type checker, test</text><text class="muted mid" x="350" y="234">or import contract</text>
-        <text class="name mid" x="550" y="216">ast-grep rule</text><text class="muted mid" x="550" y="234">held by house-rules</text>
-        <text class="name mid" x="680" y="118">Code review</text><text class="muted mid" x="680" y="136">as a convention</text>
-      </svg>
-      </div>
-      <figcaption>Figure 1. Four questions, asked in order. Most rules stop at the first or the third.</figcaption>
-    </figure>
+    {% call figure(262,
+         title="Choosing where a new rule belongs",
+         desc="A line with four stations, read from left to right. Does Ruff, mypy or basedpyright already do it? If yes, configure that tool. If no: does it need real types, or facts from several files? If yes, use a type checker, a test or an import contract. If no: can it be written as code that looks like this? If yes, write an ast-grep rule and hold it with house-rules. If no, leave it to code review, and mark it as a convention.",
+         caption="Four questions, asked in order. Most rules stop at the first or the third.") %}
+      {{ line("types", "M90 84H680") }}
+      {{ line("tests", "M90 84l60 60V182") }}
+      {{ line("tests", "M290 84l60 60V182") }}
+      {{ line("tests", "M490 84l60 60V182") }}
+      {{ stop(90, 84) }}
+      {{ stop(290, 84) }}
+      {{ stop(490, 84) }}
+      {{ stop(680, 84) }}
+      {{ stop(150, 182) }}
+      {{ stop(350, 182) }}
+      {{ stop(550, 182) }}
+      {{ note(220, 72, "no", "muted mid") }}
+      {{ note(420, 72, "no", "muted mid") }}
+      {{ note(620, 72, "no", "muted mid") }}
+      {{ note(138, 122, "yes", "muted") }}
+      {{ note(338, 122, "yes", "muted") }}
+      {{ note(538, 122, "yes", "muted") }}
+      {{ label(90, 34, "Do Ruff, mypy or") }}
+      {{ label(90, 54, "basedpyright do it?") }}
+      {{ label(290, 34, "Does it need types,") }}
+      {{ label(290, 54, "or several files?") }}
+      {{ label(490, 34, "Can it be written as") }}
+      {{ label(490, 54, "code like this?") }}
+      {{ label(150, 216, "Configure it") }}
+      {{ label(350, 216, "Type checker, test", "or import contract") }}
+      {{ label(550, 216, "ast-grep rule", "held by house-rules") }}
+      {{ label(680, 118, "Code review", "as a convention") }}
+    {% endcall %}
     <p>ast-grep knows no types and sees one file at a time. A rule that needs either belongs further up the ladder. In miri-py two such gates stay in Python: basedpyright's three "unnecessary test" rules, and the isinstance audit that asks basedpyright for each value's declared type.</p>
 
     <h2 id="adding-a-rule-step-by-step">Adding a rule, step by step</h2>
@@ -93,14 +89,11 @@ invalid:
     <h2 id="other-things-ast-grep-can-do">Other things ast-grep can do</h2>
     <p>The same rule files could run in more places than we use today. ast-grep has a language server and an editor extension, and with them a rule can underline a violation while someone types. A rule with a <code>fix:</code> can also rewrite old code during a large refactor. ast-grep also reads languages other than Python, so the same approach could cover other code. {{ tag("proposal") }} None of these uses is wired up in our repositories yet.</p>
 
-    <section class="sources">
-      <h2 id="sources">Sources</h2>
-      <ul>
-        <li><code>house-rules/src/house_rules/docs/local-rules.md</code>, <code>house-rules/src/house_rules/docs/rules.md</code></li>
-        <li><code>.house-rules/sgconfig.yml</code>, <code>.house-rules/rules/outcome-status-compare.yml</code>, <code>.house-rules/rule-tests/outcome-status-compare-test.yml</code></li>
-        <li><code>house-rules/pyproject.toml</code> (the pin), <code>house-rules.toml</code></li>
-        <li><code>ast-grep test</code> on both rule folders, run on December 26, 2026: 1 and 9 rules passed</li>
-        <li>An internal proposal for ast-grep house rules, December 23, 2026, and its trial; <a href="https://ast-grep.github.io/guide/rule-config.html">the ast-grep rule guide</a></li>
-      </ul>
-    </section>
+    {% call sources() %}
+    <code>house-rules/src/house_rules/docs/local-rules.md</code>, <code>house-rules/src/house_rules/docs/rules.md</code>
+    <code>.house-rules/sgconfig.yml</code>, <code>.house-rules/rules/outcome-status-compare.yml</code>, <code>.house-rules/rule-tests/outcome-status-compare-test.yml</code>
+    <code>house-rules/pyproject.toml</code> (the pin), <code>house-rules.toml</code>
+    <code>ast-grep test</code> on both rule folders, run on December 26, 2026: 1 and 9 rules passed
+    An internal proposal for ast-grep house rules, December 23, 2026, and its trial; <a href="https://ast-grep.github.io/guide/rule-config.html">the ast-grep rule guide</a>
+    {% endcall %}
 {% endblock %}

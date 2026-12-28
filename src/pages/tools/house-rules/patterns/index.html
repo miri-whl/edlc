@@ -6,9 +6,9 @@
     <h1>Patterns we enforce in enterprise code</h1>
     <p class="lede">These are the code patterns we hold enterprise Python to. Each entry says what the pattern is, why we want it, and what enforces it today.</p>
 
-    <div class="status">
-      <p>Each pattern carries a tag. {{ tag("runs") }} means a check fails the build when the pattern is broken. {{ tag("convention") }} means the pattern is written in <code>CLAUDE.md</code> or a skill, and a reviewer has to catch a break. Several patterns are part checked and part convention, and the entry says which part is which.</p>
-    </div>
+    {% call status() %}
+    Each pattern carries a tag. {{ tag("runs") }} means a check fails the build when the pattern is broken. {{ tag("convention") }} means the pattern is written in <code>CLAUDE.md</code> or a skill, and a reviewer has to catch a break. Several patterns are part checked and part convention, and the entry says which part is which.
+    {% endcall %}
 
     <h2 id="typed-records-at-every-boundary">1. Typed records at every boundary {{ tag("runs") }}</h2>
     <p>Structured data is a frozen Pydantic model or a frozen dataclass, and never a bare <code>dict</code>. A consumer that reads only part of a larger document models the slice it reads. It validates that slice once with <code>model_validate</code> where the data enters. Outside a model, a plain mapping is allowed only at a true boundary: a wheel's metadata JSON, an index API or a subprocess's output. At those boundaries the code uses one of two named aliases, <code>JsonObject</code> or <code>JsonDocument</code>, declared once in <code>miri_framework/json_types.py</code>.</p>
@@ -26,28 +26,24 @@
 
     <h2 id="one-service-path-for-the-cli-and-the-mcp-server">4. One service path for the CLI and the MCP server {{ tag("runs") }}</h2>
     <p>Each command's work lives in its feature's service. The service takes typed arguments and returns the command's JSON payload as a model. It raises <code>ServiceError</code> on failure, reports progress to a <code>ProgressSink</code> and never prints. The CLI command only renders the service's result. The MCP tool calls the same service and returns the same payload. A person at the terminal and an agent over MCP therefore get one answer from one code path.</p>
-    <figure>
-      <div class="scroll">
-      <svg class="map" viewBox="0 0 736 250" role="img" aria-labelledby="layers-t layers-d">
-        <title id="layers-t">Two front ends over one service layer</title>
-        <desc id="layers-d">Two lines start at the left: the CLI for people and the MCP server for agents. A crossed-out link between them shows that neither front may import the other. Both lines meet at one station, the feature's service, and go on to the domain: the feature's engine and the shared core. Nothing may import anything to its left.</desc>
-        <path class="map-line rules" d="M80 60H250l52 52H620"/>
-        <path class="map-line types" d="M80 180H250l52 -52H620"/>
-        <path class="map-ban" d="M80 74V166"/>
-        <g class="map-cross"><path d="M71 111l18 18M89 111l-18 18"/></g>
-        <text x="100" y="125">never import each other</text>
-        <rect class="map-stop" x="70" y="50" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="70" y="170" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="390" y="102" width="20" height="36" rx="10"/>
-        <rect class="map-stop" x="610" y="102" width="20" height="36" rx="10"/>
-        <text class="name mid" x="80" y="18">CLI</text><text class="muted mid" x="80" y="36">for people</text>
-        <text class="name mid" x="80" y="212">MCP server</text><text class="muted mid" x="80" y="230">for agents</text>
-        <text class="name mid" x="400" y="162">The feature's service</text><text class="muted mid" x="400" y="180">typed in, payload model out,</text><text class="muted mid" x="400" y="198">never prints</text>
-        <text class="name mid" x="620" y="162">Domain</text><text class="muted mid" x="620" y="180">the feature's engine,</text><text class="muted mid" x="620" y="198">and core</text>
-      </svg>
-      </div>
-      <figcaption>Figure 1. The one-path layering. Imports run from left to right only. The crossed link is forbidden, and so is any import back to the left.</figcaption>
-    </figure>
+    {% call figure(250,
+         title="Two front ends over one service layer",
+         desc="Two lines start at the left: the CLI for people and the MCP server for agents. A crossed-out link between them shows that neither front may import the other. Both lines meet at one station, the feature's service, and go on to the domain: the feature's engine and the shared core. Nothing may import anything to its left.",
+         caption="The one-path layering. Imports run from left to right only. The crossed link is forbidden, and so is any import back to the left.") %}
+      {{ line("rules", "M80 60H250l52 52H620") }}
+      {{ line("types", "M80 180H250l52 -52H620") }}
+      <path class="map-ban" d="M80 74V166"/>
+      <g class="map-cross"><path d="M71 111l18 18M89 111l-18 18"/></g>
+      {{ note(100, 125, "never import each other", "") }}
+      {{ stop(80, 60) }}
+      {{ stop(80, 180) }}
+      {{ stop(400, 112, lines=2) }}
+      {{ stop(620, 112, lines=2) }}
+      {{ label(80, 18, "CLI", "for people") }}
+      {{ label(80, 212, "MCP server", "for agents") }}
+      {{ label(400, 162, "The feature's service", ["typed in, payload model out,", "never prints"]) }}
+      {{ label(620, 162, "Domain", ["the feature's engine,", "and core"]) }}
+    {% endcall %}
     <p><strong>Enforced by:</strong> <code>tests/unit/test_layers.py</code>. The test reads every module's imports and fails on an edge the wrong way.</p>
 
     <h2 id="one-folder-per-feature">5. One folder per feature {{ tag("runs") }}</h2>
@@ -74,14 +70,11 @@
     <h2 id="pin-what-can-change-a-verdict">11. Pin what can change a verdict {{ tag("runs") }}</h2>
     <p>A tool that decides pass or fail is pinned. Its verdict then changes only in a reviewed pull request. For that reason house-rules pins ast-grep to one version, a repository pins house-rules to a release tag, and each rule carries a revision that forces a re-baseline when it starts to find more. CI pins each third-party action to a commit SHA.</p>
 
-    <section class="sources">
-      <h2 id="sources">Sources</h2>
-      <ul>
-        <li><code>CLAUDE.md</code> (code conventions), <code>src/miri_py/core/service.py</code>, <code>miri-framework/src/miri_framework/json_types.py</code></li>
-        <li><code>tests/unit/test_layers.py</code>, <code>tests/unit/test_layout.py</code>, <code>house-rules.toml</code>, <code>.house-rules/rules/outcome-status-compare.yml</code>, <code>house-rules/src/house_rules/rules/</code></li>
-        <li><code>scripts/index_literal_audit.py</code>, <code>scripts/dead_constant_audit.py</code>, <code>scripts/file_size_audit.py</code>, <code>.github/workflows/ci.yml</code></li>
-        <li><code>house-rules/pyproject.toml</code> (the ast-grep pin)</li>
-        <li>wayfinder: <code>CLAUDE.md</code>; arghos: <code>docs/design/layout-standard.md</code></li>
-      </ul>
-    </section>
+    {% call sources() %}
+    <code>CLAUDE.md</code> (code conventions), <code>src/miri_py/core/service.py</code>, <code>miri-framework/src/miri_framework/json_types.py</code>
+    <code>tests/unit/test_layers.py</code>, <code>tests/unit/test_layout.py</code>, <code>house-rules.toml</code>, <code>.house-rules/rules/outcome-status-compare.yml</code>, <code>house-rules/src/house_rules/rules/</code>
+    <code>scripts/index_literal_audit.py</code>, <code>scripts/dead_constant_audit.py</code>, <code>scripts/file_size_audit.py</code>, <code>.github/workflows/ci.yml</code>
+    <code>house-rules/pyproject.toml</code> (the ast-grep pin)
+    wayfinder: <code>CLAUDE.md</code>; arghos: <code>docs/design/layout-standard.md</code>
+    {% endcall %}
 {% endblock %}

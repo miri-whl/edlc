@@ -6,49 +6,45 @@
     <h1>Lessons from auditing our checks</h1>
     <p class="lede">In December 2026 we audited every quality check in four other repositories, and earlier in the year we kept a record of what went wrong in miri-py's own gates. The same few failures came up again and again. This page states them as general lessons.</p>
 
-    <div class="status">
-      <p><strong>Where these come from.</strong> The cross-repository audit was done by four read-only agents, one per repository, which read every hook, make target, CI step and baseline file without running anything. Its counts come from reading files. The miri-py examples come from the comments its own config files keep next to each gate. Both audits are internal. This page carries over their lessons and leaves out the names.</p>
-    </div>
+    {% call status() %}
+    <strong>Where these come from.</strong> The cross-repository audit was done by four read-only agents, one per repository, which read every hook, make target, CI step and baseline file without running anything. Its counts come from reading files. The miri-py examples come from the comments its own config files keep next to each gate. Both audits are internal. This page carries over their lessons and leaves out the names.
+    {% endcall %}
 
     <h2 id="one-tool-scored-several-ways">1. One tool, scored several ways</h2>
     <p>The most common failure was a single tool called from three places with three sets of flags. The commit hook, the CI wrapper script and the local regression script each typed their own options for that tool. Those options differed in scope, in baseline, in an enforcement date and in the paths scanned. On one day the commit hook blocked a docstring regression in a tree that the regression script called clean. The shared configuration file even held an enforcement date that no caller read.</p>
-    <figure>
-      <div class="scroll">
-      <svg class="map" viewBox="0 0 736 372" role="img" aria-labelledby="inv-t inv-d">
-        <title id="inv-t">One tool called three ways, and one command called the same way</title>
-        <desc id="inv-d">Top half, before: a commit hook, a CI script and a regression script each pass their own flags to the same tool, and each reads only part of the config file, so the same tree passes one caller and fails another. Bottom half, after: the commit hook, make audits and CI run one command with no flags of their own, and that command reads the whole config file, so every caller gives the same verdict.</desc>
-        <text class="area" x="16" y="22">Before: three callers, three sets of flags</text>
-        <path class="map-line rules" d="M170 62H420l32 32H540"/>
-        <text class="name end" x="150" y="67">commit hook</text>
-        <text class="muted" x="192" y="51">blocks at +1</text>
-        <rect class="map-stop" x="160" y="52" width="20" height="20" rx="10"/>
-        <path class="map-line types" d="M170 110H420H540"/>
-        <text class="name end" x="150" y="115">CI script</text>
-        <text class="muted" x="192" y="99">warns to +5</text>
-        <rect class="map-stop" x="160" y="100" width="20" height="20" rx="10"/>
-        <path class="map-line release" d="M170 158H420l32 -32H540"/>
-        <text class="name end" x="150" y="163">regression script</text>
-        <text class="muted" x="192" y="147">pooled, no date</text>
-        <rect class="map-stop" x="160" y="148" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="530" y="84" width="20" height="52" rx="10"/>
-        <text class="name" x="564" y="104">One tool</text><text class="muted" x="564" y="122">one tree passes one caller</text><text class="muted" x="564" y="140">and fails another</text>
-        <path class="map-axis" d="M16 188H720"/>
-        <text class="area" x="16" y="216">After: one command, one config</text>
-        <path class="map-line tests" d="M170 256H420l32 32H540"/>
-        <text class="name end" x="150" y="261">commit hook</text>
-        <rect class="map-stop" x="160" y="246" width="20" height="20" rx="10"/>
-        <path class="map-line tests" d="M170 304H420H540"/>
-        <text class="name end" x="150" y="309">make audits</text>
-        <rect class="map-stop" x="160" y="294" width="20" height="20" rx="10"/>
-        <path class="map-line tests" d="M170 352H420l32 -32H540"/>
-        <text class="name end" x="150" y="357">CI</text>
-        <rect class="map-stop" x="160" y="342" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="530" y="278" width="20" height="52" rx="10"/>
-        <text class="name" x="564" y="298">house-rules check</text><text class="muted" x="564" y="316">reads all of</text><text class="muted" x="564" y="334">house-rules.toml</text>
-      </svg>
-      </div>
-      <figcaption>Figure 1. Sharing a tool is half the fix. The callers also have to share one command and read their settings from one config file.</figcaption>
-    </figure>
+    {% call figure(372,
+         title="One tool called three ways, and one command called the same way",
+         desc="Top half, before: a commit hook, a CI script and a regression script each pass their own flags to the same tool, and each reads only part of the config file, so the same tree passes one caller and fails another. Bottom half, after: the commit hook, make audits and CI run one command with no flags of their own, and that command reads the whole config file, so every caller gives the same verdict.",
+         caption="Sharing a tool is half the fix. The callers also have to share one command and read their settings from one config file.") %}
+      {{ note(16, 22, "Before: three callers, three sets of flags", "area") }}
+      {{ line("rules", "M170 62H420l32 32H540") }}
+      {{ label(150, 67, "commit hook", align="end") }}
+      {{ note(192, 51, "blocks at +1", "muted") }}
+      {{ stop(170, 62) }}
+      {{ line("types", "M170 110H420H540") }}
+      {{ label(150, 115, "CI script", align="end") }}
+      {{ note(192, 99, "warns to +5", "muted") }}
+      {{ stop(170, 110) }}
+      {{ line("release", "M170 158H420l32 -32H540") }}
+      {{ label(150, 163, "regression script", align="end") }}
+      {{ note(192, 147, "pooled, no date", "muted") }}
+      {{ stop(170, 158) }}
+      {{ stop(540, 94, lines=3) }}
+      {{ label(564, 104, "One tool", ["one tree passes one caller", "and fails another"], align="start") }}
+      <path class="map-axis" d="M16 188H720"/>
+      {{ note(16, 216, "After: one command, one config", "area") }}
+      {{ line("tests", "M170 256H420l32 32H540") }}
+      {{ label(150, 261, "commit hook", align="end") }}
+      {{ stop(170, 256) }}
+      {{ line("tests", "M170 304H420H540") }}
+      {{ label(150, 309, "make audits", align="end") }}
+      {{ stop(170, 304) }}
+      {{ line("tests", "M170 352H420l32 -32H540") }}
+      {{ label(150, 357, "CI", align="end") }}
+      {{ stop(170, 352) }}
+      {{ stop(540, 288, lines=3) }}
+      {{ label(564, 298, "house-rules check", ["reads all of", "house-rules.toml"], align="start") }}
+    {% endcall %}
     <p><strong>The lesson:</strong> keep one implementation, one invocation and one config file per check. A caller passes no flags of its own, and every setting lives in the file the tool reads. miri-py's <code>house-rules check</code> follows this lesson and takes its paths, exemptions and ceilings from <code>house-rules.toml</code> alone. Its commit hook calls <code>make audits</code>, and the comment on that target says the workflow wins when the two disagree. A test fails when the Stop hook's isinstance ceiling differs from CI's.</p>
 
     <h2 id="a-check-that-runs-only-as-a-commit-hook-can-be-skipped">2. A check that runs only as a commit hook can be skipped</h2>
@@ -107,16 +103,13 @@
     <h2 id="further-reading">Further reading</h2>
     <p>Lilian Weng's <a href="https://lilianweng.github.io/posts/2026-07-04-harness/">Harness Engineering for Self-Improvement</a> (July 2026) describes a harness as "the system surrounding a base model" that runs its tools, manages its context and evaluates results. Two of the article's patterns match what we do. The first pattern keeps durable state in files instead of in the agent's context. The second runs subagents in parallel and stores their outputs as files and status records so that the parent can recover after an interruption. The guardrails on this site make the evaluation part of that harness deterministic.</p>
 
-    <section class="sources">
-      <h2 id="sources">Sources</h2>
-      <ul>
-        <li>Two internal write-ups, a checks audit across four repositories and a release coordination proposal, both dated December 22, 2026; and an internal proposal for ast-grep house rules, dated December 23, 2026</li>
-        <li><code>.pre-commit-config.yaml</code> (header), <code>.github/workflows/ci.yml</code>, <code>.github/workflows/release.yml</code>, <code>pyproject.toml</code> (<code>[tool.ruff.lint.per-file-ignores]</code>)</li>
-        <li><code>make/test.mk</code>, <code>house-rules.toml</code>, <code>tests/unit/test_house_rules_gate.py</code>, <code>scripts/file_size_audit.py</code>, <code>.claude/commands/falsify.md</code></li>
-        <li><code>house-rules/CHANGELOG.md</code> (0.1.2 and 0.2.0), <code>house-rules/src/house_rules/rules/record-spill.yml</code> at tags <code>house-rules-v0.1.2</code> and <code>house-rules-v0.2.0</code>, both run on December 26, 2026</li>
-        <li><code>docs/project/serena/plan.md</code>, on a branch, December 27, 2026</li>
-        <li><code>docs/project/house-rules/explained.md</code>, sections 2 and 5 (at commit <code>58d07bd</code>)</li>
-        <li>Lilian Weng, <a href="https://lilianweng.github.io/posts/2026-07-04-harness/">Harness Engineering for Self-Improvement</a>, Lil'Log, July 4, 2026</li>
-      </ul>
-    </section>
+    {% call sources() %}
+    Two internal write-ups, a checks audit across four repositories and a release coordination proposal, both dated December 22, 2026; and an internal proposal for ast-grep house rules, dated December 23, 2026
+    <code>.pre-commit-config.yaml</code> (header), <code>.github/workflows/ci.yml</code>, <code>.github/workflows/release.yml</code>, <code>pyproject.toml</code> (<code>[tool.ruff.lint.per-file-ignores]</code>)
+    <code>make/test.mk</code>, <code>house-rules.toml</code>, <code>tests/unit/test_house_rules_gate.py</code>, <code>scripts/file_size_audit.py</code>, <code>.claude/commands/falsify.md</code>
+    <code>house-rules/CHANGELOG.md</code> (0.1.2 and 0.2.0), <code>house-rules/src/house_rules/rules/record-spill.yml</code> at tags <code>house-rules-v0.1.2</code> and <code>house-rules-v0.2.0</code>, both run on December 26, 2026
+    <code>docs/project/serena/plan.md</code>, on a branch, December 27, 2026
+    <code>docs/project/house-rules/explained.md</code>, sections 2 and 5 (at commit <code>58d07bd</code>)
+    Lilian Weng, <a href="https://lilianweng.github.io/posts/2026-07-04-harness/">Harness Engineering for Self-Improvement</a>, Lil'Log, July 4, 2026
+    {% endcall %}
 {% endblock %}

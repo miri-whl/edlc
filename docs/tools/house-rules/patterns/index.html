@@ -70,22 +70,22 @@
     <p>Each command's work lives in its feature's service. The service takes typed arguments and returns the command's JSON payload as a model. It raises <code>ServiceError</code> on failure, reports progress to a <code>ProgressSink</code> and never prints. The CLI command only renders the service's result. The MCP tool calls the same service and returns the same payload. A person at the terminal and an agent over MCP therefore get one answer from one code path.</p>
     <figure>
       <div class="scroll">
-      <svg class="map" viewBox="0 0 736 250" role="img" aria-labelledby="layers-t layers-d">
-        <title id="layers-t">Two front ends over one service layer</title>
-        <desc id="layers-d">Two lines start at the left: the CLI for people and the MCP server for agents. A crossed-out link between them shows that neither front may import the other. Both lines meet at one station, the feature's service, and go on to the domain: the feature's engine and the shared core. Nothing may import anything to its left.</desc>
+      <svg class="map" viewBox="0 0 736 250" role="img" aria-labelledby="figure-1-title figure-1-desc">
+        <title id="figure-1-title">Two front ends over one service layer</title>
+        <desc id="figure-1-desc">Two lines start at the left: the CLI for people and the MCP server for agents. A crossed-out link between them shows that neither front may import the other. Both lines meet at one station, the feature's service, and go on to the domain: the feature's engine and the shared core. Nothing may import anything to its left.</desc>
         <path class="map-line rules" d="M80 60H250l52 52H620"/>
-        <path class="map-line types" d="M80 180H250l52 -52H620"/>
-        <path class="map-ban" d="M80 74V166"/>
-        <g class="map-cross"><path d="M71 111l18 18M89 111l-18 18"/></g>
-        <text x="100" y="125">never import each other</text>
-        <rect class="map-stop" x="70" y="50" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="70" y="170" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="390" y="102" width="20" height="36" rx="10"/>
-        <rect class="map-stop" x="610" y="102" width="20" height="36" rx="10"/>
-        <text class="name mid" x="80" y="18">CLI</text><text class="muted mid" x="80" y="36">for people</text>
-        <text class="name mid" x="80" y="212">MCP server</text><text class="muted mid" x="80" y="230">for agents</text>
-        <text class="name mid" x="400" y="162">The feature's service</text><text class="muted mid" x="400" y="180">typed in, payload model out,</text><text class="muted mid" x="400" y="198">never prints</text>
-        <text class="name mid" x="620" y="162">Domain</text><text class="muted mid" x="620" y="180">the feature's engine,</text><text class="muted mid" x="620" y="198">and core</text>
+      <path class="map-line types" d="M80 180H250l52 -52H620"/>
+      <path class="map-ban" d="M80 74V166"/>
+      <g class="map-cross"><path d="M71 111l18 18M89 111l-18 18"/></g>
+      <text x="100" y="125">never import each other</text>
+      <rect class="map-stop" x="70" y="50" width="20" height="20" rx="10"/>
+      <rect class="map-stop" x="70" y="170" width="20" height="20" rx="10"/>
+      <rect class="map-stop" x="390" y="102" width="20" height="36" rx="10"/>
+      <rect class="map-stop" x="610" y="102" width="20" height="36" rx="10"/>
+      <text class="name mid" x="80" y="18">CLI</text><text class="muted mid" x="80" y="36">for people</text>
+      <text class="name mid" x="80" y="212">MCP server</text><text class="muted mid" x="80" y="230">for agents</text>
+      <text class="name mid" x="400" y="162">The feature's service</text><text class="muted mid" x="400" y="180">typed in, payload model out,</text><text class="muted mid" x="400" y="198">never prints</text>
+      <text class="name mid" x="620" y="162">Domain</text><text class="muted mid" x="620" y="180">the feature's engine,</text><text class="muted mid" x="620" y="198">and core</text>
       </svg>
       </div>
       <figcaption>Figure 1. The one-path layering. Imports run from left to right only. The crossed link is forbidden, and so is any import back to the left.</figcaption>

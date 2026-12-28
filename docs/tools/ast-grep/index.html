@@ -56,36 +56,36 @@
     <p>ast-grep is the right home for some rules and the wrong one for others. To find a rule's home, we ask four questions in order:</p>
     <figure>
       <div class="scroll">
-      <svg class="map" viewBox="0 0 736 262" role="img" aria-labelledby="home-t home-d">
-        <title id="home-t">Choosing where a new rule belongs</title>
-        <desc id="home-d">A line with four stations, read from left to right. Does Ruff, mypy or basedpyright already do it? If yes, configure that tool. If no: does it need real types, or facts from several files? If yes, use a type checker, a test or an import contract. If no: can it be written as code that looks like this? If yes, write an ast-grep rule and hold it with house-rules. If no, leave it to code review, and mark it as a convention.</desc>
+      <svg class="map" viewBox="0 0 736 262" role="img" aria-labelledby="figure-1-title figure-1-desc">
+        <title id="figure-1-title">Choosing where a new rule belongs</title>
+        <desc id="figure-1-desc">A line with four stations, read from left to right. Does Ruff, mypy or basedpyright already do it? If yes, configure that tool. If no: does it need real types, or facts from several files? If yes, use a type checker, a test or an import contract. If no: can it be written as code that looks like this? If yes, write an ast-grep rule and hold it with house-rules. If no, leave it to code review, and mark it as a convention.</desc>
         <path class="map-line types" d="M90 84H680"/>
-        <path class="map-line tests" d="M90 84l60 60V182"/>
-        <path class="map-line tests" d="M290 84l60 60V182"/>
-        <path class="map-line tests" d="M490 84l60 60V182"/>
-        <rect class="map-stop" x="80" y="74" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="280" y="74" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="480" y="74" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="670" y="74" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="140" y="172" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="340" y="172" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="540" y="172" width="20" height="20" rx="10"/>
-        <text class="muted mid" x="220" y="72">no</text>
-        <text class="muted mid" x="420" y="72">no</text>
-        <text class="muted mid" x="620" y="72">no</text>
-        <text class="muted" x="138" y="122">yes</text>
-        <text class="muted" x="338" y="122">yes</text>
-        <text class="muted" x="538" y="122">yes</text>
-        <text class="name mid" x="90" y="34">Do Ruff, mypy or</text>
-        <text class="name mid" x="90" y="54">basedpyright do it?</text>
-        <text class="name mid" x="290" y="34">Does it need types,</text>
-        <text class="name mid" x="290" y="54">or several files?</text>
-        <text class="name mid" x="490" y="34">Can it be written as</text>
-        <text class="name mid" x="490" y="54">code like this?</text>
-        <text class="name mid" x="150" y="216">Configure it</text>
-        <text class="name mid" x="350" y="216">Type checker, test</text><text class="muted mid" x="350" y="234">or import contract</text>
-        <text class="name mid" x="550" y="216">ast-grep rule</text><text class="muted mid" x="550" y="234">held by house-rules</text>
-        <text class="name mid" x="680" y="118">Code review</text><text class="muted mid" x="680" y="136">as a convention</text>
+      <path class="map-line tests" d="M90 84l60 60V182"/>
+      <path class="map-line tests" d="M290 84l60 60V182"/>
+      <path class="map-line tests" d="M490 84l60 60V182"/>
+      <rect class="map-stop" x="80" y="74" width="20" height="20" rx="10"/>
+      <rect class="map-stop" x="280" y="74" width="20" height="20" rx="10"/>
+      <rect class="map-stop" x="480" y="74" width="20" height="20" rx="10"/>
+      <rect class="map-stop" x="670" y="74" width="20" height="20" rx="10"/>
+      <rect class="map-stop" x="140" y="172" width="20" height="20" rx="10"/>
+      <rect class="map-stop" x="340" y="172" width="20" height="20" rx="10"/>
+      <rect class="map-stop" x="540" y="172" width="20" height="20" rx="10"/>
+      <text class="muted mid" x="220" y="72">no</text>
+      <text class="muted mid" x="420" y="72">no</text>
+      <text class="muted mid" x="620" y="72">no</text>
+      <text class="muted" x="138" y="122">yes</text>
+      <text class="muted" x="338" y="122">yes</text>
+      <text class="muted" x="538" y="122">yes</text>
+      <text class="name mid" x="90" y="34">Do Ruff, mypy or</text>
+      <text class="name mid" x="90" y="54">basedpyright do it?</text>
+      <text class="name mid" x="290" y="34">Does it need types,</text>
+      <text class="name mid" x="290" y="54">or several files?</text>
+      <text class="name mid" x="490" y="34">Can it be written as</text>
+      <text class="name mid" x="490" y="54">code like this?</text>
+      <text class="name mid" x="150" y="216">Configure it</text>
+      <text class="name mid" x="350" y="216">Type checker, test</text><text class="muted mid" x="350" y="234">or import contract</text>
+      <text class="name mid" x="550" y="216">ast-grep rule</text><text class="muted mid" x="550" y="234">held by house-rules</text>
+      <text class="name mid" x="680" y="118">Code review</text><text class="muted mid" x="680" y="136">as a convention</text>
       </svg>
       </div>
       <figcaption>Figure 1. Four questions, asked in order. Most rules stop at the first or the third.</figcaption>

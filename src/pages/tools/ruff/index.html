@@ -6,52 +6,43 @@
     <h1>Ruff: lint and format</h1>
     <p class="lede">Ruff lints and formats miri-py's Python code. Its configuration lives in one place, <code>pyproject.toml</code>, and the commit hook and CI run the same two commands against it.</p>
 
-    <div class="status">
-      <p>{{ tag("runs") }} Ruff 0.6.9. On December 24, 2026 both commands passed over the two source trees: all checks passed, and 405 files were already formatted.</p>
-    </div>
+    {% call status() %}
+    {{ tag("runs") }} Ruff 0.6.9. On December 24, 2026 both commands passed over the two source trees: all checks passed, and 405 files were already formatted.
+    {% endcall %}
 
     <h2 id="what-ruff-does-here">What Ruff does here</h2>
     <p>Ruff does the work of several older tools at once. miri-py selects ten rule prefixes in <code>[tool.ruff.lint]</code>:</p>
-    <div class="scroll">
-      <table>
-        <thead><tr><th>Code</th><th>Family</th><th>What it catches for us</th></tr></thead>
-        <tbody>
-          <tr><td><code>E</code>, <code>W</code></td><td>pycodestyle</td><td>Style errors and warnings</td></tr>
-          <tr><td><code>F</code></td><td>Pyflakes</td><td>Unused imports, undefined names, unused variables</td></tr>
-          <tr><td><code>UP</code></td><td>pyupgrade</td><td>Old syntax for Python 3.11</td></tr>
-          <tr><td><code>B</code></td><td>flake8-bugbear</td><td>Likely bugs, such as a loop variable that is never used</td></tr>
-          <tr><td><code>SIM</code></td><td>flake8-simplify</td><td>Code that has a simpler equivalent</td></tr>
-          <tr><td><code>I</code></td><td>isort</td><td>Import order</td></tr>
-          <tr><td><code>ANN</code></td><td>flake8-annotations</td><td>Missing type annotations</td></tr>
-          <tr><td><code>S</code></td><td>flake8-bandit</td><td>Security smells</td></tr>
-          <tr><td><code>C4</code></td><td>flake8-comprehensions</td><td>Comprehensions written the long way</td></tr>
-        </tbody>
-      </table>
-    </div>
+    {% call table("Code", "Family", "What it catches for us") %}
+    <code>E</code>, <code>W</code> | pycodestyle | Style errors and warnings
+    <code>F</code> | Pyflakes | Unused imports, undefined names, unused variables
+    <code>UP</code> | pyupgrade | Old syntax for Python 3.11
+    <code>B</code> | flake8-bugbear | Likely bugs, such as a loop variable that is never used
+    <code>SIM</code> | flake8-simplify | Code that has a simpler equivalent
+    <code>I</code> | isort | Import order
+    <code>ANN</code> | flake8-annotations | Missing type annotations
+    <code>S</code> | flake8-bandit | Security smells
+    <code>C4</code> | flake8-comprehensions | Comprehensions written the long way
+    {% endcall %}
     <p>The ignore list has two parts. The first part holds deliberate choices, each with a comment, such as allowing <code>assert</code> in tests. The second part is marked "tracked style debt (burn down; do NOT add new violations)": six codes, including long lines and missing annotations in legacy code. The tests have their own short list of per-file exceptions.</p>
 
     <h2 id="who-runs-it">Who runs it</h2>
-    <figure>
-      <div class="scroll">
-      <svg class="map" viewBox="0 0 736 226" role="img" aria-labelledby="ruff-t ruff-d">
-        <title id="ruff-t">One configuration, several callers</title>
-        <desc id="ruff-d">pyproject.toml holds Ruff's configuration. Three callers read it: the commit hook, CI and the make targets. The commit hook and CI run ruff format --check and ruff check over the two source trees. The make targets also cover the test folders.</desc>
-        <path class="map-line types" d="M150 84H290l44 -44H470"/>
-        <path class="map-line tests" d="M150 100H470"/>
-        <path class="map-line release" d="M150 116H290l44 44H470"/>
-        <rect class="map-stop" x="140" y="74" width="20" height="52" rx="10"/>
-        <rect class="map-stop" x="460" y="30" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="460" y="90" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="460" y="150" width="20" height="20" rx="10"/>
-        <text class="name mid" x="150" y="152">pyproject.toml</text><text class="muted mid" x="150" y="170">[tool.ruff], the one config</text>
-        <text class="name" x="494" y="36">Commit hook</text><text class="muted" x="494" y="54">src trees</text>
-        <text class="name" x="494" y="96">CI</text><text class="muted" x="494" y="114">src trees</text>
-        <text class="name" x="494" y="156">make targets</text><text class="muted" x="494" y="174">src and test trees</text>
-        <text class="muted" x="16" y="216">The same rules everywhere; one caller scans a wider set of paths.</text>
-      </svg>
-      </div>
-      <figcaption>Figure 1. Every caller reads one config. The make targets scan more paths than the gates do; see the note below.</figcaption>
-    </figure>
+    {% call figure(226,
+         title="One configuration, several callers",
+         desc="pyproject.toml holds Ruff's configuration. Three callers read it: the commit hook, CI and the make targets. The commit hook and CI run ruff format --check and ruff check over the two source trees. The make targets also cover the test folders.",
+         caption="Every caller reads one config. The make targets scan more paths than the gates do; see the note below.") %}
+      {{ line("types", "M150 84H290l44 -44H470") }}
+      {{ line("tests", "M150 100H470") }}
+      {{ line("release", "M150 116H290l44 44H470") }}
+      {{ stop(150, 84, lines=3) }}
+      {{ stop(470, 40) }}
+      {{ stop(470, 100) }}
+      {{ stop(470, 160) }}
+      {{ label(150, 152, "pyproject.toml", "[tool.ruff], the one config") }}
+      {{ label(494, 36, "Commit hook", "src trees", align="start") }}
+      {{ label(494, 96, "CI", "src trees", align="start") }}
+      {{ label(494, 156, "make targets", "src and test trees", align="start") }}
+      {{ note(16, 216, "The same rules everywhere; one caller scans a wider set of paths.", "muted") }}
+    {% endcall %}
     <p>The commit hook and CI run the same two commands:</p>
     <pre><code>poetry run ruff format --check src/ miri-framework/src/
 poetry run ruff check src/ miri-framework/src/</code></pre>
@@ -69,13 +60,10 @@ poetry run ruff check src/ miri-framework/src/</code></pre>
     <h2 id="what-ruff-cannot-do-for-us">What Ruff cannot do for us</h2>
     <p>Ruff has no interface for third-party rules, and a rule specific to our code cannot live inside it. That gap is why our house rules are ast-grep rules, held by house-rules. A rule Ruff already has is always the first choice; the <a href="../ast-grep/index.html">ast-grep page</a> shows the order in which we look.</p>
 
-    <section class="sources">
-      <h2 id="sources">Sources</h2>
-      <ul>
-        <li><code>pyproject.toml</code> (<code>[tool.ruff]</code>, <code>[tool.ruff.lint]</code>, <code>[tool.ruff.lint.per-file-ignores]</code>), <code>house-rules/pyproject.toml</code></li>
-        <li><code>.pre-commit-config.yaml</code>, <code>.github/workflows/ci.yml</code> (step "Lint (ruff)"), <code>make/lint.mk</code>, <code>Makefile</code> (<code>LINT_PATHS</code>)</li>
-        <li><code>ruff check</code> and <code>ruff format --check</code>, run on December 24, 2026 over both scopes</li>
-        <li><code>docs/project/house-rules/explained.md</code>, section 2 (at commit <code>58d07bd</code>)</li>
-      </ul>
-    </section>
+    {% call sources() %}
+    <code>pyproject.toml</code> (<code>[tool.ruff]</code>, <code>[tool.ruff.lint]</code>, <code>[tool.ruff.lint.per-file-ignores]</code>), <code>house-rules/pyproject.toml</code>
+    <code>.pre-commit-config.yaml</code>, <code>.github/workflows/ci.yml</code> (step "Lint (ruff)"), <code>make/lint.mk</code>, <code>Makefile</code> (<code>LINT_PATHS</code>)
+    <code>ruff check</code> and <code>ruff format --check</code>, run on December 24, 2026 over both scopes
+    <code>docs/project/house-rules/explained.md</code>, section 2 (at commit <code>58d07bd</code>)
+    {% endcall %}
 {% endblock %}

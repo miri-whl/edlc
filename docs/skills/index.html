@@ -43,27 +43,27 @@
     <h2 id="skills-and-hooks">Skills and hooks work as a pair</h2>
     <figure>
       <div class="scroll">
-      <svg class="map" viewBox="0 0 736 290" role="img" aria-labelledby="sk-t sk-d">
-        <title id="sk-t">Skills and hooks along one change</title>
-        <desc id="sk-d">Four stations from left to right: plan, write, the end of a turn, and review and commit. The skills line stops at all four, with falsify on the plan, pydantic and testing while writing, falsify on the agent's report at the end of a turn, and prose-check and the reviewpr commands at the review. The hooks line starts at writing and stops at the last three: the edit hook, the Stop hook and the commit hook. Three loops lead back: a refuted plan is corrected, a failed hook sends the agent back to writing, and a fault found in review does the same.</desc>
-        <defs><marker id="fig-arrow" viewBox="0 0 10 10" refX="4" refY="5" markerWidth="2.2" markerHeight="2.2" orient="auto"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+      <svg class="map" viewBox="0 0 736 290" role="img" aria-labelledby="figure-1-title figure-1-desc">
+        <title id="figure-1-title">Skills and hooks along one change</title>
+        <desc id="figure-1-desc">Four stations from left to right: plan, write, the end of a turn, and review and commit. The skills line stops at all four, with falsify on the plan, pydantic and testing while writing, falsify on the agent's report at the end of a turn, and prose-check and the reviewpr commands at the review. The hooks line starts at writing and stops at the last three: the edit hook, the Stop hook and the commit hook. Three loops lead back: a refuted plan is corrected, a failed hook sends the agent back to writing, and a fault found in review does the same.</desc>
+        <defs><marker id="arrow-1" viewBox="0 0 10 10" refX="4" refY="5" markerWidth="2.2" markerHeight="2.2" orient="auto"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
         <path class="map-line types" d="M102 130H650"/>
-        <path class="map-line rules" d="M280 146H650"/>
-        <path class="map-loop agent" d="M90 130V154l-10 10H38l-10 -10V140l10 -10H61" marker-end="url(#fig-arrow)"/>
-        <path class="map-loop agent" d="M470 130V96l-10 -10H302l-10 10V102" marker-end="url(#fig-arrow)"/>
-        <path class="map-loop" d="M650 130V58l-10 -10H278l-10 10V102" marker-end="url(#fig-arrow)"/>
-        <text class="mid" x="102" y="104">refuted: correct it</text>
-        <text class="mid" x="381" y="110">a hook fails: fix it</text>
-        <text class="mid" x="460" y="34">a review finds a fault: fix it</text>
-        <rect class="map-stop" x="78" y="120" width="48" height="20" rx="10"/>
-        <rect class="map-stop" x="256" y="120" width="48" height="36" rx="10"/>
-        <rect class="map-stop" x="460" y="120" width="20" height="36" rx="10"/>
-        <rect class="map-stop" x="640" y="120" width="20" height="36" rx="10"/>
-        <text class="name mid" x="102" y="190">Plan</text><text class="muted mid" x="102" y="208">no hook</text><text class="skill mid" x="102" y="226">/falsify</text>
-        <text class="name mid" x="280" y="190">Write</text><text class="muted mid" x="280" y="208">edit hook</text><text class="skill mid" x="280" y="226">pydantic, testing</text>
-        <text class="name mid" x="470" y="190">Turn ends</text><text class="muted mid" x="470" y="208">Stop hook</text><text class="skill mid" x="470" y="226">/falsify</text>
-        <text class="name mid" x="650" y="190">Review, commit</text><text class="muted mid" x="650" y="208">commit hook</text><text class="skill mid" x="650" y="226">/reviewpr-*</text><text class="skill mid" x="650" y="244">prose-check</text>
-        <path class="map-line types" d="M16 273h16"/><text class="key" x="44" y="278">Skills and commands: the agent may skip them</text><path class="map-line rules" d="M365 273h16"/><text class="key" x="393" y="278">Hooks: run without being asked</text>
+      <path class="map-line rules" d="M280 146H650"/>
+      <path class="map-loop agent" d="M90 130V154l-10 10H38l-10 -10V140l10 -10H61" marker-end="url(#arrow-1)"/>
+      <path class="map-loop agent" d="M470 130V96l-10 -10H302l-10 10V102" marker-end="url(#arrow-1)"/>
+      <path class="map-loop" d="M650 130V58l-10 -10H278l-10 10V102" marker-end="url(#arrow-1)"/>
+      <text class="mid" x="102" y="104">refuted: correct it</text>
+      <text class="mid" x="381" y="110">a hook fails: fix it</text>
+      <text class="mid" x="460" y="34">a review finds a fault: fix it</text>
+      <rect class="map-stop" x="78" y="120" width="48" height="20" rx="10"/>
+      <rect class="map-stop" x="256" y="120" width="48" height="36" rx="10"/>
+      <rect class="map-stop" x="460" y="120" width="20" height="36" rx="10"/>
+      <rect class="map-stop" x="640" y="120" width="20" height="36" rx="10"/>
+      <text class="name mid" x="102" y="190">Plan</text><text class="muted mid" x="102" y="208">no hook</text><text class="skill mid" x="102" y="226">/falsify</text>
+      <text class="name mid" x="280" y="190">Write</text><text class="muted mid" x="280" y="208">edit hook</text><text class="skill mid" x="280" y="226">pydantic, testing</text>
+      <text class="name mid" x="470" y="190">Turn ends</text><text class="muted mid" x="470" y="208">Stop hook</text><text class="skill mid" x="470" y="226">/falsify</text>
+      <text class="name mid" x="650" y="190">Review, commit</text><text class="muted mid" x="650" y="208">commit hook</text><text class="skill mid" x="650" y="226">/reviewpr-*</text><text class="skill mid" x="650" y="244">prose-check</text>
+      <path class="map-line types" d="M16 273h16"/><text class="key" x="44" y="278">Skills and commands: the agent may skip them</text><path class="map-line rules" d="M365 273h16"/><text class="key" x="393" y="278">Hooks: run without being asked</text>
       </svg>
       </div>
       <figcaption>Figure 1. One change with its skills and its hooks. A skill helps the agent do the step well, and a hook checks the result.</figcaption>

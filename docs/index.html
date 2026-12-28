@@ -68,33 +68,33 @@
 
     <figure>
       <div class="scroll">
-      <svg class="map" viewBox="0 0 736 268" role="img" aria-labelledby="home-fig-t home-fig-d">
-        <title id="home-fig-t">Six points where guardrails run</title>
-        <desc id="home-fig-d">A metro map with six stations. On your machine: an edit, with the edit hook; the end of an agent turn, with the Stop hook; a commit, with the commit hook; and a push, with make audits. On GitHub: a pull request, with CI, and a release, with the tag gate. One line, the house rules, stops at the first five. A return track leads from each of them back to the edit when a check fails.</desc>
-        <defs><marker id="fig-arrow" viewBox="0 0 10 10" refX="4" refY="5" markerWidth="2.2" markerHeight="2.2" orient="auto"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+      <svg class="map" viewBox="0 0 736 268" role="img" aria-labelledby="figure-1-title figure-1-desc">
+        <title id="figure-1-title">Six points where guardrails run</title>
+        <desc id="figure-1-desc">A metro map with six stations. On your machine: an edit, with the edit hook; the end of an agent turn, with the Stop hook; a commit, with the commit hook; and a push, with make audits. On GitHub: a pull request, with CI, and a release, with the tag gate. One line, the house rules, stops at the first five. A return track leads from each of them back to the edit when a check fails.</desc>
+        <defs><marker id="arrow-1" viewBox="0 0 10 10" refX="4" refY="5" markerWidth="2.2" markerHeight="2.2" orient="auto"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
         <rect class="map-zone" x="500" y="0" width="236" height="268"/>
-        <text class="area" x="10" y="22">Your machine</text>
-        <text class="muted" x="10" y="41">fast, can be skipped</text>
-        <text class="area end" x="724" y="22">GitHub</text>
-        <text class="muted end" x="724" y="41">strict, cannot be skipped</text>
-        <path class="map-line release" d="M574 190H682"/>
-        <path class="map-line rules" d="M62 130H440l60 60H574"/>
-        <path class="map-loop" d="M574 190V84l-10 -10H72l-10 10V102" marker-end="url(#fig-arrow)"/>
-        <path class="map-loop" d="M168 130V84l-10 -10M278 130V84l-10 -10M388 130V84l-10 -10"/>
-        <text class="mid" x="330" y="60">a check fails: fix it and edit again</text>
-        <rect class="map-stop" x="52" y="120" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="158" y="120" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="268" y="120" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="378" y="120" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="564" y="180" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="672" y="180" width="20" height="20" rx="10"/>
-        <text class="name mid" x="62" y="164">1. Edit</text><text class="muted mid" x="62" y="182">edit hook</text><text class="skill mid" x="62" y="200">pydantic, testing</text>
-        <text class="name mid" x="168" y="164">2. Turn ends</text><text class="muted mid" x="168" y="182">Stop hook</text><text class="skill mid" x="168" y="200">/falsify</text>
-        <text class="name mid" x="278" y="164">3. Commit</text><text class="muted mid" x="278" y="182">commit hook</text><text class="skill mid" x="278" y="200">/commit-cmd</text>
-        <text class="name mid" x="388" y="164">4. Push</text><text class="muted mid" x="388" y="182">make audits</text><text class="skill mid" x="388" y="200">prose-check</text>
-        <text class="name mid" x="574" y="224">5. Pull request</text><text class="muted mid" x="574" y="242">CI</text><text class="skill mid" x="574" y="260">/reviewpr-*</text>
-        <text class="name mid" x="682" y="224">6. Release</text><text class="muted mid" x="682" y="242">tag gate</text>
-        <path class="map-line rules" d="M16 245h16"/><text class="key" x="44" y="250">House rules</text><path class="map-line release" d="M155 245h16"/><text class="key" x="183" y="250">Release gate</text><text class="skill" x="300" y="250">Blue italics: a skill</text>
+      <text class="area" x="10" y="22">Your machine</text>
+      <text class="muted" x="10" y="41">fast, can be skipped</text>
+      <text class="area end" x="724" y="22">GitHub</text>
+      <text class="muted end" x="724" y="41">strict, cannot be skipped</text>
+      <path class="map-line release" d="M574 190H682"/>
+      <path class="map-line rules" d="M62 130H440l60 60H574"/>
+      <path class="map-loop" d="M574 190V84l-10 -10H72l-10 10V102" marker-end="url(#arrow-1)"/>
+      <path class="map-loop" d="M168 130V84l-10 -10M278 130V84l-10 -10M388 130V84l-10 -10"/>
+      <text class="mid" x="330" y="60">a check fails: fix it and edit again</text>
+      <rect class="map-stop" x="52" y="120" width="20" height="20" rx="10"/>
+      <rect class="map-stop" x="158" y="120" width="20" height="20" rx="10"/>
+      <rect class="map-stop" x="268" y="120" width="20" height="20" rx="10"/>
+      <rect class="map-stop" x="378" y="120" width="20" height="20" rx="10"/>
+      <rect class="map-stop" x="564" y="180" width="20" height="20" rx="10"/>
+      <rect class="map-stop" x="672" y="180" width="20" height="20" rx="10"/>
+      <text class="name mid" x="62" y="164">1. Edit</text><text class="muted mid" x="62" y="182">edit hook</text><text class="skill mid" x="62" y="200">pydantic, testing</text>
+      <text class="name mid" x="168" y="164">2. Turn ends</text><text class="muted mid" x="168" y="182">Stop hook</text><text class="skill mid" x="168" y="200">/falsify</text>
+      <text class="name mid" x="278" y="164">3. Commit</text><text class="muted mid" x="278" y="182">commit hook</text><text class="skill mid" x="278" y="200">/commit-cmd</text>
+      <text class="name mid" x="388" y="164">4. Push</text><text class="muted mid" x="388" y="182">make audits</text><text class="skill mid" x="388" y="200">prose-check</text>
+      <text class="name mid" x="574" y="224">5. Pull request</text><text class="muted mid" x="574" y="242">CI</text><text class="skill mid" x="574" y="260">/reviewpr-*</text>
+      <text class="name mid" x="682" y="224">6. Release</text><text class="muted mid" x="682" y="242">tag gate</text>
+      <path class="map-line rules" d="M16 245h16"/><text class="key" x="44" y="250">House rules</text><path class="map-line release" d="M155 245h16"/><text class="key" x="183" y="250">Release gate</text><text class="skill" x="300" y="250">Blue italics: a skill</text>
       </svg>
       </div>
       <figcaption>Figure 1. The house rules run at the first five points with one set of ceilings, and a failed check sends the change back to an edit. A <a href="skills/index.html">skill</a> helps with a step, and a guardrail checks it. The <a href="lifecycle/index.html">lifecycle page</a> gives each point in detail.</figcaption>

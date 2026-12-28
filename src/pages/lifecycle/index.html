@@ -6,49 +6,44 @@
     <h1>The lifecycle: where each guardrail runs</h1>
     <p class="lede">A change in miri-py passes six points between the first edit and a tagged release. The same checks run at several of them, and each point trades speed for strictness.</p>
 
-    <div class="status">
-      <p>{{ tag("runs") }} Everything on this page runs today in miri-py, except where a line is tagged otherwise. Its commands are copied from the files listed under Sources.</p>
-    </div>
+    {% call status() %}
+    {{ tag("runs") }} Everything on this page runs today in miri-py, except where a line is tagged otherwise. Its commands are copied from the files listed under Sources.
+    {% endcall %}
 
     <h2 id="the-six-points">The six points</h2>
-    <figure>
-      <div class="scroll">
-      <svg class="map" viewBox="0 0 736 376" role="img" aria-labelledby="lc-t lc-d">
-        <title id="lc-t">The lifecycle of a change, drawn as a metro map with its loops</title>
-        <desc id="lc-d">Six stations from left to right. On your machine: an edit, the end of a turn, a commit and a push. On GitHub: a pull request and a release. The house rules line stops at the first five. The types line joins at the end of a turn and the tests line at the commit, and both end at the pull request. Under five of the stations is a skill or command for that step: pydantic and testing, falsify, commit-cmd, prose-check and the reviewpr commands. The release line runs from the pull request to the release. Two kinds of loop lead back to the edit. In the short ones the agent fixes what the edit hook or the Stop hook found. In the long one a failure at the commit, the push or the pull request sends the change back to be edited again.</desc>
-        {{ arrowhead() }}
-        <rect class="map-zone" x="508" y="0" width="228" height="376"/>
-        <text class="area" x="10" y="22">Your machine</text>
-        <text class="muted" x="10" y="41">can be skipped</text>
-        <text class="area end" x="724" y="22">GitHub</text>
-        <text class="muted end" x="724" y="41">cannot be skipped</text>
-        <path class="map-line release" d="M586 278H688"/>
-        <path class="map-line rules" d="M102 172H464l90 90H586"/>
-        <path class="map-line types" d="M222 188H457.4l90 90H586"/>
-        <path class="map-line tests" d="M326 204H450.8l90 90H586"/>
-        <path class="map-loop" d="M586 262V88l-10 -10H98l-10 10V144" marker-end="url(#fig-arrow)"/>
-        <path class="map-loop" d="M326 172V88l-10 -10M428 172V88l-10 -10"/>
-        <path class="map-loop agent" d="M222 172V128l-10 -10H126l-10 10V144" marker-end="url(#fig-arrow)"/>
-        <path class="map-loop agent" d="M90 172V196l-10 10H38l-10 -10V182l10 -10H61" marker-end="url(#fig-arrow)"/>
-        <text class="mid" x="350" y="64">a check fails: fix it and edit again</text>
-        <text class="mid" x="169" y="148">agent fixes it</text>
-        <rect class="map-stop" x="78" y="162" width="48" height="20" rx="10"/>
-        <rect class="map-stop" x="212" y="162" width="20" height="36" rx="10"/>
-        <rect class="map-stop" x="316" y="162" width="20" height="52" rx="10"/>
-        <rect class="map-stop" x="418" y="162" width="20" height="52" rx="10"/>
-        <rect class="map-stop" x="576" y="252" width="20" height="52" rx="10"/>
-        <rect class="map-stop" x="678" y="268" width="20" height="20" rx="10"/>
-        <text class="name mid" x="102" y="236">1. Edit</text><text class="muted mid" x="102" y="254">hook edit</text><text class="skill mid" x="102" y="272">pydantic, testing</text>
-        <text class="name mid" x="222" y="236">2. Turn ends</text><text class="muted mid" x="222" y="254">hook stop</text><text class="skill mid" x="222" y="272">/falsify</text>
-        <text class="name mid" x="326" y="236">3. Commit</text><text class="muted mid" x="326" y="254">pre-commit</text><text class="skill mid" x="326" y="272">/commit-cmd</text>
-        <text class="name mid" x="428" y="236">4. Push</text><text class="muted mid" x="428" y="254">make audits</text><text class="skill mid" x="428" y="272">prose-check</text>
-        <text class="name mid" x="586" y="326">5. Pull request</text><text class="muted mid" x="586" y="344">CI</text><text class="skill mid" x="586" y="362">/reviewpr-*</text>
-        <text class="name mid" x="688" y="326">6. Release</text><text class="muted mid" x="688" y="344">tag gate</text>
-        <path class="map-line rules" d="M16 355h16"/><text class="key" x="44" y="360">House rules</text><path class="map-line types" d="M155 355h16"/><text class="key" x="183" y="360">Types</text><path class="map-line tests" d="M250 355h16"/><text class="key" x="278" y="360">Tests</text><path class="map-line release" d="M345 355h16"/><text class="key" x="373" y="360">Release</text><text class="skill" x="16" y="334">Blue italics: a skill or command for this step</text>
-      </svg>
-      </div>
-      <figcaption>Figure 1. Each coloured line is a kind of check, and each station is a point where it runs. The arrows are the loops: a failed check sends the change back to an edit. The purple loops belong to the agent. The blue italics name a skill or command that helps with the step. Ruff is not drawn; it runs at the commit and in CI.</figcaption>
-    </figure>
+    {% call figure(376,
+         title="The lifecycle of a change, drawn as a metro map with its loops",
+         desc="Six stations from left to right. On your machine: an edit, the end of a turn, a commit and a push. On GitHub: a pull request and a release. The house rules line stops at the first five. The types line joins at the end of a turn and the tests line at the commit, and both end at the pull request. Under five of the stations is a skill or command for that step: pydantic and testing, falsify, commit-cmd, prose-check and the reviewpr commands. The release line runs from the pull request to the release. Two kinds of loop lead back to the edit. In the short ones the agent fixes what the edit hook or the Stop hook found. In the long one a failure at the commit, the push or the pull request sends the change back to be edited again.",
+         caption="Each coloured line is a kind of check, and each station is a point where it runs. The arrows are the loops: a failed check sends the change back to an edit. The purple loops belong to the agent. The blue italics name a skill or command that helps with the step. Ruff is not drawn; it runs at the commit and in CI.") %}
+      <rect class="map-zone" x="508" y="0" width="228" height="376"/>
+      {{ note(10, 22, "Your machine", "area") }}
+      {{ note(10, 41, "can be skipped", "muted") }}
+      {{ note(724, 22, "GitHub", "area end") }}
+      {{ note(724, 41, "cannot be skipped", "muted end") }}
+      {{ line("release", "M586 278H688") }}
+      {{ line("rules", "M102 172H464l90 90H586") }}
+      {{ line("types", "M222 188H457.4l90 90H586") }}
+      {{ line("tests", "M326 204H450.8l90 90H586") }}
+      {{ loop("M586 262V88l-10 -10H98l-10 10V144") }}
+      {{ loop("M326 172V88l-10 -10M428 172V88l-10 -10", arrow=false) }}
+      {{ loop("M222 172V128l-10 -10H126l-10 10V144", agent=true) }}
+      {{ loop("M90 172V196l-10 10H38l-10 -10V182l10 -10H61", agent=true) }}
+      {{ note(350, 64, "a check fails: fix it and edit again") }}
+      {{ note(169, 148, "agent fixes it") }}
+      {{ stop(102, 172, width=48) }}
+      {{ stop(222, 172, lines=2) }}
+      {{ stop(326, 172, lines=3) }}
+      {{ stop(428, 172, lines=3) }}
+      {{ stop(586, 262, lines=3) }}
+      {{ stop(688, 278) }}
+      {{ label(102, 236, "1. Edit", "hook edit", skills="pydantic, testing") }}
+      {{ label(222, 236, "2. Turn ends", "hook stop", skills="/falsify") }}
+      {{ label(326, 236, "3. Commit", "pre-commit", skills="/commit-cmd") }}
+      {{ label(428, 236, "4. Push", "make audits", skills="prose-check") }}
+      {{ label(586, 326, "5. Pull request", "CI", skills="/reviewpr-*") }}
+      {{ label(688, 326, "6. Release", "tag gate") }}
+      {{ key(16, 355, "rules", "House rules") }}{{ key(155, 355, "types", "Types") }}{{ key(250, 355, "tests", "Tests") }}{{ key(345, 355, "release", "Release") }}{{ note(16, 334, "Blue italics: a skill or command for this step", "skill") }}
+    {% endcall %}
 
     <h2 id="agent-hooks-claude-code-today-any-agent-in-principle">Agent hooks: Claude Code today, any agent in principle</h2>
     <p>The first two points run as agent hooks. An agent hook is a command that a coding agent runs by itself at a fixed moment, such as after an edit. The idea does not depend on one product. A coding agent can take part if it does three things:</p>
@@ -84,28 +79,23 @@ poetry run python scripts/isinstance_audit.py --ceiling 215</code></pre>
 
     <h2 id="a-pull-request">5. A pull request</h2>
     <p>The CI workflow runs one job with fifteen gates after the install steps. Each gate is one command, and most hold a number that may only move one way.</p>
-    <div class="scroll">
-      <table>
-        <thead><tr><th>Gate</th><th>Command or number</th></tr></thead>
-        <tbody>
-          <tr><td>Lint and format</td><td><code>ruff format --check</code> and <code>ruff check</code> over <code>src/</code> and <code>miri-framework/src/</code></td></tr>
-          <tr><td>Tests</td><td>pytest in parallel, coverage at least 65 per cent</td></tr>
-          <tr><td>Dogfood</td><td>build miri-py's wheel and score it; the scores are pinned</td></tr>
-          <tr><td>Types</td><td>mypy at a ceiling of 0 errors</td></tr>
-          <tr><td>House rules</td><td><code>house-rules check --format github</code>, with <code>--base</code> on a pull request</td></tr>
-          <tr><td>Index-position literals</td><td>ceiling 32</td></tr>
-          <tr><td>Tests the types already answer</td><td>basedpyright at 0</td></tr>
-          <tr><td>isinstance on untyped values</td><td>ceiling 215</td></tr>
-          <tr><td>File size</td><td>every source file under 700 lines</td></tr>
-          <tr><td>Constants nobody imports</td><td>0</td></tr>
-          <tr><td>Check ids</td><td>every literal resolves; 0 in source, ceiling 268 in tests</td></tr>
-          <tr><td>Docs</td><td><code>mkdocs build --strict</code></td></tr>
-          <tr><td>Declarative rules</td><td>a floor of 49, which may only rise</td></tr>
-          <tr><td>Import direction</td><td>the framework never imports the product</td></tr>
-          <tr><td>Conformance map</td><td>every family at its pinned coverage</td></tr>
-        </tbody>
-      </table>
-    </div>
+    {% call table("Gate", "Command or number") %}
+    Lint and format | <code>ruff format --check</code> and <code>ruff check</code> over <code>src/</code> and <code>miri-framework/src/</code>
+    Tests | pytest in parallel, coverage at least 65 per cent
+    Dogfood | build miri-py's wheel and score it; the scores are pinned
+    Types | mypy at a ceiling of 0 errors
+    House rules | <code>house-rules check --format github</code>, with <code>--base</code> on a pull request
+    Index-position literals | ceiling 32
+    Tests the types already answer | basedpyright at 0
+    isinstance on untyped values | ceiling 215
+    File size | every source file under 700 lines
+    Constants nobody imports | 0
+    Check ids | every literal resolves; 0 in source, ceiling 268 in tests
+    Docs | <code>mkdocs build --strict</code>
+    Declarative rules | a floor of 49, which may only rise
+    Import direction | the framework never imports the product
+    Conformance map | every family at its pinned coverage
+    {% endcall %}
     <p>With <code>--base origin/main</code>, the house-rules step marks only the findings the target branch lacks. A rule one over its ceiling therefore marks the new line, and leaves alone the dozens of old ones. That marking changes nothing in the verdict. To read the target branch, the runner needs the full history, so the CI checkout fetches it. A second workflow, <code>house-rules.yml</code>, runs when the <code>house-rules/</code> folder changes: it lints, type-checks and tests the runner, installs its wheel in a clean environment and scores it with miri.</p>
     <p>One part is unverified here. A GitHub setting can require that CI job before a merge, and this draft did not read that setting.</p>
 
@@ -123,28 +113,20 @@ poetry run python scripts/isinstance_audit.py --ceiling 215</code></pre>
     <p>miri-py installs the runner from its own source tree, so it has no tag to change. arghos and wayfinder pin the tag.</p>
 
     <h2 id="which-steps-can-be-skipped">Which steps can be skipped</h2>
-    <div class="scroll">
-      <table>
-        <thead><tr><th>Kind of check</th><th>Use it when</th><th>Can it be skipped?</th></tr></thead>
-        <tbody>
-          <tr><td>Agent hook</td><td>The agent should see a problem while it still has the context to fix it</td><td>Yes: only an agent with the hook wired runs it, today Claude Code, and it gives way on its own errors</td></tr>
-          <tr><td>git hook</td><td>A rule must hold on every commit, and its check takes seconds</td><td>Yes: <code>--no-verify</code>, or a clone that never installed it</td></tr>
-          <tr><td>make target</td><td>A person wants CI's verdict before pushing</td><td>Yes; running it is up to the person</td></tr>
-          <tr><td>CI</td><td>It must hold before a merge, or it is too slow for a commit</td><td>No</td></tr>
-          <tr><td>Skill</td><td>The step takes judgment: drafting, reviewing, proposing</td><td>Yes, so a skill is never the only guard</td></tr>
-        </tbody>
-      </table>
-    </div>
+    {% call table("Kind of check", "Use it when", "Can it be skipped?") %}
+    Agent hook | The agent should see a problem while it still has the context to fix it | Yes: only an agent with the hook wired runs it, today Claude Code, and it gives way on its own errors
+    git hook | A rule must hold on every commit, and its check takes seconds | Yes: <code>--no-verify</code>, or a clone that never installed it
+    make target | A person wants CI's verdict before pushing | Yes; running it is up to the person
+    CI | It must hold before a merge, or it is too slow for a commit | No
+    Skill | The step takes judgment: drafting, reviewing, proposing | Yes, so a skill is never the only guard
+    {% endcall %}
     <p>The table generalises the lesson of our audits: every check that matters runs in CI, and the earlier copies exist to give faster feedback. The <a href="../lessons/index.html">lessons page</a> tells how that lesson was learned.</p>
 
-    <section class="sources">
-      <h2 id="sources">Sources</h2>
-      <ul>
-        <li><code>.claude/settings.json</code>, <code>house-rules.toml</code>, <code>house-rules/src/house_rules/docs/claude-code-hooks.md</code>, <code>house-rules/src/house_rules/docs/upgrading.md</code>, <code>.claude/skills/</code>, <code>.claude/commands/</code></li>
-        <li><code>.pre-commit-config.yaml</code>, <code>make/test.mk</code> (targets <code>audits</code> and <code>test-ci</code>)</li>
-        <li><code>.github/workflows/ci.yml</code>, <code>.github/workflows/house-rules.yml</code>, <code>.github/workflows/release.yml</code></li>
-        <li><code>tests/unit/test_house_rules_gate.py</code></li>
-        <li><code>docs/project/house-rules/explained.md</code>, section 5 (at commit <code>58d07bd</code>)</li>
-      </ul>
-    </section>
+    {% call sources() %}
+    <code>.claude/settings.json</code>, <code>house-rules.toml</code>, <code>house-rules/src/house_rules/docs/claude-code-hooks.md</code>, <code>house-rules/src/house_rules/docs/upgrading.md</code>, <code>.claude/skills/</code>, <code>.claude/commands/</code>
+    <code>.pre-commit-config.yaml</code>, <code>make/test.mk</code> (targets <code>audits</code> and <code>test-ci</code>)
+    <code>.github/workflows/ci.yml</code>, <code>.github/workflows/house-rules.yml</code>, <code>.github/workflows/release.yml</code>
+    <code>tests/unit/test_house_rules_gate.py</code>
+    <code>docs/project/house-rules/explained.md</code>, section 5 (at commit <code>58d07bd</code>)
+    {% endcall %}
 {% endblock %}

@@ -50,6 +50,20 @@ def crumbs(nav: list[dict], here: str) -> list[dict]:
     return [{"label": labels.get(path, path.rpartition("/")[2]), "url": url(path)} for path in paths]
 
 
+def lines(text: str) -> list[str]:
+    """The lines of a macro's block, without the blank ones."""
+    return [line.strip() for line in text.splitlines() if line.strip()]
+
+
+def rows(text: str, width: int) -> list[list[str]]:
+    """The lines of a block, cut into cells at " | ". Every line must have `width` cells."""
+    table = [[cell.strip() for cell in line.split(" | ")] for line in lines(text)]
+    for row in table:
+        if len(row) != width:
+            raise ValueError(f"{len(row)} cells where {width} belong: {' | '.join(row)}")
+    return table
+
+
 def render() -> dict[Path, bytes]:
     """Every file the site holds, by its path in docs/."""
     site = tomllib.loads((SRC / "site.toml").read_text())
@@ -61,19 +75,28 @@ def render() -> dict[Path, bytes]:
         lstrip_blocks=True,
         keep_trailing_newline=True,
     )
-    macros = env.get_template("macros.html").module
-    env.globals.update(tag=macros.tag, arrowhead=macros.arrowhead, contact=site["contact"])
+    env.filters.update(lines=lines, rows=rows)
+    macros = env.get_template("macros.html")
 
     files = {path.relative_to(STATIC): path.read_bytes() for path in STATIC.rglob("*") if path.is_file()}
     for source in sorted(PAGES.rglob("*.html")):
         name = source.relative_to(PAGES)
         here = "" if name.parent == Path() else name.parent.as_posix()
-        files[name] = env.get_template(name.as_posix()).render(
+        # A fresh copy of the macros for each page, so figures count from 1.
+        pieces = {key: value for key, value in vars(macros.make_module()).items() if not key.startswith("_")}
+        page = env.get_template(name.as_posix()).render(
+            pieces,
+            contact=site["contact"],
             root="../" * len(name.parent.parts),
             nav=sidebar(site["nav"], here),
             crumbs=crumbs(site["nav"], here),
             source=source.relative_to(ROOT).as_posix(),
-        ).encode()
+        )
+        # A macro written inside quotes would reach the reader as it is.
+        if "{{" in page and "{% raw %}" not in source.read_text():
+            at = page.index("{{")
+            sys.exit(f"{source.relative_to(ROOT)}: this was not rendered: {page[at:at + 60]}")
+        files[name] = page.encode()
     missing = [entry["path"] for entry in site["nav"] if Path(url(entry["path"])) not in files]
     if missing:
         sys.exit(f"src/site.toml lists pages that have no source: {missing}")

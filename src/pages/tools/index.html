@@ -6,96 +6,83 @@
     <h1>The tools, and how they fit together</h1>
     <p class="lede">EDLC rests on a few standard tools and four of our own. We wrote a tool of our own only where no standard tool did the job, and each of ours sits on top of a standard one where it can.</p>
 
-    <div class="status">
-      <p>{{ tag("runs") }} Every connection on this page exists today. Each one is in a config file or a make target named under Sources.</p>
-    </div>
+    {% call status() %}
+    {{ tag("runs") }} Every connection on this page exists today. Each one is in a config file or a make target named under Sources.
+    {% endcall %}
 
     <h2 id="tools-we-wrote">Tools we wrote</h2>
-    <ul class="cards">
-      <li><a href="house-rules/index.html">house-rules</a>: a small runner that holds ast-grep rules at a ceiling per rule, with hooks for Claude Code. Go straight to its <a href="house-rules/python/index.html">Python rules</a> or the <a href="house-rules/patterns/index.html">code patterns</a>.</li>
-      <li><a href="miri/index.html">miri and the MIRI Standard</a>: a standard for metadata that ships inside a Python wheel, and the tool that generates it and scores a wheel against it.</li>
-      <li><a href="arghos/index.html">arghos</a>: free checks for prose that we run on our documentation, plus a paid editorial panel.</li>
-      <li><a href="wayfinder/index.html">wayfinder</a>: measures how many clicks and seconds a web app takes to show a user an answer.</li>
-    </ul>
+    {% call cards() %}
+    <a href="house-rules/index.html">house-rules</a>: a small runner that holds ast-grep rules at a ceiling per rule, with hooks for Claude Code. Go straight to its <a href="house-rules/python/index.html">Python rules</a> or the <a href="house-rules/patterns/index.html">code patterns</a>.
+    <a href="miri/index.html">miri and the MIRI Standard</a>: a standard for metadata that ships inside a Python wheel, and the tool that generates it and scores a wheel against it.
+    <a href="arghos/index.html">arghos</a>: free checks for prose that we run on our documentation, plus a paid editorial panel.
+    <a href="wayfinder/index.html">wayfinder</a>: measures how many clicks and seconds a web app takes to show a user an answer.
+    {% endcall %}
 
     <h2 id="standard-tools-we-build-on">Standard tools we build on</h2>
-    <ul class="cards">
-      <li><a href="ruff/index.html">Ruff</a> lints and formats the code. Its rules and their exceptions live in <code>pyproject.toml</code>.</li>
-      <li><a href="mypy/index.html">mypy</a> is the type checker, held at zero errors. basedpyright runs beside it with three rules only, and the mypy page explains both and a proposed mypy plugin.</li>
-      <li><a href="ast-grep/index.html">ast-grep</a> matches code by its structure from short YAML rules. It is the engine under house-rules.</li>
-      <li><strong>pytest</strong> runs the tests, including the tests that hold the package layout.</li>
-      <li><a href="claude-code/index.html">Claude Code</a> is the coding agent. Its hooks run our checks inside the agent's loop, and its skills carry the steps that take judgment.</li>
-    </ul>
+    {% call cards() %}
+    <a href="ruff/index.html">Ruff</a> lints and formats the code. Its rules and their exceptions live in <code>pyproject.toml</code>.
+    <a href="mypy/index.html">mypy</a> is the type checker, held at zero errors. basedpyright runs beside it with three rules only, and the mypy page explains both and a proposed mypy plugin.
+    <a href="ast-grep/index.html">ast-grep</a> matches code by its structure from short YAML rules. It is the engine under house-rules.
+    <strong>pytest</strong> runs the tests, including the tests that hold the package layout.
+    <a href="claude-code/index.html">Claude Code</a> is the coding agent. Its hooks run our checks inside the agent's loop, and its skills carry the steps that take judgment.
+    {% endcall %}
 
     <h2 id="how-the-tools-connect">How the tools connect</h2>
-    <figure>
-      <div class="scroll">
-      <svg class="map" viewBox="0 0 736 356" role="img" aria-labelledby="stack-t stack-d">
-        <title id="stack-t">The tools in three layers</title>
-        <desc id="stack-d">Three rows. The top row is where checks run: the agent hook, the git hook, make, CI and the release. The middle row is the tools we wrote: house-rules, miri, arghos and wayfinder. The bottom row is the standard tools we build on: ast-grep, Ruff, mypy, basedpyright and pytest. An arrow shows house-rules running on ast-grep.</desc>
-        {{ arrowhead() }}
-        <text class="area" x="16" y="20">Where checks run</text>
-        <path class="map-line types" d="M86 56H650"/>
-        <rect class="map-stop" x="76" y="46" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="217" y="46" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="358" y="46" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="499" y="46" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="640" y="46" width="20" height="20" rx="10"/>
-        <text class="name mid" x="86" y="90">agent hook</text>
-        <text class="name mid" x="227" y="90">git hook</text>
-        <text class="name mid" x="368" y="90">make</text>
-        <text class="name mid" x="509" y="90">CI</text>
-        <text class="name mid" x="650" y="90">release</text>
-        <text class="area" x="16" y="136">Tools we wrote</text>
-        <rect class="map-chip rules" x="16" y="150" width="167" height="60" rx="10"/>
-        <text class="name mid" x="100" y="177.0">house-rules</text><text class="muted mid" x="100" y="195.0">code patterns</text>
-        <rect class="map-chip types" x="195" y="150" width="167" height="60" rx="10"/>
-        <text class="name mid" x="278" y="177.0">miri</text><text class="muted mid" x="278" y="195.0">+ the standard</text>
-        <rect class="map-chip tests" x="374" y="150" width="167" height="60" rx="10"/>
-        <text class="name mid" x="458" y="177.0">arghos</text><text class="muted mid" x="458" y="195.0">prose</text>
-        <rect class="map-chip release" x="553" y="150" width="167" height="60" rx="10"/>
-        <text class="name mid" x="636" y="177.0">wayfinder</text><text class="muted mid" x="636" y="195.0">findability</text>
-        <path class="map-loop" d="M81 212V280" marker-end="url(#fig-arrow)"/>
-        <text x="104" y="254">adds ceilings to</text>
-        <text class="area" x="262" y="284">Standard tools we build on</text>
-        <rect class="map-chip " x="16" y="296" width="131.2" height="44" rx="10"/>
-        <text class="name mid" x="82" y="323.0">ast-grep</text>
-        <rect class="map-chip " x="159.2" y="296" width="131.2" height="44" rx="10"/>
-        <text class="name mid" x="225" y="323.0">Ruff</text>
-        <rect class="map-chip " x="302.4" y="296" width="131.2" height="44" rx="10"/>
-        <text class="name mid" x="368" y="323.0">mypy</text>
-        <rect class="map-chip " x="445.6" y="296" width="131.2" height="44" rx="10"/>
-        <text class="name mid" x="511" y="323.0">basedpyright</text>
-        <rect class="map-chip " x="588.8" y="296" width="131.2" height="44" rx="10"/>
-        <text class="name mid" x="654" y="323.0">pytest</text>
-      </svg>
-      </div>
-      <figcaption>Figure 1. The three layers. Every tool in the lower two rows runs at one or more of the points in the top row.</figcaption>
-    </figure>
+    {% call figure(356,
+         title="The tools in three layers",
+         desc="Three rows. The top row is where checks run: the agent hook, the git hook, make, CI and the release. The middle row is the tools we wrote: house-rules, miri, arghos and wayfinder. The bottom row is the standard tools we build on: ast-grep, Ruff, mypy, basedpyright and pytest. An arrow shows house-rules running on ast-grep.",
+         caption="The three layers. Every tool in the lower two rows runs at one or more of the points in the top row.") %}
+      {{ note(16, 20, "Where checks run", "area") }}
+      {{ line("types", "M86 56H650") }}
+      {{ stop(86, 56) }}
+      {{ stop(227, 56) }}
+      {{ stop(368, 56) }}
+      {{ stop(509, 56) }}
+      {{ stop(650, 56) }}
+      {{ label(86, 90, "agent hook") }}
+      {{ label(227, 90, "git hook") }}
+      {{ label(368, 90, "make") }}
+      {{ label(509, 90, "CI") }}
+      {{ label(650, 90, "release") }}
+      {{ note(16, 136, "Tools we wrote", "area") }}
+      <rect class="map-chip rules" x="16" y="150" width="167" height="60" rx="10"/>
+      {{ label(100, 177.0, "house-rules", "code patterns") }}
+      <rect class="map-chip types" x="195" y="150" width="167" height="60" rx="10"/>
+      {{ label(278, 177.0, "miri", "+ the standard") }}
+      <rect class="map-chip tests" x="374" y="150" width="167" height="60" rx="10"/>
+      {{ label(458, 177.0, "arghos", "prose") }}
+      <rect class="map-chip release" x="553" y="150" width="167" height="60" rx="10"/>
+      {{ label(636, 177.0, "wayfinder", "findability") }}
+      {{ loop("M81 212V280") }}
+      {{ note(104, 254, "adds ceilings to", "") }}
+      {{ note(262, 284, "Standard tools we build on", "area") }}
+      <rect class="map-chip " x="16" y="296" width="131.2" height="44" rx="10"/>
+      {{ label(82, 323.0, "ast-grep") }}
+      <rect class="map-chip " x="159.2" y="296" width="131.2" height="44" rx="10"/>
+      {{ label(225, 323.0, "Ruff") }}
+      <rect class="map-chip " x="302.4" y="296" width="131.2" height="44" rx="10"/>
+      {{ label(368, 323.0, "mypy") }}
+      <rect class="map-chip " x="445.6" y="296" width="131.2" height="44" rx="10"/>
+      {{ label(511, 323.0, "basedpyright") }}
+      <rect class="map-chip " x="588.8" y="296" width="131.2" height="44" rx="10"/>
+      {{ label(654, 323.0, "pytest") }}
+    {% endcall %}
     <p>The tools share more than a folder of scripts. Each link below exists in a config file or a make target.</p>
-    <div class="scroll">
-      <table>
-        <thead><tr><th>Tool</th><th>Runs house-rules</th><th>Scored by miri</th><th>Checked by arghos</th><th>Shares the layout standard</th></tr></thead>
-        <tbody>
-          <tr><td>miri-py</td><td>yes, 10 rules, in CI</td><td>yes, in CI, with pinned scores</td><td>its docs, through a skill</td><td>yes</td></tr>
-          <tr><td>house-rules</td><td>it is the runner</td><td>yes, in its own CI job</td><td>not measured</td><td>no; it is one small package</td></tr>
-          <tr><td>arghos</td><td>yes, 9 rules recorded</td><td>yes, as a report (<code>make miri</code>)</td><td>not measured</td><td>yes, the standard is written there</td></tr>
-          <tr><td>wayfinder</td><td>yes, 9 rules recorded</td><td>yes, as a report (<code>make miri</code>)</td><td>not measured</td><td>yes</td></tr>
-        </tbody>
-      </table>
-    </div>
+    {% call table("Tool", "Runs house-rules", "Scored by miri", "Checked by arghos", "Shares the layout standard") %}
+    miri-py | yes, 10 rules, in CI | yes, in CI, with pinned scores | its docs, through a skill | yes
+    house-rules | it is the runner | yes, in its own CI job | not measured | no; it is one small package
+    arghos | yes, 9 rules recorded | yes, as a report (<code>make miri</code>) | not measured | yes, the standard is written there
+    wayfinder | yes, 9 rules recorded | yes, as a report (<code>make miri</code>) | not measured | yes
+    {% endcall %}
     <p>Three of the tools also ship a Claude Code plugin. miri's plugin adds two MCP servers and two skills, and arghos and wayfinder each ship skills and an MCP server configuration. An agent working in any of the repositories can therefore score a wheel, check a page of prose or read a package's metadata without leaving its session.</p>
 
     <h2 id="why-we-build-on-standard-tools">Why we build on standard tools</h2>
     <p>A standard tool brings a tested parser, years of edge cases and documentation that we do not have to write. The MIRI Standard states the same idea as one of its six principles, "reuse the existing stack": identity is a purl, advisories are OSV records and SBOMs follow existing formats. When we needed something no tool had, we wrote the smallest piece that fills the gap. house-rules is the clearest example: ast-grep matches the patterns, and the runner adds only what ast-grep lacks, a ceiling per rule, a revision, a scope and the hooks.</p>
 
-    <section class="sources">
-      <h2 id="sources">Sources</h2>
-      <ul>
-        <li><code>pyproject.toml</code>, <code>house-rules.toml</code>, <code>house-rules/pyproject.toml</code>, <code>.github/workflows/ci.yml</code>, <code>.github/workflows/house-rules.yml</code>, <code>plugins/miri/README.md</code></li>
-        <li>arghos: <code>house-rules.toml</code>, <code>Makefile</code> (target <code>miri</code>), <code>docs/design/layout-standard.md</code>, <code>plugin/</code></li>
-        <li>wayfinder: <code>house-rules.toml</code>, <code>make/Makefile.quality</code> (target <code>miri</code>), <code>docs/development/miri-score.md</code>, <code>plugin/</code></li>
-        <li>MIRI Standard: <code>README.md</code> (Core Principles)</li>
-      </ul>
-    </section>
+    {% call sources() %}
+    <code>pyproject.toml</code>, <code>house-rules.toml</code>, <code>house-rules/pyproject.toml</code>, <code>.github/workflows/ci.yml</code>, <code>.github/workflows/house-rules.yml</code>, <code>plugins/miri/README.md</code>
+    arghos: <code>house-rules.toml</code>, <code>Makefile</code> (target <code>miri</code>), <code>docs/design/layout-standard.md</code>, <code>plugin/</code>
+    wayfinder: <code>house-rules.toml</code>, <code>make/Makefile.quality</code> (target <code>miri</code>), <code>docs/development/miri-score.md</code>, <code>plugin/</code>
+    MIRI Standard: <code>README.md</code> (Core Principles)
+    {% endcall %}
 {% endblock %}

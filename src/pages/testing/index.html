@@ -6,9 +6,9 @@
     <h1>Testing: randomness as a guardrail</h1>
     <p class="lede">A test suite is a guardrail only if a green run means the code works. A suite that runs the same tests in the same order on the same inputs can stay green for the wrong reasons. We add two kinds of randomness on purpose. Random order shakes out tests that lean on each other. Random inputs find the cases nobody thought to write. And a new test has to fail against the old code before we trust it.</p>
 
-    <div class="status">
-      <p>{{ tag("runs") }} Every pytest call in miri-py and in arghos runs in random order. CI and <code>make test-ci</code> also spread the tests over every core. arghos generates random inputs with Hypothesis; for miri-py and house-rules that is a {{ tag("proposal") }}. The habit of proving that a test can fail is a {{ tag("convention") }}; no check enforces it.</p>
-    </div>
+    {% call status() %}
+    {{ tag("runs") }} Every pytest call in miri-py and in arghos runs in random order. CI and <code>make test-ci</code> also spread the tests over every core. arghos generates random inputs with Hypothesis; for miri-py and house-rules that is a {{ tag("proposal") }}. The habit of proving that a test can fail is a {{ tag("convention") }}; no check enforces it.
+    {% endcall %}
 
     <h2 id="randomness-1-random-order">Randomness 1: random order</h2>
     <p>Two tests can share state without anyone meaning them to. One test writes a file, the other reads it, and both pass because they always run in the same order. That is an artificial dependency, and it hides until the order changes. Under parallel workers the order already shifts with the number of cores and the speed of each test.</p>
@@ -20,35 +20,30 @@
 poetry run pytest tests miri-framework/tests -n auto --randomly-seed=2758183398</code></pre>
     <p>The pytest settings in <code>pyproject.toml</code> back this up. <code>--strict-markers</code> makes a misspelled marker an error rather than a test that silently never runs. <code>--strict-config</code> does the same for a misspelled setting.</p>
 
-    <figure>
-      <div class="scroll">
-      <svg class="map" viewBox="0 0 736 302" role="img" aria-labelledby="ro-t ro-d">
-        <title id="ro-t">Two runs of the same two tests in different orders</title>
-        <desc id="ro-d">In the first run, test A builds some metadata and then test B reads it, and both pass. In the second run, the shuffle puts B first. B finds nothing to read and fails. The run ends by printing its seed, and running pytest with that seed replays the failing order.</desc>
-        {{ arrowhead() }}
-        <text class="area" x="16" y="34">Seed 1</text>
-        <path class="map-line tests" d="M130 60H600"/>
-        <rect class="map-stop" x="120" y="50" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="340" y="50" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="590" y="50" width="20" height="20" rx="10"/>
-        <text class="name mid" x="130" y="94">A runs</text><text class="muted mid" x="130" y="112">builds metadata</text>
-        <text class="name mid" x="350" y="94">B runs</text><text class="muted mid" x="350" y="112">reads it</text>
-        <text class="name mid" x="600" y="94">Both pass</text><text class="muted mid" x="600" y="112">B leans on A, and nobody can tell</text>
-        <path class="map-axis" d="M16 136H720"/>
-        <text class="area" x="16" y="164">Seed 2</text>
-        <path class="map-line rules" d="M130 236H600"/>
-        <path class="map-loop" d="M600 236V200l-10 -10H140l-10 10V208" marker-end="url(#fig-arrow)"/>
-        <text class="mid" x="365" y="174">--randomly-seed=2 replays this order on any machine</text>
-        <rect class="map-stop" x="120" y="226" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="340" y="226" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="590" y="226" width="20" height="20" rx="10"/>
-        <text class="name mid" x="130" y="270">B runs</text><text class="muted mid" x="130" y="288">fails: nothing to read</text>
-        <text class="name mid" x="350" y="270">A runs</text><text class="muted mid" x="350" y="288">builds metadata, too late</text>
-        <text class="name mid" x="600" y="270">The run fails</text><text class="muted mid" x="600" y="288">its last line prints the seed</text>
-      </svg>
-      </div>
-      <figcaption>Figure 1. The shuffle turns a hidden dependency into a failure, and the seed makes that failure repeatable.</figcaption>
-    </figure>
+    {% call figure(302,
+         title="Two runs of the same two tests in different orders",
+         desc="In the first run, test A builds some metadata and then test B reads it, and both pass. In the second run, the shuffle puts B first. B finds nothing to read and fails. The run ends by printing its seed, and running pytest with that seed replays the failing order.",
+         caption="The shuffle turns a hidden dependency into a failure, and the seed makes that failure repeatable.") %}
+      {{ note(16, 34, "Seed 1", "area") }}
+      {{ line("tests", "M130 60H600") }}
+      {{ stop(130, 60) }}
+      {{ stop(350, 60) }}
+      {{ stop(600, 60) }}
+      {{ label(130, 94, "A runs", "builds metadata") }}
+      {{ label(350, 94, "B runs", "reads it") }}
+      {{ label(600, 94, "Both pass", "B leans on A, and nobody can tell") }}
+      <path class="map-axis" d="M16 136H720"/>
+      {{ note(16, 164, "Seed 2", "area") }}
+      {{ line("rules", "M130 236H600") }}
+      {{ loop("M600 236V200l-10 -10H140l-10 10V208") }}
+      {{ note(365, 174, "--randomly-seed=2 replays this order on any machine") }}
+      {{ stop(130, 236) }}
+      {{ stop(350, 236) }}
+      {{ stop(600, 236) }}
+      {{ label(130, 270, "B runs", "fails: nothing to read") }}
+      {{ label(350, 270, "A runs", "builds metadata, too late") }}
+      {{ label(600, 270, "The run fails", "its last line prints the seed") }}
+    {% endcall %}
 
     <h2 id="what-the-shuffle-caught">What the shuffle caught</h2>
     <p>Random order and parallel workers came to CI in one change. That change took the test job from about 12 minutes to about 3. Turning them on exposed two tests that could not share a run with the others. One edited miri's own modules and restored them afterwards, and another worker could read a module halfway through that edit. It now works on a copy. The other read whatever wheel was newest in the checkout's <code>dist/</code> folder. CI runs the tests before it builds a wheel, and the test skipped there. It now builds its own wheel in a temporary folder.</p>
@@ -64,28 +59,23 @@ poetry run pytest tests miri-framework/tests -n auto --randomly-seed=2758183398<
       <li><strong>It remembers a failure.</strong> Hypothesis saves each failing input in a local folder, <code>.hypothesis/</code>, and tries it first on the next run. A failure found once comes back until it is fixed.</li>
     </ul>
 
-    <figure>
-      <div class="scroll">
-      <svg class="map" viewBox="0 0 736 196" role="img" aria-labelledby="pb-t pb-d">
-        <title id="pb-t">How a property test finds and keeps a failure</title>
-        <desc id="pb-d">Four stations from left to right. A rule states what must hold for every document. Hypothesis generates many documents and runs the rule on each. One fails, and Hypothesis shrinks it to the smallest document that still fails. That example is saved, and a return track shows that the next run tries it first.</desc>
-        {{ arrowhead("fig-arrow-2") }}
-        <path class="map-line types" d="M90 110H450"/>
-        <path class="map-line rules" d="M450 110H650"/>
-        <path class="map-loop" d="M650 110V64l-10 -10H280l-10 10V82" marker-end="url(#fig-arrow-2)"/>
-        <text class="mid" x="460" y="38">the next run tries it first</text>
-        <rect class="map-stop" x="80" y="100" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="260" y="100" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="440" y="100" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="640" y="100" width="20" height="20" rx="10"/>
-        <text class="name mid" x="90" y="144">1. A rule</text><text class="muted mid" x="90" y="162">the same text gives</text><text class="muted mid" x="90" y="180">the same report</text>
-        <text class="name mid" x="270" y="144">2. Generate</text><text class="muted mid" x="270" y="162">60 documents,</text><text class="muted mid" x="270" y="180">each one checked</text>
-        <text class="name mid" x="450" y="144">3. One fails</text><text class="muted mid" x="450" y="162">shrink it to the</text><text class="muted mid" x="450" y="180">smallest that fails</text>
-        <text class="name mid" x="650" y="144">4. Save it</text><text class="muted mid" x="650" y="162">the reproduction</text>
-      </svg>
-      </div>
-      <figcaption>Figure 2. A property test. arghos runs 60 generated documents per property in its clarity tests.</figcaption>
-    </figure>
+    {% call figure(196,
+         title="How a property test finds and keeps a failure",
+         desc="Four stations from left to right. A rule states what must hold for every document. Hypothesis generates many documents and runs the rule on each. One fails, and Hypothesis shrinks it to the smallest document that still fails. That example is saved, and a return track shows that the next run tries it first.",
+         caption="A property test. arghos runs 60 generated documents per property in its clarity tests.") %}
+      {{ line("types", "M90 110H450") }}
+      {{ line("rules", "M450 110H650") }}
+      {{ loop("M650 110V64l-10 -10H280l-10 10V82") }}
+      {{ note(460, 38, "the next run tries it first") }}
+      {{ stop(90, 110) }}
+      {{ stop(270, 110) }}
+      {{ stop(450, 110) }}
+      {{ stop(650, 110) }}
+      {{ label(90, 144, "1. A rule", ["the same text gives", "the same report"]) }}
+      {{ label(270, 144, "2. Generate", ["60 documents,", "each one checked"]) }}
+      {{ label(450, 144, "3. One fails", ["shrink it to the", "smallest that fails"]) }}
+      {{ label(650, 144, "4. Save it", "the reproduction") }}
+    {% endcall %}
 
     <h3>How arghos uses property tests {{ tag("runs") }}</h3>
     <p>arghos checks prose, and its input is any document a person might write. It has Hypothesis as a dev dependency. Its comment there calls the inputs "generated documents no one would think to write by hand".</p>
@@ -102,33 +92,23 @@ poetry run pytest tests miri-framework/tests -n auto --randomly-seed=2758183398<
 
     <h3>Where Hypothesis would help here {{ tag("proposal") }}</h3>
     <p>miri-py and house-rules have no Hypothesis dependency and no property tests today. Each place below exists in the code. The first five have example tests, and a property would cover the inputs those examples miss. The escaping has no test of its own; one annotation test passes through it without a character that needs escaping.</p>
-    <div class="scroll">
-      <table>
-        <thead><tr><th>Code</th><th>What it does</th><th>The property</th></tr></thead>
-        <tbody>
-          <tr><td><code>Foreign</code> models in <code>miri-framework</code></td><td>Read JSON written by the program under judgement, field by field. A field that does not read is kept aside as a finding.</td><td>For any JSON object, reading never raises for a bad field. A good field reads the same whatever junk the other fields hold.</td></tr>
-          <tr><td><code>render_signature</code> in miri-py's generator</td><td>Writes a call signature for the published code index.</td><td>For any list of parameters, the rendered text parses as Python and names the same parameters in the same order.</td></tr>
-          <tr><td><code>_traced_lines</code> in house-rules</td><td>Traces each unchanged line of a file to its line in an older copy, for <code>--base</code> and the edit hook.</td><td>Traced lines keep their order and hold the same text in both copies. An unchanged file traces every line to itself.</td></tr>
-          <tr><td><code>new_findings</code> in house-rules</td><td>Decides which findings an edit added.</td><td>An unchanged file adds no finding. Moving a block of code adds none either.</td></tr>
-          <tr><td><code>_verdict</code> in house-rules</td><td>Judges a rule's count against its ceiling.</td><td>The verdict is over exactly when the count is above the ceiling and the revisions match. Lowering the count never turns a pass into a fail.</td></tr>
-          <tr><td><code>_escape</code> in house-rules</td><td>Escapes text for a GitHub annotation line.</td><td>For any text, the result holds no raw line break, and undoing the escapes gives the text back.</td></tr>
-        </tbody>
-      </table>
-    </div>
+    {% call table("Code", "What it does", "The property") %}
+    <code>Foreign</code> models in <code>miri-framework</code> | Read JSON written by the program under judgement, field by field. A field that does not read is kept aside as a finding. | For any JSON object, reading never raises for a bad field. A good field reads the same whatever junk the other fields hold.
+    <code>render_signature</code> in miri-py's generator | Writes a call signature for the published code index. | For any list of parameters, the rendered text parses as Python and names the same parameters in the same order.
+    <code>_traced_lines</code> in house-rules | Traces each unchanged line of a file to its line in an older copy, for <code>--base</code> and the edit hook. | Traced lines keep their order and hold the same text in both copies. An unchanged file traces every line to itself.
+    <code>new_findings</code> in house-rules | Decides which findings an edit added. | An unchanged file adds no finding. Moving a block of code adds none either.
+    <code>_verdict</code> in house-rules | Judges a rule's count against its ceiling. | The verdict is over exactly when the count is above the ceiling and the revisions match. Lowering the count never turns a pass into a fail.
+    <code>_escape</code> in house-rules | Escapes text for a GitHub annotation line. | For any text, the result holds no raw line break, and undoing the escapes gives the text back.
+    {% endcall %}
     <p>The first two touch what miri publishes and what it reads from other programs. A case missed there reaches users. The house-rules rows are small pure functions. They are the cheapest place to start.</p>
 
     <h2 id="the-levels-of-testing">The levels of testing</h2>
     <p>miri-py's tests sit in three folders and run as one suite. The levels below describe what each kind of test touches.</p>
-    <div class="scroll">
-      <table>
-        <thead><tr><th>Level</th><th>Where</th><th>What it exercises</th></tr></thead>
-        <tbody>
-          <tr><td>Unit</td><td><code>tests/unit</code>, <code>miri-framework/tests</code></td><td>One function or class, with its inputs built in the test. About 290 test files.</td></tr>
-          <tr><td>Integration</td><td><code>tests/integration</code></td><td>Several parts together on real inputs: real wheels built from fixtures, golden outputs, the MCP server through a real client, the CLI and the full generation pipeline. 17 test files.</td></tr>
-          <tr><td>Architecture</td><td><code>tests/unit/test_layers.py</code>, <code>test_layout.py</code>, <code>test_house_rules_gate.py</code>, <code>test_ci_parity.py</code></td><td>The shape of the code and of the gates themselves, described below.</td></tr>
-        </tbody>
-      </table>
-    </div>
+    {% call table("Level", "Where", "What it exercises") %}
+    Unit | <code>tests/unit</code>, <code>miri-framework/tests</code> | One function or class, with its inputs built in the test. About 290 test files.
+    Integration | <code>tests/integration</code> | Several parts together on real inputs: real wheels built from fixtures, golden outputs, the MCP server through a real client, the CLI and the full generation pipeline. 17 test files.
+    Architecture | <code>tests/unit/test_layers.py</code>, <code>test_layout.py</code>, <code>test_house_rules_gate.py</code>, <code>test_ci_parity.py</code> | The shape of the code and of the gates themselves, described below.
+    {% endcall %}
     <p>The integration folder holds the tests most worth knowing about:</p>
     <ul>
       <li><code>test_python_fixture_goldens.py</code> scores the standard's own fixture packages against the findings each one should produce. It caught a bug in one of miri's checks.</li>
@@ -161,33 +141,25 @@ poetry run pytest tests miri-framework/tests -n auto --randomly-seed=2758183398<
 
     <h2 id="where-the-tests-run">Where the tests run</h2>
     <p>The tests run at three points in the <a href="../lifecycle/index.html">lifecycle</a>, and the runs are not equal. Only CI and <code>make test-ci</code> run the whole suite.</p>
-    <div class="scroll">
-      <table>
-        <thead><tr><th>Where</th><th>Command</th><th>What it leaves out</th></tr></thead>
-        <tbody>
-          <tr><td>Commit hook</td><td>pytest on <code>tests/unit</code> without the slow tests or coverage</td><td>slow tests, integration tests, the framework's tests, coverage</td></tr>
-          <tr><td><code>make test</code></td><td>the fast unit tests in parallel, then the integration tests one at a time with coverage</td><td>slow unit tests and the coverage floor</td></tr>
-          <tr><td><code>make test-ci</code></td><td>the same command CI runs, after building the fixture wheels</td><td>nothing, but it warns when your Python is not 3.11</td></tr>
-          <tr><td>CI</td><td>every test, slow ones included, <code>-n auto</code>, coverage at least 65 per cent, Python 3.11</td><td>nothing</td></tr>
-        </tbody>
-      </table>
-    </div>
+    {% call table("Where", "Command", "What it leaves out") %}
+    Commit hook | pytest on <code>tests/unit</code> without the slow tests or coverage | slow tests, integration tests, the framework's tests, coverage
+    <code>make test</code> | the fast unit tests in parallel, then the integration tests one at a time with coverage | slow unit tests and the coverage floor
+    <code>make test-ci</code> | the same command CI runs, after building the fixture wheels | nothing, but it warns when your Python is not 3.11
+    CI | every test, slow ones included, <code>-n auto</code>, coverage at least 65 per cent, Python 3.11 | nothing
+    {% endcall %}
     <p>The gaps have cost us. The comment above <code>make test-ci</code> says that skipping slow tests "has let a red CI through". It names a second gap too: a pull request failed in CI on a signature that only Python 3.11 reports. So the rule before a push is <code>make test-ci</code>, not <code>make test</code>.</p>
     <p>The <a href="../guardrails/index.html">guardrail catalogue</a> lists random test order, property tests and the coverage floor as separate entries.</p>
 
-    <section class="sources">
-      <h2 id="sources">Sources</h2>
-      <ul>
-        <li><code>pyproject.toml</code> (<code>[tool.pytest.ini_options]</code>; the pytest-randomly and pytest-xdist dev dependencies)</li>
-        <li><code>tests/conftest.py</code> (<code>pytest_terminal_summary</code>, which prints the seed)</li>
-        <li><code>make/test.mk</code> (<code>test</code>, <code>test-unit</code>, <code>test-integration</code>, <code>test-ci</code>, <code>test-real-wheels</code>), <code>Makefile</code> (the test folders), <code>.pre-commit-config.yaml</code> (hook <code>pytest-fast</code>), <code>.github/workflows/ci.yml</code> (steps "Test with coverage" and the dogfood step)</li>
-        <li>Commits <code>5ce184b</code> (parallel and random order), <code>1c856f8</code> (the order-dependent pair), <code>2e46a7d</code> (the September case)</li>
-        <li>Commits <code>b6bc6e1</code>, <code>79b4a6d</code> and <code>8c0d67a</code> (tests proved against the old code); <code>.claude/commands/falsify.md</code>, step 4</li>
-        <li>arghos: <code>pyproject.toml</code> (the <code>hypothesis</code> dev dependency and its comment), <code>tests/unit/clarity_rules/test_properties.py</code>, <code>tests/unit/clarity_rules/text_strategies.py</code>, <code>tests/unit/test_fence.py</code></li>
-        <li><code>miri-framework/src/miri_framework/foreign.py</code>, <code>src/miri_py/features/generate/engine/api_index.py</code> (<code>render_signature</code>), <code>house-rules/src/house_rules/history.py</code> (<code>_traced_lines</code>, <code>new_findings</code>), <code>house-rules/src/house_rules/check.py</code> (<code>_verdict</code>, <code>_escape</code>), <code>house-rules/tests/test_check_base.py</code></li>
-        <li><code>tests/unit/mcp/test_a_cap_says_how_much_it_cut.py</code>, <code>tests/unit/linter/test_a_rating_nobody_gave_is_not_zero.py</code></li>
-        <li><code>tests/unit/test_layers.py</code>, <code>tests/unit/test_layout.py</code>, <code>tests/unit/test_house_rules_gate.py</code>, <code>tests/unit/test_ci_parity.py</code></li>
-        <li><code>tests/integration/</code>: <code>test_mcp_http.py</code>, <code>test_plugin_bindings.py</code>, <code>test_cli.py</code>, <code>test_mcp_contract.py</code>, <code>test_mcp_serves_miri_itself.py</code>, <code>test_full_pipeline.py</code>, <code>test_python_fixture_goldens.py</code>, <code>test_real_wheel_corpus.py</code>; <code>tests/support/mcp_client.py</code></li>
-      </ul>
-    </section>
+    {% call sources() %}
+    <code>pyproject.toml</code> (<code>[tool.pytest.ini_options]</code>; the pytest-randomly and pytest-xdist dev dependencies)
+    <code>tests/conftest.py</code> (<code>pytest_terminal_summary</code>, which prints the seed)
+    <code>make/test.mk</code> (<code>test</code>, <code>test-unit</code>, <code>test-integration</code>, <code>test-ci</code>, <code>test-real-wheels</code>), <code>Makefile</code> (the test folders), <code>.pre-commit-config.yaml</code> (hook <code>pytest-fast</code>), <code>.github/workflows/ci.yml</code> (steps "Test with coverage" and the dogfood step)
+    Commits <code>5ce184b</code> (parallel and random order), <code>1c856f8</code> (the order-dependent pair), <code>2e46a7d</code> (the September case)
+    Commits <code>b6bc6e1</code>, <code>79b4a6d</code> and <code>8c0d67a</code> (tests proved against the old code); <code>.claude/commands/falsify.md</code>, step 4
+    arghos: <code>pyproject.toml</code> (the <code>hypothesis</code> dev dependency and its comment), <code>tests/unit/clarity_rules/test_properties.py</code>, <code>tests/unit/clarity_rules/text_strategies.py</code>, <code>tests/unit/test_fence.py</code>
+    <code>miri-framework/src/miri_framework/foreign.py</code>, <code>src/miri_py/features/generate/engine/api_index.py</code> (<code>render_signature</code>), <code>house-rules/src/house_rules/history.py</code> (<code>_traced_lines</code>, <code>new_findings</code>), <code>house-rules/src/house_rules/check.py</code> (<code>_verdict</code>, <code>_escape</code>), <code>house-rules/tests/test_check_base.py</code>
+    <code>tests/unit/mcp/test_a_cap_says_how_much_it_cut.py</code>, <code>tests/unit/linter/test_a_rating_nobody_gave_is_not_zero.py</code>
+    <code>tests/unit/test_layers.py</code>, <code>tests/unit/test_layout.py</code>, <code>tests/unit/test_house_rules_gate.py</code>, <code>tests/unit/test_ci_parity.py</code>
+    <code>tests/integration/</code>: <code>test_mcp_http.py</code>, <code>test_plugin_bindings.py</code>, <code>test_cli.py</code>, <code>test_mcp_contract.py</code>, <code>test_mcp_serves_miri_itself.py</code>, <code>test_full_pipeline.py</code>, <code>test_python_fixture_goldens.py</code>, <code>test_real_wheel_corpus.py</code>; <code>tests/support/mcp_client.py</code>
+    {% endcall %}
 {% endblock %}

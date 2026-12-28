@@ -6,43 +6,38 @@
     <h1>Claude Code: hooks, skills and agents</h1>
     <p class="lede">Claude Code is the coding agent that makes most of the edits in our repositories. Its hooks run our checks inside the agent's own loop, its skills carry the steps that need judgment, and a person still reviews and commits the result.</p>
 
-    <div class="status">
-      <p>{{ tag("runs") }} The hooks, skills, commands and agents on this page are checked into miri-py under <code>.claude/</code>. {{ tag("proposal") }} marks the parts that are not built.</p>
-    </div>
+    {% call status() %}
+    {{ tag("runs") }} The hooks, skills, commands and agents on this page are checked into miri-py under <code>.claude/</code>. {{ tag("proposal") }} marks the parts that are not built.
+    {% endcall %}
 
     <h2 id="why-the-agent-needs-hooks">Why the agent needs hooks</h2>
     <p>A skill or a line in <code>CLAUDE.md</code> tells the agent what to do, and the agent may still skip it. A hook, by contrast, runs every time. An agent hears about a problem from a hook while it still holds the context to fix it, and the commit hook and CI repeat the same check later for anyone who skipped the hook. In this lifecycle a hook is the fast copy of a gate, and CI is the copy nobody can skip.</p>
     <p>None of that is special to Claude Code. The <a href="../../lifecycle/index.html">lifecycle page</a> lists what any coding agent needs in order to run the same hooks. This page covers the setup we use.</p>
 
     <h2 id="the-agents-loop">The agent's loop</h2>
-    <figure>
-      <div class="scroll">
-      <svg class="map" viewBox="0 0 736 244" role="img" aria-labelledby="cc-t cc-d">
-        <title id="cc-t">The agent's loop with two hooks</title>
-        <desc id="cc-d">The agent edits a file. The edit hook compares the file with HEAD; if a rule's count rose it returns exit 2 and the agent fixes the edit, looping back. When the agent ends its turn, the Stop hook runs house-rules check and the type gates; on a first failure the turn continues and the agent fixes it. When the turn ends clean, a person reviews the change and runs the commit, and the commit hook and CI repeat the checks. Skills and commands help at three stations: pydantic and testing at the edit, falsify when the turn ends, and the reviewpr commands at the review.</desc>
-        {{ arrowhead() }}
-        <rect class="map-zone" x="584" y="0" width="152" height="244"/>
-        <text class="area" x="10" y="22">The agent's turn</text>
-        <text class="area end" x="724" y="22">A person</text>
-        <path class="map-line rules" d="M80 150H660"/>
-        <path class="map-loop agent" d="M506 150V74l-10 -10H76l-10 10V122" marker-end="url(#fig-arrow)"/>
-        <text class="mid" x="330" y="50">first failure: keep going</text>
-        <path class="map-loop agent" d="M222 150V114l-10 -10H104l-10 10V122" marker-end="url(#fig-arrow)"/>
-        <text class="mid" x="158" y="133">count rose: fix</text>
-        <rect class="map-stop" x="56" y="140" width="48" height="20" rx="10"/>
-        <rect class="map-stop" x="212" y="140" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="354" y="140" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="496" y="140" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="650" y="140" width="20" height="20" rx="10"/>
-        <text class="name mid" x="80" y="184">Edit</text><text class="muted mid" x="80" y="202">a file changes</text><text class="skill mid" x="80" y="220">pydantic, testing</text>
-        <text class="name mid" x="222" y="184">Edit hook</text><text class="muted mid" x="222" y="202">file against HEAD</text>
-        <text class="name mid" x="364" y="184">Turn ends</text><text class="muted mid" x="364" y="202">the agent stops</text><text class="skill mid" x="364" y="220">/falsify</text>
-        <text class="name mid" x="506" y="184">Stop hook</text><text class="muted mid" x="506" y="202">rules + type gates</text>
-        <text class="name mid" x="660" y="184">Review, commit</text><text class="muted mid" x="660" y="202">hook and CI repeat</text><text class="skill mid" x="660" y="220">/reviewpr-*</text>
-      </svg>
-      </div>
-      <figcaption>Figure 1. Hooks and skills in one turn; the skills are in blue italics. The two hooks send the agent back to fix its own work. A second Stop failure in a row lets the turn end, so an unfixable failure cannot hold the session.</figcaption>
-    </figure>
+    {% call figure(244,
+         title="The agent's loop with two hooks",
+         desc="The agent edits a file. The edit hook compares the file with HEAD; if a rule's count rose it returns exit 2 and the agent fixes the edit, looping back. When the agent ends its turn, the Stop hook runs house-rules check and the type gates; on a first failure the turn continues and the agent fixes it. When the turn ends clean, a person reviews the change and runs the commit, and the commit hook and CI repeat the checks. Skills and commands help at three stations: pydantic and testing at the edit, falsify when the turn ends, and the reviewpr commands at the review.",
+         caption="Hooks and skills in one turn; the skills are in blue italics. The two hooks send the agent back to fix its own work. A second Stop failure in a row lets the turn end, so an unfixable failure cannot hold the session.") %}
+      <rect class="map-zone" x="584" y="0" width="152" height="244"/>
+      {{ note(10, 22, "The agent's turn", "area") }}
+      {{ note(724, 22, "A person", "area end") }}
+      {{ line("rules", "M80 150H660") }}
+      {{ loop("M506 150V74l-10 -10H76l-10 10V122", agent=true) }}
+      {{ note(330, 50, "first failure: keep going") }}
+      {{ loop("M222 150V114l-10 -10H104l-10 10V122", agent=true) }}
+      {{ note(158, 133, "count rose: fix") }}
+      {{ stop(80, 150, width=48) }}
+      {{ stop(222, 150) }}
+      {{ stop(364, 150) }}
+      {{ stop(506, 150) }}
+      {{ stop(660, 150) }}
+      {{ label(80, 184, "Edit", "a file changes", skills="pydantic, testing") }}
+      {{ label(222, 184, "Edit hook", "file against HEAD") }}
+      {{ label(364, 184, "Turn ends", "the agent stops", skills="/falsify") }}
+      {{ label(506, 184, "Stop hook", "rules + type gates") }}
+      {{ label(660, 184, "Review, commit", "hook and CI repeat", skills="/reviewpr-*") }}
+    {% endcall %}
 
     <h3>The edit hook</h3>
     <p>After every <code>Edit</code>, <code>Write</code> or <code>MultiEdit</code> call, Claude Code runs <code>poetry run house-rules hook edit</code> with a 30-second limit. That hook compares the edited file with its own copy at <code>HEAD</code>. When a rule's count in that file rose, it exits 2, and Claude Code shows the message to the model. Comparing with <code>HEAD</code> matters, because an agent told about every old finding in a file would start fixing unrelated code.</p>
@@ -73,13 +68,10 @@
     <h2 id="plugins">Plugins</h2>
     <p>miri ships a Claude Code plugin with two MCP servers, two skills and four event bindings. <code>miri-context</code> serves the metadata of installed packages to the agent, and <code>miri-producer</code> scores the project's wheel and plans each fix. Each write waits for a confirm token that the matching plan returns. A person therefore approves the plan before anything changes. arghos and wayfinder ship Claude Code plugins of their own. The <a href="../../mcp/index.html">MCP servers page</a> lists every server we use.</p>
 
-    <section class="sources">
-      <h2 id="sources">Sources</h2>
-      <ul>
-        <li><code>.claude/settings.json</code>, <code>house-rules.toml</code>, <code>house-rules/src/house_rules/docs/claude-code-hooks.md</code></li>
-        <li><code>CLAUDE.md</code>, <code>.claude/skills/</code> (including <code>parallel-agents/SKILL.md</code>), <code>.claude/commands/falsify.md</code>, <code>.claude/agents/</code></li>
-        <li><code>plugins/miri/README.md</code>, <code>docs/project/mcp-plan.md</code> (section 6)</li>
-        <li>The internal release coordination proposal, December 22, 2026 (Claude hooks, <code>SubagentStop</code>)</li>
-      </ul>
-    </section>
+    {% call sources() %}
+    <code>.claude/settings.json</code>, <code>house-rules.toml</code>, <code>house-rules/src/house_rules/docs/claude-code-hooks.md</code>
+    <code>CLAUDE.md</code>, <code>.claude/skills/</code> (including <code>parallel-agents/SKILL.md</code>), <code>.claude/commands/falsify.md</code>, <code>.claude/agents/</code>
+    <code>plugins/miri/README.md</code>, <code>docs/project/mcp-plan.md</code> (section 6)
+    The internal release coordination proposal, December 22, 2026 (Claude hooks, <code>SubagentStop</code>)
+    {% endcall %}
 {% endblock %}

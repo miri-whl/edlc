@@ -53,24 +53,56 @@ The first must report no findings, and the second must have nothing in the `fail
 comma-tail and clause-chain rates, and both should stay low. `make lint` skips it for the pages under
 `docs/tools/house-rules/python/`, because their wording is fixed upstream in miri-py.
 
-Then check that the page works on a phone. Every page must read at 375 pixels wide: tables and
-figures sit in a `<div class="scroll">`, so they scroll sideways instead of widening the page.
+Then check that the page works on a phone. Every page must read at 375 pixels wide. The
+`table` and `figure` macros scroll sideways instead of widening the page.
+
+## The macros
+
+`src/templates/macros.html` holds the pieces a page is made of, with a comment on each. Use them instead of raw HTML. A
+block macro reads one thing per line, and a table or an entry puts ` | ` between cells:
+
+```jinja
+{% call table("Hook", "What it does") %}
+Guard hook | Refuses a change that goes around Serena
+Stop hook  | Runs the house rules
+{% endcall %}
+```
+
+| Macro | What it makes |
+|---|---|
+| `tag` | A claim's status |
+| `status`, `sources` | The box at the top of a page, and the section that ends it |
+| `table`, `entry`, `cards` | A table, a catalogue entry and a grid of cards |
+| `figure` | The frame of a figure |
+| `line`, `loop`, `stop`, `label`, `note`, `key` | What goes in a figure |
+
+The build stops when a row has the wrong number of cells. A macro inside a quoted argument is not rendered: join it
+with `~` instead, as in `entry("Docs " ~ tag("convention"))`.
 
 ## Figures
 
-Figures are SVG written inline in the page and drawn as metro maps. Each has a `<title>`, a `<desc>`, `role="img"` and
-`class="map"`, and sits in a `<div class="scroll">`. The `viewBox` is 736 units wide. A figure grows with the page and
-scrolls on a phone. A return track ends in the arrowhead that `{{ arrowhead() }}` defines. A label takes its size from a class: none for a note, `name` for a station, `area` for a zone, `skill` for a skill or command, `key`
-for the legend, with `mid` or `end` to align it. Only coordinates belong in the page.
+Figures are metro maps, drawn as SVG 736 units wide. A figure grows with the page and scrolls on a phone. Number, ids
+and arrowhead come from the macro:
 
-They draw with classes from `style.css` instead of fixed colours, so they follow the light or dark theme:
+```jinja
+{% call figure(110, title="Two steps", desc="A line from edit to check, with a track back.", caption="A failed check sends the change back.") %}
+{{ line("rules", "M100 60H300") }}
+{{ loop("M300 50V30l-10 -10H110l-10 10V32", agent=true) }}
+{{ stop(100, 60) }}{{ label(100, 94, "Edit") }}
+{{ stop(300, 60) }}{{ label(300, 94, "Check", "edit hook") }}
+{% endcall %}
+```
 
-- `map-line` is a coloured line, with `rules`, `types`, `tests` or `release` for its colour. Bends are 45 degrees.
-- `map-stop` is a station. Make it taller or wider when several lines meet there.
-- `map-loop` is a return track that leads back to an earlier step. Add `agent` when the agent does the work.
-- `map-zone` shades an area, such as the part that runs on GitHub.
-- `map-chip`, `map-axis`, `map-ban` and `map-cross` draw what is not a path: a tool, a chart's axis, a forbidden link
-  and a refusal.
+- `title` and `desc` are read out to people who cannot see the figure, so `desc` says what it shows.
+- `line` is a coloured line: `rules`, `types`, `tests` or `release`. Bends are 45 degrees.
+- `stop` is a station, centred on its line. `lines=2` stretches it over a second line, 16 units below.
+- `loop` is a return track to an earlier step. Add `agent=true` when the agent does the work. End it 18 units short of
+  the station's edge, to leave room for the arrowhead. A branch that joins another track takes `arrow=false`.
+- `label` is a name with its notes and skills under it. `note` is any other text, and `key` is a line of the legend.
+
+The rest is SVG with classes from `style.css`: `map-zone` shades an area, and `map-chip`, `map-axis`, `map-ban` and
+`map-cross` draw a tool, a chart's axis, a forbidden link and a refusal. Use no fixed colour, so that a figure follows
+the light or dark theme.
 
 ## The stylesheet and the logo
 

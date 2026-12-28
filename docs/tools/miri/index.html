@@ -56,28 +56,28 @@
     <p>One command, <code>miri</code>, fronts both halves of the work. Its generator side (<code>miri init</code>, <code>miri generate</code>, <code>miri build</code>) reads the source and writes the agent metadata into the wheel. The linter side (<code>miri score</code>) reads a built wheel and judges it against every active check, without running the package's code unless asked. An agent reaches the same work through MCP: <code>miri serve</code> scores the project's wheel and plans each fix for a person to approve, and <code>miri mcp</code> serves the metadata of installed packages.</p>
     <figure>
       <div class="scroll">
-      <svg class="map" viewBox="0 0 736 262" role="img" aria-labelledby="miri-t miri-d">
-        <title id="miri-t">From source to a score, and the gates that read it</title>
-        <desc id="miri-d">The project's source goes into miri build, which writes a wheel carrying agent metadata. miri score reads the wheel and the standard's check definitions and writes a report with a conformance score, a health score and the MUST failures. Three gates read the report: miri-py's CI asserts pinned scores, the release build stops on a MUST failure, and sister tools keep the score as a report.</desc>
+      <svg class="map" viewBox="0 0 736 262" role="img" aria-labelledby="figure-1-title figure-1-desc">
+        <title id="figure-1-title">From source to a score, and the gates that read it</title>
+        <desc id="figure-1-desc">The project's source goes into miri build, which writes a wheel carrying agent metadata. miri score reads the wheel and the standard's check definitions and writes a report with a conformance score, a health score and the MUST failures. Three gates read the report: miri-py's CI asserts pinned scores, the release build stops on a MUST failure, and sister tools keep the score as a report.</desc>
         <path class="map-line types" d="M70 90H480"/>
-        <path class="map-line release" d="M210 196H380l90 -90H480"/>
-        <path class="map-line tests" d="M480 98H620"/>
-        <rect class="map-stop" x="60" y="80" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="200" y="80" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="330" y="80" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="200" y="186" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="470" y="80" width="20" height="36" rx="10"/>
-        <rect class="map-stop" x="610" y="88" width="20" height="20" rx="10"/>
-        <text class="name mid" x="70" y="124">Source</text><text class="muted mid" x="70" y="142">the project</text>
-        <text class="name mid" x="210" y="124">miri build</text>
-        <text class="name mid" x="340" y="124">Wheel</text><text class="muted mid" x="340" y="142">+ agent metadata</text>
-        <text class="name mid" x="210" y="230">Check definitions</text><text class="muted mid" x="210" y="248">from the standard</text>
-        <text class="name mid" x="480" y="68">miri score</text>
-        <text class="name mid" x="620" y="40">Report</text><text class="muted mid" x="620" y="58">conformance, health,</text><text class="muted mid" x="620" y="76">MUST failures</text>
-        <text class="name mid" x="620" y="136">Three readers:</text>
-        <text class="muted mid" x="620" y="156">CI asserts pinned scores</text>
-        <text class="muted mid" x="620" y="174">release stops on a MUST failure</text>
-        <text class="muted mid" x="620" y="192">sister tools keep the score</text>
+      <path class="map-line release" d="M210 196H380l90 -90H480"/>
+      <path class="map-line tests" d="M480 98H620"/>
+      <rect class="map-stop" x="60" y="80" width="20" height="20" rx="10"/>
+      <rect class="map-stop" x="200" y="80" width="20" height="20" rx="10"/>
+      <rect class="map-stop" x="330" y="80" width="20" height="20" rx="10"/>
+      <rect class="map-stop" x="200" y="186" width="20" height="20" rx="10"/>
+      <rect class="map-stop" x="470" y="80" width="20" height="36" rx="10"/>
+      <rect class="map-stop" x="610" y="88" width="20" height="20" rx="10"/>
+      <text class="name mid" x="70" y="124">Source</text><text class="muted mid" x="70" y="142">the project</text>
+      <text class="name mid" x="210" y="124">miri build</text>
+      <text class="name mid" x="340" y="124">Wheel</text><text class="muted mid" x="340" y="142">+ agent metadata</text>
+      <text class="name mid" x="210" y="230">Check definitions</text><text class="muted mid" x="210" y="248">from the standard</text>
+      <text class="name mid" x="480" y="68">miri score</text>
+      <text class="name mid" x="620" y="40">Report</text><text class="muted mid" x="620" y="58">conformance, health,</text><text class="muted mid" x="620" y="76">MUST failures</text>
+      <text class="name mid" x="620" y="136">Three readers:</text>
+      <text class="muted mid" x="620" y="156">CI asserts pinned scores</text>
+      <text class="muted mid" x="620" y="174">release stops on a MUST failure</text>
+      <text class="muted mid" x="620" y="192">sister tools keep the score</text>
       </svg>
       </div>
       <figcaption>Figure 1. The scoring path. The same report feeds three kinds of gate.</figcaption>
