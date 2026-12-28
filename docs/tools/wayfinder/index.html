@@ -83,7 +83,7 @@
 <li><strong>The shared layout.</strong> wayfinder, arghos and miri are adopting one shape: one Python package, a command line for people and an MCP server for agents, over one core. wayfinder holds its layers with import-linter contracts in <code>make lint</code> and the commit hook.</li>
 <li><strong>The house rules.</strong> Its <code>house-rules.toml</code> records nine rules, as of December 26, 2026. Seven are held at zero. <code>any-in-annotation</code> has a ceiling of 3, and <code>record-spill</code> has a ceiling of 8.</li>
 <li><strong>A miri score, as a report.</strong> <code>make miri</code> builds the wheel and scores it with a miri-py checkout. It recorded 19 on December 21, 2026. The failing MUST checks suit a library that agents import, and wayfinder is a tool people and agents drive.</li>
-<li><strong>The same code rules.</strong> Pydantic models at boundaries, typed containers, enums with behaviour on them, a 700-line file cap enforced by a script, and no suppression comment without discussing it first.</li>
+<li><strong>The same code rules.</strong> Pydantic models at boundaries, typed containers, enums with behaviour on them, a limit on file length that a script enforces, and no suppression comment without discussing it first.</li>
 <li><strong>Skills for judgment, commands for the rest.</strong> Each wayfinder skill ends by running a command. A skill never writes a run record and never decides pass or fail.</li>
 </ul>
 <h2 id="could-wayfinder-check-our-documentation">Could wayfinder check our documentation? <span class="tag proposal">proposal</span></h2>

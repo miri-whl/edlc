@@ -143,12 +143,13 @@
       <dt>Enforced by</dt><dd><code>scripts/import_direction_audit.py</code>.</dd>
       <dt>Evidence</dt><dd>126 framework modules scanned, 0 forbidden imports.</dd>
     </dl>
-    <h3>Files under 700 lines</h3>
+    <h3>A limit on file length</h3>
     <dl class="entry">
       <dt>Stops</dt><dd>a file that has stopped having one responsibility.</dd>
       <dt>Runs</dt><dd><code>make audits</code> and CI.</dd>
-      <dt>Enforced by</dt><dd><code>scripts/file_size_audit.py --cap 700</code>.</dd>
-      <dt>Evidence</dt><dd>the cap was written in <code>CLAUDE.md</code> long before anything measured it, and two files drifted to 722 and 713 lines. The largest file today has 692.</dd>
+      <dt>The limit</dt><dd>each team picks a number it is comfortable with, and a check holds it. Ours is 700 lines, which is a choice and not a rule for everyone.</dd>
+      <dt>Enforced by</dt><dd><code>scripts/file_size_audit.py --cap 700</code>, where the number is a setting.</dd>
+      <dt>Evidence</dt><dd>our limit was written in <code>CLAUDE.md</code> long before anything measured it, and two files drifted to 722 and 713 lines. The largest file today has 692.</dd>
     </dl>
     <h3>No constant without an importer</h3>
     <dl class="entry">

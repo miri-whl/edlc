@@ -10,9 +10,11 @@ them.
 
 ## Reading the site
 
-Run `make site` and open the address it prints, or open `docs/index.html` in a browser. The site is static HTML with no
-framework. Two small scripts add the light and dark switch and the "On this page" list. The site makes no network
-request and works offline.
+Read it at **<https://miri-whl.github.io/edlc/>**.
+
+To read it on your own machine, run `make site` and open the address it prints, or open `docs/index.html` in a browser.
+The site is static HTML with no framework. Two small scripts add the light and dark switch and the "On this page" list.
+The site makes no network request and works offline.
 
 ## The layout
 
@@ -46,10 +48,9 @@ another page's address.
 
 ## Publishing
 
-The site is meant for GitHub Pages, served from the `docs/` folder of the `main` branch. To turn it on, open the
-repository's Settings, then Pages, and choose to deploy from the `main` branch and the `/docs` folder. After that, each
-push to `main` publishes the change. The empty `docs/.nojekyll` file tells Pages to serve the files as they are instead
-of running them through Jekyll.
+GitHub Pages serves the `docs/` folder of the `main` branch at <https://miri-whl.github.io/edlc/>. Each push to `main`
+publishes the change, usually within a few minutes. The empty `docs/.nojekyll` file tells Pages to serve the files as
+they are instead of running them through Jekyll.
 
 ## Contributing
 

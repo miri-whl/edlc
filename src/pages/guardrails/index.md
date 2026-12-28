@@ -124,11 +124,12 @@ Enforced by | `scripts/import_direction_audit.py`.
 Evidence | 126 framework modules scanned, 0 forbidden imports.
 {% endcall %}
 
-{% call entry("Files under 700 lines") %}
+{% call entry("A limit on file length") %}
 Stops | a file that has stopped having one responsibility.
 Runs | `make audits` and CI.
-Enforced by | `scripts/file_size_audit.py --cap 700`.
-Evidence | the cap was written in `CLAUDE.md` long before anything measured it, and two files drifted to 722 and 713 lines. The largest file today has 692.
+The limit | each team picks a number it is comfortable with, and a check holds it. Ours is 700 lines, which is a choice and not a rule for everyone.
+Enforced by | `scripts/file_size_audit.py --cap 700`, where the number is a setting.
+Evidence | our limit was written in `CLAUDE.md` long before anything measured it, and two files drifted to 722 and 713 lines. The largest file today has 692.
 {% endcall %}
 
 {% call entry("No constant without an importer") %}

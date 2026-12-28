@@ -77,7 +77,7 @@ miri-py made the same mistake. Every gate was scoped to `src/`, so a second sour
 
 Between 19 and 37 rule documents in each audited repository had no check behind them. Some were reference notes, and some were real rules that agents and people were expected to follow by memory.
 
-In miri-py the 700-line file cap was written in `CLAUDE.md` for months before anything measured it, and two files drifted to 722 and 713 lines. The comment on the audit script now reads: "A cap that is not measured is a preference."
+miri-py limits the length of a file, and the team chose 700 lines. That limit was written in `CLAUDE.md` for months before anything measured it, and two files drifted to 722 and 713 lines. The comment on the audit script now reads: "A cap that is not measured is a preference."
 
 **The lesson:** each written rule either gets a check or is marked as a convention. This site tags every pattern one way or the other for that reason.
 

@@ -87,7 +87,7 @@
 <p><strong>The lesson:</strong> when a new folder arrives, revisit every gate's scope. A test that counts what a gate scans catches the gap sooner than a reader does.</p>
 <h2 id="a-rule-nobody-checks-is-a-wish">5. A rule nobody checks is a wish</h2>
 <p>Between 19 and 37 rule documents in each audited repository had no check behind them. Some were reference notes, and some were real rules that agents and people were expected to follow by memory.</p>
-<p>In miri-py the 700-line file cap was written in <code>CLAUDE.md</code> for months before anything measured it, and two files drifted to 722 and 713 lines. The comment on the audit script now reads: &quot;A cap that is not measured is a preference.&quot;</p>
+<p>miri-py limits the length of a file, and the team chose 700 lines. That limit was written in <code>CLAUDE.md</code> for months before anything measured it, and two files drifted to 722 and 713 lines. The comment on the audit script now reads: &quot;A cap that is not measured is a preference.&quot;</p>
 <p><strong>The lesson:</strong> each written rule either gets a check or is marked as a convention. This site tags every pattern one way or the other for that reason.</p>
 <h2 id="a-finding-seen-twice-becomes-a-check">6. A finding seen twice becomes a check</h2>
 <p>Review findings repeat when the standard lives only in a document or a skill. The release proposal turned this into a principle: fix a finding the first time, and write the check that stops a third the second time. miri-py's check-id audit exists because two check ids matched nothing for as long as they existed, and its local house rule <code>outcome-status-compare</code> exists because the same comparison kept coming back after the type sweep removed it.</p>

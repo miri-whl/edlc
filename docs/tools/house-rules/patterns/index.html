@@ -94,8 +94,9 @@
 <p>Inside a loop, a skipped case is a guard clause: <code>if not item.ready: continue</code>. Three nested <code>if</code> statements make a reader hold every condition at once. In that nesting, an edit one indent off changes behaviour while the diff still looks right.</p>
 <p><strong>Enforced by:</strong> the house rule <a href="../python/nested-if-in-loop/index.html"><code>nested-if-in-loop</code></a>, a warning held at a ceiling of 3 because it cannot tell a guard from real branching.</p>
 <h2 id="small-files">7. Small files <span class="tag runs">runs</span></h2>
-<p>No file grows past about 700 lines. A file near the cap is split by responsibility into a package, and the package re-exports its public names so that callers' imports keep working.</p>
-<p><strong>Enforced by:</strong> <code>scripts/file_size_audit.py --cap 700</code> in miri-py; wayfinder has its own length check.</p>
+<p>Agree on a maximum file length for your team, and pick a number you are comfortable with. We use 700 lines, and another team may do better with 400 or 1,000. The important part is to agree on a limit and let a check hold it.</p>
+<p>A file near the limit is split by responsibility into a package, and the package re-exports its public names so that callers' imports keep working.</p>
+<p><strong>Enforced by:</strong> <code>scripts/file_size_audit.py --cap 700</code> in miri-py, where the number is a setting; wayfinder has its own length check.</p>
 <h2 id="results-instead-of-exceptions-for-expected-failure">8. Results instead of exceptions for expected failure <span class="tag convention">convention</span></h2>
 <p>An operation that can fail in an expected way returns a result object with fields such as <code>is_compliant</code>, <code>errors</code>, <code>warnings</code> and <code>suggestions</code>. The CLI formats that result, and an exception is kept for the unexpected. No check enforces this pattern today.</p>
 <h2 id="one-reader-for-each-outside-input">9. One reader for each outside input <span class="tag convention">convention</span></h2>
