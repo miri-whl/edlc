@@ -1,13 +1,13 @@
 {% extends "base.html" %}
 {% set title %}MCP servers: the tools an agent can call{% endset %}
-{% set description %}The MCP servers our coding agents use, what each one serves, how often it is called, and how we plan to try Serena without losing the edit hook.{% endset %}
+{% set description %}The MCP servers our coding agents use, what each one serves, how often it is called, where each fits in the loop, and what to ask before adding one.{% endset %}
 
 {% block content %}
     <h1>MCP servers: the tools an agent can call</h1>
-    <p class="lede">An MCP server is a program that offers tools to a coding agent over the Model Context Protocol. We use servers to open a browser, read a package's metadata and check prose. We are about to try Serena, which finds and edits code by symbol.</p>
+    <p class="lede">An MCP server is a program that offers tools to a coding agent over the Model Context Protocol. We use servers to open a browser, read a package's metadata and check prose. In miri-py we also use Serena, which finds and edits code by symbol.</p>
 
     <div class="status">
-      <p>{{ tag("runs") }} Our own servers and Playwright, as counted on December 27, 2026. {{ tag("proposal") }} Serena is not in any of our repositories yet.</p>
+      <p>{{ tag("runs") }} Our own servers and Playwright, as counted on December 27, 2026. Serena runs in miri-py, on a branch that is not merged.</p>
     </div>
 
     <h2 id="where-a-server-fits">Where a server fits</h2>
@@ -36,7 +36,7 @@
         </tbody>
       </table>
     </div>
-    <p>The last column counts calls in the Claude Code session logs still on one machine, from September 19 to December 27, 2026. It covers miri-py, the MIRI Standard, arghos, wayfinder and this site. Another developer's numbers would differ.</p>
+    <p>The last column counts calls in the Claude Code session logs still on one machine, from September 19 to December 27, 2026. It covers miri-py, the MIRI Standard, arghos, wayfinder and this site. Another developer's numbers would differ. We started with Serena at the end of that period, so it is not in the table.</p>
     <p>We build four servers and rarely call them in our own work. Playwright takes most of the calls, yet no repository declares it. A new developer has to learn about it from a colleague.</p>
     <p>Our servers put a person in front of the costly steps. A tool that writes a wheel or spends money needs a token from its matching plan tool, and the agent shows the plan before it asks for a yes. The <a href="../tools/house-rules/patterns/index.html#one-service-path-for-the-cli-and-the-mcp-server">patterns page</a> explains how each server shares one code path with its command line.</p>
 
@@ -45,88 +45,23 @@
       <table>
         <thead><tr><th>Step</th><th>Server</th><th>What the agent asks it</th></tr></thead>
         <tbody>
-          <tr><td>Read the code</td><td>Serena {{ tag("proposal") }}</td><td>Where is this symbol defined, and who uses it?</td></tr>
+          <tr><td>Read the code</td><td><a href="serena/index.html">Serena</a></td><td>Where is this symbol defined, and who uses it?</td></tr>
           <tr><td>Use a dependency</td><td><code>miri-context</code></td><td>Does this function exist, and is it deprecated?</td></tr>
-          <tr><td>Write the change</td><td>Serena {{ tag("proposal") }}</td><td>Rename this method everywhere it is used</td></tr>
+          <tr><td>Write the change</td><td><a href="serena/index.html">Serena</a></td><td>Rename this method everywhere it is used</td></tr>
           <tr><td>Check a page</td><td>Playwright, arghos</td><td>Does it fit a phone screen? Does it read well?</td></tr>
           <tr><td>Prepare a release</td><td><code>miri-producer</code></td><td>What does the wheel score, and what should we fix first?</td></tr>
         </tbody>
       </table>
     </div>
 
-    <h2 id="serena">Trying Serena</h2>
-    <p><a href="https://github.com/oraios/serena">Serena</a> is a public MCP server from Oraios. It runs a language server, the same kind of program an editor uses, so the agent can ask for a symbol instead of searching text. For Python it uses Pyright unless told otherwise. The current release is v2.1.0, from October 19, 2026. The application is under GPL-3.0-or-later.</p>
-    <p>Three of its abilities fit our work:</p>
+    <h2 id="serena">Serena, for code</h2>
+    <p>Serena finds, edits and renames Python by symbol. It is the first server we use that changes our source files, so it needed more than an install:</p>
     <ul>
-      <li><strong>Find the callers.</strong> It lists the code that refers to a symbol. A text search also returns comments and unrelated names.</li>
-      <li><strong>Rename across files.</strong> One call changes a symbol and its uses.</li>
-      <li><strong>Read less.</strong> It can return one method, or the outline of a file, instead of the whole file.</li>
+      <li><strong>A proof.</strong> Serena can miss callers without reporting an error. Our setup asks it for a caller we already know before it turns anything on.</li>
+      <li><strong>A guard.</strong> A hook refuses a built-in edit of existing Python and names the Serena call to use.</li>
+      <li><strong>A wider edit hook.</strong> The released hook does not see a Serena edit. The one on miri-py's branch does.</li>
     </ul>
-    <p>We expect the most from it in miri-py, arghos and wayfinder, which are Python packages. This site has no Python package, and Serena lists its HTML and CSS support as experimental.</p>
-
-    <h3 id="the-edit-hook-misses-it">Our edit hook misses its edits</h3>
-    <figure>
-      <div class="scroll">
-      <svg class="map" viewBox="0 0 736 236" role="img" aria-labelledby="mc-t mc-d">
-        <title id="mc-t">Two ways to edit a file, and the checks each one meets</title>
-        <desc id="mc-d">Two lines run from left to right. The first starts at the built-in Edit tool and stops at the edit hook, the Stop hook, and commit and CI. The second starts at a Serena edit, passes under the edit hook without stopping, and joins the first line at the Stop hook, then goes on to commit and CI.</desc>
-        <path class="map-line rules" d="M80 70H650"/>
-        <path class="map-line types" d="M80 150H400L464 86H650"/>
-        <rect class="map-stop" x="70" y="60" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="70" y="140" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="270" y="60" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="480" y="60" width="20" height="36" rx="10"/>
-        <rect class="map-stop" x="640" y="60" width="20" height="36" rx="10"/>
-        <text class="name mid" x="80" y="40">Edit, Write</text>
-        <text class="name mid" x="280" y="40">Edit hook</text><text class="muted mid" x="280" y="104">stops the change</text>
-        <text class="name mid" x="490" y="40">Stop hook</text><text class="muted mid" x="490" y="122">stops both</text>
-        <text class="name mid" x="650" y="40">Commit, CI</text><text class="muted mid" x="650" y="122">stops both</text>
-        <text class="name mid" x="80" y="186">Serena edit</text><text class="muted mid" x="280" y="176">no stop here</text>
-        <path class="map-line rules" d="M16 219h16"/><text class="key" x="44" y="224">The agent's built-in tools</text><path class="map-line types" d="M300 219h16"/><text class="key" x="328" y="224">Serena's tools</text>
-      </svg>
-      </div>
-      <figcaption>Figure 1. A Serena edit goes past the edit hook, and the Stop hook is the first check to see it.</figcaption>
-    </figure>
-    <p>The hook in miri-py and arghos runs after <code>Edit</code>, <code>Write</code> and <code>MultiEdit</code>. Claude Code names Serena's tools <code>mcp__serena__…</code>, so the hook never starts for them. A wider matcher alone would not help, because the hook reads the changed file from <code>file_path</code> and Serena sends <code>relative_path</code>.</p>
-    <p>We tested this on a scratch project with house-rules 0.2.0. We added one function that breaks a rule, then gave the hook the input that each kind of edit would send:</p>
-    <div class="scroll">
-      <table>
-        <thead><tr><th>Input</th><th>Hook</th><th>Result</th></tr></thead>
-        <tbody>
-          <tr><td><code>Edit</code></td><td>edit</td><td>Blocked, with the rule and the line</td></tr>
-          <tr><td>Serena, <code>replace_symbol_body</code></td><td>edit</td><td>Let through</td></tr>
-          <tr><td>Serena, <code>serena_repl</code></td><td>edit</td><td>Let through</td></tr>
-          <tr><td>The end of the turn</td><td>Stop</td><td>Blocked</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>We wrote the Serena inputs by hand from its source, and Serena itself was not running. Nothing reaches a commit unchecked, since the Stop hook, the commit hook and CI look at files and not at tools. The agent only hears about a mistake later. This will happen often, because Serena's settings for Claude Code tell the agent to prefer its tools over <code>Edit</code> for code.</p>
-    <p>wayfinder has no agent hooks today, so its first check is still the commit hook.</p>
-
-    <h3 id="how-we-would-set-it-up">How we would set it up</h3>
-    <p>{{ tag("proposal") }} Each developer installs Serena once, with the command from its own documentation. Its authors ask people not to install it from a marketplace, because the commands there are out of date.</p>
-    <pre><code>uv tool install -p 3.13 serena-agent
-serena init</code></pre>
-    <p>Each repository then declares the server in a <code>.mcp.json</code> file at its root, so everyone gets the same settings. Claude Code asks each person to approve the server before it first connects.</p>
-    <pre><code>{
-  "mcpServers": {
-    "serena": {
-      "command": "serena",
-      "args": ["start-mcp-server", "--context", "claude-code",
-               "--project-from-cwd", "--agent-interface", "tools"]
-    }
-  }
-}</code></pre>
-    <ul>
-      <li><strong>Use the <code>tools</code> interface.</strong> Since v2 the default is one tool that runs Python code. Its name does not say whether a call reads or writes, and Serena's documentation says its limits cannot restrain that code. With <code>tools</code>, each operation has its own name to allow or refuse.</li>
-      <li><strong>Teach the edit hook.</strong> Add <code>mcp__serena__.*</code> to the matcher and let house-rules read <code>relative_path</code>. A rename touches several files, so the hook should check every changed file after one.</li>
-      <li><strong>Commit <code>.serena/project.yml</code>.</strong> Serena means it to be versioned with the project.</li>
-      <li><strong>Decide about its memories.</strong> On first use Serena writes notes about the project to <code>.serena/memories/</code>. They can disagree with <code>CLAUDE.md</code>, so we would leave them out of git, or turn them off, during the trial.</li>
-      <li><strong>Trust the repository first.</strong> Serena can change files and run commands, and it says that only a sandbox fully contains it.</li>
-    </ul>
-
-    <h3 id="how-we-will-judge-it">How we will judge it</h3>
-    <p>{{ tag("proposal") }} The praise in Serena's README comes from agents that its authors prompted. We should measure it on our own code. Take one repository and three tasks: find every caller of a function, rename a method used in several files, and change one method in a long module. Run each with and without Serena from the same commit, a few times each. Compare the tokens used, the time, the call sites missed and the findings from the Stop hook.</p>
+    <p>The <a href="serena/index.html">Serena page</a> covers the setup, what Serena cannot see, the refactoring cycle and the first full run.</p>
 
     <h2 id="adding-a-server">Before we add a server</h2>
     <p>{{ tag("proposal") }} A server runs with the developer's own access, and its tool descriptions become text the agent reads. Answer these questions in the pull request that adds one:</p>
@@ -141,10 +76,9 @@ serena init</code></pre>
     <section class="sources">
       <h2 id="sources">Sources</h2>
       <ul>
-        <li>miri-py: <code>.claude/settings.json</code>, <code>plugins/miri/.mcp.json</code>, <code>house-rules/src/house_rules/hooks.py</code> (at commit <code>ea1e019</code>)</li>
+        <li>miri-py: <code>.claude/settings.json</code>, <code>plugins/miri/.mcp.json</code> (at commit <code>ea1e019</code>); the Serena setup is at commit <code>fb7c22d</code>, on a branch</li>
         <li>arghos: <code>.claude/settings.json</code>, <code>plugin/.mcp.json</code> (at commit <code>1ad7707</code>); wayfinder: <code>plugin/.mcp.json</code> (at commit <code>1789a35</code>)</li>
         <li>Tool counts: each server's own <code>tools/list</code> answer, from the copies installed on December 27, 2026</li>
-        <li>Serena: <a href="https://github.com/oraios/serena">README</a>, <a href="https://oraios.github.io/serena/02-usage/030_clients.html">client setup</a>, <a href="https://oraios.github.io/serena/02-usage/050_configuration.html">configuration</a>, <a href="https://oraios.github.io/serena/02-usage/045_memories.html">memories</a> and <a href="https://oraios.github.io/serena/02-usage/070_security.html">security</a></li>
         <li>Claude Code: <a href="https://code.claude.com/docs/en/mcp">MCP servers</a> and <a href="https://code.claude.com/docs/en/hooks">hooks</a></li>
       </ul>
     </section>

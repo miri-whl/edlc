@@ -12,6 +12,7 @@ nav = [
     { path = "skills/falsify", label = "/falsify" },
     { path = "skills/sharing", label = "Sharing skills" },
     { path = "mcp", label = "MCP servers" },
+    { path = "mcp/serena", label = "Serena" },
     { path = "testing", label = "Testing" },
     { path = "lessons", label = "Lessons" },
     { path = "tools", label = "Tools" },
