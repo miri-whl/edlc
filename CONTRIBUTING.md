@@ -2,23 +2,27 @@
 
 How to add or change a page. The [README](README.md) covers what the site is, its layout and how it is published.
 
-We edit `src/`, and `make build` renders it into `docs/` with Jinja. Commit both together. Never edit `docs/` by hand:
-the next build overwrites it.
+EDLC is open source, and help is welcome. For a question, a mistake you found or a lesson from your own team, open an
+issue. For a large change, open an issue before you start. A maintainer reviews every pull request.
+
+We edit `src/`, and `make build` renders it into `docs/` with Jinja and Markdown. Commit both together. Never edit
+`docs/` by hand: the next build overwrites it.
 
 ## Adding a page
 
-1. Copy the page nearest to the new one, for example `src/pages/tools/ruff/index.html` for a new tool page, into a new
+1. Copy the page nearest to the new one, for example `src/pages/tools/ruff/index.md` for a new tool page, into a new
    folder under `src/pages/`. The folder's place sets the page's address and its breadcrumb.
-2. Set the `title`, and the `description` for search: two or three plain sentences on what the page covers.
-3. Write the content between `{% block content %}` and `{% endblock %}`, from the `<h1>` down. The frame comes from
-   `src/templates/base.html`.
+2. Set the `title` at the top, and the `description` for search: two or three plain sentences on what the page covers.
+   Each stays on one line.
+3. Write the rest in Markdown, from the `# Title` down. The paragraph under the title becomes the introduction. The
+   frame comes from `src/templates/base.html`.
 4. Add a line to the list in `src/site.toml` to put the page in the sidebar. A folder inside another folder shows under
    its parent.
 5. End the page with a `Sources` section that names every file the page's facts came from. A bare path, such as
    `pyproject.toml`, is relative to the miri-py repository, where the site started. For a file in another
    repository, put the repository's name first: `wayfinder: README.md`.
-6. Give each `<h2>` a short `id`. `src/static/assets/toc.js` builds the "On this page" list from the headings that have
-   one.
+6. Each `##` heading gets an id from its words, and `src/static/assets/toc.js` builds the "On this page" list from
+   them. To keep an address when the words change, write the id: `## The loop, and what goes in it { #the-loop }`.
 7. Link the new page from its section's index page, then run `make build`.
 
 A link in a page's content is relative to that page, `../` per level. `make links` finds the ones that lead nowhere.
@@ -42,7 +46,8 @@ A link in a page's content is relative to that page, `../` per level. `make link
 `make site` serves the site at `http://localhost:8010/`; pass `PORT=` for another port. `make lint` runs the checks
 below, and the push hook runs them again. Turn the hooks on once with `make hooks`.
 
-Every page must pass the free arghos checks. Both run offline and call no model:
+Every page must pass the free arghos checks. Both run offline and call no model. arghos is not public yet, so without it
+`make lint` skips them, and a maintainer runs them on your branch:
 
 ```bash
 arghos lint --ban-em-dash --each --allow harness docs/<page>/index.html
@@ -58,13 +63,14 @@ Then check that the page works on a phone. Every page must read at 375 pixels wi
 
 ## The macros
 
-`src/templates/macros.html` holds the pieces a page is made of, with a comment on each. Use them instead of raw HTML. A
-block macro reads one thing per line, and a table or an entry puts ` | ` between cells:
+`src/templates/macros.html` holds the pieces a page is made of, with a comment on each. Use them for what
+Markdown does badly. A block macro reads one thing per line, and a table or an entry puts ` | ` between cells. Markdown
+works inside each cell:
 
 ```jinja
 {% call table("Hook", "What it does") %}
-Guard hook | Refuses a change that goes around Serena
-Stop hook  | Runs the house rules
+`serena guard` | Refuses a change that goes around [Serena](../mcp/serena/index.html)
+`hook stop` | Runs the house rules
 {% endcall %}
 ```
 

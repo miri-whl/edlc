@@ -26,4 +26,5 @@ nav = [
     { path = "tools/ruff", label = "Ruff" },
     { path = "tools/mypy", label = "mypy" },
     { path = "tools/claude-code", label = "Claude Code" },
+    { path = "contribute", label = "Contribute" },
 ]

@@ -1,10 +1,10 @@
 {# The pieces the pages are made of. scripts/build.py makes each one available in every page.
 
-   A block macro is used with `call`, and reads one thing per line:
+   A block macro is used with `call`, and reads one thing per line. Markdown works inside a line:
 
      {% call table("Hook", "When") %}
-     Guard | Before an edit
-     Stop  | At the end of a turn
+     Guard, `serena guard` | Before an edit
+     Stop, `hook stop` | At the end of a turn
      {% endcall %}
 #}
 {% set page = namespace(figure=0) %}
@@ -19,16 +19,19 @@
 
 {# The box at the top of a page: what on it runs today. #}
 {% macro status() %}
+{% filter block %}
     <div class="status">
-      <p>{{ caller() | trim }}</p>
+      <p>{{ caller() | inline }}</p>
     </div>
+{% endfilter %}
 {% endmacro %}
 
 {# A table. Give the headings, then one row per line with " | " between the cells. #}
 {% macro table() %}
+{% filter block %}
     <div class="scroll">
       <table>
-        <thead><tr>{% for heading in varargs %}<th>{{ heading }}</th>{% endfor %}</tr></thead>
+        <thead><tr>{% for heading in varargs %}<th>{{ heading | inline }}</th>{% endfor %}</tr></thead>
         <tbody>
 {% for row in caller() | rows(varargs | length) %}
           <tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>
@@ -36,31 +39,37 @@
         </tbody>
       </table>
     </div>
+{% endfilter %}
 {% endmacro %}
 
 {# A catalogue entry: a heading, then one "label | text" per line. #}
 {% macro entry(title="") %}
+{% filter block %}
 {% if title %}
-    <h3>{{ title }}</h3>
+    <h3>{{ title | inline }}</h3>
 {% endif %}
     <dl class="entry">
 {% for label, text in caller() | rows(2) %}
       <dt>{{ label }}</dt><dd>{{ text }}</dd>
 {% endfor %}
     </dl>
+{% endfilter %}
 {% endmacro %}
 
 {# A grid of cards, one per line. #}
 {% macro cards() %}
+{% filter block %}
     <ul class="cards">
 {% for card in caller() | lines %}
       <li>{{ card }}</li>
 {% endfor %}
     </ul>
+{% endfilter %}
 {% endmacro %}
 
 {# The section that ends a page, one source per line. #}
 {% macro sources() %}
+{% filter block %}
     <section class="sources">
       <h2 id="sources">Sources</h2>
       <ul>
@@ -69,6 +78,7 @@
 {% endfor %}
       </ul>
     </section>
+{% endfilter %}
 {% endmacro %}
 
 
@@ -77,6 +87,7 @@
 {# A metro map, 736 units wide. Its number, its ids and the arrowhead come by themselves.
    `title` and `desc` are for people who cannot see it. #}
 {% macro figure(height, title, desc, caption) %}
+{% filter block %}
 {% set page.figure = page.figure + 1 %}
 {% set drawing = caller() | trim %}
     <figure>
@@ -90,8 +101,9 @@
         {{ drawing }}
       </svg>
       </div>
-      <figcaption>Figure {{ page.figure }}. {{ caption }}</figcaption>
+      <figcaption>Figure {{ page.figure }}. {{ caption | inline }}</figcaption>
     </figure>
+{% endfilter %}
 {% endmacro %}
 
 {# A coloured line: rules, types, tests or release. #}

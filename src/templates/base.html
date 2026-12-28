@@ -34,11 +34,11 @@
 {% if crumbs %}
     <p class="crumbs">{% for crumb in crumbs[:-1] %}<a href="{{ root }}{{ crumb.url }}">{{ crumb.label }}</a> / {% endfor %}<span aria-current="page">{{ crumbs[-1].label }}</span></p>
 {% endif %}
-{% block content %}{% endblock %}
+{{ content }}
   </main>
   <footer class="site">
-    <p>Questions, corrections or ideas? Reach out at <a href="mailto:{{ contact }}">{{ contact }}</a>.</p>
-    <p>EDLC, a first draft. Every page ends with its sources. Tags: {{ tag("runs") }} today, {{ tag("proposal") }} not built, {{ tag("convention") }} written but unchecked.</p>
+    <p>Questions, corrections or ideas? Reach out at <a href="mailto:{{ contact }}">{{ contact }}</a>, or see <a href="{{ root }}contribute/index.html">how to contribute</a>.</p>
+    <p>EDLC, a first draft. Every page ends with its sources. Tags: <span class="tag runs">runs</span> today, <span class="tag proposal">proposal</span> not built, <span class="tag convention">convention</span> written but unchecked.</p>
   </footer>
 </body>
 </html>

@@ -10,7 +10,7 @@
   <script src="../assets/toc.js" defer></script>
 </head>
 <body>
-  <!-- Built from src/pages/mcp/index.html. Do not edit: change the source and run `make build`. -->
+  <!-- Built from src/pages/mcp/index.md. Do not edit: change the source and run `make build`. -->
   <a class="skip" href="#main">Skip to the content</a>
   <header class="site">
     <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="EDLC home" width="132" height="30"></a>
@@ -28,18 +28,17 @@
         <li><a href="../testing/index.html">Testing</a></li>
         <li><a href="../lessons/index.html">Lessons</a></li>
         <li><a href="../tools/index.html">Tools</a></li>
+        <li><a href="../contribute/index.html">Contribute</a></li>
       </ul>
     </nav>
   </header>
   <main id="main">
-    <h1>MCP servers: the tools an agent can call</h1>
-    <p class="lede">An MCP server is a program that offers tools to a coding agent over the Model Context Protocol. We use servers to open a browser, read a package's metadata and check prose. In miri-py we also use Serena, which finds and edits code by symbol.</p>
-
+<h1>MCP servers: the tools an agent can call</h1>
+<p class="lede">An MCP server is a program that offers tools to a coding agent over the Model Context Protocol. We use servers to open a browser, read a package's metadata and check prose. In miri-py we also use Serena, which finds and edits code by symbol.</p>
     <div class="status">
       <p><span class="tag runs">runs</span> Our own servers and Playwright, as counted on December 27, 2026. Serena runs in miri-py, on a branch that is not merged.</p>
     </div>
-
-    <h2 id="where-a-server-fits">Where a server fits</h2>
+<h2 id="where-a-server-fits">Where a server fits</h2>
     <div class="scroll">
       <table>
         <thead><tr><th>Part</th><th>What it gives the agent</th><th>Who decides that it runs</th></tr></thead>
@@ -50,9 +49,8 @@
         </tbody>
       </table>
     </div>
-    <p>A server adds an ability and enforces nothing. A result that must hold still needs a hook or a CI gate behind it.</p>
-
-    <h2 id="the-servers-we-use">The servers we use</h2>
+<p>A server adds an ability and enforces nothing. A result that must hold still needs a hook or a CI gate behind it.</p>
+<h2 id="the-servers-we-use">The servers we use</h2>
     <div class="scroll">
       <table>
         <thead><tr><th>Server</th><th>What it is for</th><th>Tools</th><th>How it is connected</th><th>Calls</th></tr></thead>
@@ -65,11 +63,10 @@
         </tbody>
       </table>
     </div>
-    <p>The last column counts calls in the Claude Code session logs still on one machine, from September 19 to December 27, 2026. It covers miri-py, the MIRI Standard, arghos, wayfinder and this site. Another developer's numbers would differ. We started with Serena at the end of that period, so it is not in the table.</p>
-    <p>We build four servers and rarely call them in our own work. Playwright takes most of the calls, yet no repository declares it. A new developer has to learn about it from a colleague.</p>
-    <p>Our servers put a person in front of the costly steps. A tool that writes a wheel or spends money needs a token from its matching plan tool, and the agent shows the plan before it asks for a yes. The <a href="../tools/house-rules/patterns/index.html#one-service-path-for-the-cli-and-the-mcp-server">patterns page</a> explains how each server shares one code path with its command line.</p>
-
-    <h2 id="servers-in-the-loop">Servers in the loop</h2>
+<p>The last column counts calls in the Claude Code session logs still on one machine, from September 19 to December 27, 2026. It covers miri-py, the MIRI Standard, arghos, wayfinder and this site. Another developer's numbers would differ. We started with Serena at the end of that period, so it is not in the table.</p>
+<p>We build four servers and rarely call them in our own work. Playwright takes most of the calls, yet no repository declares it. A new developer has to learn about it from a colleague.</p>
+<p>Our servers put a person in front of the costly steps. A tool that writes a wheel or spends money needs a token from its matching plan tool, and the agent shows the plan before it asks for a yes. The <a href="../tools/house-rules/patterns/index.html#one-service-path-for-the-cli-and-the-mcp-server">patterns page</a> explains how each server shares one code path with its command line.</p>
+<h2 id="servers-in-the-loop">Servers in the loop</h2>
     <div class="scroll">
       <table>
         <thead><tr><th>Step</th><th>Server</th><th>What the agent asks it</th></tr></thead>
@@ -82,26 +79,23 @@
         </tbody>
       </table>
     </div>
-
-    <h2 id="serena">Serena, for code</h2>
-    <p>Serena finds, edits and renames Python by symbol. It is the first server we use that changes our source files, so it needed more than an install:</p>
-    <ul>
-      <li><strong>A proof.</strong> Serena can miss callers without reporting an error. Our setup asks it for a caller we already know before it turns anything on.</li>
-      <li><strong>A guard.</strong> A hook refuses a built-in edit of existing Python and names the Serena call to use.</li>
-      <li><strong>A wider edit hook.</strong> The released hook does not see a Serena edit. The one on miri-py's branch does.</li>
-    </ul>
-    <p>The <a href="serena/index.html">Serena page</a> covers the setup, what Serena cannot see, the refactoring cycle and the first full run.</p>
-
-    <h2 id="adding-a-server">Before we add a server</h2>
-    <p><span class="tag proposal">proposal</span> A server runs with the developer's own access, and its tool descriptions become text the agent reads. Answer these questions in the pull request that adds one:</p>
-    <ul>
-      <li>Who publishes it, under which licence, and which version do we use?</li>
-      <li>What can it write, run or send away from the machine?</li>
-      <li>Do our hooks see the changes it makes?</li>
-      <li>Is it for everyone on the repository, or for one person's settings?</li>
-      <li>What would make us remove it?</li>
-    </ul>
-
+<h2 id="serena">Serena, for code</h2>
+<p>Serena finds, edits and renames Python by symbol. It is the first server we use that changes our source files, so it needed more than an install:</p>
+<ul>
+<li><strong>A proof.</strong> Serena can miss callers without reporting an error. Our setup asks it for a caller we already know before it turns anything on.</li>
+<li><strong>A guard.</strong> A hook refuses a built-in edit of existing Python and names the Serena call to use.</li>
+<li><strong>A wider edit hook.</strong> The released hook does not see a Serena edit. The one on miri-py's branch does.</li>
+</ul>
+<p>The <a href="serena/index.html">Serena page</a> covers the setup, what Serena cannot see, the refactoring cycle and the first full run.</p>
+<h2 id="adding-a-server">Before we add a server</h2>
+<p><span class="tag proposal">proposal</span> A server runs with the developer's own access, and its tool descriptions become text the agent reads. Answer these questions in the pull request that adds one:</p>
+<ul>
+<li>Who publishes it, under which licence, and which version do we use?</li>
+<li>What can it write, run or send away from the machine?</li>
+<li>Do our hooks see the changes it makes?</li>
+<li>Is it for everyone on the repository, or for one person's settings?</li>
+<li>What would make us remove it?</li>
+</ul>
     <section class="sources">
       <h2 id="sources">Sources</h2>
       <ul>
@@ -111,9 +105,10 @@
         <li>Claude Code: <a href="https://code.claude.com/docs/en/mcp">MCP servers</a> and <a href="https://code.claude.com/docs/en/hooks">hooks</a></li>
       </ul>
     </section>
+
   </main>
   <footer class="site">
-    <p>Questions, corrections or ideas? Reach out at <a href="mailto:miri@patitur.com">miri@patitur.com</a>.</p>
+    <p>Questions, corrections or ideas? Reach out at <a href="mailto:miri@patitur.com">miri@patitur.com</a>, or see <a href="../contribute/index.html">how to contribute</a>.</p>
     <p>EDLC, a first draft. Every page ends with its sources. Tags: <span class="tag runs">runs</span> today, <span class="tag proposal">proposal</span> not built, <span class="tag convention">convention</span> written but unchecked.</p>
   </footer>
 </body>

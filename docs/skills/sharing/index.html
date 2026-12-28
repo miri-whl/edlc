@@ -10,7 +10,7 @@
   <script src="../../assets/toc.js" defer></script>
 </head>
 <body>
-  <!-- Built from src/pages/skills/sharing/index.html. Do not edit: change the source and run `make build`. -->
+  <!-- Built from src/pages/skills/sharing/index.md. Do not edit: change the source and run `make build`. -->
   <a class="skip" href="#main">Skip to the content</a>
   <header class="site">
     <a class="brand" href="../../index.html"><img src="../../assets/logo.svg" alt="EDLC home" width="132" height="30"></a>
@@ -29,20 +29,19 @@
         <li><a href="../../testing/index.html">Testing</a></li>
         <li><a href="../../lessons/index.html">Lessons</a></li>
         <li><a href="../../tools/index.html">Tools</a></li>
+        <li><a href="../../contribute/index.html">Contribute</a></li>
       </ul>
     </nav>
   </header>
   <main id="main">
     <p class="crumbs"><a href="../../index.html">Home</a> / <a href="../../skills/index.html">Skills</a> / <span aria-current="page">Sharing skills</span></p>
-    <h1>Sharing skills across the team</h1>
-    <p class="lede">Today each repository keeps its own copy of a skill, and the copies drift apart. This page proposes one team set that every repository draws from, beside the skills that belong to a single repository.</p>
-
+<h1>Sharing skills across the team</h1>
+<p class="lede">Today each repository keeps its own copy of a skill, and the copies drift apart. This page proposes one team set that every repository draws from, beside the skills that belong to a single repository.</p>
     <div class="status">
       <p><span class="tag proposal">proposal</span> The team set is future work, and none of it is built. The counts of today's copies were measured on December 26, 2026.</p>
     </div>
-
-    <h2 id="what-copying-costs">What copying costs us</h2>
-    <p>Most of miri-py's skills were adapted from an older internal repository. Several files now exist in two or more repositories. We compared the copies line by line:</p>
+<h2 id="what-copying-costs">What copying costs us</h2>
+<p>Most of miri-py's skills were adapted from an older internal repository. Several files now exist in two or more repositories. We compared the copies line by line:</p>
     <div class="scroll">
       <table>
         <thead><tr><th>Skill or command</th><th>Copies</th><th>How far they have drifted</th></tr></thead>
@@ -56,29 +55,28 @@
         </tbody>
       </table>
     </div>
-    <p>Some of that difference is deliberate, because a repository has its own commands and paths. The rest may be an improvement that reached one copy and missed the others, and nothing in the files tells the two apart. The checks that became the <a href="../../tools/house-rules/index.html">house rules</a> had the same problem: each script kept a second copy inside the agent hook until one package replaced them.</p>
-
-    <h2 id="two-layers">Two layers: the team's and the repository's</h2>
+<p>Some of that difference is deliberate, because a repository has its own commands and paths. The rest may be an improvement that reached one copy and missed the others, and nothing in the files tells the two apart. The checks that became the <a href="../../tools/house-rules/index.html">house rules</a> had the same problem: each script kept a second copy inside the agent hook until one package replaced them.</p>
+<h2 id="two-layers">Two layers: the team's and the repository's</h2>
     <figure>
       <div class="scroll">
       <svg class="map" viewBox="0 0 736 226" role="img" aria-labelledby="figure-1-title figure-1-desc">
         <title id="figure-1-title">One team set, and what each repository keeps</title>
         <desc id="figure-1-desc">Three lines leave one station, the team marketplace. The core line and the prose line stop at all four repositories: miri-py, arghos, wayfinder and the MIRI Standard. The Python line stops at the first three. Under each repository is a skill it keeps for itself.</desc>
         <path class="map-line types" d="M80 70H665"/>
-      <path class="map-line tests" d="M80 86H665"/>
-      <path class="map-line rules" d="M80 102H540"/>
-      <rect class="map-stop" x="70" y="60" width="20" height="52" rx="10"/>
-      <rect class="map-stop" x="280" y="60" width="20" height="52" rx="10"/>
-      <rect class="map-stop" x="405" y="60" width="20" height="52" rx="10"/>
-      <rect class="map-stop" x="530" y="60" width="20" height="52" rx="10"/>
-      <rect class="map-stop" x="655" y="60" width="20" height="36" rx="10"/>
-      <text class="name mid" x="80" y="138">Team marketplace</text><text class="muted mid" x="80" y="156">one repository,</text><text class="muted mid" x="80" y="174">with versions</text>
-      <text class="name mid" x="290" y="138">miri-py</text><text class="muted mid" x="290" y="156">keeps</text><text class="skill mid" x="290" y="174">docs-site-check</text>
-      <text class="name mid" x="415" y="138">arghos</text><text class="muted mid" x="415" y="156">keeps</text><text class="skill mid" x="415" y="174">its own plugin</text>
-      <text class="name mid" x="540" y="138">wayfinder</text><text class="muted mid" x="540" y="156">keeps</text><text class="skill mid" x="540" y="174">usecase-*</text>
-      <text class="name mid" x="665" y="138">MIRI Standard</text><text class="muted mid" x="665" y="156">keeps</text><text class="skill mid" x="665" y="174">glossary</text>
-      <text class="area" x="16" y="30">Shared</text>
-      <path class="map-line types" d="M16 209h16"/><text class="key" x="44" y="214">Core</text><path class="map-line tests" d="M110 209h16"/><text class="key" x="138" y="214">Prose</text><path class="map-line rules" d="M208 209h16"/><text class="key" x="236" y="214">Python</text>
+<path class="map-line tests" d="M80 86H665"/>
+<path class="map-line rules" d="M80 102H540"/>
+<rect class="map-stop" x="70" y="60" width="20" height="52" rx="10"/>
+<rect class="map-stop" x="280" y="60" width="20" height="52" rx="10"/>
+<rect class="map-stop" x="405" y="60" width="20" height="52" rx="10"/>
+<rect class="map-stop" x="530" y="60" width="20" height="52" rx="10"/>
+<rect class="map-stop" x="655" y="60" width="20" height="36" rx="10"/>
+<text class="name mid" x="80" y="138">Team marketplace</text><text class="muted mid" x="80" y="156">one repository,</text><text class="muted mid" x="80" y="174">with versions</text>
+<text class="name mid" x="290" y="138">miri-py</text><text class="muted mid" x="290" y="156">keeps</text><text class="skill mid" x="290" y="174">docs-site-check</text>
+<text class="name mid" x="415" y="138">arghos</text><text class="muted mid" x="415" y="156">keeps</text><text class="skill mid" x="415" y="174">its own plugin</text>
+<text class="name mid" x="540" y="138">wayfinder</text><text class="muted mid" x="540" y="156">keeps</text><text class="skill mid" x="540" y="174">usecase-*</text>
+<text class="name mid" x="665" y="138">MIRI Standard</text><text class="muted mid" x="665" y="156">keeps</text><text class="skill mid" x="665" y="174">glossary</text>
+<text class="area" x="16" y="30">Shared</text>
+<path class="map-line types" d="M16 209h16"/><text class="key" x="44" y="214">Core</text><path class="map-line tests" d="M110 209h16"/><text class="key" x="138" y="214">Prose</text><path class="map-line rules" d="M208 209h16"/><text class="key" x="236" y="214">Python</text>
       </svg>
       </div>
       <figcaption>Figure 1. The proposal. Each repository chooses the lines it needs and keeps its own skills beside them.</figcaption>
@@ -94,54 +92,50 @@
         </tbody>
       </table>
     </div>
-    <p>A shared skill holds the method, and the repository's <code>CLAUDE.md</code> holds the facts it needs, such as the test command. A skill that names one repository's paths is not ready to share.</p>
-
-    <h2 id="how-claude-code-does-it">How Claude Code would deliver it</h2>
-    <p>Claude Code already has the parts. A <strong>plugin</strong> is a package that can hold skills, commands, agents and hooks. A <strong>marketplace</strong> is a git repository that lists plugins, and it may be private. miri-py, arghos and wayfinder each publish one today for their own tool. The team set would be one more, with a plugin for each line in the figure.</p>
-    <p>A repository then names the marketplace and its plugins in <code>.claude/settings.json</code>:</p>
-    <pre><code>{
-  "extraKnownMarketplaces": {
-    "team": {
-      "source": { "source": "github", "repo": "your-org/team-skills" }
+<p>A shared skill holds the method, and the repository's <code>CLAUDE.md</code> holds the facts it needs, such as the test command. A skill that names one repository's paths is not ready to share.</p>
+<h2 id="how-claude-code-does-it">How Claude Code would deliver it</h2>
+<p>Claude Code already has the parts. A <strong>plugin</strong> is a package that can hold skills, commands, agents and hooks. A <strong>marketplace</strong> is a git repository that lists plugins, and it may be private. miri-py, arghos and wayfinder each publish one today for their own tool. The team set would be one more, with a plugin for each line in the figure.</p>
+<p>A repository then names the marketplace and its plugins in <code>.claude/settings.json</code>:</p>
+<pre><code>{
+  &quot;extraKnownMarketplaces&quot;: {
+    &quot;team&quot;: {
+      &quot;source&quot;: { &quot;source&quot;: &quot;github&quot;, &quot;repo&quot;: &quot;your-org/team-skills&quot; }
     }
   },
-  "enabledPlugins": {
-    "core@team": true,
-    "python@team": true
+  &quot;enabledPlugins&quot;: {
+    &quot;core@team&quot;: true,
+    &quot;python@team&quot;: true
   }
-}</code></pre>
-    <p>The documentation names four limits to plan for:</p>
-    <ul>
-      <li>These settings do not install anything. Each person trusts the folder and installs each plugin once.</li>
-      <li>A plugin's skill carries the plugin's name, so <code>/falsify</code> becomes <code>/core:falsify</code>.</li>
-      <li>Claude Code reads a private marketplace with the person's own git credentials.</li>
-      <li>When a plugin sets a <code>version</code>, people stay on their copy until that number changes. Every release has to raise it.</li>
-    </ul>
-
-    <h2 id="for-a-whole-organization">For a whole organization</h2>
-    <p>Two more routes reach everyone without a change in each repository:</p>
-    <ul>
-      <li><strong>Managed settings.</strong> An administrator can turn on plugins for everyone and limit which marketplaces people may add. A skill can also be placed in the managed settings folder, where it wins over a personal or project skill of the same name.</li>
-      <li><strong>The organization's plugin list in claude.ai.</strong> On a Team or Enterprise plan, an owner can offer a plugin, install it by default or require it. It reaches Claude Code for members who sign in with their claude.ai account.</li>
-    </ul>
-    <p>We would start with the marketplace, because each repository can then choose its sets and a pull request shows the choice. The organization routes suit the few skills that everybody should have.</p>
-
-    <h2 id="the-steps">The steps</h2>
-    <ol>
-      <li>Create the team repository with one plugin, core, and one skill, <code>/falsify</code>. Its copies differ least.</li>
-      <li>Turn it on in wayfinder and arghos, and delete their copies in the same pull request.</li>
-      <li>Merge each remaining skill's copies into one, and move repository facts into <code>CLAUDE.md</code>.</li>
-      <li>Record a <a href="../index.html#citing-a-public-skill">source block</a> in each skill that came from somewhere else.</li>
-      <li>Add a check to CI that fails when a repository holds a copy of a team skill.</li>
-    </ol>
-
-    <h2 id="still-to-decide">Still to decide</h2>
-    <ul>
-      <li><strong>Public or private.</strong> miri-py and the MIRI Standard are public. An outside contributor could not load skills from a private marketplace.</li>
-      <li><strong>Who approves a change.</strong> A change to a team skill changes how agents work in every repository.</li>
-      <li><strong>Hooks.</strong> A plugin can carry hooks as well, so the core set could bring the house-rules hooks to wayfinder, which has none today.</li>
-    </ul>
-
+}
+</code></pre>
+<p>The documentation names four limits to plan for:</p>
+<ul>
+<li>These settings do not install anything. Each person trusts the folder and installs each plugin once.</li>
+<li>A plugin's skill carries the plugin's name, so <code>/falsify</code> becomes <code>/core:falsify</code>.</li>
+<li>Claude Code reads a private marketplace with the person's own git credentials.</li>
+<li>When a plugin sets a <code>version</code>, people stay on their copy until that number changes. Every release has to raise it.</li>
+</ul>
+<h2 id="for-a-whole-organization">For a whole organization</h2>
+<p>Two more routes reach everyone without a change in each repository:</p>
+<ul>
+<li><strong>Managed settings.</strong> An administrator can turn on plugins for everyone and limit which marketplaces people may add. A skill can also be placed in the managed settings folder, where it wins over a personal or project skill of the same name.</li>
+<li><strong>The organization's plugin list in claude.ai.</strong> On a Team or Enterprise plan, an owner can offer a plugin, install it by default or require it. It reaches Claude Code for members who sign in with their claude.ai account.</li>
+</ul>
+<p>We would start with the marketplace, because each repository can then choose its sets and a pull request shows the choice. The organization routes suit the few skills that everybody should have.</p>
+<h2 id="the-steps">The steps</h2>
+<ol>
+<li>Create the team repository with one plugin, core, and one skill, <code>/falsify</code>. Its copies differ least.</li>
+<li>Turn it on in wayfinder and arghos, and delete their copies in the same pull request.</li>
+<li>Merge each remaining skill's copies into one, and move repository facts into <code>CLAUDE.md</code>.</li>
+<li>Record a <a href="../index.html#citing-a-public-skill">source block</a> in each skill that came from somewhere else.</li>
+<li>Add a check to CI that fails when a repository holds a copy of a team skill.</li>
+</ol>
+<h2 id="still-to-decide">Still to decide</h2>
+<ul>
+<li><strong>Public or private.</strong> miri-py and the MIRI Standard are public. An outside contributor could not load skills from a private marketplace.</li>
+<li><strong>Who approves a change.</strong> A change to a team skill changes how agents work in every repository.</li>
+<li><strong>Hooks.</strong> A plugin can carry hooks as well, so the core set could bring the house-rules hooks to wayfinder, which has none today.</li>
+</ul>
     <section class="sources">
       <h2 id="sources">Sources</h2>
       <ul>
@@ -150,9 +144,10 @@
         <li>Claude documentation: <a href="https://claude.com/docs/plugins/admin">managing plugins for an organization</a></li>
       </ul>
     </section>
+
   </main>
   <footer class="site">
-    <p>Questions, corrections or ideas? Reach out at <a href="mailto:miri@patitur.com">miri@patitur.com</a>.</p>
+    <p>Questions, corrections or ideas? Reach out at <a href="mailto:miri@patitur.com">miri@patitur.com</a>, or see <a href="../../contribute/index.html">how to contribute</a>.</p>
     <p>EDLC, a first draft. Every page ends with its sources. Tags: <span class="tag runs">runs</span> today, <span class="tag proposal">proposal</span> not built, <span class="tag convention">convention</span> written but unchecked.</p>
   </footer>
 </body>

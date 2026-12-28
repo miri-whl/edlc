@@ -10,7 +10,7 @@
   <script src="../../assets/toc.js" defer></script>
 </head>
 <body>
-  <!-- Built from src/pages/tools/arghos/index.html. Do not edit: change the source and run `make build`. -->
+  <!-- Built from src/pages/tools/arghos/index.md. Do not edit: change the source and run `make build`. -->
   <a class="skip" href="#main">Skip to the content</a>
   <header class="site">
     <a class="brand" href="../../index.html"><img src="../../assets/logo.svg" alt="EDLC home" width="132" height="30"></a>
@@ -35,27 +35,26 @@
             <li><a href="../../tools/claude-code/index.html">Claude Code</a></li>
           </ul>
         </li>
+        <li><a href="../../contribute/index.html">Contribute</a></li>
       </ul>
     </nav>
   </header>
   <main id="main">
     <p class="crumbs"><a href="../../index.html">Home</a> / <a href="../../tools/index.html">Tools</a> / <span aria-current="page">arghos</span></p>
-    <h1>arghos: checking our documentation</h1>
-    <p class="lede">arghos checks prose. Its free checks need no model call. They find the marks of machine-written text and the sentences a reader will misread. Its paid checks put a document in front of a panel of editorial lenses. We run the free checks on every page we write, this site included.</p>
-
+<h1>arghos: checking our documentation</h1>
+<p class="lede">arghos checks prose. Its free checks need no model call. They find the marks of machine-written text and the sentences a reader will misread. Its paid checks put a document in front of a panel of editorial lenses. We run the free checks on every page we write, this site included.</p>
     <div class="status">
       <p><span class="tag runs">runs</span> arghos 0.10.1, on December 24, 2026. <span class="tag convention">convention</span> In miri-py, arghos runs through the <code>prose-check</code> skill, and no commit hook or CI step runs it yet.</p>
     </div>
-
-    <h2 id="why-we-check-prose-at-all">Why we check prose at all</h2>
-    <p>Readers stop trusting a page once it reads as machine-written, however good its content. Much of our documentation is now drafted by an agent, and no writer can grade their own work. arghos measures the patterns that give a machine away. With those measures, neither the agent nor the person reviewing has to judge by feel. Each arghos finding is a hypothesis about a defect, and the writer checks it against the text before acting on it.</p>
-
-    <h2 id="the-free-pass">The free pass</h2>
-    <p>Two commands run on every file a change touches. Both work on Markdown and on HTML:</p>
-    <pre><code>arghos lint --ban-em-dash --each --allow harness &lt;file&gt;
-arghos lint --clarity-only --json &lt;file&gt;</code></pre>
-    <p>The first finds mechanical tells: em dashes, a list of overused words, throat-clearing openers, and constructions such as a page narrating itself. Those rules are written in the skill's <code>writing-rules.md</code>. Of the two flags, <code>--ban-em-dash</code> makes every em dash a finding, and <code>--allow harness</code> keeps a word miri-py needs for its real test harness.</p>
-    <p>The second reads each sentence on a dependency parse. It sorts findings into three tiers. The <code>fail</code> tier marks a sentence a reader will misread, such as a figure of speech or a clause used as a subject. The <code>read</code> tier asks the writer to reread a sentence. The <code>info</code> tier is counted and hidden. The same pass measures flow and cadence across the whole page.</p>
+<h2 id="why-we-check-prose-at-all">Why we check prose at all</h2>
+<p>Readers stop trusting a page once it reads as machine-written, however good its content. Much of our documentation is now drafted by an agent, and no writer can grade their own work. arghos measures the patterns that give a machine away. With those measures, neither the agent nor the person reviewing has to judge by feel. Each arghos finding is a hypothesis about a defect, and the writer checks it against the text before acting on it.</p>
+<h2 id="the-free-pass">The free pass</h2>
+<p>Two commands run on every file a change touches. Both work on Markdown and on HTML:</p>
+<pre><code>arghos lint --ban-em-dash --each --allow harness &lt;file&gt;
+arghos lint --clarity-only --json &lt;file&gt;
+</code></pre>
+<p>The first finds mechanical tells: em dashes, a list of overused words, throat-clearing openers, and constructions such as a page narrating itself. Those rules are written in the skill's <code>writing-rules.md</code>. Of the two flags, <code>--ban-em-dash</code> makes every em dash a finding, and <code>--allow harness</code> keeps a word miri-py needs for its real test harness.</p>
+<p>The second reads each sentence on a dependency parse. It sorts findings into three tiers. The <code>fail</code> tier marks a sentence a reader will misread, such as a figure of speech or a clause used as a subject. The <code>read</code> tier asks the writer to reread a sentence. The <code>info</code> tier is counted and hidden. The same pass measures flow and cadence across the whole page.</p>
     <div class="scroll">
       <table>
         <thead><tr><th>Measure</th><th>Ceiling</th><th>What it means</th></tr></thead>
@@ -69,9 +68,8 @@ arghos lint --clarity-only --json &lt;file&gt;</code></pre>
         </tbody>
       </table>
     </div>
-    <p>Flow means little on a short page or a reference page. Under about 15 sentence pairs the skill says to ignore <code>jumps_per_100</code>, and a page made mostly of tables will always score high there.</p>
-
-    <h2 id="how-a-page-gets-fixed">How a page gets fixed</h2>
+<p>Flow means little on a short page or a reference page. Under about 15 sentence pairs the skill says to ignore <code>jumps_per_100</code>, and a page made mostly of tables will always score high there.</p>
+<h2 id="how-a-page-gets-fixed">How a page gets fixed</h2>
     <figure>
       <div class="scroll">
       <svg class="map" viewBox="0 0 736 246" role="img" aria-labelledby="figure-1-title figure-1-desc">
@@ -79,37 +77,34 @@ arghos lint --clarity-only --json &lt;file&gt;</code></pre>
         <desc id="figure-1-desc">A draft goes through the free pass: arghos lint, then the clarity check. Findings are fixed from the top down: structure first, then paragraphs, then sentences. The free pass runs again. When it is clean, a short page is done. A long or public piece goes on to the paid checks: a brief check that asks whether a cold reader gets the point, and an editorial panel review.</desc>
         <defs><marker id="arrow-1" viewBox="0 0 10 10" refX="4" refY="5" markerWidth="2.2" markerHeight="2.2" orient="auto"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
         <path class="map-line types" d="M80 100H270"/>
-      <path class="map-line tests" d="M270 100H620"/>
-      <path class="map-line release" d="M270 116H390l70 70H620"/>
-      <path class="map-loop" d="M270 100V54l-10 -10H90l-10 10V72" marker-end="url(#arrow-1)"/>
-      <text class="mid" x="200" y="28">findings: fix, then run it again</text>
-      <rect class="map-stop" x="70" y="90" width="20" height="20" rx="10"/>
-      <rect class="map-stop" x="260" y="90" width="20" height="36" rx="10"/>
-      <rect class="map-stop" x="610" y="90" width="20" height="20" rx="10"/>
-      <rect class="map-stop" x="610" y="176" width="20" height="20" rx="10"/>
-      <text class="name mid" x="80" y="134">A draft</text>
-      <text class="name mid" x="270" y="150">The free pass</text><text class="muted mid" x="270" y="168">lint, then clarity;</text><text class="muted mid" x="270" y="186">no model, no cost</text>
-      <text class="name mid" x="620" y="134">Done</text><text class="muted mid" x="620" y="152">a short page</text>
-      <text class="name mid" x="620" y="220">Paid checks</text><text class="muted mid" x="620" y="238">long or public pieces</text>
-      <text class="muted mid" x="445" y="88">clean</text>
+<path class="map-line tests" d="M270 100H620"/>
+<path class="map-line release" d="M270 116H390l70 70H620"/>
+<path class="map-loop" d="M270 100V54l-10 -10H90l-10 10V72" marker-end="url(#arrow-1)"/>
+<text class="mid" x="200" y="28">findings: fix, then run it again</text>
+<rect class="map-stop" x="70" y="90" width="20" height="20" rx="10"/>
+<rect class="map-stop" x="260" y="90" width="20" height="36" rx="10"/>
+<rect class="map-stop" x="610" y="90" width="20" height="20" rx="10"/>
+<rect class="map-stop" x="610" y="176" width="20" height="20" rx="10"/>
+<text class="name mid" x="80" y="134">A draft</text>
+<text class="name mid" x="270" y="150">The free pass</text><text class="muted mid" x="270" y="168">lint, then clarity;</text><text class="muted mid" x="270" y="186">no model, no cost</text>
+<text class="name mid" x="620" y="134">Done</text><text class="muted mid" x="620" y="152">a short page</text>
+<text class="name mid" x="620" y="220">Paid checks</text><text class="muted mid" x="620" y="238">long or public pieces</text>
+<text class="muted mid" x="445" y="88">clean</text>
       </svg>
       </div>
       <figcaption>Figure 1. The free pass runs until it is clean. Fix structure first, then paragraphs, then sentences. The paid checks are for long or public pieces, and only after the free pass passes.</figcaption>
     </figure>
-    <p>Fixes go from the top down, because sentence fixes made one at a time make flow worse. Each section should do one job, and each paragraph should move its section forward. Only then come the sentences: the <code>fail</code> tier first, then a reread of the <code>read</code> tier. The skill also warns against gaming the measure: adding "This" to the front of every sentence lowers the jump count and makes the prose worse.</p>
-    <p>Two rules protect the facts while the words change. The first is that a fix never changes a number, a version, a command or a check id to make a sentence read better. The second is that text quoting the standard keeps its exact wording, even when the clarity rules flag it.</p>
-
-    <h2 id="the-paid-checks">The paid checks</h2>
-    <p>The paid checks spend model calls, and each one prints an estimate and asks before it runs.</p>
-    <ul>
-      <li><strong>A brief check.</strong> A brief names the reader, the one point, the takeaways and the facts that must survive. <code>arghos check --brief-map … --panel</code> asks whether a cold reader comes away with them, at about 11 model calls a document.</li>
-      <li><strong>An editorial panel.</strong> <code>arghos review</code> has a set of editorial lenses read the piece and report located defects, which a chair sorts into must-fix and should-fix. The skill puts a run at about $0.60. The panels live in a local folder that git ignores.</li>
-    </ul>
-
-    <h2 id="how-this-site-uses-it">How this site uses it</h2>
-    <p>Every page of this site was checked with both free commands before it was published here. The owner's bar for each page is no lint findings and nothing in the <code>fail</code> tier. Comma tails and clause chains stay low. The report that came with this first draft lists each page's numbers.</p>
-    <p><span class="tag proposal">proposal</span> A short step in CI could run <code>arghos check --require sentences,flow</code> over changed docs. That step would turn prose checking from a convention into a gate.</p>
-
+<p>Fixes go from the top down, because sentence fixes made one at a time make flow worse. Each section should do one job, and each paragraph should move its section forward. Only then come the sentences: the <code>fail</code> tier first, then a reread of the <code>read</code> tier. The skill also warns against gaming the measure: adding &quot;This&quot; to the front of every sentence lowers the jump count and makes the prose worse.</p>
+<p>Two rules protect the facts while the words change. The first is that a fix never changes a number, a version, a command or a check id to make a sentence read better. The second is that text quoting the standard keeps its exact wording, even when the clarity rules flag it.</p>
+<h2 id="the-paid-checks">The paid checks</h2>
+<p>The paid checks spend model calls, and each one prints an estimate and asks before it runs.</p>
+<ul>
+<li><strong>A brief check.</strong> A brief names the reader, the one point, the takeaways and the facts that must survive. <code>arghos check --brief-map … --panel</code> asks whether a cold reader comes away with them, at about 11 model calls a document.</li>
+<li><strong>An editorial panel.</strong> <code>arghos review</code> has a set of editorial lenses read the piece and report located defects, which a chair sorts into must-fix and should-fix. The skill puts a run at about $0.60. The panels live in a local folder that git ignores.</li>
+</ul>
+<h2 id="how-this-site-uses-it">How this site uses it</h2>
+<p>Every page of this site was checked with both free commands before it was published here. The owner's bar for each page is no lint findings and nothing in the <code>fail</code> tier. Comma tails and clause chains stay low. The report that came with this first draft lists each page's numbers.</p>
+<p><span class="tag proposal">proposal</span> A short step in CI could run <code>arghos check --require sentences,flow</code> over changed docs. That step would turn prose checking from a convention into a gate.</p>
     <section class="sources">
       <h2 id="sources">Sources</h2>
       <ul>
@@ -118,9 +113,10 @@ arghos lint --clarity-only --json &lt;file&gt;</code></pre>
         <li>arghos: <code>README.md</code> (What it can check)</li>
       </ul>
     </section>
+
   </main>
   <footer class="site">
-    <p>Questions, corrections or ideas? Reach out at <a href="mailto:miri@patitur.com">miri@patitur.com</a>.</p>
+    <p>Questions, corrections or ideas? Reach out at <a href="mailto:miri@patitur.com">miri@patitur.com</a>, or see <a href="../../contribute/index.html">how to contribute</a>.</p>
     <p>EDLC, a first draft. Every page ends with its sources. Tags: <span class="tag runs">runs</span> today, <span class="tag proposal">proposal</span> not built, <span class="tag convention">convention</span> written but unchecked.</p>
   </footer>
 </body>
