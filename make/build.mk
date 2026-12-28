@@ -15,3 +15,11 @@ build: .venv/.ready ## Build docs/ from src/
 .PHONY: links
 links: build ## Check every link inside the site
 	@$(PYTHON) scripts/check_links.py
+
+.PHONY: check-docs
+check-docs: build ## Fail if docs/ is out of step with src/
+	@$(PYTHON) scripts/check_docs.py
+
+.PHONY: hooks
+hooks: .venv/.ready ## Turn on the commit and push hooks in this clone
+	@.venv/bin/pre-commit install

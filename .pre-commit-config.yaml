@@ -1,0 +1,29 @@
+# The git hooks. Run `make hooks` once in each clone to turn them on.
+# CI runs `check-docs` and `links` again on each pull request, for the times
+# someone skips a hook (.github/workflows/site.yml).
+default_install_hook_types: [pre-commit, pre-push]
+
+repos:
+  - repo: local
+    hooks:
+      - id: docs
+        name: docs/ matches src/ (make check-docs)
+        entry: make --no-print-directory check-docs
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-commit, pre-push]
+      - id: links
+        name: Links (make links)
+        entry: make --no-print-directory links
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-push]
+      - id: lint
+        name: Prose (make lint)
+        entry: make --no-print-directory -j2 lint
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-push]

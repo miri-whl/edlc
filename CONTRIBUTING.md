@@ -40,7 +40,7 @@ A link in a page's content is relative to that page, `../` per level. `make link
 ## Checking a page
 
 `make site` serves the site at `http://localhost:8010/`; pass `PORT=` for another port. `make lint` runs the checks
-below.
+below, and the push hook runs them again. Turn the hooks on once with `make hooks`.
 
 Every page must pass the free arghos checks. Both run offline and call no model:
 

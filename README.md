@@ -26,13 +26,20 @@ edlc/
     static/                    the stylesheet, the two scripts and the logo, copied as they are
   docs/                        the finished site, built from src/; never edit it by hand
   scripts/build.py             renders src/ into docs/ with Jinja, for `make build`
+  scripts/check_docs.py        fails when docs/ is out of step with src/, for the hooks and CI
   scripts/check_links.py       checks every link inside the site, for `make links`
   scripts/python_rules.py      writes the Python rule pages from a house-rules release, for `make rules`
+  .pre-commit-config.yaml      the commit and push hooks, for `make hooks`
+  .github/workflows/site.yml   the build and link checks in CI
   Makefile, make/              local commands; `make` lists them
 ```
 
 After a change in `src/`, run `make build` and commit `src/` and `docs/` together. The first run makes a `.venv` folder
 with Jinja in it, and needs Python 3.11 or newer.
+
+Run `make hooks` once in each clone. A commit then stops when `docs/` does not match `src/`, and a push also checks the
+links and the prose. The prose checks need arghos on your `PATH`. CI repeats the build and link checks on every pull
+request, in case a hook was skipped.
 
 Only `docs/` is meant to be published. Every page is one folder with an `index.html`. A new page therefore never changes
 another page's address.
