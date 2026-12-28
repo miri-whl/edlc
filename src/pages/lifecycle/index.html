@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+{% set title %}The lifecycle: where each guardrail runs{% endset %}
+{% set description %}Walks a change from a coding agent's edit to a tagged release, and names the guardrail at each step. It says which steps can be skipped and which cannot.{% endset %}
+
+{% block content %}
+    <h1>The lifecycle: where each guardrail runs</h1>
+    <p class="lede">A change in miri-py passes six points between the first edit and a tagged release. The same checks run at several of them, and each point trades speed for strictness.</p>
+
+    <div class="status">
+      <p>{{ tag("runs") }} Everything on this page runs today in miri-py, except where a line is tagged otherwise. Its commands are copied from the files listed under Sources.</p>
+    </div>
+
+    <h2 id="the-six-points">The six points</h2>
+    <figure>
+      <div class="scroll">
+      <svg class="map" viewBox="0 0 736 376" role="img" aria-labelledby="lc-t lc-d">
+        <title id="lc-t">The lifecycle of a change, drawn as a metro map with its loops</title>
+        <desc id="lc-d">Six stations from left to right. On your machine: an edit, the end of a turn, a commit and a push. On GitHub: a pull request and a release. The house rules line stops at the first five. The types line joins at the end of a turn and the tests line at the commit, and both end at the pull request. Under five of the stations is a skill or command for that step: pydantic and testing, falsify, commit-cmd, prose-check and the reviewpr commands. The release line runs from the pull request to the release. Two kinds of loop lead back to the edit. In the short ones the agent fixes what the edit hook or the Stop hook found. In the long one a failure at the commit, the push or the pull request sends the change back to be edited again.</desc>
+        {{ arrowhead() }}
+        <rect class="map-zone" x="508" y="0" width="228" height="376"/>
+        <text class="area" x="10" y="22">Your machine</text>
+        <text class="muted" x="10" y="41">can be skipped</text>
+        <text class="area end" x="724" y="22">GitHub</text>
+        <text class="muted end" x="724" y="41">cannot be skipped</text>
+        <path class="map-line release" d="M586 278H688"/>
+        <path class="map-line rules" d="M102 172H464l90 90H586"/>
+        <path class="map-line types" d="M222 188H457.4l90 90H586"/>
+        <path class="map-line tests" d="M326 204H450.8l90 90H586"/>
+        <path class="map-loop" d="M586 262V88l-10 -10H98l-10 10V144" marker-end="url(#fig-arrow)"/>
+        <path class="map-loop" d="M326 172V88l-10 -10M428 172V88l-10 -10"/>
+        <path class="map-loop agent" d="M222 172V128l-10 -10H126l-10 10V144" marker-end="url(#fig-arrow)"/>
+        <path class="map-loop agent" d="M90 172V196l-10 10H38l-10 -10V182l10 -10H61" marker-end="url(#fig-arrow)"/>
+        <text class="mid" x="350" y="64">a check fails: fix it and edit again</text>
+        <text class="mid" x="169" y="148">agent fixes it</text>
+        <rect class="map-stop" x="78" y="162" width="48" height="20" rx="10"/>
+        <rect class="map-stop" x="212" y="162" width="20" height="36" rx="10"/>
+        <rect class="map-stop" x="316" y="162" width="20" height="52" rx="10"/>
+        <rect class="map-stop" x="418" y="162" width="20" height="52" rx="10"/>
+        <rect class="map-stop" x="576" y="252" width="20" height="52" rx="10"/>
+        <rect class="map-stop" x="678" y="268" width="20" height="20" rx="10"/>
+        <text class="name mid" x="102" y="236">1. Edit</text><text class="muted mid" x="102" y="254">hook edit</text><text class="skill mid" x="102" y="272">pydantic, testing</text>
+        <text class="name mid" x="222" y="236">2. Turn ends</text><text class="muted mid" x="222" y="254">hook stop</text><text class="skill mid" x="222" y="272">/falsify</text>
+        <text class="name mid" x="326" y="236">3. Commit</text><text class="muted mid" x="326" y="254">pre-commit</text><text class="skill mid" x="326" y="272">/commit-cmd</text>
+        <text class="name mid" x="428" y="236">4. Push</text><text class="muted mid" x="428" y="254">make audits</text><text class="skill mid" x="428" y="272">prose-check</text>
+        <text class="name mid" x="586" y="326">5. Pull request</text><text class="muted mid" x="586" y="344">CI</text><text class="skill mid" x="586" y="362">/reviewpr-*</text>
+        <text class="name mid" x="688" y="326">6. Release</text><text class="muted mid" x="688" y="344">tag gate</text>
+        <path class="map-line rules" d="M16 355h16"/><text class="key" x="44" y="360">House rules</text><path class="map-line types" d="M155 355h16"/><text class="key" x="183" y="360">Types</text><path class="map-line tests" d="M250 355h16"/><text class="key" x="278" y="360">Tests</text><path class="map-line release" d="M345 355h16"/><text class="key" x="373" y="360">Release</text><text class="skill" x="16" y="334">Blue italics: a skill or command for this step</text>
+      </svg>
+      </div>
+      <figcaption>Figure 1. Each coloured line is a kind of check, and each station is a point where it runs. The arrows are the loops: a failed check sends the change back to an edit. The purple loops belong to the agent. The blue italics name a skill or command that helps with the step. Ruff is not drawn; it runs at the commit and in CI.</figcaption>
+    </figure>
+
+    <h2 id="agent-hooks-claude-code-today-any-agent-in-principle">Agent hooks: Claude Code today, any agent in principle</h2>
+    <p>The first two points run as agent hooks. An agent hook is a command that a coding agent runs by itself at a fixed moment, such as after an edit. The idea does not depend on one product. A coding agent can take part if it does three things:</p>
+    <ul>
+      <li>it runs a command after each edit and says which file changed;</li>
+      <li>it runs a command when the agent ends its turn;</li>
+      <li>it shows the command's message to the model when the command fails.</li>
+    </ul>
+    <p>{{ tag("runs") }} Our hooks are wired for Claude Code, and the steps below describe that setup. {{ tag("proposal") }} The hook commands read Claude Code's event format, so another agent needs a small adapter, and none is built. Until then, work done with another agent is checked at the commit and in CI, by the same rules.</p>
+
+    <h2 id="skills-in-the-loop">Skills in the loop</h2>
+    <p>A hook tells the agent that a result is wrong. A <a href="../skills/index.html">skill</a> helps it get the result right, and it covers the steps no script can judge. The agent loads <code>pydantic</code> or <code>testing</code> while it writes, and <code>prose-check</code> before a page is published. When it reports that something is fixed, <a href="../skills/falsify/index.html"><code>/falsify</code></a> sends a fresh agent to prove it wrong. {{ tag("convention") }} None of these runs by itself, so each check that must hold is also a hook or a CI gate.</p>
+
+    <h2 id="mcp-servers-in-the-loop">MCP servers in the loop</h2>
+    <p>An <a href="../mcp/index.html">MCP server</a> gives the agent tools for a step, such as a browser to check a page or the metadata of an installed package. A server that edits files needs care, because the edit hook watches only the agent's built-in tools. The Stop hook, the commit hook and CI look at the files themselves, so they still catch the change.</p>
+
+    <h2 id="an-edit-lands">1. An edit lands</h2>
+    <p>Claude Code runs <code>house-rules hook edit</code> after every <code>Edit</code>, <code>Write</code> or <code>MultiEdit</code> call, and it scans the edited file twice: once as it is now and once as <code>HEAD</code> has it. It complains only when a rule's count in that file went up, or when the edit added a bare <code>#&nbsp;ast-grep-ignore</code> that names no rule. A file with twelve old findings that gains a thirteenth is reported, and a file whose old findings stay put is left alone.</p>
+    <p>A complaint is exit code 2, and Claude Code hands the message to the model while the edit is still fresh. The edit has already been made when the hook runs. This step gives feedback, and the later steps do the enforcing.</p>
+
+    <h2 id="the-agents-turn-ends">2. The agent's turn ends</h2>
+    <p>When Claude Code ends a turn, <code>house-rules hook stop</code> runs if any file under the configured paths differs from <code>HEAD</code>. It runs <code>house-rules check</code> and then each command in the <code>stop-also</code> list of <code>house-rules.toml</code>. In miri-py the <code>stop-also</code> commands are the two type gates that need real types and so stay in Python:</p>
+    <pre><code>poetry run basedpyright
+poetry run python scripts/isinstance_audit.py --ceiling 215</code></pre>
+    <p>A failure exits 2, and the turn goes on so the agent can fix it. A second failure in a row lets the turn end. A failure the agent cannot fix therefore never holds the session forever. That isinstance ceiling must match the one CI holds, and a test in <code>tests/unit/test_house_rules_gate.py</code> fails when the two differ.</p>
+
+    <h2 id="a-commit">3. A commit</h2>
+    <p>The commit hook comes from <code>.pre-commit-config.yaml</code>. It runs the same commands CI runs: Ruff's format check and lint over both source trees, mypy through <code>make mypy-check</code>, every audit through <code>make audits</code>, and the unit tests not marked slow.</p>
+    <p>A commit hook can be skipped. A person can skip it with <code>--no-verify</code>, or by committing from a clone that never ran <code>pre-commit install</code>. The file's own header records that until December 23, 2026 the hook had drifted from CI and was not installed in the clone where most commits were made. That is why CI repeats every check the hook makes.</p>
+
+    <h2 id="before-a-push">4. Before a push</h2>
+    <p>Two make targets repeat CI's gates on the developer's machine. <code>make audits</code> runs every audit at CI's own ceiling, starting with <code>house-rules check</code>. <code>make test-ci</code> runs CI's exact test job. It includes the slow tests and runs them in parallel and in random order against the coverage floor. When <code>make audits</code> and CI disagree, the comment above the target says which one to trust: the workflow is right, and the make target is the bug. The <a href="../testing/index.html">testing page</a> compares each test run with CI's.</p>
+
+    <h2 id="a-pull-request">5. A pull request</h2>
+    <p>The CI workflow runs one job with fifteen gates after the install steps. Each gate is one command, and most hold a number that may only move one way.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Gate</th><th>Command or number</th></tr></thead>
+        <tbody>
+          <tr><td>Lint and format</td><td><code>ruff format --check</code> and <code>ruff check</code> over <code>src/</code> and <code>miri-framework/src/</code></td></tr>
+          <tr><td>Tests</td><td>pytest in parallel, coverage at least 65 per cent</td></tr>
+          <tr><td>Dogfood</td><td>build miri-py's wheel and score it; the scores are pinned</td></tr>
+          <tr><td>Types</td><td>mypy at a ceiling of 0 errors</td></tr>
+          <tr><td>House rules</td><td><code>house-rules check --format github</code>, with <code>--base</code> on a pull request</td></tr>
+          <tr><td>Index-position literals</td><td>ceiling 32</td></tr>
+          <tr><td>Tests the types already answer</td><td>basedpyright at 0</td></tr>
+          <tr><td>isinstance on untyped values</td><td>ceiling 215</td></tr>
+          <tr><td>File size</td><td>every source file under 700 lines</td></tr>
+          <tr><td>Constants nobody imports</td><td>0</td></tr>
+          <tr><td>Check ids</td><td>every literal resolves; 0 in source, ceiling 268 in tests</td></tr>
+          <tr><td>Docs</td><td><code>mkdocs build --strict</code></td></tr>
+          <tr><td>Declarative rules</td><td>a floor of 49, which may only rise</td></tr>
+          <tr><td>Import direction</td><td>the framework never imports the product</td></tr>
+          <tr><td>Conformance map</td><td>every family at its pinned coverage</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>With <code>--base origin/main</code>, the house-rules step marks only the findings the target branch lacks. A rule one over its ceiling therefore marks the new line, and leaves alone the dozens of old ones. That marking changes nothing in the verdict. To read the target branch, the runner needs the full history, so the CI checkout fetches it. A second workflow, <code>house-rules.yml</code>, runs when the <code>house-rules/</code> folder changes: it lints, type-checks and tests the runner, installs its wheel in a clean environment and scores it with miri.</p>
+    <p>One part is unverified here. A GitHub setting can require that CI job before a merge, and this draft did not read that setting.</p>
+
+    <h2 id="a-release">6. A release</h2>
+    <p>Pushing a tag starts <code>release.yml</code>. Its first step asks GitHub whether the CI job passed on the exact commit the tag names, polling for up to 30 attempts, and refuses to release when no passing run exists. The comment above that step gives the reason for it: version 0.9.0 was tagged while <code>main</code> was still behind the tag. CI had never seen the tagged commit, and a consumer installed the artifact before anyone noticed.</p>
+    <p>After that gate the workflow checks that the tag matches the packaged version, builds the wheel with <code>miri build --verify</code> so a MUST failure stops the build, scores it, writes an SBOM, bundles the advisories, writes <code>SHA256SUMS</code> and attaches everything to the release. Its third-party actions are pinned to commit SHAs, and a pinned action cannot change when someone moves its tag.</p>
+
+    <h2 id="when-the-rules-themselves-change">When the rules themselves change</h2>
+    <p>An upgrade of house-rules can add a rule or make one find more. A new rule arrives in a minor version at revision 1. After the upgrade, <code>house-rules check</code> fails on any rule without a ceiling and on any rule whose revision changed, and it names the command that fixes each one. The upgrade goes in its own pull request:</p>
+    <ol>
+      <li>Change the version tag in the dependency line, install, and run <code>house-rules check</code>.</li>
+      <li>For each rule it names, record today's count with <code>house-rules baseline &lt;rule&gt;</code>, fix the findings, or turn the rule off under <code>off</code>.</li>
+      <li>Commit <code>house-rules.toml</code> with the version change. The reviewer then sees each new count beside the version that caused it.</li>
+    </ol>
+    <p>miri-py installs the runner from its own source tree, so it has no tag to change. arghos and wayfinder pin the tag.</p>
+
+    <h2 id="which-steps-can-be-skipped">Which steps can be skipped</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Kind of check</th><th>Use it when</th><th>Can it be skipped?</th></tr></thead>
+        <tbody>
+          <tr><td>Agent hook</td><td>The agent should see a problem while it still has the context to fix it</td><td>Yes: only an agent with the hook wired runs it, today Claude Code, and it gives way on its own errors</td></tr>
+          <tr><td>git hook</td><td>A rule must hold on every commit, and its check takes seconds</td><td>Yes: <code>--no-verify</code>, or a clone that never installed it</td></tr>
+          <tr><td>make target</td><td>A person wants CI's verdict before pushing</td><td>Yes; running it is up to the person</td></tr>
+          <tr><td>CI</td><td>It must hold before a merge, or it is too slow for a commit</td><td>No</td></tr>
+          <tr><td>Skill</td><td>The step takes judgment: drafting, reviewing, proposing</td><td>Yes, so a skill is never the only guard</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The table generalises the lesson of our audits: every check that matters runs in CI, and the earlier copies exist to give faster feedback. The <a href="../lessons/index.html">lessons page</a> tells how that lesson was learned.</p>
+
+    <section class="sources">
+      <h2 id="sources">Sources</h2>
+      <ul>
+        <li><code>.claude/settings.json</code>, <code>house-rules.toml</code>, <code>house-rules/src/house_rules/docs/claude-code-hooks.md</code>, <code>house-rules/src/house_rules/docs/upgrading.md</code>, <code>.claude/skills/</code>, <code>.claude/commands/</code></li>
+        <li><code>.pre-commit-config.yaml</code>, <code>make/test.mk</code> (targets <code>audits</code> and <code>test-ci</code>)</li>
+        <li><code>.github/workflows/ci.yml</code>, <code>.github/workflows/house-rules.yml</code>, <code>.github/workflows/release.yml</code></li>
+        <li><code>tests/unit/test_house_rules_gate.py</code></li>
+        <li><code>docs/project/house-rules/explained.md</code>, section 5 (at commit <code>58d07bd</code>)</li>
+      </ul>
+    </section>
+{% endblock %}

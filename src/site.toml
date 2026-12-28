@@ -1,0 +1,28 @@
+# The site's pages in sidebar order. `path` is the page's folder; Home has none.
+# A page left out of this list is still built. It shows its parents in the
+# sidebar and its own folder name in the breadcrumb, as each Python rule does.
+
+contact = "miri@patitur.com"
+
+nav = [
+    { path = "", label = "Home" },
+    { path = "lifecycle", label = "Lifecycle" },
+    { path = "guardrails", label = "Guardrails" },
+    { path = "skills", label = "Skills" },
+    { path = "skills/falsify", label = "/falsify" },
+    { path = "skills/sharing", label = "Sharing skills" },
+    { path = "mcp", label = "MCP servers" },
+    { path = "testing", label = "Testing" },
+    { path = "lessons", label = "Lessons" },
+    { path = "tools", label = "Tools" },
+    { path = "tools/house-rules", label = "house-rules" },
+    { path = "tools/house-rules/python", label = "Python" },
+    { path = "tools/house-rules/patterns", label = "Patterns" },
+    { path = "tools/miri", label = "miri" },
+    { path = "tools/arghos", label = "arghos" },
+    { path = "tools/wayfinder", label = "wayfinder" },
+    { path = "tools/ast-grep", label = "ast-grep" },
+    { path = "tools/ruff", label = "Ruff" },
+    { path = "tools/mypy", label = "mypy" },
+    { path = "tools/claude-code", label = "Claude Code" },
+]

@@ -10,35 +10,29 @@ them.
 
 ## Reading the site
 
-Run `make site` and open the address it prints, or open `docs/index.html` in a browser. The site is
-static HTML with no build step and no framework. Two small scripts add the light and dark switch and the
-"On this page" list. The site makes no network request and works offline.
+Run `make site` and open the address it prints, or open `docs/index.html` in a browser. The site is static HTML with no
+framework. Two small scripts add the light and dark switch and the "On this page" list. The site makes no network
+request and works offline.
 
 ## The layout
 
 ```
 edlc/
-  docs/                        the site; the paths below are inside it
-    index.html                 the home page: what EDLC is, and what a guardrail means here
-    lifecycle/index.html       where each guardrail runs, from an edit to a release
-    guardrails/index.html      the catalogue: each guardrail, the risk it stops, where it runs, its evidence
-    skills/index.html          the skills our agents use and where each came from; skills/falsify/ explains /falsify
-    skills/sharing/index.html  a proposal for one team set of skills
-    mcp/index.html             the MCP servers our agents use, and the plan for trying Serena
-    testing/index.html         random test order, the test levels, and where tests run
-    lessons/index.html         general lessons from audits of our checks
-    tools/index.html           how the tools fit together
-    tools/<tool>/index.html    one page per tool: miri, house-rules, ast-grep, ruff, mypy,
-                               claude-code, arghos, wayfinder
-    tools/house-rules/python/  the Python rules, with a page for each in <rule>/, built by `make rules`
-    tools/house-rules/patterns/  the code patterns we enforce, and how each is enforced
-    assets/style.css           the one stylesheet
-    assets/theme.js            the light and dark switch
-    assets/toc.js              the "On this page" list, built from each page's headings
-    assets/logo.svg            the logo in every page header
-  Makefile, make/              local commands: `make site` serves the site, `make lint` checks its prose
-  scripts/python_rules.py      builds the Python rule pages for `make rules`
+  src/                         what we edit
+    site.toml                  the pages in the sidebar, their names, and the contact address
+    templates/base.html        the frame around every page: head, sidebar, breadcrumbs, footer
+    templates/macros.html      small pieces the pages repeat
+    pages/                     each page's own content, in one folder per page
+    static/                    the stylesheet, the two scripts and the logo, copied as they are
+  docs/                        the finished site, built from src/; never edit it by hand
+  scripts/build.py             renders src/ into docs/ with Jinja, for `make build`
+  scripts/check_links.py       checks every link inside the site, for `make links`
+  scripts/python_rules.py      writes the Python rule pages from a house-rules release, for `make rules`
+  Makefile, make/              local commands; `make` lists them
 ```
+
+After a change in `src/`, run `make build` and commit `src/` and `docs/` together. The first run makes a `.venv` folder
+with Jinja in it, and needs Python 3.11 or newer.
 
 Only `docs/` is meant to be published. Every page is one folder with an `index.html`. A new page therefore never changes
 another page's address.

@@ -2,6 +2,7 @@
 
 .DEFAULT_GOAL := help
 
+include make/build.mk
 include make/site.mk
 include make/lint.mk
 include make/rules.mk
