@@ -28,3 +28,9 @@ nav = [
     { path = "tools/claude-code", label = "Claude Code" },
     { path = "contribute", label = "Contribute" },
 ]
+
+# Google Analytics, on the live site only and after a reader allows it. An empty
+# id leaves it out of every page. The id is public, like the rest of the page.
+[analytics]
+id = "G-1WT5BL504P"
+host = "miri-whl.github.io"

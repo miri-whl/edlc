@@ -398,6 +398,56 @@ footer.site {
   text-align: center;
 }
 
+footer.site button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* The question analytics.js asks before it loads Google Analytics. */
+
+.consent {
+  position: fixed;
+  right: var(--gap);
+  bottom: var(--gap);
+  left: var(--gap);
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: center;
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--panel);
+  font-size: 0.95rem;
+}
+
+.consent p {
+  margin: 0;
+}
+
+.consent button {
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.consent button:hover {
+  background: var(--fig-fill);
+}
+
 @media (max-width: 30rem) {
   :root {
     --gap: 0.9rem;

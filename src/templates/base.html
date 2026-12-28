@@ -39,6 +39,12 @@
   <footer class="site">
     <p>Questions, corrections or ideas? Reach out at <a href="mailto:{{ contact }}">{{ contact }}</a>, or see <a href="{{ root }}contribute/index.html">how to contribute</a>.</p>
     <p>EDLC, a first draft. Every page ends with its sources. Tags: <span class="tag runs">runs</span> today, <span class="tag proposal">proposal</span> not built, <span class="tag convention">convention</span> written but unchecked.</p>
+{% if analytics.id %}
+    <p class="analytics" hidden>We count visits with Google Analytics if you allow it. <button type="button">Change your choice</button></p>
+{% endif %}
   </footer>
+{% if analytics.id %}
+  <script src="{{ root }}assets/analytics.js" data-id="{{ analytics.id }}" data-host="{{ analytics.host }}"></script>
+{% endif %}
 </body>
 </html>

@@ -14,18 +14,19 @@ Read it at **<https://miri-whl.github.io/edlc/>**.
 
 To read it on your own machine, run `make site` and open the address it prints, or open `docs/index.html` in a browser.
 The site is static HTML with no framework. Two small scripts add the light and dark switch and the "On this page" list.
-The site makes no network request and works offline.
+The site works offline. The live site can count visits with Google Analytics, and only after a reader allows it. The
+measurement ID is in `src/site.toml`; while it is empty, the site makes no request to anyone else.
 
 ## The layout
 
 ```
 edlc/
   src/                         what we edit
-    site.toml                  the pages in the sidebar, their names, and the contact address
+    site.toml                  the sidebar, the contact address and the analytics ID
     templates/base.html        the frame around every page: head, sidebar, breadcrumbs, footer
     templates/macros.html      small pieces the pages repeat
     pages/                     each page's own content in Markdown, in one folder per page
-    static/                    the stylesheet, the two scripts and the logo, copied as they are
+    static/                    the stylesheet, the scripts and the logo, copied as they are
   docs/                        the finished site, built from src/; never edit it by hand
   scripts/build.py             renders src/ into docs/ with Jinja and Markdown, for `make build`
   scripts/check_docs.py        fails when docs/ is out of step with src/, for the hooks and CI

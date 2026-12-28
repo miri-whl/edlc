@@ -158,6 +158,8 @@ def content(text: str, source: Path, start: int, md: MarkdownIt) -> str:
 def render() -> dict[Path, bytes]:
     """Every file the site holds, by its path in docs/."""
     site = tomllib.loads((SRC / "site.toml").read_text())
+    if not re.fullmatch(r"(G-[A-Z0-9]+)?", site["analytics"]["id"]):
+        sys.exit("src/site.toml: the analytics id must look like G-ABC123, or be empty")
     # The sources are our own, so nothing is escaped on the way through.
     env = Environment(
         loader=FileSystemLoader(SRC / "templates"), undefined=StrictUndefined, trim_blocks=True, lstrip_blocks=True
@@ -190,6 +192,7 @@ def render() -> dict[Path, bytes]:
             nav=sidebar(site["nav"], here),
             crumbs=crumbs(site["nav"], here),
             contact=site["contact"],
+            analytics=site["analytics"],
             source=shown,
         ).encode()
     missing = [entry["path"] for entry in site["nav"] if Path(url(entry["path"])) not in files]
