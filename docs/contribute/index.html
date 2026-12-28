@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>How to contribute</title>
+  <meta name="claude:search" content="How to help with the EDLC site: report a mistake, share a lesson from your own team, propose a guardrail, or change a page. Covers the local setup, the checks and what happens to a pull request.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/theme.js"></script>
+  <script src="../assets/toc.js" defer></script>
+</head>
+<body>
+  <!-- Built from src/pages/contribute/index.md. Do not edit: change the source and run `make build`. -->
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="site">
+    <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="EDLC home" width="132" height="30"></a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../lifecycle/index.html">Lifecycle</a></li>
+        <li><a href="../guardrails/index.html">Guardrails</a></li>
+        <li><a href="../skills/index.html">Skills</a></li>
+        <li><a href="../mcp/index.html">MCP servers</a></li>
+        <li><a href="../testing/index.html">Testing</a></li>
+        <li><a href="../lessons/index.html">Lessons</a></li>
+        <li><a href="../tools/index.html">Tools</a></li>
+        <li><a href="../contribute/index.html" aria-current="page">Contribute</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main">
+<h1>How to contribute</h1>
+<p class="lede">EDLC is an open source project under the MIT license. You can help by correcting a mistake, sharing what your own team learned about guardrails, or changing a page yourself.</p>
+<h2 id="ways-to-help">Ways to help</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>You have</th><th>What to do</th></tr></thead>
+        <tbody>
+          <tr><td>A question or an idea</td><td>Email <a href="mailto:miri@patitur.com">miri@patitur.com</a> or <a href="https://github.com/miri-whl/edlc/issues">open an issue</a></td></tr>
+          <tr><td>A mistake to report</td><td>Open an issue with the page, the sentence and what you found instead</td></tr>
+          <tr><td>A lesson from your own team</td><td>Open an issue that says what went wrong, how you noticed and what stops it now</td></tr>
+          <tr><td>A new house rule, or a false alarm in one</td><td>Open an issue in <a href="https://github.com/miri-whl/miri-py/issues">miri-py</a>, where the rules live</td></tr>
+          <tr><td>A change to a page</td><td>Follow the steps below and open a pull request</td></tr>
+        </tbody>
+      </table>
+    </div>
+<p>You don't need to write code to help. A claim that turned out to be wrong is one of the most useful things you can send, because this site is only worth reading if its claims hold.</p>
+<h2 id="change-a-page">Change a page</h2>
+<p>You need git, make, and Python 3.11 or newer. The first command that builds the site installs the rest into a <code>.venv</code> folder.</p>
+<ol>
+<li>Fork <a href="https://github.com/miri-whl/edlc">the repository</a>, clone your fork and create a branch.</li>
+<li>Run <code>make hooks</code> once. Git then checks your work at each commit and push.</li>
+<li>Run <code>make site</code> and open the address it prints.</li>
+<li>Edit the page under <code>src/pages/</code>. Pages are written in Markdown.</li>
+<li>Run <code>make build</code> and refresh the browser.</li>
+<li>Commit <code>src/</code> and <code>docs/</code> together, push, and open a pull request.</li>
+</ol>
+<p>For a large change, open an issue first, so that nobody spends a week on a page we can't use.</p>
+<p>Every page starts with a title and a description. The rest is Markdown, with a few macros for what Markdown does badly:</p>
+<pre><code>---
+title: Ruff
+description: What Ruff checks for us, and how we configure it.
+---
+
+# Ruff: lint and format
+
+Ruff checks our Python and formats it.
+
+{% call table(&quot;Command&quot;, &quot;What it does&quot;) %}
+`ruff check` | Finds mistakes
+`ruff format` | Lays out the code
+{% endcall %}
+</code></pre>
+<p><a href="https://github.com/miri-whl/edlc/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> has the full guide to pages, macros and figures.</p>
+<h2 id="what-we-ask-of-every-claim">What we ask of every claim</h2>
+<ul>
+<li><strong>Measure it.</strong> A number comes from running the tool, with the date you ran it.</li>
+<li><strong>Tag it.</strong> Say whether it <span class="tag runs">runs</span> today, is a <span class="tag proposal">proposal</span>, or is a <span class="tag convention">convention</span> that no check enforces.</li>
+<li><strong>Show where it comes from.</strong> Each page ends with its sources.</li>
+<li><strong>Keep private things out.</strong> Name no company, person or private repository, and include no local path.</li>
+</ul>
+<p>You may use a coding agent, as we do. Read what it wrote before you send it, because you answer for it.</p>
+<h2 id="what-happens-to-your-pull-request">What happens to your pull request</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Check</th><th>When it runs</th><th>What it needs</th></tr></thead>
+        <tbody>
+          <tr><td><code>docs/</code> matches <code>src/</code></td><td>At your commit and push, and in CI</td><td>Nothing more</td></tr>
+          <tr><td>The links work</td><td>At your push, and in CI</td><td>Nothing more</td></tr>
+          <tr><td>The prose reads well</td><td>At a maintainer's push</td><td><a href="../tools/arghos/index.html">arghos</a>, which is not public yet</td></tr>
+        </tbody>
+      </table>
+    </div>
+<p>You can't run the prose check without arghos, so <code>make lint</code> skips it and says so. A maintainer runs it on your branch and tells you what it found. Then a maintainer reviews the change and merges it.</p>
+    <section class="sources">
+      <h2 id="sources">Sources</h2>
+      <ul>
+        <li>EDLC: <code>CONTRIBUTING.md</code>, <code>LICENSE</code>, <code>.pre-commit-config.yaml</code>, <code>.github/workflows/site.yml</code>, <code>make/</code></li>
+      </ul>
+    </section>
+
+  </main>
+  <footer class="site">
+    <p>Questions, corrections or ideas? Reach out at <a href="mailto:miri@patitur.com">miri@patitur.com</a>, or see <a href="../contribute/index.html">how to contribute</a>.</p>
+    <p>EDLC, a first draft. Every page ends with its sources. Tags: <span class="tag runs">runs</span> today, <span class="tag proposal">proposal</span> not built, <span class="tag convention">convention</span> written but unchecked.</p>
+  </footer>
+</body>
+</html>

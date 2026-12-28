@@ -2,23 +2,27 @@
 
 How to add or change a page. The [README](README.md) covers what the site is, its layout and how it is published.
 
-We edit `src/`, and `make build` renders it into `docs/` with Jinja. Commit both together. Never edit `docs/` by hand:
-the next build overwrites it.
+EDLC is open source, and help is welcome. For a question, a mistake you found or a lesson from your own team, open an
+issue. For a large change, open an issue before you start. A maintainer reviews every pull request.
+
+We edit `src/`, and `make build` renders it into `docs/` with Jinja and Markdown. Commit both together. Never edit
+`docs/` by hand: the next build overwrites it.
 
 ## Adding a page
 
-1. Copy the page nearest to the new one, for example `src/pages/tools/ruff/index.html` for a new tool page, into a new
+1. Copy the page nearest to the new one, for example `src/pages/tools/ruff/index.md` for a new tool page, into a new
    folder under `src/pages/`. The folder's place sets the page's address and its breadcrumb.
-2. Set the `title`, and the `description` for search: two or three plain sentences on what the page covers.
-3. Write the content between `{% block content %}` and `{% endblock %}`, from the `<h1>` down. The frame comes from
-   `src/templates/base.html`.
+2. Set the `title` at the top, and the `description` for search: two or three plain sentences on what the page covers.
+   Each stays on one line.
+3. Write the rest in Markdown, from the `# Title` down. The paragraph under the title becomes the introduction. The
+   frame comes from `src/templates/base.html`.
 4. Add a line to the list in `src/site.toml` to put the page in the sidebar. A folder inside another folder shows under
    its parent.
 5. End the page with a `Sources` section that names every file the page's facts came from. A bare path, such as
    `pyproject.toml`, is relative to the miri-py repository, where the site started. For a file in another
    repository, put the repository's name first: `wayfinder: README.md`.
-6. Give each `<h2>` a short `id`. `src/static/assets/toc.js` builds the "On this page" list from the headings that have
-   one.
+6. Each `##` heading gets an id from its words, and `src/static/assets/toc.js` builds the "On this page" list from
+   them. To keep an address when the words change, write the id: `## The loop, and what goes in it { #the-loop }`.
 7. Link the new page from its section's index page, then run `make build`.
 
 A link in a page's content is relative to that page, `../` per level. `make links` finds the ones that lead nowhere.
@@ -42,7 +46,8 @@ A link in a page's content is relative to that page, `../` per level. `make link
 `make site` serves the site at `http://localhost:8010/`; pass `PORT=` for another port. `make lint` runs the checks
 below, and the push hook runs them again. Turn the hooks on once with `make hooks`.
 
-Every page must pass the free arghos checks. Both run offline and call no model:
+Every page must pass the free arghos checks. Both run offline and call no model. arghos is not public yet, so without it
+`make lint` skips them, and a maintainer runs them on your branch:
 
 ```bash
 arghos lint --ban-em-dash --each --allow harness docs/<page>/index.html
@@ -53,24 +58,57 @@ The first must report no findings, and the second must have nothing in the `fail
 comma-tail and clause-chain rates, and both should stay low. `make lint` skips it for the pages under
 `docs/tools/house-rules/python/`, because their wording is fixed upstream in miri-py.
 
-Then check that the page works on a phone. Every page must read at 375 pixels wide: tables and
-figures sit in a `<div class="scroll">`, so they scroll sideways instead of widening the page.
+Then check that the page works on a phone. Every page must read at 375 pixels wide. The
+`table` and `figure` macros scroll sideways instead of widening the page.
+
+## The macros
+
+`src/templates/macros.html` holds the pieces a page is made of, with a comment on each. Use them for what
+Markdown does badly. A block macro reads one thing per line, and a table or an entry puts ` | ` between cells. Markdown
+works inside each cell:
+
+```jinja
+{% call table("Hook", "What it does") %}
+`serena guard` | Refuses a change that goes around [Serena](../mcp/serena/index.html)
+`hook stop` | Runs the house rules
+{% endcall %}
+```
+
+| Macro | What it makes |
+|---|---|
+| `tag` | A claim's status |
+| `status`, `sources` | The box at the top of a page, and the section that ends it |
+| `table`, `entry`, `cards` | A table, a catalogue entry and a grid of cards |
+| `figure` | The frame of a figure |
+| `line`, `loop`, `stop`, `label`, `note`, `key` | What goes in a figure |
+
+The build stops when a row has the wrong number of cells. A macro inside a quoted argument is not rendered: join it
+with `~` instead, as in `entry("Docs " ~ tag("convention"))`.
 
 ## Figures
 
-Figures are SVG written inline in the page and drawn as metro maps. Each has a `<title>`, a `<desc>`, `role="img"` and
-`class="map"`, and sits in a `<div class="scroll">`. The `viewBox` is 736 units wide. A figure grows with the page and
-scrolls on a phone. A return track ends in the arrowhead that `{{ arrowhead() }}` defines. A label takes its size from a class: none for a note, `name` for a station, `area` for a zone, `skill` for a skill or command, `key`
-for the legend, with `mid` or `end` to align it. Only coordinates belong in the page.
+Figures are metro maps, drawn as SVG 736 units wide. A figure grows with the page and scrolls on a phone. Number, ids
+and arrowhead come from the macro:
 
-They draw with classes from `style.css` instead of fixed colours, so they follow the light or dark theme:
+```jinja
+{% call figure(110, title="Two steps", desc="A line from edit to check, with a track back.", caption="A failed check sends the change back.") %}
+{{ line("rules", "M100 60H300") }}
+{{ loop("M300 50V30l-10 -10H110l-10 10V32", agent=true) }}
+{{ stop(100, 60) }}{{ label(100, 94, "Edit") }}
+{{ stop(300, 60) }}{{ label(300, 94, "Check", "edit hook") }}
+{% endcall %}
+```
 
-- `map-line` is a coloured line, with `rules`, `types`, `tests` or `release` for its colour. Bends are 45 degrees.
-- `map-stop` is a station. Make it taller or wider when several lines meet there.
-- `map-loop` is a return track that leads back to an earlier step. Add `agent` when the agent does the work.
-- `map-zone` shades an area, such as the part that runs on GitHub.
-- `map-chip`, `map-axis`, `map-ban` and `map-cross` draw what is not a path: a tool, a chart's axis, a forbidden link
-  and a refusal.
+- `title` and `desc` are read out to people who cannot see the figure, so `desc` says what it shows.
+- `line` is a coloured line: `rules`, `types`, `tests` or `release`. Bends are 45 degrees.
+- `stop` is a station, centred on its line. `lines=2` stretches it over a second line, 16 units below.
+- `loop` is a return track to an earlier step. Add `agent=true` when the agent does the work. End it 18 units short of
+  the station's edge, to leave room for the arrowhead. A branch that joins another track takes `arrow=false`.
+- `label` is a name with its notes and skills under it. `note` is any other text, and `key` is a line of the legend.
+
+The rest is SVG with classes from `style.css`: `map-zone` shades an area, and `map-chip`, `map-axis`, `map-ban` and
+`map-cross` draw a tool, a chart's axis, a forbidden link and a refusal. Use no fixed colour, so that a figure follows
+the light or dark theme.
 
 ## The stylesheet and the logo
 

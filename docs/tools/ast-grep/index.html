@@ -10,7 +10,7 @@
   <script src="../../assets/toc.js" defer></script>
 </head>
 <body>
-  <!-- Built from src/pages/tools/ast-grep/index.html. Do not edit: change the source and run `make build`. -->
+  <!-- Built from src/pages/tools/ast-grep/index.md. Do not edit: change the source and run `make build`. -->
   <a class="skip" href="#main">Skip to the content</a>
   <header class="site">
     <a class="brand" href="../../index.html"><img src="../../assets/logo.svg" alt="EDLC home" width="132" height="30"></a>
@@ -35,78 +35,74 @@
             <li><a href="../../tools/claude-code/index.html">Claude Code</a></li>
           </ul>
         </li>
+        <li><a href="../../contribute/index.html">Contribute</a></li>
       </ul>
     </nav>
   </header>
   <main id="main">
     <p class="crumbs"><a href="../../index.html">Home</a> / <a href="../../tools/index.html">Tools</a> / <span aria-current="page">ast-grep</span></p>
-    <h1>ast-grep: how we add a rule</h1>
-    <p class="lede">ast-grep finds code by its structure. A rule is a short YAML file holding a pattern that looks like the code it bans, and every rule has a test file beside it. We write our house rules this way, and house-rules runs them.</p>
-
+<h1>ast-grep: how we add a rule</h1>
+<p class="lede">ast-grep finds code by its structure. A rule is a short YAML file holding a pattern that looks like the code it bans, and every rule has a test file beside it. We write our house rules this way, and house-rules runs them.</p>
     <div class="status">
       <p><span class="tag runs">runs</span> ast-grep 0.51.4, pinned by house-rules 0.2.0. The steps below are the ones miri-py follows for its own rule in <code>.house-rules/</code>.</p>
     </div>
-
-    <h2 id="why-ast-grep">Why ast-grep</h2>
-    <p>ast-grep parses each file into a syntax tree and matches patterns against that tree. A pattern therefore skips comments and strings and ignores line breaks, two things a grep for text cannot do. A name that starts with <code>$</code> matches any code in that position, <code>$$$</code> matches any run of arguments, and <code>constraints</code> narrow what each name may be.</p>
-    <p>Before ast-grep, each new rule in our repositories meant a new Python checker with its own parser, its own commit hook, its own CI step and its own baseline. With ast-grep a rule is one YAML file and one test file, and the runner, the hooks and CI pick it up with no change. A reviewer reads a rule's pattern and sees the code it bans.</p>
-    <p>Our use of it came out of an internal proposal. In the proposal's trial on another codebase, ast-grep versions of five existing Python checkers found the same violations line for line, apart from 2 cases out of several thousand in one of them. The trial also found two faulty drafts by running each one beside the checker it replaced: one raised 3 false alarms and one missed 509 cases.</p>
-
-    <h2 id="where-a-new-rule-belongs">Where a new rule belongs</h2>
-    <p>ast-grep is the right home for some rules and the wrong one for others. To find a rule's home, we ask four questions in order:</p>
+<h2 id="why-ast-grep">Why ast-grep</h2>
+<p>ast-grep parses each file into a syntax tree and matches patterns against that tree. A pattern therefore skips comments and strings and ignores line breaks, two things a grep for text cannot do. A name that starts with <code>$</code> matches any code in that position, <code>$$$</code> matches any run of arguments, and <code>constraints</code> narrow what each name may be.</p>
+<p>Before ast-grep, each new rule in our repositories meant a new Python checker with its own parser, its own commit hook, its own CI step and its own baseline. With ast-grep a rule is one YAML file and one test file, and the runner, the hooks and CI pick it up with no change. A reviewer reads a rule's pattern and sees the code it bans.</p>
+<p>Our use of it came out of an internal proposal. In the proposal's trial on another codebase, ast-grep versions of five existing Python checkers found the same violations line for line, apart from 2 cases out of several thousand in one of them. The trial also found two faulty drafts by running each one beside the checker it replaced: one raised 3 false alarms and one missed 509 cases.</p>
+<h2 id="where-a-new-rule-belongs">Where a new rule belongs</h2>
+<p>ast-grep is the right home for some rules and the wrong one for others. To find a rule's home, we ask four questions in order:</p>
     <figure>
       <div class="scroll">
-      <svg class="map" viewBox="0 0 736 262" role="img" aria-labelledby="home-t home-d">
-        <title id="home-t">Choosing where a new rule belongs</title>
-        <desc id="home-d">A line with four stations, read from left to right. Does Ruff, mypy or basedpyright already do it? If yes, configure that tool. If no: does it need real types, or facts from several files? If yes, use a type checker, a test or an import contract. If no: can it be written as code that looks like this? If yes, write an ast-grep rule and hold it with house-rules. If no, leave it to code review, and mark it as a convention.</desc>
+      <svg class="map" viewBox="0 0 736 262" role="img" aria-labelledby="figure-1-title figure-1-desc">
+        <title id="figure-1-title">Choosing where a new rule belongs</title>
+        <desc id="figure-1-desc">A line with four stations, read from left to right. Does Ruff, mypy or basedpyright already do it? If yes, configure that tool. If no: does it need real types, or facts from several files? If yes, use a type checker, a test or an import contract. If no: can it be written as code that looks like this? If yes, write an ast-grep rule and hold it with house-rules. If no, leave it to code review, and mark it as a convention.</desc>
         <path class="map-line types" d="M90 84H680"/>
-        <path class="map-line tests" d="M90 84l60 60V182"/>
-        <path class="map-line tests" d="M290 84l60 60V182"/>
-        <path class="map-line tests" d="M490 84l60 60V182"/>
-        <rect class="map-stop" x="80" y="74" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="280" y="74" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="480" y="74" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="670" y="74" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="140" y="172" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="340" y="172" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="540" y="172" width="20" height="20" rx="10"/>
-        <text class="muted mid" x="220" y="72">no</text>
-        <text class="muted mid" x="420" y="72">no</text>
-        <text class="muted mid" x="620" y="72">no</text>
-        <text class="muted" x="138" y="122">yes</text>
-        <text class="muted" x="338" y="122">yes</text>
-        <text class="muted" x="538" y="122">yes</text>
-        <text class="name mid" x="90" y="34">Do Ruff, mypy or</text>
-        <text class="name mid" x="90" y="54">basedpyright do it?</text>
-        <text class="name mid" x="290" y="34">Does it need types,</text>
-        <text class="name mid" x="290" y="54">or several files?</text>
-        <text class="name mid" x="490" y="34">Can it be written as</text>
-        <text class="name mid" x="490" y="54">code like this?</text>
-        <text class="name mid" x="150" y="216">Configure it</text>
-        <text class="name mid" x="350" y="216">Type checker, test</text><text class="muted mid" x="350" y="234">or import contract</text>
-        <text class="name mid" x="550" y="216">ast-grep rule</text><text class="muted mid" x="550" y="234">held by house-rules</text>
-        <text class="name mid" x="680" y="118">Code review</text><text class="muted mid" x="680" y="136">as a convention</text>
+<path class="map-line tests" d="M90 84l60 60V182"/>
+<path class="map-line tests" d="M290 84l60 60V182"/>
+<path class="map-line tests" d="M490 84l60 60V182"/>
+<rect class="map-stop" x="80" y="74" width="20" height="20" rx="10"/>
+<rect class="map-stop" x="280" y="74" width="20" height="20" rx="10"/>
+<rect class="map-stop" x="480" y="74" width="20" height="20" rx="10"/>
+<rect class="map-stop" x="670" y="74" width="20" height="20" rx="10"/>
+<rect class="map-stop" x="140" y="172" width="20" height="20" rx="10"/>
+<rect class="map-stop" x="340" y="172" width="20" height="20" rx="10"/>
+<rect class="map-stop" x="540" y="172" width="20" height="20" rx="10"/>
+<text class="muted mid" x="220" y="72">no</text>
+<text class="muted mid" x="420" y="72">no</text>
+<text class="muted mid" x="620" y="72">no</text>
+<text class="muted" x="138" y="122">yes</text>
+<text class="muted" x="338" y="122">yes</text>
+<text class="muted" x="538" y="122">yes</text>
+<text class="name mid" x="90" y="34">Do Ruff, mypy or</text>
+<text class="name mid" x="90" y="54">basedpyright do it?</text>
+<text class="name mid" x="290" y="34">Does it need types,</text>
+<text class="name mid" x="290" y="54">or several files?</text>
+<text class="name mid" x="490" y="34">Can it be written as</text>
+<text class="name mid" x="490" y="54">code like this?</text>
+<text class="name mid" x="150" y="216">Configure it</text>
+<text class="name mid" x="350" y="216">Type checker, test</text><text class="muted mid" x="350" y="234">or import contract</text>
+<text class="name mid" x="550" y="216">ast-grep rule</text><text class="muted mid" x="550" y="234">held by house-rules</text>
+<text class="name mid" x="680" y="118">Code review</text><text class="muted mid" x="680" y="136">as a convention</text>
       </svg>
       </div>
       <figcaption>Figure 1. Four questions, asked in order. Most rules stop at the first or the third.</figcaption>
     </figure>
-    <p>ast-grep knows no types and sees one file at a time. A rule that needs either belongs further up the ladder. In miri-py two such gates stay in Python: basedpyright's three "unnecessary test" rules, and the isinstance audit that asks basedpyright for each value's declared type.</p>
-
-    <h2 id="adding-a-rule-step-by-step">Adding a rule, step by step</h2>
-    <p>A rule that only one repository needs lives in that repository. These steps follow miri-py's own rule, <code>outcome-status-compare</code>.</p>
-    <ol>
-      <li><strong>Write the rule.</strong> One rule per file, named for its id, in the folder <code>house-rules.toml</code> lists under <code>local-rules</code>. In miri-py that is <code>.house-rules/rules/</code>.</li>
-      <li><strong>Write its test.</strong> A file in <code>.house-rules/rule-tests/</code> lists code the rule must accept under <code>valid</code> and code it must flag under <code>invalid</code>. The tests sit beside the rules folder and outside it, because ast-grep reads every YAML file under a rule folder as a rule.</li>
-      <li><strong>Run the test.</strong> <code>ast-grep test --config .house-rules/sgconfig.yml</code>, with <code>-U</code> once to write the snapshots.</li>
-      <li><strong>See the count.</strong> <code>house-rules rules</code> shows what the rule finds today. While shaping the pattern, <code>house-rules config</code> writes a merged config for one-off <code>ast-grep run</code> searches.</li>
-      <li><strong>Compare.</strong> When the rule replaces an older checker, run both and compare their findings line by line.</li>
-      <li><strong>Record the ceiling.</strong> <code>house-rules baseline &lt;id&gt;</code> writes today's count and the rule's revision into <code>house-rules.toml</code>. The rule and its ceiling go into one pull request.</li>
-    </ol>
-    <p>No hook and no CI step changes. The edit hook, the Stop hook, <code>make audits</code> and CI all run <code>house-rules check</code>, and that command reads every rule folder.</p>
-
-    <h2 id="one-rule-as-an-illustration">One rule, as an illustration</h2>
-    <p>This is the matching part of <code>outcome-status-compare</code>. It flags code that compares an outcome's status with an enum member, when the outcome can answer the question itself:</p>
-    <pre><code>id: outcome-status-compare
+<p>ast-grep knows no types and sees one file at a time. A rule that needs either belongs further up the ladder. In miri-py two such gates stay in Python: basedpyright's three &quot;unnecessary test&quot; rules, and the isinstance audit that asks basedpyright for each value's declared type.</p>
+<h2 id="adding-a-rule-step-by-step">Adding a rule, step by step</h2>
+<p>A rule that only one repository needs lives in that repository. These steps follow miri-py's own rule, <code>outcome-status-compare</code>.</p>
+<ol>
+<li><strong>Write the rule.</strong> One rule per file, named for its id, in the folder <code>house-rules.toml</code> lists under <code>local-rules</code>. In miri-py that is <code>.house-rules/rules/</code>.</li>
+<li><strong>Write its test.</strong> A file in <code>.house-rules/rule-tests/</code> lists code the rule must accept under <code>valid</code> and code it must flag under <code>invalid</code>. The tests sit beside the rules folder and outside it, because ast-grep reads every YAML file under a rule folder as a rule.</li>
+<li><strong>Run the test.</strong> <code>ast-grep test --config .house-rules/sgconfig.yml</code>, with <code>-U</code> once to write the snapshots.</li>
+<li><strong>See the count.</strong> <code>house-rules rules</code> shows what the rule finds today. While shaping the pattern, <code>house-rules config</code> writes a merged config for one-off <code>ast-grep run</code> searches.</li>
+<li><strong>Compare.</strong> When the rule replaces an older checker, run both and compare their findings line by line.</li>
+<li><strong>Record the ceiling.</strong> <code>house-rules baseline &lt;id&gt;</code> writes today's count and the rule's revision into <code>house-rules.toml</code>. The rule and its ceiling go into one pull request.</li>
+</ol>
+<p>No hook and no CI step changes. The edit hook, the Stop hook, <code>make audits</code> and CI all run <code>house-rules check</code>, and that command reads every rule folder.</p>
+<h2 id="one-rule-as-an-illustration">One rule, as an illustration</h2>
+<p>This is the matching part of <code>outcome-status-compare</code>. It flags code that compares an outcome's status with an enum member, when the outcome can answer the question itself:</p>
+<pre><code>id: outcome-status-compare
 language: python
 severity: error
 message: Ask the outcome (passed, failed, skipped) instead of comparing its status with OutcomeStatus.
@@ -116,20 +112,19 @@ rule:
   any:
     - pattern: $STATUS is OutcomeStatus.$MEMBER
     - pattern: $STATUS == OutcomeStatus.$MEMBER
-    # ... and the other six orders and operators</code></pre>
-    <p>Two lines from its test file show the rule's contract. The first line must pass, and the second must be flagged:</p>
-    <pre><code>valid:
-  - "ok = outcome.passed"
+    # ... and the other six orders and operators
+</code></pre>
+<p>Two lines from its test file show the rule's contract. The first line must pass, and the second must be flagged:</p>
+<pre><code>valid:
+  - &quot;ok = outcome.passed&quot;
 invalid:
-  - "ok = outcome.status == OutcomeStatus.FAILED"</code></pre>
-    <p>The <a href="../house-rules/python/index.html">rule catalogue</a> links to a page for each shipped rule, generated from the rule files.</p>
-
-    <h2 id="changing-a-rule-later">Changing a rule later</h2>
-    <p>Raise <code>metadata.revision</code> when a change makes the rule find more: a wider pattern, or a fixed miss. With a new revision, <code>check</code> fails until someone runs <code>house-rules baseline &lt;id&gt;</code>, and the new count arrives in a reviewed pull request. A change that makes the rule find less keeps its revision. The rule's count then falls, and <code>check</code> says to lower the ceiling.</p>
-
-    <h2 id="other-things-ast-grep-can-do">Other things ast-grep can do</h2>
-    <p>The same rule files could run in more places than we use today. ast-grep has a language server and an editor extension, and with them a rule can underline a violation while someone types. A rule with a <code>fix:</code> can also rewrite old code during a large refactor. ast-grep also reads languages other than Python, so the same approach could cover other code. <span class="tag proposal">proposal</span> None of these uses is wired up in our repositories yet.</p>
-
+  - &quot;ok = outcome.status == OutcomeStatus.FAILED&quot;
+</code></pre>
+<p>The <a href="../house-rules/python/index.html">rule catalogue</a> links to a page for each shipped rule, generated from the rule files.</p>
+<h2 id="changing-a-rule-later">Changing a rule later</h2>
+<p>Raise <code>metadata.revision</code> when a change makes the rule find more: a wider pattern, or a fixed miss. With a new revision, <code>check</code> fails until someone runs <code>house-rules baseline &lt;id&gt;</code>, and the new count arrives in a reviewed pull request. A change that makes the rule find less keeps its revision. The rule's count then falls, and <code>check</code> says to lower the ceiling.</p>
+<h2 id="other-things-ast-grep-can-do">Other things ast-grep can do</h2>
+<p>The same rule files could run in more places than we use today. ast-grep has a language server and an editor extension, and with them a rule can underline a violation while someone types. A rule with a <code>fix:</code> can also rewrite old code during a large refactor. ast-grep also reads languages other than Python, so the same approach could cover other code. <span class="tag proposal">proposal</span> None of these uses is wired up in our repositories yet.</p>
     <section class="sources">
       <h2 id="sources">Sources</h2>
       <ul>
@@ -140,9 +135,10 @@ invalid:
         <li>An internal proposal for ast-grep house rules, December 23, 2026, and its trial; <a href="https://ast-grep.github.io/guide/rule-config.html">the ast-grep rule guide</a></li>
       </ul>
     </section>
+
   </main>
   <footer class="site">
-    <p>Questions, corrections or ideas? Reach out at <a href="mailto:miri@patitur.com">miri@patitur.com</a>.</p>
+    <p>Questions, corrections or ideas? Reach out at <a href="mailto:miri@patitur.com">miri@patitur.com</a>, or see <a href="../../contribute/index.html">how to contribute</a>.</p>
     <p>EDLC, a first draft. Every page ends with its sources. Tags: <span class="tag runs">runs</span> today, <span class="tag proposal">proposal</span> not built, <span class="tag convention">convention</span> written but unchecked.</p>
   </footer>
 </body>

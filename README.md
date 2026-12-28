@@ -22,10 +22,10 @@ edlc/
     site.toml                  the pages in the sidebar, their names, and the contact address
     templates/base.html        the frame around every page: head, sidebar, breadcrumbs, footer
     templates/macros.html      small pieces the pages repeat
-    pages/                     each page's own content, in one folder per page
+    pages/                     each page's own content in Markdown, in one folder per page
     static/                    the stylesheet, the two scripts and the logo, copied as they are
   docs/                        the finished site, built from src/; never edit it by hand
-  scripts/build.py             renders src/ into docs/ with Jinja, for `make build`
+  scripts/build.py             renders src/ into docs/ with Jinja and Markdown, for `make build`
   scripts/check_docs.py        fails when docs/ is out of step with src/, for the hooks and CI
   scripts/check_links.py       checks every link inside the site, for `make links`
   scripts/python_rules.py      writes the Python rule pages from a house-rules release, for `make rules`
@@ -35,11 +35,11 @@ edlc/
 ```
 
 After a change in `src/`, run `make build` and commit `src/` and `docs/` together. The first run makes a `.venv` folder
-with Jinja in it, and needs Python 3.11 or newer.
+with Jinja and a Markdown library in it, and needs Python 3.11 or newer.
 
 Run `make hooks` once in each clone. A commit then stops when `docs/` does not match `src/`, and a push also checks the
-links and the prose. The prose checks need arghos on your `PATH`. CI repeats the build and link checks on every pull
-request, in case a hook was skipped.
+links and the prose. The prose checks need arghos, which is not public yet, and are skipped without it. CI repeats the
+build and link checks on every pull request, in case a hook was skipped.
 
 Only `docs/` is meant to be published. Every page is one folder with an `index.html`. A new page therefore never changes
 another page's address.
@@ -52,6 +52,9 @@ push to `main` publishes the change. The empty `docs/.nojekyll` file tells Pages
 of running them through Jekyll.
 
 ## Contributing
+
+EDLC is open source, and help is welcome: a mistake you found, a lesson from your own team or a change to a page. Open
+an issue, or email the address below.
 
 [CONTRIBUTING.md](CONTRIBUTING.md) explains how to add a page, the rules for the content, the checks each page must
 pass, and how the figures, stylesheet and logo work.

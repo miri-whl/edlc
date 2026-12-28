@@ -10,7 +10,7 @@
   <script src="../../assets/toc.js" defer></script>
 </head>
 <body>
-  <!-- Built from src/pages/tools/mypy/index.html. Do not edit: change the source and run `make build`. -->
+  <!-- Built from src/pages/tools/mypy/index.md. Do not edit: change the source and run `make build`. -->
   <a class="skip" href="#main">Skip to the content</a>
   <header class="site">
     <a class="brand" href="../../index.html"><img src="../../assets/logo.svg" alt="EDLC home" width="132" height="30"></a>
@@ -35,78 +35,73 @@
             <li><a href="../../tools/claude-code/index.html">Claude Code</a></li>
           </ul>
         </li>
+        <li><a href="../../contribute/index.html">Contribute</a></li>
       </ul>
     </nav>
   </header>
   <main id="main">
     <p class="crumbs"><a href="../../index.html">Home</a> / <a href="../../tools/index.html">Tools</a> / <span aria-current="page">mypy</span></p>
-    <h1>mypy, basedpyright and the plugin interface</h1>
-    <p class="lede">mypy is miri-py's type checker, and CI holds it at zero errors. basedpyright runs beside it with three rules only. This page explains the configuration of both, then proposes a mypy plugin for the house rules that need real types.</p>
-
+<h1>mypy, basedpyright and the plugin interface</h1>
+<p class="lede">mypy is miri-py's type checker, and CI holds it at zero errors. basedpyright runs beside it with three rules only. This page explains the configuration of both, then proposes a mypy plugin for the house rules that need real types.</p>
     <div class="status">
       <p><span class="tag runs">runs</span> mypy 1.14.1 and basedpyright, run on December 24, 2026. mypy reported no issues in 414 source files, and basedpyright reported 0 errors. <span class="tag proposal">proposal</span> The plugin in the last sections is not built in miri-py.</p>
     </div>
-
-    <h2 id="the-mypy-configuration-and-why-each-part-is-there">The mypy configuration, and why each part is there</h2>
-    <p>The settings live in <code>[tool.mypy]</code> in <code>pyproject.toml</code>, and each unusual one has a comment saying why. Three of those settings each carry a lesson.</p>
+<h2 id="the-mypy-configuration-and-why-each-part-is-there">The mypy configuration, and why each part is there</h2>
+<p>The settings live in <code>[tool.mypy]</code> in <code>pyproject.toml</code>, and each unusual one has a comment saying why. Three of those settings each carry a lesson.</p>
     <dl class="entry">
-      <dt>The Pydantic plugin</dt><dd><code>plugins = ["pydantic.mypy"]</code>. Without it mypy cannot read <code>Field(default=...)</code> and reports every optional field as a missing argument. That was 209 of 378 errors, none of them real.</dd>
-      <dt>Two source roots</dt><dd><code>mypy_path = ["src", "miri-framework/src"]</code>. Without both roots, mypy cannot resolve the framework package, and that gap once produced 118 phantom errors.</dd>
+      <dt>The Pydantic plugin</dt><dd><code>plugins = [&quot;pydantic.mypy&quot;]</code>. Without it mypy cannot read <code>Field(default=...)</code> and reports every optional field as a missing argument. That was 209 of 378 errors, none of them real.</dd>
+      <dt>Two source roots</dt><dd><code>mypy_path = [&quot;src&quot;, &quot;miri-framework/src&quot;]</code>. Without both roots, mypy cannot resolve the framework package, and that gap once produced 118 phantom errors.</dd>
       <dt>No incremental cache</dt><dd><code>incremental = false</code>. The Pydantic plugin and mypy's cache disagree, and a warm run crashed inside the plugin while a cold run was clean. A cold check takes 5.5 seconds against 1.6 with the cache, and the comment judges a checker that works every time worth the difference.</dd>
     </dl>
-    <p>The rest of the configuration is strict. Untyped and partly typed functions are errors, as are untyped decorators, implicit <code>Optional</code>, redundant casts, unused <code>type: ignore</code> comments, unreachable code and comparisons between types that can never be equal.</p>
-    <p>The commit hook runs <code>make mypy-check</code> over both source trees, and CI runs mypy with a ceiling of 0. The CI step also fails if mypy crashes, because a crashed run reports no error count at all.</p>
-
-    <h2 id="why-basedpyright-runs-beside-it">Why basedpyright runs beside it</h2>
-    <p>basedpyright is a second type checker, and miri-py switches almost all of it off on purpose. Its config says it is "not a second type checker: mypy is that". In that config, <code>typeCheckingMode</code> is off, and only three rules are on:</p>
-    <ul>
-      <li><code>reportUnnecessaryIsInstance</code>, an <code>isinstance</code> the declared type already answers;</li>
-      <li><code>reportUnnecessaryComparison</code>, a comparison whose result the types already fix;</li>
-      <li><code>reportUnnecessaryContains</code>, an <code>in</code> test the types already decide.</li>
-    </ul>
-    <p>mypy cannot report any of these. Each one marks code that re-checks a value instead of trusting its type, and CI holds the count at 0.</p>
-    <p>basedpyright also powers the isinstance audit. The audit copies the sources to a temporary folder, wraps the first argument of every <code>isinstance</code> call in <code>reveal_type(...)</code>, type-checks the copy and sorts the calls by the type it reports. That is a house rule that needs real types, and it shows the idea behind the plugin proposal below.</p>
-
-    <h2 id="the-plugin-interface">The plugin interface <span class="tag proposal">proposal</span></h2>
-    <p>Some rules we want are about the type of a value, and a syntax rule cannot see a type. ast-grep knows an enum only by its naming style. Its rule <code>enum-no-str-alias</code> therefore misses an enum named in capitals and would flag a class that only looks like one. mypy, by contrast, already works out every type while it checks the code. Its plugin interface lets a plugin register a function for a given function or method. mypy calls that function at each use, and the argument types are already inferred.</p>
+<p>The rest of the configuration is strict. Untyped and partly typed functions are errors, as are untyped decorators, implicit <code>Optional</code>, redundant casts, unused <code>type: ignore</code> comments, unreachable code and comparisons between types that can never be equal.</p>
+<p>The commit hook runs <code>make mypy-check</code> over both source trees, and CI runs mypy with a ceiling of 0. The CI step also fails if mypy crashes, because a crashed run reports no error count at all.</p>
+<h2 id="why-basedpyright-runs-beside-it">Why basedpyright runs beside it</h2>
+<p>basedpyright is a second type checker, and miri-py switches almost all of it off on purpose. Its config says it is &quot;not a second type checker: mypy is that&quot;. In that config, <code>typeCheckingMode</code> is off, and only three rules are on:</p>
+<ul>
+<li><code>reportUnnecessaryIsInstance</code>, an <code>isinstance</code> the declared type already answers;</li>
+<li><code>reportUnnecessaryComparison</code>, a comparison whose result the types already fix;</li>
+<li><code>reportUnnecessaryContains</code>, an <code>in</code> test the types already decide.</li>
+</ul>
+<p>mypy cannot report any of these. Each one marks code that re-checks a value instead of trusting its type, and CI holds the count at 0.</p>
+<p>basedpyright also powers the isinstance audit. The audit copies the sources to a temporary folder, wraps the first argument of every <code>isinstance</code> call in <code>reveal_type(...)</code>, type-checks the copy and sorts the calls by the type it reports. That is a house rule that needs real types, and it shows the idea behind the plugin proposal below.</p>
+<h2 id="the-plugin-interface">The plugin interface <span class="tag proposal">proposal</span></h2>
+<p>Some rules we want are about the type of a value, and a syntax rule cannot see a type. ast-grep knows an enum only by its naming style. Its rule <code>enum-no-str-alias</code> therefore misses an enum named in capitals and would flag a class that only looks like one. mypy, by contrast, already works out every type while it checks the code. Its plugin interface lets a plugin register a function for a given function or method. mypy calls that function at each use, and the argument types are already inferred.</p>
     <figure>
       <div class="scroll">
-      <svg class="map" viewBox="0 0 736 196" role="img" aria-labelledby="plug-t plug-d">
-        <title id="plug-t">How a mypy plugin would check a typed house rule</title>
-        <desc id="plug-d">mypy reads the source and infers the type of every expression. At each call to a function the plugin registered, such as hasattr, mypy calls the plugin's hook with the inferred argument types. The hook reports an error with its own error code when the first argument is a Pydantic model. The error goes through the same mypy step that CI already holds at zero.</desc>
+      <svg class="map" viewBox="0 0 736 196" role="img" aria-labelledby="figure-1-title figure-1-desc">
+        <title id="figure-1-title">How a mypy plugin would check a typed house rule</title>
+        <desc id="figure-1-desc">mypy reads the source and infers the type of every expression. At each call to a function the plugin registered, such as hasattr, mypy calls the plugin's hook with the inferred argument types. The hook reports an error with its own error code when the first argument is a Pydantic model. The error goes through the same mypy step that CI already holds at zero.</desc>
         <path class="map-line types" d="M90 60H650"/>
-        <path class="map-line release" d="M270 76H650"/>
-        <rect class="map-stop" x="80" y="50" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="260" y="50" width="20" height="36" rx="10"/>
-        <rect class="map-stop" x="450" y="50" width="20" height="36" rx="10"/>
-        <rect class="map-stop" x="640" y="50" width="20" height="36" rx="10"/>
-        <text class="name mid" x="90" y="110">mypy infers types</text><text class="muted mid" x="90" y="128">even across files</text>
-        <text class="name mid" x="270" y="110">The hook runs</text><text class="muted mid" x="270" y="128">at each call, with</text><text class="muted mid" x="270" y="146">the types known</text>
-        <text class="name mid" x="460" y="110">An error</text><text class="muted mid" x="460" y="128">[house-model-attr], when</text><text class="muted mid" x="460" y="146">the type is a model</text>
-        <text class="name mid" x="650" y="110">The mypy gate</text><text class="muted mid" x="650" y="128">held at 0</text>
-        <path class="map-line types" d="M16 179h16"/><text class="key" x="44" y="184">mypy today</text><path class="map-line release" d="M148 179h16"/><text class="key" x="176" y="184">The proposed plugin</text>
+<path class="map-line release" d="M270 76H650"/>
+<rect class="map-stop" x="80" y="50" width="20" height="20" rx="10"/>
+<rect class="map-stop" x="260" y="50" width="20" height="36" rx="10"/>
+<rect class="map-stop" x="450" y="50" width="20" height="36" rx="10"/>
+<rect class="map-stop" x="640" y="50" width="20" height="36" rx="10"/>
+<text class="name mid" x="90" y="110">mypy infers types</text><text class="muted mid" x="90" y="128">even across files</text>
+<text class="name mid" x="270" y="110">The hook runs</text><text class="muted mid" x="270" y="128">at each call, with</text><text class="muted mid" x="270" y="146">the types known</text>
+<text class="name mid" x="460" y="110">An error</text><text class="muted mid" x="460" y="128">[house-model-attr], when</text><text class="muted mid" x="460" y="146">the type is a model</text>
+<text class="name mid" x="650" y="110">The mypy gate</text><text class="muted mid" x="650" y="128">held at 0</text>
+<path class="map-line types" d="M16 179h16"/><text class="key" x="44" y="184">mypy today</text><path class="map-line release" d="M148 179h16"/><text class="key" x="176" y="184">The proposed plugin</text>
       </svg>
       </div>
       <figcaption>Figure 1. A typed house rule as a mypy plugin. It adds no new tool and no new CI step.</figcaption>
     </figure>
-
-    <h3>What a plugin could check for us</h3>
-    <ul>
-      <li><strong>Attribute probes on a model.</strong> <code>hasattr</code> or <code>getattr</code> on a Pydantic model, which always has its fields. A syntax rule cannot tell a model from any other object.</li>
-      <li><strong>Enum comparisons outside the enum.</strong> The "ask the object" pattern, checked by the real type of the value instead of the name of its class.</li>
-      <li><strong>Layer boundaries by type.</strong> A rule such as "this layer passes a database session on and never calls it", which an import rule cannot express.</li>
-    </ul>
-
-    <h3>A sketch that runs</h3>
-    <p>This plugin checks the first rule. It was written for this page and run against a small sample file with mypy 1.14.1. It flagged <code>hasattr</code> on a model. It also flagged the same call on a model read out of a dict, where only the inferred type says the value is a model. A call on <code>object</code> it left alone.</p>
-    <pre><code>from collections.abc import Callable
+<h3>What a plugin could check for us</h3>
+<ul>
+<li><strong>Attribute probes on a model.</strong> <code>hasattr</code> or <code>getattr</code> on a Pydantic model, which always has its fields. A syntax rule cannot tell a model from any other object.</li>
+<li><strong>Enum comparisons outside the enum.</strong> The &quot;ask the object&quot; pattern, checked by the real type of the value instead of the name of its class.</li>
+<li><strong>Layer boundaries by type.</strong> A rule such as &quot;this layer passes a database session on and never calls it&quot;, which an import rule cannot express.</li>
+</ul>
+<h3>A sketch that runs</h3>
+<p>This plugin checks the first rule. It was written for this page and run against a small sample file with mypy 1.14.1. It flagged <code>hasattr</code> on a model. It also flagged the same call on a model read out of a dict, where only the inferred type says the value is a model. A call on <code>object</code> it left alone.</p>
+<pre><code>from collections.abc import Callable
 
 from mypy.errorcodes import ErrorCode
 from mypy.plugin import FunctionContext, Plugin
 from mypy.types import Instance, Type, get_proper_type
 
-MODEL_ATTR = ErrorCode("house-model-attr", "hasattr or getattr on a Pydantic model", "House")
-MODEL_BASE = "pydantic.main.BaseModel"
+MODEL_ATTR = ErrorCode(&quot;house-model-attr&quot;, &quot;hasattr or getattr on a Pydantic model&quot;, &quot;House&quot;)
+MODEL_BASE = &quot;pydantic.main.BaseModel&quot;
 
 
 def _is_model(value: Type) -&gt; bool:
@@ -116,51 +111,49 @@ def _is_model(value: Type) -&gt; bool:
 
 def _attr_on_model(ctx: FunctionContext) -&gt; Type:
     if ctx.arg_types and ctx.arg_types[0] and _is_model(ctx.arg_types[0][0]):
-        ctx.api.fail("A Pydantic model always has its fields", ctx.context, code=MODEL_ATTR)
+        ctx.api.fail(&quot;A Pydantic model always has its fields&quot;, ctx.context, code=MODEL_ATTR)
     return ctx.default_return_type
 
 
 class HouseRules(Plugin):
     def get_function_hook(self, fullname: str) -&gt; Callable[[FunctionContext], Type] | None:
-        if fullname in ("builtins.hasattr", "builtins.getattr"):
+        if fullname in (&quot;builtins.hasattr&quot;, &quot;builtins.getattr&quot;):
             return _attr_on_model
         return None
 
 
 def plugin(version: str) -&gt; type[Plugin]:
-    return HouseRules</code></pre>
-    <p>A project enables it by adding the module to mypy's <code>plugins</code> list beside <code>pydantic.mypy</code>. Each rule has its own error code. A team can switch one rule off, and a reviewer can see which rule fired.</p>
-
-    <h3>What a trial elsewhere found</h3>
-    <p>An internal proposal tried the same technique on another codebase. In that trial, a 37-line plugin with two rules found the same 13 violations as a 2,971-line hand-written checker. It also found one the checker documented as a blind spot: a call through an object defined in another file. A Pylint checker written for the same rule found none, because Pylint does not use a parameter's annotation. The plugin took 16 seconds on its first run and 0.6 seconds after that. The plugin and the checker were not like for like, because the larger checker also covered imports and other cases.</p>
-
-    <h3>Costs and risks</h3>
-    <ul>
-      <li>mypy's plugin interface is not a stable public API, and it can change between releases. <code>poetry.lock</code> pins mypy, so a change would show up as work during an upgrade.</li>
-      <li>A plugin runs inside mypy, so a slow hook slows every type check, including the one in the commit hook.</li>
-      <li>The rules would live in two places: syntax rules in house-rules, typed rules in the plugin. The proposal suggests shipping both from one versioned package so that a repository adopts them together.</li>
-    </ul>
-
-    <h3>Open questions</h3>
-    <ul>
-      <li>Should the plugin ship inside the house-rules wheel, or as its own package?</li>
-      <li>Can the ceiling idea carry over? mypy has no per-rule ceiling, so a typed rule would either start at zero or need a runner that counts its error code.</li>
-      <li>Which rule goes first? The model-attribute rule is the smallest, and the enum rule would replace a name heuristic.</li>
-    </ul>
-
+    return HouseRules
+</code></pre>
+<p>A project enables it by adding the module to mypy's <code>plugins</code> list beside <code>pydantic.mypy</code>. Each rule has its own error code. A team can switch one rule off, and a reviewer can see which rule fired.</p>
+<h3>What a trial elsewhere found</h3>
+<p>An internal proposal tried the same technique on another codebase. In that trial, a 37-line plugin with two rules found the same 13 violations as a 2,971-line hand-written checker. It also found one the checker documented as a blind spot: a call through an object defined in another file. A Pylint checker written for the same rule found none, because Pylint does not use a parameter's annotation. The plugin took 16 seconds on its first run and 0.6 seconds after that. The plugin and the checker were not like for like, because the larger checker also covered imports and other cases.</p>
+<h3>Costs and risks</h3>
+<ul>
+<li>mypy's plugin interface is not a stable public API, and it can change between releases. <code>poetry.lock</code> pins mypy, so a change would show up as work during an upgrade.</li>
+<li>A plugin runs inside mypy, so a slow hook slows every type check, including the one in the commit hook.</li>
+<li>The rules would live in two places: syntax rules in house-rules, typed rules in the plugin. The proposal suggests shipping both from one versioned package so that a repository adopts them together.</li>
+</ul>
+<h3>Open questions</h3>
+<ul>
+<li>Should the plugin ship inside the house-rules wheel, or as its own package?</li>
+<li>Can the ceiling idea carry over? mypy has no per-rule ceiling, so a typed rule would either start at zero or need a runner that counts its error code.</li>
+<li>Which rule goes first? The model-attribute rule is the smallest, and the enum rule would replace a name heuristic.</li>
+</ul>
     <section class="sources">
       <h2 id="sources">Sources</h2>
       <ul>
-        <li><code>pyproject.toml</code> (<code>[tool.mypy]</code>, <code>[tool.basedpyright]</code>), <code>poetry.lock</code>, <code>make/lint.mk</code> (target <code>mypy-check</code>), <code>.github/workflows/ci.yml</code> (step "Types")</li>
+        <li><code>pyproject.toml</code> (<code>[tool.mypy]</code>, <code>[tool.basedpyright]</code>), <code>poetry.lock</code>, <code>make/lint.mk</code> (target <code>mypy-check</code>), <code>.github/workflows/ci.yml</code> (step &quot;Types&quot;)</li>
         <li><code>scripts/isinstance_audit.py</code> (module docstring)</li>
         <li>mypy and basedpyright, run on December 24, 2026; the plugin sketch, run on a sample file the same day</li>
         <li>An internal proposal for house rules with ast-grep and a mypy plugin, December 23, 2026, with its prototypes</li>
         <li><a href="https://mypy.readthedocs.io/en/stable/extending_mypy.html">Extending and integrating mypy</a>, the mypy documentation</li>
       </ul>
     </section>
+
   </main>
   <footer class="site">
-    <p>Questions, corrections or ideas? Reach out at <a href="mailto:miri@patitur.com">miri@patitur.com</a>.</p>
+    <p>Questions, corrections or ideas? Reach out at <a href="mailto:miri@patitur.com">miri@patitur.com</a>, or see <a href="../../contribute/index.html">how to contribute</a>.</p>
     <p>EDLC, a first draft. Every page ends with its sources. Tags: <span class="tag runs">runs</span> today, <span class="tag proposal">proposal</span> not built, <span class="tag convention">convention</span> written but unchecked.</p>
   </footer>
 </body>

@@ -1,11 +1,143 @@
-{# Small pieces the pages repeat. scripts/build.py makes each one available in every page. #}
+{# The pieces the pages are made of. scripts/build.py makes each one available in every page.
+
+   A block macro is used with `call`, and reads one thing per line. Markdown works inside a line:
+
+     {% call table("Hook", "When") %}
+     Guard, `serena guard` | Before an edit
+     Stop, `hook stop` | At the end of a turn
+     {% endcall %}
+#}
+{% set page = namespace(figure=0) %}
+
+
+{# ---------------------------------------------------------------- text #}
 
 {# A claim's status: runs, proposal or convention. #}
 {% macro tag(status) -%}
 <span class="tag {{ status }}">{{ status }}</span>
 {%- endmacro %}
 
-{# The arrowhead a figure's return track ends in. A page's second figure needs its own id. #}
-{% macro arrowhead(id="fig-arrow") -%}
-<defs><marker id="{{ id }}" viewBox="0 0 10 10" refX="4" refY="5" markerWidth="2.2" markerHeight="2.2" orient="auto"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+{# The box at the top of a page: what on it runs today. #}
+{% macro status() %}
+{% filter block %}
+    <div class="status">
+      <p>{{ caller() | inline }}</p>
+    </div>
+{% endfilter %}
+{% endmacro %}
+
+{# A table. Give the headings, then one row per line with " | " between the cells. #}
+{% macro table() %}
+{% filter block %}
+    <div class="scroll">
+      <table>
+        <thead><tr>{% for heading in varargs %}<th>{{ heading | inline }}</th>{% endfor %}</tr></thead>
+        <tbody>
+{% for row in caller() | rows(varargs | length) %}
+          <tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>
+{% endfor %}
+        </tbody>
+      </table>
+    </div>
+{% endfilter %}
+{% endmacro %}
+
+{# A catalogue entry: a heading, then one "label | text" per line. #}
+{% macro entry(title="") %}
+{% filter block %}
+{% if title %}
+    <h3>{{ title | inline }}</h3>
+{% endif %}
+    <dl class="entry">
+{% for label, text in caller() | rows(2) %}
+      <dt>{{ label }}</dt><dd>{{ text }}</dd>
+{% endfor %}
+    </dl>
+{% endfilter %}
+{% endmacro %}
+
+{# A grid of cards, one per line. #}
+{% macro cards() %}
+{% filter block %}
+    <ul class="cards">
+{% for card in caller() | lines %}
+      <li>{{ card }}</li>
+{% endfor %}
+    </ul>
+{% endfilter %}
+{% endmacro %}
+
+{# The section that ends a page, one source per line. #}
+{% macro sources() %}
+{% filter block %}
+    <section class="sources">
+      <h2 id="sources">Sources</h2>
+      <ul>
+{% for source in caller() | lines %}
+        <li>{{ source }}</li>
+{% endfor %}
+      </ul>
+    </section>
+{% endfilter %}
+{% endmacro %}
+
+
+{# ------------------------------------------------------------- figures #}
+
+{# A metro map, 736 units wide. Its number, its ids and the arrowhead come by themselves.
+   `title` and `desc` are for people who cannot see it. #}
+{% macro figure(height, title, desc, caption) %}
+{% filter block %}
+{% set page.figure = page.figure + 1 %}
+{% set drawing = caller() | trim %}
+    <figure>
+      <div class="scroll">
+      <svg class="map" viewBox="0 0 736 {{ height }}" role="img" aria-labelledby="figure-{{ page.figure }}-title figure-{{ page.figure }}-desc">
+        <title id="figure-{{ page.figure }}-title">{{ title }}</title>
+        <desc id="figure-{{ page.figure }}-desc">{{ desc }}</desc>
+{% if "marker-end" in drawing %}
+        <defs><marker id="arrow-{{ page.figure }}" viewBox="0 0 10 10" refX="4" refY="5" markerWidth="2.2" markerHeight="2.2" orient="auto"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+{% endif %}
+        {{ drawing }}
+      </svg>
+      </div>
+      <figcaption>Figure {{ page.figure }}. {{ caption | inline }}</figcaption>
+    </figure>
+{% endfilter %}
+{% endmacro %}
+
+{# A coloured line: rules, types, tests or release. #}
+{% macro line(colour, path) -%}
+<path class="map-line {{ colour }}" d="{{ path }}"/>
+{%- endmacro %}
+
+{# A return track to an earlier step. `arrow=false` for a branch that joins another track. #}
+{% macro loop(path, agent=false, arrow=true) -%}
+<path class="map-loop{% if agent %} agent{% endif %}" d="{{ path }}"{% if arrow %} marker-end="url(#arrow-{{ page.figure }})"{% endif %}/>
+{%- endmacro %}
+
+{# A station, centred on its line at x, y. With `lines=2` it reaches down over a second line, 16 below. #}
+{% macro stop(x, y, lines=1, width=20) -%}
+<rect class="map-stop" x="{{ x - width // 2 }}" y="{{ y - 10 }}" width="{{ width }}" height="{{ 4 + 16 * lines }}" rx="10"/>
+{%- endmacro %}
+
+{# A name, with its notes under it and then its skills in blue. Give one of either, or a list.
+   `align` is mid, end or start. #}
+{% macro label(x, y, name, notes=[], skills=[], align="mid") -%}
+{% set side = "" if align == "start" else " " ~ align -%}
+{% set notes = [notes] if notes is string else notes -%}
+{% set skills = [skills] if skills is string else skills -%}
+<text class="name{{ side }}" x="{{ x }}" y="{{ y }}">{{ name }}</text>
+{%- for note in notes %}<text class="muted{{ side }}" x="{{ x }}" y="{{ y + 18 * loop.index }}">{{ note }}</text>{% endfor %}
+{%- for skill in skills %}<text class="skill{{ side }}" x="{{ x }}" y="{{ y + 18 * (notes | length + loop.index) }}">{{ skill }}</text>{% endfor %}
+{%- endmacro %}
+
+{# Any other words in a figure. `kind` is one or more of the text classes in style.css, or "". #}
+{% macro note(x, y, words, kind="mid") -%}
+<text{% if kind %} class="{{ kind }}"{% endif %} x="{{ x }}" y="{{ y }}">{{ words }}</text>
+{%- endmacro %}
+
+{# One line of the legend. #}
+{% macro key(x, y, colour, words) -%}
+<path class="map-line {{ colour }}" d="M{{ x }} {{ y }}h16"/><text class="key" x="{{ x + 28 }}" y="{{ y + 5 }}">{{ words }}</text>
 {%- endmacro %}

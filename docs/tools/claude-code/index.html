@@ -10,7 +10,7 @@
   <script src="../../assets/toc.js" defer></script>
 </head>
 <body>
-  <!-- Built from src/pages/tools/claude-code/index.html. Do not edit: change the source and run `make build`. -->
+  <!-- Built from src/pages/tools/claude-code/index.md. Do not edit: change the source and run `make build`. -->
   <a class="skip" href="#main">Skip to the content</a>
   <header class="site">
     <a class="brand" href="../../index.html"><img src="../../assets/logo.svg" alt="EDLC home" width="132" height="30"></a>
@@ -35,81 +35,70 @@
             <li><a href="../../tools/claude-code/index.html" aria-current="page">Claude Code</a></li>
           </ul>
         </li>
+        <li><a href="../../contribute/index.html">Contribute</a></li>
       </ul>
     </nav>
   </header>
   <main id="main">
     <p class="crumbs"><a href="../../index.html">Home</a> / <a href="../../tools/index.html">Tools</a> / <span aria-current="page">Claude Code</span></p>
-    <h1>Claude Code: hooks, skills and agents</h1>
-    <p class="lede">Claude Code is the coding agent that makes most of the edits in our repositories. Its hooks run our checks inside the agent's own loop, its skills carry the steps that need judgment, and a person still reviews and commits the result.</p>
-
+<h1>Claude Code: hooks, skills and agents</h1>
+<p class="lede">Claude Code is the coding agent that makes most of the edits in our repositories. Its hooks run our checks inside the agent's own loop, its skills carry the steps that need judgment, and a person still reviews and commits the result.</p>
     <div class="status">
       <p><span class="tag runs">runs</span> The hooks, skills, commands and agents on this page are checked into miri-py under <code>.claude/</code>. <span class="tag proposal">proposal</span> marks the parts that are not built.</p>
     </div>
-
-    <h2 id="why-the-agent-needs-hooks">Why the agent needs hooks</h2>
-    <p>A skill or a line in <code>CLAUDE.md</code> tells the agent what to do, and the agent may still skip it. A hook, by contrast, runs every time. An agent hears about a problem from a hook while it still holds the context to fix it, and the commit hook and CI repeat the same check later for anyone who skipped the hook. In this lifecycle a hook is the fast copy of a gate, and CI is the copy nobody can skip.</p>
-    <p>None of that is special to Claude Code. The <a href="../../lifecycle/index.html">lifecycle page</a> lists what any coding agent needs in order to run the same hooks. This page covers the setup we use.</p>
-
-    <h2 id="the-agents-loop">The agent's loop</h2>
+<h2 id="why-the-agent-needs-hooks">Why the agent needs hooks</h2>
+<p>A skill or a line in <code>CLAUDE.md</code> tells the agent what to do, and the agent may still skip it. A hook, by contrast, runs every time. An agent hears about a problem from a hook while it still holds the context to fix it, and the commit hook and CI repeat the same check later for anyone who skipped the hook. In this lifecycle a hook is the fast copy of a gate, and CI is the copy nobody can skip.</p>
+<p>None of that is special to Claude Code. The <a href="../../lifecycle/index.html">lifecycle page</a> lists what any coding agent needs in order to run the same hooks. This page covers the setup we use.</p>
+<h2 id="the-agents-loop">The agent's loop</h2>
     <figure>
       <div class="scroll">
-      <svg class="map" viewBox="0 0 736 244" role="img" aria-labelledby="cc-t cc-d">
-        <title id="cc-t">The agent's loop with two hooks</title>
-        <desc id="cc-d">The agent edits a file. The edit hook compares the file with HEAD; if a rule's count rose it returns exit 2 and the agent fixes the edit, looping back. When the agent ends its turn, the Stop hook runs house-rules check and the type gates; on a first failure the turn continues and the agent fixes it. When the turn ends clean, a person reviews the change and runs the commit, and the commit hook and CI repeat the checks. Skills and commands help at three stations: pydantic and testing at the edit, falsify when the turn ends, and the reviewpr commands at the review.</desc>
-        <defs><marker id="fig-arrow" viewBox="0 0 10 10" refX="4" refY="5" markerWidth="2.2" markerHeight="2.2" orient="auto"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+      <svg class="map" viewBox="0 0 736 244" role="img" aria-labelledby="figure-1-title figure-1-desc">
+        <title id="figure-1-title">The agent's loop with two hooks</title>
+        <desc id="figure-1-desc">The agent edits a file. The edit hook compares the file with HEAD; if a rule's count rose it returns exit 2 and the agent fixes the edit, looping back. When the agent ends its turn, the Stop hook runs house-rules check and the type gates; on a first failure the turn continues and the agent fixes it. When the turn ends clean, a person reviews the change and runs the commit, and the commit hook and CI repeat the checks. Skills and commands help at three stations: pydantic and testing at the edit, falsify when the turn ends, and the reviewpr commands at the review.</desc>
+        <defs><marker id="arrow-1" viewBox="0 0 10 10" refX="4" refY="5" markerWidth="2.2" markerHeight="2.2" orient="auto"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
         <rect class="map-zone" x="584" y="0" width="152" height="244"/>
-        <text class="area" x="10" y="22">The agent's turn</text>
-        <text class="area end" x="724" y="22">A person</text>
-        <path class="map-line rules" d="M80 150H660"/>
-        <path class="map-loop agent" d="M506 150V74l-10 -10H76l-10 10V122" marker-end="url(#fig-arrow)"/>
-        <text class="mid" x="330" y="50">first failure: keep going</text>
-        <path class="map-loop agent" d="M222 150V114l-10 -10H104l-10 10V122" marker-end="url(#fig-arrow)"/>
-        <text class="mid" x="158" y="133">count rose: fix</text>
-        <rect class="map-stop" x="56" y="140" width="48" height="20" rx="10"/>
-        <rect class="map-stop" x="212" y="140" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="354" y="140" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="496" y="140" width="20" height="20" rx="10"/>
-        <rect class="map-stop" x="650" y="140" width="20" height="20" rx="10"/>
-        <text class="name mid" x="80" y="184">Edit</text><text class="muted mid" x="80" y="202">a file changes</text><text class="skill mid" x="80" y="220">pydantic, testing</text>
-        <text class="name mid" x="222" y="184">Edit hook</text><text class="muted mid" x="222" y="202">file against HEAD</text>
-        <text class="name mid" x="364" y="184">Turn ends</text><text class="muted mid" x="364" y="202">the agent stops</text><text class="skill mid" x="364" y="220">/falsify</text>
-        <text class="name mid" x="506" y="184">Stop hook</text><text class="muted mid" x="506" y="202">rules + type gates</text>
-        <text class="name mid" x="660" y="184">Review, commit</text><text class="muted mid" x="660" y="202">hook and CI repeat</text><text class="skill mid" x="660" y="220">/reviewpr-*</text>
+<text class="area" x="10" y="22">The agent's turn</text>
+<text class="area end" x="724" y="22">A person</text>
+<path class="map-line rules" d="M80 150H660"/>
+<path class="map-loop agent" d="M506 150V74l-10 -10H76l-10 10V122" marker-end="url(#arrow-1)"/>
+<text class="mid" x="330" y="50">first failure: keep going</text>
+<path class="map-loop agent" d="M222 150V114l-10 -10H104l-10 10V122" marker-end="url(#arrow-1)"/>
+<text class="mid" x="158" y="133">count rose: fix</text>
+<rect class="map-stop" x="56" y="140" width="48" height="20" rx="10"/>
+<rect class="map-stop" x="212" y="140" width="20" height="20" rx="10"/>
+<rect class="map-stop" x="354" y="140" width="20" height="20" rx="10"/>
+<rect class="map-stop" x="496" y="140" width="20" height="20" rx="10"/>
+<rect class="map-stop" x="650" y="140" width="20" height="20" rx="10"/>
+<text class="name mid" x="80" y="184">Edit</text><text class="muted mid" x="80" y="202">a file changes</text><text class="skill mid" x="80" y="220">pydantic, testing</text>
+<text class="name mid" x="222" y="184">Edit hook</text><text class="muted mid" x="222" y="202">file against HEAD</text>
+<text class="name mid" x="364" y="184">Turn ends</text><text class="muted mid" x="364" y="202">the agent stops</text><text class="skill mid" x="364" y="220">/falsify</text>
+<text class="name mid" x="506" y="184">Stop hook</text><text class="muted mid" x="506" y="202">rules + type gates</text>
+<text class="name mid" x="660" y="184">Review, commit</text><text class="muted mid" x="660" y="202">hook and CI repeat</text><text class="skill mid" x="660" y="220">/reviewpr-*</text>
       </svg>
       </div>
       <figcaption>Figure 1. Hooks and skills in one turn; the skills are in blue italics. The two hooks send the agent back to fix its own work. A second Stop failure in a row lets the turn end, so an unfixable failure cannot hold the session.</figcaption>
     </figure>
-
-    <h3>The edit hook</h3>
-    <p>After every <code>Edit</code>, <code>Write</code> or <code>MultiEdit</code> call, Claude Code runs <code>poetry run house-rules hook edit</code> with a 30-second limit. That hook compares the edited file with its own copy at <code>HEAD</code>. When a rule's count in that file rose, it exits 2, and Claude Code shows the message to the model. Comparing with <code>HEAD</code> matters, because an agent told about every old finding in a file would start fixing unrelated code.</p>
-
-    <h3>The Stop hook</h3>
-    <p>When the agent ends a turn, Claude Code runs <code>poetry run house-rules hook stop</code> with a 120-second limit. If a file under the configured paths changed, the hook runs <code>house-rules check</code>, then basedpyright and the isinstance audit from the <code>stop-also</code> list. Any failure among those keeps the turn going once.</p>
-
-    <h3>When a hook cannot judge</h3>
-    <p>Both hooks exit 0 on anything they cannot judge, such as input that is not the hook's JSON or a git command that fails. A hook that blocked on its own errors would stop work for no reason. The same rule appears in miri's plugin, whose README is titled "Silence is the product": a binding prints only when it has a finding.</p>
-
-    <h3>What the hooks do not cover</h3>
-    <p>Only Claude Code runs these hooks, so an edit made in another editor or by hand skips them; the commit hook and CI catch it later. <span class="tag proposal">proposal</span> The release proposal also notes that a dispatched subagent fires <code>SubagentStop</code> instead of <code>Stop</code>. miri-py wires only <code>Stop</code>, and a <code>SubagentStop</code> entry running the same command would close that gap.</p>
-
-    <h2 id="instructions-and-skills">Instructions and skills</h2>
-    <p><code>CLAUDE.md</code> at the root of the repository is loaded in every session. Its section "Code conventions that are actually enforced here" lists the patterns on the <a href="../house-rules/patterns/index.html">patterns page</a>, and it points to the skills for anything that needs judgment.</p>
-    <p>A skill is a folder of instructions the agent loads when a task fits it. miri-py ships twelve skills under <code>.claude/skills/</code>. Some of them carry engineering standards (<code>engineering-standards</code>, <code>pydantic</code>, <code>python-enums</code>, <code>testing</code>, <code>oo-design</code>). Others carry a workflow: <code>prose-check</code> runs arghos on any page an agent edits, and <code>parallel-agents</code> runs several agents at once. The <a href="../../skills/index.html">skills page</a> lists them all, with where each came from. A skill never replaces a check: the prose skill, for example, is a convention until a hook or CI runs arghos.</p>
-
-    <h2 id="commands-and-agents-for-review">Commands and agents for review</h2>
-    <ul>
-      <li><strong><a href="../../skills/falsify/index.html"><code>/falsify</code></a></strong> asks a fresh agent to disprove a claim. The author of a claim is never the one to attack it, because an author fills gaps with what they meant instead of what the document says.</li>
-      <li><strong><code>/reviewpr-*</code></strong> commands review a pull request with one focus each: architecture, security, testing, a mentoring review or a fast pass.</li>
-      <li><strong>Two agent definitions</strong> in <code>.claude/agents/</code>: <code>code-reviewer</code> reviews working changes against the project's standards, and <code>fixit-expert</code> diagnoses a pasted failure and stays inside the files it names.</li>
-    </ul>
-
-    <h2 id="several-agents-at-once">Several agents at once</h2>
-    <p>The <code>parallel-agents</code> skill runs several agents while the owner is away. Each agent works in its own git worktree cut from one commit, builds its own virtual environment and writes nothing to git. Their work comes back into the main checkout one piece at a time, smallest first, and each piece only after the owner has committed the one before. Two tasks that must change the same lines are merged into one agent.</p>
-
-    <h2 id="plugins">Plugins</h2>
-    <p>miri ships a Claude Code plugin with two MCP servers, two skills and four event bindings. <code>miri-context</code> serves the metadata of installed packages to the agent, and <code>miri-producer</code> scores the project's wheel and plans each fix. Each write waits for a confirm token that the matching plan returns. A person therefore approves the plan before anything changes. arghos and wayfinder ship Claude Code plugins of their own. The <a href="../../mcp/index.html">MCP servers page</a> lists every server we use.</p>
-
+<h3>The edit hook</h3>
+<p>After every <code>Edit</code>, <code>Write</code> or <code>MultiEdit</code> call, Claude Code runs <code>poetry run house-rules hook edit</code> with a 30-second limit. That hook compares the edited file with its own copy at <code>HEAD</code>. When a rule's count in that file rose, it exits 2, and Claude Code shows the message to the model. Comparing with <code>HEAD</code> matters, because an agent told about every old finding in a file would start fixing unrelated code.</p>
+<h3>The Stop hook</h3>
+<p>When the agent ends a turn, Claude Code runs <code>poetry run house-rules hook stop</code> with a 120-second limit. If a file under the configured paths changed, the hook runs <code>house-rules check</code>, then basedpyright and the isinstance audit from the <code>stop-also</code> list. Any failure among those keeps the turn going once.</p>
+<h3>When a hook cannot judge</h3>
+<p>Both hooks exit 0 on anything they cannot judge, such as input that is not the hook's JSON or a git command that fails. A hook that blocked on its own errors would stop work for no reason. The same rule appears in miri's plugin, whose README is titled &quot;Silence is the product&quot;: a binding prints only when it has a finding.</p>
+<h3>What the hooks do not cover</h3>
+<p>Only Claude Code runs these hooks, so an edit made in another editor or by hand skips them; the commit hook and CI catch it later. <span class="tag proposal">proposal</span> The release proposal also notes that a dispatched subagent fires <code>SubagentStop</code> instead of <code>Stop</code>. miri-py wires only <code>Stop</code>, and a <code>SubagentStop</code> entry running the same command would close that gap.</p>
+<h2 id="instructions-and-skills">Instructions and skills</h2>
+<p><code>CLAUDE.md</code> at the root of the repository is loaded in every session. Its section &quot;Code conventions that are actually enforced here&quot; lists the patterns on the <a href="../house-rules/patterns/index.html">patterns page</a>, and it points to the skills for anything that needs judgment.</p>
+<p>A skill is a folder of instructions the agent loads when a task fits it. miri-py ships twelve skills under <code>.claude/skills/</code>. Some of them carry engineering standards (<code>engineering-standards</code>, <code>pydantic</code>, <code>python-enums</code>, <code>testing</code>, <code>oo-design</code>). Others carry a workflow: <code>prose-check</code> runs arghos on any page an agent edits, and <code>parallel-agents</code> runs several agents at once. The <a href="../../skills/index.html">skills page</a> lists them all, with where each came from. A skill never replaces a check: the prose skill, for example, is a convention until a hook or CI runs arghos.</p>
+<h2 id="commands-and-agents-for-review">Commands and agents for review</h2>
+<ul>
+<li><strong><a href="../../skills/falsify/index.html"><code>/falsify</code></a></strong> asks a fresh agent to disprove a claim. The author of a claim is never the one to attack it, because an author fills gaps with what they meant instead of what the document says.</li>
+<li><strong><code>/reviewpr-*</code></strong> commands review a pull request with one focus each: architecture, security, testing, a mentoring review or a fast pass.</li>
+<li><strong>Two agent definitions</strong> in <code>.claude/agents/</code>: <code>code-reviewer</code> reviews working changes against the project's standards, and <code>fixit-expert</code> diagnoses a pasted failure and stays inside the files it names.</li>
+</ul>
+<h2 id="several-agents-at-once">Several agents at once</h2>
+<p>The <code>parallel-agents</code> skill runs several agents while the owner is away. Each agent works in its own git worktree cut from one commit, builds its own virtual environment and writes nothing to git. Their work comes back into the main checkout one piece at a time, smallest first, and each piece only after the owner has committed the one before. Two tasks that must change the same lines are merged into one agent.</p>
+<h2 id="plugins">Plugins</h2>
+<p>miri ships a Claude Code plugin with two MCP servers, two skills and four event bindings. <code>miri-context</code> serves the metadata of installed packages to the agent, and <code>miri-producer</code> scores the project's wheel and plans each fix. Each write waits for a confirm token that the matching plan returns. A person therefore approves the plan before anything changes. arghos and wayfinder ship Claude Code plugins of their own. The <a href="../../mcp/index.html">MCP servers page</a> lists every server we use.</p>
     <section class="sources">
       <h2 id="sources">Sources</h2>
       <ul>
@@ -119,9 +108,10 @@
         <li>The internal release coordination proposal, December 22, 2026 (Claude hooks, <code>SubagentStop</code>)</li>
       </ul>
     </section>
+
   </main>
   <footer class="site">
-    <p>Questions, corrections or ideas? Reach out at <a href="mailto:miri@patitur.com">miri@patitur.com</a>.</p>
+    <p>Questions, corrections or ideas? Reach out at <a href="mailto:miri@patitur.com">miri@patitur.com</a>, or see <a href="../../contribute/index.html">how to contribute</a>.</p>
     <p>EDLC, a first draft. Every page ends with its sources. Tags: <span class="tag runs">runs</span> today, <span class="tag proposal">proposal</span> not built, <span class="tag convention">convention</span> written but unchecked.</p>
   </footer>
 </body>
