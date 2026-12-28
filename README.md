@@ -1,8 +1,12 @@
 # EDLC: the Enterprise Development Lifecycle
 
-EDLC is the path a change takes from the first edit to a tagged release, together with the checks that run along that
-path. A coding agent now makes most of the edits, and a person reviews and commits them, so the checks have to work for
-both. This site documents those checks: the guardrails, the code patterns they enforce and the tools that run them.
+EDLC is our play on SDLC, the software development lifecycle, and ADLC, the agent development lifecycle. ADLC usually
+means building AI agents. EDLC is about building enterprise software with them: a coding agent makes most of the edits,
+and a person reviews and commits them.
+
+Agentic coding is a loop, and the loop is only as good as the checks in it. This site goes into the detail of those
+checks, from the first edit to a tagged release: the guardrails, the code patterns they enforce and the tools that run
+them.
 
 ## Reading the site
 
@@ -50,6 +54,10 @@ of running them through Jekyll.
 
 [CONTRIBUTING.md](CONTRIBUTING.md) explains how to add a page, the rules for the content, the checks each page must
 pass, and how the figures, stylesheet and logo work.
+
+## Contact
+
+Questions, corrections or ideas? Reach out at [miri@patitur.com](mailto:miri@patitur.com).
 
 ## License
 

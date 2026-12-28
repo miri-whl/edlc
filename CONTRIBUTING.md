@@ -29,6 +29,7 @@ outside it. The [README](README.md) covers what the site is, its layout and how 
 - Name our tools and the standard tools. Name no company, no service repository, no person and no private
   URL or local path. miri-py and the MIRI Standard are public: link them at `https://github.com/miri-whl/miri-py`
   and `https://github.com/miri-whl/miri-standard`.
+  The contact address in the footer is the one exception. Use that shared address and never a person's own.
 - Do not copy what can be generated. `make rules` builds the pages under `docs/tools/house-rules/python/` from a house-rules
   release, so edit the rule in miri-py and not the page here. For a new release, change `RULES_TAG` in `make/rules.mk` and run it again.
 

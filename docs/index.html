@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <title>EDLC: the Enterprise Development Lifecycle</title>
-  <meta name="claude:search" content="The home page of EDLC, a guide to the patterns and guardrails we use when we write enterprise software with people and coding agents. It says what a guardrail means here and links every section.">
+  <meta name="claude:search" content="The home page of EDLC, our play on SDLC and ADLC: how we build enterprise software with coding agents. It explains the loop, says what a guardrail means here and links every section.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/theme.js"></script>
@@ -28,18 +28,34 @@
   </header>
   <main id="main">
     <h1>EDLC: the Enterprise Development Lifecycle</h1>
-    <p class="lede">How we write enterprise software with people and coding agents working in the same repository, and the specific guardrails that hold the code to a standard.</p>
+    <p class="lede">How we build enterprise software with coding agents, and the guardrails and tools that hold their code to a standard.</p>
 
     <div class="status">
       <p><strong>Status: a first draft, December 24, 2026.</strong> The facts come from miri-py and its sister tools as they stood that day, and each count was produced by running the tool. Every page tags what it describes: <span class="tag runs">runs</span> means it runs today, <span class="tag proposal">proposal</span> means it is written up and not built, and <span class="tag convention">convention</span> means a written rule that no check enforces yet.</p>
     </div>
 
     <h2 id="what-edlc-is">What EDLC is</h2>
-    <p>EDLC is the path a change takes from the first edit to a tagged release, together with the checks that run along that path. Most of the edits on that path are now made by a coding agent, and a person reviews and commits them. The checks have to work for both. Our agent is Claude Code, and the same path suits any coding agent that can run hooks.</p>
+    <p>EDLC stands for Enterprise Development Lifecycle. The name is our play on two others:</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Name</th><th>Stands for</th><th>What it is about</th></tr></thead>
+        <tbody>
+          <tr><td>SDLC</td><td>Software development lifecycle</td><td>How a team plans, builds, tests and releases software</td></tr>
+          <tr><td>ADLC</td><td><a href="https://www.ibm.com/think/topics/agent-development-lifecycle-adlc">Agent development lifecycle</a></td><td>Usually, how a team builds and runs AI agents</td></tr>
+          <tr><td><strong>EDLC</strong></td><td>Enterprise development lifecycle</td><td>How we build enterprise software when coding agents write much of the code</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>So the agent here is a developer on the team, and the product is ordinary enterprise software: code that many people change and others depend on. An agent can write more of it in a day than a person can read closely. The checks around the agent therefore have to do more of the work.</p>
+    <p>In practice, EDLC is the path a change takes from the first edit to a tagged release, together with the checks that run along it. An agent makes most of the edits, and a person reviews and commits them. The checks have to work for both. Our agent is Claude Code, and the same path suits any coding agent that can run hooks.</p>
+
+    <h2 id="the-loop">The loop, and what goes in it</h2>
+    <p>Agentic coding runs as a loop. The agent edits, a check answers, and the agent edits again until the check passes. The loop is only as good as those checks: without them, an agent stops when the code looks right to it.</p>
+    <p>Many people now say that agents need guardrails in that loop. This site goes into the detail: which guardrails we run, the bug each one stops, the tool that runs it and what happens when it fails.</p>
     <p>The tools fall into two groups. We build on standard tools wherever one already does the job: Ruff for lint and format, mypy and basedpyright for types, ast-grep for pattern rules, pytest for tests, GitHub Actions for CI and Claude Code for the agent. Where nothing existed, we wrote a small tool of our own: the MIRI Standard with miri-py, house-rules, arghos and wayfinder. The <a href="tools/index.html">tools page</a> shows how they connect.</p>
 
     <h2 id="guardrails-made-specific">Guardrails, made specific</h2>
-    <p>Everyone agrees that agents need guardrails, and the word usually stops there. On this site a guardrail is a check that has five properties:</p>
+    <p>The word guardrail can mean almost anything. On this site it is a check that has five properties:</p>
     <ol>
       <li><strong>It names the bug it stops.</strong> Each house rule, for example, is documented with the failure it prevents, such as a misspelled key that reads as missing instead of failing.</li>
       <li><strong>It runs at a known point in the lifecycle.</strong> The <a href="lifecycle/index.html">lifecycle page</a> lists each point, from the edit to the release.</li>
@@ -109,11 +125,13 @@
         <li><code>CLAUDE.md</code>, <code>house-rules.toml</code>, <code>.claude/settings.json</code>, <code>.pre-commit-config.yaml</code>, <code>make/test.mk</code>, <code>.github/workflows/ci.yml</code></li>
         <li><code>docs/project/house-rules/explained.md</code> (at commit <code>58d07bd</code>)</li>
         <li>wayfinder: <code>docs/architecture/method.md</code></li>
+        <li><a href="https://www.ibm.com/think/topics/agent-development-lifecycle-adlc">What is the agent development lifecycle (ADLC)?</a>, for the usual meaning of ADLC</li>
         <li>The release coordination proposal behind the "what must happen is a check" idea is an internal document; its lessons are on the <a href="lessons/index.html">lessons page</a>.</li>
       </ul>
     </section>
   </main>
   <footer class="site">
+    <p>Questions, corrections or ideas? Reach out at <a href="mailto:miri@patitur.com">miri@patitur.com</a>.</p>
     <p>EDLC, a first draft. Every page ends with its sources. Tags: <span class="tag runs">runs</span> today, <span class="tag proposal">proposal</span> not built, <span class="tag convention">convention</span> written but unchecked.</p>
   </footer>
 </body>
