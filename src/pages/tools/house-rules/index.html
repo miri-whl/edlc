@@ -56,6 +56,8 @@ state-write                shipped  on     0        0      1
 outcome-status-compare     local    on     0        0      1</code></pre>
     <p>Nine rules ship in the wheel, and miri-py adds one of its own from <code>.house-rules/rules/</code>. miri-py kept that rule when <code>state-compare</code> arrived, because it also catches a bare name compared with <code>OutcomeStatus</code>. It is also the repository's working example of a local rule. Each rule exists because a type checker reports success on the code it flags.</p>
 
+    <p>Two more groups of commands are on a branch and not in a release yet. <code>house-rules serena</code> sets up the Serena MCP server and the hooks around it. <code>house-rules refactor</code> lists the uses of a name, shows a class's family tree and moves a file. The <a href="../../mcp/serena/index.html">Serena page</a> describes both.</p>
+
     <h2 id="inside-one-check">Inside one check</h2>
     <figure>
       <div class="scroll">

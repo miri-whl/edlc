@@ -96,6 +96,14 @@
     <p>An ignore comment would have silenced that one line and left the same alarm waiting in every other repository. house-rules 0.2.0 changed the rule: it now skips a pair when both fields are path parts. We ran the old and the new rule on the same two calls. The old one flagged the archive call and a real spill, <code>Person(p.name, p.age)</code>. The new one flags only <code>Person</code>.</p>
     <p><strong>The lesson:</strong> correct the rule, and add the false alarm to its tests as code it must leave alone. Then check that the rule still finds a real case. Keep ignore comments for a line that breaks the rule on purpose.</p>
 
+    <h2 id="ask-a-tool-something-you-already-know">14. Ask a tool something you already know</h2>
+    <p>Serena, the server we use to find code by symbol, leaves callers out when its language server cannot resolve the installed packages. It reports no error, so a wrong answer looks the same as "nothing calls this".</p>
+    <p><strong>The lesson:</strong> before trusting a tool's "nothing found", ask it for something you know is there. miri-py's <a href="../mcp/serena/index.html#prove-it-first">Serena setup</a> does this, and turns its hooks on only after the right answer.</p>
+
+    <h2 id="two-errors-also-match">15. Two errors also match</h2>
+    <p>We built 144 documents before and after a refactor and compared them byte for byte. The first run matched, because both versions had failed with the same error.</p>
+    <p><strong>The lesson:</strong> check that the recorded runs succeeded before you trust a match. Then break something on purpose and see the comparison fail. In the next refactor, one broken marker changed 726 of 1,514 outputs.</p>
+
     <h2 id="further-reading">Further reading</h2>
     <p>Lilian Weng's <a href="https://lilianweng.github.io/posts/2026-07-04-harness/">Harness Engineering for Self-Improvement</a> (July 2026) describes a harness as "the system surrounding a base model" that runs its tools, manages its context and evaluates results. Two of the article's patterns match what we do. The first pattern keeps durable state in files instead of in the agent's context. The second runs subagents in parallel and stores their outputs as files and status records so that the parent can recover after an interruption. The guardrails on this site make the evaluation part of that harness deterministic.</p>
 
@@ -106,6 +114,7 @@
         <li><code>.pre-commit-config.yaml</code> (header), <code>.github/workflows/ci.yml</code>, <code>.github/workflows/release.yml</code>, <code>pyproject.toml</code> (<code>[tool.ruff.lint.per-file-ignores]</code>)</li>
         <li><code>make/test.mk</code>, <code>house-rules.toml</code>, <code>tests/unit/test_house_rules_gate.py</code>, <code>scripts/file_size_audit.py</code>, <code>.claude/commands/falsify.md</code></li>
         <li><code>house-rules/CHANGELOG.md</code> (0.1.2 and 0.2.0), <code>house-rules/src/house_rules/rules/record-spill.yml</code> at tags <code>house-rules-v0.1.2</code> and <code>house-rules-v0.2.0</code>, both run on December 26, 2026</li>
+        <li><code>docs/project/serena/plan.md</code>, on a branch, December 27, 2026</li>
         <li><code>docs/project/house-rules/explained.md</code>, sections 2 and 5 (at commit <code>58d07bd</code>)</li>
         <li>Lilian Weng, <a href="https://lilianweng.github.io/posts/2026-07-04-harness/">Harness Engineering for Self-Improvement</a>, Lil'Log, July 4, 2026</li>
       </ul>
