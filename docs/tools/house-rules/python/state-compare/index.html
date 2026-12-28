@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>state-compare: a house rule for Python</title>
+  <meta name="claude:search" content="The house rule state-compare: why it exists, a drawing of the bug it stops, the code it flags and leaves alone, and how to fix a finding.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../../../../assets/style.css">
+  <script src="../../../../assets/theme.js"></script>
+  <script src="../../../../assets/toc.js" defer></script>
+</head>
+<body>
+  <!-- Built from src/pages/tools/house-rules/python/state-compare/index.html. Do not edit: change the source and run `make build`. -->
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="site">
+    <a class="brand" href="../../../../index.html"><img src="../../../../assets/logo.svg" alt="EDLC home" width="132" height="30"></a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="../../../../index.html">Home</a></li>
+        <li><a href="../../../../lifecycle/index.html">Lifecycle</a></li>
+        <li><a href="../../../../guardrails/index.html">Guardrails</a></li>
+        <li><a href="../../../../skills/index.html">Skills</a></li>
+        <li><a href="../../../../mcp/index.html">MCP servers</a></li>
+        <li><a href="../../../../testing/index.html">Testing</a></li>
+        <li><a href="../../../../lessons/index.html">Lessons</a></li>
+        <li><a href="../../../../tools/index.html" aria-current="true">Tools</a>
+          <ul>
+            <li><a href="../../../../tools/house-rules/index.html" aria-current="true">house-rules</a>
+              <ul>
+                <li><a href="../../../../tools/house-rules/python/index.html" aria-current="true">Python</a></li>
+                <li><a href="../../../../tools/house-rules/patterns/index.html">Patterns</a></li>
+              </ul>
+            </li>
+            <li><a href="../../../../tools/miri/index.html">miri</a></li>
+            <li><a href="../../../../tools/arghos/index.html">arghos</a></li>
+            <li><a href="../../../../tools/wayfinder/index.html">wayfinder</a></li>
+            <li><a href="../../../../tools/ast-grep/index.html">ast-grep</a></li>
+            <li><a href="../../../../tools/ruff/index.html">Ruff</a></li>
+            <li><a href="../../../../tools/mypy/index.html">mypy</a></li>
+            <li><a href="../../../../tools/claude-code/index.html">Claude Code</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main">
+    <p class="crumbs"><a href="../../../../index.html">Home</a> / <a href="../../../../tools/index.html">Tools</a> / <a href="../../../../tools/house-rules/index.html">house-rules</a> / <a href="../../../../tools/house-rules/python/index.html">Python</a> / <span aria-current="page">state-compare</span></p>
+
+<h1><code>state-compare</code></h1>
+<p class="lede">A <code>status</code>, <code>state</code> or <code>phase</code> compared with an enum member from outside its holder.</p>
+<p>Severity: warning. Revision: 1. From house-rules 0.2.0.</p>
+<p>ast-grep prints this message beside each finding:</p>
+<blockquote><p>A state is compared from outside its holder; ask the holder or the enum a question instead.</p></blockquote>
+<h2 id="why-its-a-rule">Why it's a rule</h2>
+<p>A comparison outside the holder restates part of the enum's meaning:
+which states are final, which can be retried, which a user sees. Each
+copy is written against the states that existed that day. When a state
+is added, the enum and its holder are updated, and the copies are not,
+because nothing points from the enum to them. The type checker accepts
+every one of them, so the new state is handled wrongly with no error.
+A predicate on the enum or the holder is the one place that answer
+lives, so adding a state means reading the one function that decides.</p>
+<p>The drawing follows one such bug: from the line the rule flags (amber), along the calls and returns
+the value travels, to where it breaks (red), then the fix (green).</p>
+<figure>
+<div class="scroll">
+<svg class="drawing" viewBox="0 0 760 481" role="img" aria-labelledby="draw-t">
+<title id="draw-t">The call path state-compare stops. The finding: the sweep restates which states are final. A later release adds CANCELLED, a final state too. The sweep isn&#x27;t touched. Cancelled jobs are never archived. The queue grows with jobs that will never run, and nothing fails. Ask the enum. Adding CANCELLED means adding it to the one set the enum reads, and every caller follows.</title>
+<defs><marker id="call" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="draw-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+  <path class="draw-call" d="M191,138 L380,186" marker-end="url(#call)"/>
+  <text class="draw-text step code end" x="282.546" y="177.631">skips CANCELLED</text>
+  <path class="draw-call" d="M569,138 L380,186" marker-end="url(#call)"/>
+  <text class="draw-text step code" x="477.454" y="177.631">a CANCELLED job</text>
+  <rect class="draw-box finding" x="16" y="16" width="350" height="122" rx="7"/>
+  <text class="draw-text code" x="27" y="38">def sweep(job: Job) -&gt; None:</text>
+  <text class="draw-text code" x="27" y="54">    if job.status in {Status.DONE,</text>
+  <text class="draw-text code" x="27" y="70">                      Status.FAILED}:</text>
+  <text class="draw-text code" x="27" y="86">        archive(job)</text>
+  <text class="draw-text finding" x="27" y="108">The finding: the sweep restates which states are</text>
+  <text class="draw-text finding" x="27" y="123">final.</text>
+  <rect class="draw-box step" x="394" y="16" width="350" height="122" rx="7"/>
+  <text class="draw-text code" x="405" y="38">class Status(Enum):</text>
+  <text class="draw-text code" x="405" y="54">    DONE = &quot;done&quot;</text>
+  <text class="draw-text code" x="405" y="70">    FAILED = &quot;failed&quot;</text>
+  <text class="draw-text code" x="405" y="86">    CANCELLED = &quot;cancelled&quot;</text>
+  <text class="draw-text step" x="405" y="108">A later release adds CANCELLED, a final state</text>
+  <text class="draw-text step" x="405" y="123">too. The sweep isn&#x27;t touched.</text>
+  <rect class="draw-box bug" x="16" y="188" width="728" height="75" rx="7"/>
+  <text class="draw-text code" x="27" y="210">for job in queue.jobs():</text>
+  <text class="draw-text code" x="27" y="226">    sweep(job)</text>
+  <text class="draw-text bug" x="27" y="248">Cancelled jobs are never archived. The queue grows with jobs that will never run, and nothing fails.</text>
+  <text class="draw-text fix title" x="16" y="302">The fix</text>
+  <rect class="draw-box fix" x="16" y="310" width="728" height="155" rx="7"/>
+  <text class="draw-text code" x="27" y="332">class Status(Enum):</text>
+  <text class="draw-text code" x="27" y="348">    @property</text>
+  <text class="draw-text code" x="27" y="364">    def is_final(self) -&gt; bool:</text>
+  <text class="draw-text code" x="27" y="380">        return self in FINAL_STATES</text>
+  <text class="draw-text code" x="27" y="412">if job.status.is_final:</text>
+  <text class="draw-text code" x="27" y="428">    archive(job)</text>
+  <text class="draw-text fix" x="27" y="450">Ask the enum. Adding CANCELLED means adding it to the one set the enum reads, and every caller follows.</text>
+</svg>
+</div>
+</figure>
+<h2 id="what-it-finds">What it finds</h2>
+<p>It finds a field named <code>status</code>, <code>state</code> or <code>phase</code>, read off any
+owner but <code>self</code> or <code>cls</code>, that is compared with an enum member (<code>is</code>,
+<code>is not</code>, <code>==</code> or <code>!=</code>, on either side), tested against a literal set,
+tuple or list of members (<code>in</code>, <code>not in</code>), or used as the subject of a
+<code>match</code>. An enum member is a capitalised name with an upper-case
+member, such as <code>Status.DONE</code>.</p>
+<p>The holder asking its own state, <code>self.status is Status.DONE</code>, is where
+the predicate belongs, so it doesn't count. A bare name compared with a
+member, <code>level is Gate.MUST</code>, doesn't count either, and neither does a
+test against a named collection such as <code>job.status in FINAL</code>.</p>
+<p class="verdict bug">Flagged</p>
+<pre><code>ok = job.status is Status.DONE
+ok = job.status is not Status.DONE
+ok = job.status == Status.DONE
+ok = job.status != Status.DONE
+ok = Status.DONE is job.status
+ok = Status.DONE != job.status
+ok = self.job.state is Phase.RUN
+ok = job.phase == models.Phase.RUN
+ok = job.status in {Status.DONE, Status.FAILED}
+ok = job.status not in (Status.DONE, Status.FAILED)
+ok = job.status in [Status.DONE]
+
+if job.status is Status.PENDING:
+    job.start()
+
+match job.status:
+    case Status.DONE:
+        pass</code></pre>
+<p class="verdict fix">Left alone</p>
+<pre><code>ok = self.status is Status.DONE
+ok = cls.state == Phase.RUN
+ok = job.status.is_final
+ok = job.is_final
+ok = level is Gate.MUST
+ok = job.status in FINAL
+ok = response.status_code == 200
+ok = job.status is other.status
+ok = job.name == Status.DONE
+
+match self.status:
+    case Status.DONE:
+        pass
+
+class Status(Enum):
+    @property
+    def is_final(self) -&gt; bool:
+        return self in {Status.DONE, Status.FAILED}</code></pre>
+<p>These examples are the cases the rule is tested on.</p>
+<h2 id="how-to-fix-a-finding">How to fix a finding</h2>
+<p>Give the enum, or the object holding it, a predicate that answers the
+question, and call it: <code>job.status.is_final</code> or <code>job.is_final</code> in place
+of <code>job.status in {Status.DONE, Status.FAILED}</code>. The holder asking its
+own state (<code>self.status is Status.DONE</code>) is where that predicate lives,
+so the rule leaves it alone.</p>
+<h2 id="when-a-finding-is-deliberate">When a finding is deliberate</h2>
+<p>Mark the line with <code># ast-grep-ignore: state-compare</code>, on the line above the finding or at the end of it. The
+finding is then listed and not counted. See <a href="https://github.com/miri-whl/miri-py/blob/house-rules-v0.2.0/house-rules/src/house_rules/docs/ignore-comments.md">Ignore comments</a>.</p>
+<p>A module whose job is the pattern the rule finds belongs in <code>[exempt]</code> in <code>house-rules.toml</code>, and a repo
+that doesn't use the rule at all lists it in <code>off</code>. See <a href="https://github.com/miri-whl/miri-py/blob/house-rules-v0.2.0/house-rules/src/house_rules/docs/configuration.md">Configuration</a>.</p>
+<pre><code>off = ["state-compare"]  # the whole repo
+
+[exempt]
+state-compare = ["src/app/boundary.py"]  # one module</code></pre>
+<nav class="near" aria-label="Other rules">
+<a href="../enum-no-str-alias/index.html">Previous: <code>enum-no-str-alias</code></a>
+<a href="../state-write/index.html">Next: <code>state-write</code></a>
+</nav>
+<section class="sources">
+<h2 id="sources">Sources</h2>
+<ul>
+<li>This page is generated from <a href="https://github.com/miri-whl/miri-py/blob/house-rules-v0.2.0/house-rules/src/house_rules/docs/rules/state-compare.md"><code>state-compare.md</code></a> and its drawing, at the tag <code>house-rules-v0.2.0</code>.</li>
+</ul>
+</section>
+  </main>
+  <footer class="site">
+    <p>Questions, corrections or ideas? Reach out at <a href="mailto:miri@patitur.com">miri@patitur.com</a>.</p>
+    <p>EDLC, a first draft. Every page ends with its sources. Tags: <span class="tag runs">runs</span> today, <span class="tag proposal">proposal</span> not built, <span class="tag convention">convention</span> written but unchecked.</p>
+  </footer>
+</body>
+</html>

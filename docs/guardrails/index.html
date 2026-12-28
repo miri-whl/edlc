@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Guardrails: the catalogue</title>
+  <meta name="claude:search" content="A catalogue of the guardrails that run today: the bug or risk each one stops, where it runs, how it is enforced and the evidence that it works. Proposed guardrails are listed apart.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/theme.js"></script>
+  <script src="../assets/toc.js" defer></script>
+</head>
+<body>
+  <!-- Built from src/pages/guardrails/index.html. Do not edit: change the source and run `make build`. -->
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="site">
+    <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="EDLC home" width="132" height="30"></a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../lifecycle/index.html">Lifecycle</a></li>
+        <li><a href="../guardrails/index.html" aria-current="page">Guardrails</a></li>
+        <li><a href="../skills/index.html">Skills</a></li>
+        <li><a href="../mcp/index.html">MCP servers</a></li>
+        <li><a href="../testing/index.html">Testing</a></li>
+        <li><a href="../lessons/index.html">Lessons</a></li>
+        <li><a href="../tools/index.html">Tools</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main">
+    <h1>Guardrails: the catalogue</h1>
+    <p class="lede">Each guardrail on this page runs today. For each one the entry gives the bug or risk it stops, where it runs, how it is enforced and the evidence behind it.</p>
+
+    <div class="status">
+      <p><span class="tag runs">runs</span> Every entry above the last section ran green on miri-py on December 24, 2026. Each one held the number shown. The house rules were measured again on December 26, with house-rules 0.2.0. The last section lists the guardrails that are proposed and not yet built.</p>
+    </div>
+
+    <h2 id="how-a-ceiling-works">How a ceiling works</h2>
+    <p>Most of these guardrails hold a number. Such a number is usually a ceiling: the most findings the check allows. The count may fall below its ceiling and never rise above it. When the count falls, the pull request that earned the drop also lowers the ceiling. With a ceiling, a repo can adopt a rule that its old code breaks hundreds of times. From the day of adoption the number only goes down.</p>
+    <figure>
+      <div class="scroll">
+      <svg class="map" viewBox="0 0 736 300" role="img" aria-labelledby="ratchet-t ratchet-d">
+        <title id="ratchet-t">A ceiling that only falls</title>
+        <desc id="ratchet-d">A step chart over time. The ceiling starts at the count measured on the day the rule was adopted. The count falls as old code is fixed, and the ceiling steps down after it in the same pull request. One attempt to rise above the ceiling is marked with a cross: the build fails, and the change does not merge.</desc>
+        <rect class="map-zone" x="44" y="14" width="680" height="236"/>
+        <path class="map-axis" d="M44 14V250H724"/>
+        <path class="map-line rules" d="M50 50H250V100H430V150H590V190H718"/>
+        <path class="map-line tests" d="M50 66H214V116H394V166H554V206H718"/>
+        <g class="map-cross"><path d="M470 96l18 18M488 96l-18 18"/></g>
+        <text x="498" y="110">a rise above the ceiling fails</text>
+        <text class="name" x="64" y="36">the ceiling, set on adoption</text>
+        <text class="name" x="64" y="96">the count</text>
+        <text class="muted mid" x="24" y="132" transform="rotate(-90 24 132)">findings</text>
+        <text class="muted mid" x="384" y="272">pull requests, over time</text>
+        <path class="map-line rules" d="M16 288h16"/><text class="key" x="44" y="293">Ceiling</text><path class="map-line tests" d="M126 288h16"/><text class="key" x="154" y="293">Count</text>
+      </svg>
+      </div>
+      <figcaption>Figure 1. The ratchet. The ceiling is a number in the config file, and the count is what the check finds. The ceiling steps down after the count.</figcaption>
+    </figure>
+    <p>A few checks hold a floor instead. Their counts may only rise. The count of declarative rules, for example, stops a rule from turning back into code.</p>
+
+    <h2 id="types-and-data">Types and data</h2>
+
+    <h3>mypy at zero errors</h3>
+    <dl class="entry">
+      <dt>Stops</dt><dd>type errors reaching <code>main</code>.</dd>
+      <dt>Runs</dt><dd>the commit hook and CI, over both source trees.</dd>
+      <dt>Enforced by</dt><dd>a CI step with a ceiling of 0 errors.</dd>
+      <dt>Evidence</dt><dd>mypy was once switched off at 392 errors "until type errors are fixed". When it came back on, 209 of its 378 errors turned out to be false, because the Pydantic plugin was not enabled. After the fix the ceiling fell to 0, on September 19, 2026. On December 24 mypy reported no issues in 414 source files.</dd>
+    </dl>
+
+    <h3>Tests the types already answer</h3>
+    <dl class="entry">
+      <dt>Stops</dt><dd>an <code>isinstance</code>, comparison or <code>in</code> test that the declared types already answer. Such a test marks code that does not trust its own types.</dd>
+      <dt>Runs</dt><dd>the Stop hook and CI.</dd>
+      <dt>Enforced by</dt><dd>basedpyright with every rule off except three: <code>reportUnnecessaryIsInstance</code>, <code>reportUnnecessaryComparison</code> and <code>reportUnnecessaryContains</code>.</dd>
+      <dt>Evidence</dt><dd>it reports 0 errors today; see the <a href="../tools/mypy/index.html">mypy page</a> for why it sits beside mypy.</dd>
+    </dl>
+
+    <h3>isinstance on untyped values</h3>
+    <dl class="entry">
+      <dt>Stops</dt><dd>raw JSON walked by hand. Each reader re-checks the shape of a value typed <code>Any</code> or <code>JsonValue</code>.</dd>
+      <dt>Runs</dt><dd>the Stop hook, <code>make audits</code> and CI.</dd>
+      <dt>Enforced by</dt><dd><code>scripts/isinstance_audit.py --ceiling 215</code>. The script asks basedpyright for the declared type of every tested value.</dd>
+      <dt>Evidence</dt><dd>the count was 336 at the start of the type sweep on December 23, 2026, and it holds at 215.</dd>
+    </dl>
+
+    <h3>The house rules</h3>
+    <dl class="entry">
+      <dt>Stops</dt><dd>patterns that type checkers accept without a word, such as a bare <code>dict</code> annotation or a string constant set to an enum member.</dd>
+      <dt>Runs</dt><dd>five points: the edit, the end of a turn, the commit, <code>make audits</code> and CI.</dd>
+      <dt>Enforced by</dt><dd><code>house-rules check</code>, ten ast-grep rules, nine shipped and one of miri-py's own, each held at a ceiling in <code>house-rules.toml</code>.</dd>
+      <dt>Evidence</dt><dd>every rule has a test file of code it must accept and code it must flag. The <a href="../tools/house-rules/index.html">house-rules page</a> covers the tool, and the <a href="../tools/house-rules/python/index.html">rule catalogue</a> links to a page for each rule. The next two entries describe the newest rules.</dd>
+    </dl>
+
+    <h3>State compared from outside its holder</h3>
+    <dl class="entry">
+      <dt>Stops</dt><dd>a new state that old code does not know about. Each outside comparison, such as <code>job.status in {Status.DONE, Status.FAILED}</code>, repeats part of the list of states. A state added later is missed in every copy, and the type checker reports nothing.</dd>
+      <dt>Runs</dt><dd>the same five points as the other house rules.</dd>
+      <dt>Enforced by</dt><dd>the house rule <a href="../tools/house-rules/python/state-compare/index.html"><code>state-compare</code></a>, a warning held at a ceiling of 8. It covers fields named <code>status</code>, <code>state</code> or <code>phase</code>. An object that reads its own state is never flagged.</dd>
+      <dt>Evidence</dt><dd>the rule has a test file, and it counted 8 comparisons in miri-py on December 26, 2026.</dd>
+    </dl>
+
+    <h3>State set from outside its holder</h3>
+    <dl class="entry">
+      <dt>Stops</dt><dd>a write that skips the object's own transition method. Whatever else that method does, such as releasing a lease, then never happens.</dd>
+      <dt>Runs</dt><dd>the same five points as the other house rules.</dd>
+      <dt>Enforced by</dt><dd>the house rule <a href="../tools/house-rules/python/state-write/index.html"><code>state-write</code></a>, a warning held at 0. It finds a plain assignment, <code>setattr</code>, <code>object.__setattr__</code>, <code>replace</code> and <code>model_copy</code> on the same three field names. An object that sets its own state is never flagged.</dd>
+      <dt>Evidence</dt><dd>the rule has a test file with a case for each of those forms. It counted 0 in miri-py on December 26, 2026.</dd>
+    </dl>
+
+    <h3>What the house rules leave to review <span class="tag convention">convention</span></h3>
+    <p>The two state rules came out of an audit of how objects move between states. That audit also found problems the shipped rules do not cover:</p>
+    <ul>
+      <li><strong>No pattern can see it.</strong> One example is a save that picks its own fields. Another is a branch that forgets a state. Both are left to code review.</li>
+      <li><strong>It belongs to one team.</strong> A breach of a team's own workflow kit needs a local rule in that team's repository.</li>
+    </ul>
+    <p>A clean <code>house-rules check</code> therefore does not mean that the state handling is right. A reviewer still has to read it.</p>
+
+    <h3>String literals in lookup position</h3>
+    <dl class="entry">
+      <dt>Stops</dt><dd>a misspelled key, which fails without a sound: the key is absent, the comparison is false and the membership test never matches.</dd>
+      <dt>Runs</dt><dd><code>make audits</code> and CI.</dd>
+      <dt>Enforced by</dt><dd><code>scripts/index_literal_audit.py --ceiling 32</code>.</dd>
+      <dt>Evidence</dt><dd>one such literal read <code>"installed_package"</code> where the enum said <code>"installed"</code>. Because of that literal, a 241-line branch of a validator never ran.</dd>
+    </dl>
+
+    <h3>Check ids that resolve</h3>
+    <dl class="entry">
+      <dt>Stops</dt><dd>a check id written wrong. A wrong id makes the lookup miss, and the assertion then passes without testing anything.</dd>
+      <dt>Runs</dt><dd><code>make audits</code> and CI.</dd>
+      <dt>Enforced by</dt><dd><code>scripts/check_id_audit.py</code>. The script requires every <code>MIRI-*-NNN</code> literal to exist in the registry. Its ceilings are 0 in source and 268 in tests.</dd>
+      <dt>Evidence</dt><dd>two ids, SEC-002 and SEC-005, matched nothing for as long as they existed.</dd>
+    </dl>
+
+    <h2 id="structure">Structure</h2>
+
+    <h3>One service path for the CLI and the MCP server</h3>
+    <dl class="entry">
+      <dt>Stops</dt><dd>the two front ends drifting apart, as when a server imports a CLI helper and inherits its prints and exits.</dd>
+      <dt>Runs</dt><dd>the unit tests at commit and in CI.</dd>
+      <dt>Enforced by</dt><dd><code>tests/unit/test_layers.py</code>. The test reads every module's imports with <code>ast</code>. A front never imports the other front, the service layer imports neither, and a domain package imports no front and no service.</dd>
+      <dt>Evidence</dt><dd>the test fails on any new edge the wrong way.</dd>
+    </dl>
+
+    <h3>One folder per feature</h3>
+    <dl class="entry">
+      <dt>Stops</dt><dd>one feature spread over many folders, and imports that tangle features together.</dd>
+      <dt>Runs</dt><dd>the test suite.</dd>
+      <dt>Enforced by</dt><dd><code>tests/unit/test_layout.py</code>, which tags each module with its feature and allows an import between features only along a listed edge.</dd>
+      <dt>Evidence</dt><dd>every known exception is listed by name with the step that removes it. An exception that no longer happens fails the test, and that keeps the list current.</dd>
+    </dl>
+
+    <h3>The framework never imports the product</h3>
+    <dl class="entry">
+      <dt>Stops</dt><dd>the shared engine turning into a private module of one product.</dd>
+      <dt>Runs</dt><dd><code>make audits</code> and CI.</dd>
+      <dt>Enforced by</dt><dd><code>scripts/import_direction_audit.py</code>.</dd>
+      <dt>Evidence</dt><dd>126 framework modules scanned, 0 forbidden imports.</dd>
+    </dl>
+
+    <h3>Files under 700 lines</h3>
+    <dl class="entry">
+      <dt>Stops</dt><dd>a file that has stopped having one responsibility.</dd>
+      <dt>Runs</dt><dd><code>make audits</code> and CI.</dd>
+      <dt>Enforced by</dt><dd><code>scripts/file_size_audit.py --cap 700</code>.</dd>
+      <dt>Evidence</dt><dd>the cap was written in <code>CLAUDE.md</code> long before anything measured it, and two files drifted to 722 and 713 lines. The largest file today has 692.</dd>
+    </dl>
+
+    <h3>No constant without an importer</h3>
+    <dl class="entry">
+      <dt>Stops</dt><dd>constants left behind by a rename or a removed feature.</dd>
+      <dt>Runs</dt><dd><code>make audits</code> and CI.</dd>
+      <dt>Enforced by</dt><dd><code>scripts/dead_constant_audit.py</code>. The script resolves each import to its module instead of matching names.</dd>
+      <dt>Evidence</dt><dd>two constants packages declare many of the same names. A sweep by name called dead constants live. That mistake hid 40 of the 344 constants this audit removed. Today 117 constants all have an importer.</dd>
+    </dl>
+
+    <h3>Checks stay declarative</h3>
+    <dl class="entry">
+      <dt>Stops</dt><dd>a check's verification turning from a shared rule file back into private code.</dd>
+      <dt>Runs</dt><dd><code>make audits</code> and CI.</dd>
+      <dt>Enforced by</dt><dd><code>scripts/declarative_audit.py --floor 49</code>, a floor that may only rise.</dd>
+      <dt>Evidence</dt><dd>each time the floor came down, the CI file records the owner's decision and the reason.</dd>
+    </dl>
+
+    <h2 id="behaviour-and-conformance">Behaviour and conformance</h2>
+
+    <h3>Tests with a coverage floor</h3>
+    <dl class="entry">
+      <dt>Stops</dt><dd>untested code paths.</dd>
+      <dt>Runs</dt><dd>the fast unit tests at commit, the full suite in CI and in <code>make test-ci</code>.</dd>
+      <dt>Enforced by</dt><dd>pytest with <code>--cov-fail-under=65</code>.</dd>
+      <dt>Evidence</dt><dd>the floor is a number in <code>make/test.mk</code> and in <code>ci.yml</code>, run with the same arguments.</dd>
+    </dl>
+
+    <h3>Tests in random order</h3>
+    <dl class="entry">
+      <dt>Stops</dt><dd>tests that pass only because another test ran first and left something behind.</dd>
+      <dt>Runs</dt><dd>every pytest run: the commit hook, <code>make test</code>, <code>make test-ci</code> and CI. CI also spreads the tests over every core.</dd>
+      <dt>Enforced by</dt><dd>pytest-randomly. It shuffles the order on each run. The last line of the run prints the seed, and <code>--randomly-seed=N</code> replays that order.</dd>
+      <dt>Evidence</dt><dd>turning it on exposed two tests that could not share a run. Later it caught two tests that read build-time files that are not in git; one seed failed both. The <a href="../testing/index.html">testing page</a> tells both stories.</dd>
+    </dl>
+
+    <h3>Property tests with generated inputs</h3>
+    <dl class="entry">
+      <dt>Stops</dt><dd>code that works on the inputs its authors wrote and fails on the ones they did not think of.</dd>
+      <dt>Runs</dt><dd><span class="tag runs">runs</span> in every arghos test run. <span class="tag proposal">proposal</span> for miri-py and house-rules.</dd>
+      <dt>Enforced by</dt><dd>Hypothesis, which generates inputs for a stated property, shrinks a failure to its smallest input and saves it to try first next time.</dd>
+      <dt>Evidence</dt><dd>arghos holds its clarity checks to properties such as "the same text gives the same report", and its prompt fence to "no document can close its fence". The <a href="../testing/index.html">testing page</a> lists them. It also names the places in miri-py and house-rules where a property would help.</dd>
+    </dl>
+
+    <h3>The dogfood score</h3>
+    <dl class="entry">
+      <dt>Stops</dt><dd>miri-py shipping a wheel that its own standard would fail, and documentation that cites a stale score.</dd>
+      <dt>Runs</dt><dd>CI.</dd>
+      <dt>Enforced by</dt><dd>a step that builds miri-py's wheel and scores it twice, then asserts pinned results: 98 with 64 points assessed, and 99 with 74 points assessed when examples run.</dd>
+      <dt>Evidence</dt><dd>the step prints its numbers from the pins themselves. The comment above that print records why: a printed line once kept stating old numbers for several commits, because a print cannot fail.</dd>
+    </dl>
+
+    <h3>The conformance map</h3>
+    <dl class="entry">
+      <dt>Stops</dt><dd>a standard check losing its last test while the suite stays green.</dd>
+      <dt>Runs</dt><dd><code>make audits</code> and CI.</dd>
+      <dt>Enforced by</dt><dd><code>scripts/conformance_map_audit.py</code>. The script pins how many checks in each family a test covers.</dd>
+      <dt>Evidence</dt><dd>it reports 18 of 18 pinned for both the surface family and the consumer family.</dd>
+    </dl>
+
+    <h3>The docs site builds clean</h3>
+    <dl class="entry">
+      <dt>Stops</dt><dd>a broken link, or a page dropped from the navigation.</dd>
+      <dt>Runs</dt><dd>CI.</dd>
+      <dt>Enforced by</dt><dd><code>mkdocs build --strict</code>, the strict mode that turns warnings into a failure.</dd>
+      <dt>Evidence</dt><dd>before this step, only whoever happened to build the site locally found those mistakes.</dd>
+    </dl>
+
+    <h2 id="the-agent-loop">The agent loop</h2>
+
+    <h3>The edit hook and the Stop hook</h3>
+    <dl class="entry">
+      <dt>Stops</dt><dd>an agent adding a violation and moving on before anyone sees it.</dd>
+      <dt>Runs</dt><dd>inside the coding agent, after each edit and at the end of each turn. Claude Code is the agent wired today.</dd>
+      <dt>Enforced by</dt><dd><code>house-rules hook edit</code> and <code>house-rules hook stop</code>, wired in <code>.claude/settings.json</code>.</dd>
+      <dt>Evidence</dt><dd><code>tests/unit/test_house_rules_gate.py</code> fails if either hook is unwired, or if a hook runs a script instead of the runner. The <a href="../tools/claude-code/index.html">Claude Code page</a> describes both hooks.</dd>
+    </dl>
+
+    <h2 id="release-and-supply-chain">Release and supply chain</h2>
+
+    <h3>A release needs a green commit</h3>
+    <dl class="entry">
+      <dt>Stops</dt><dd>a tag pushed before CI has seen its commit.</dd>
+      <dt>Runs</dt><dd>on a tag push.</dd>
+      <dt>Enforced by</dt><dd>the first step of <code>release.yml</code>. It refuses to release without a passing CI run on that exact commit.</dd>
+      <dt>Evidence</dt><dd>version 0.9.0 shipped without one, and a consumer installed it before anyone noticed.</dd>
+    </dl>
+
+    <h3>The release builds through its own gate</h3>
+    <dl class="entry">
+      <dt>Stops</dt><dd>a wheel that fails a MUST check reaching the release page, and a tag named for a version it does not contain.</dd>
+      <dt>Runs</dt><dd>on a tag push.</dd>
+      <dt>Enforced by</dt><dd>a check that the tag matches the packaged version, then <code>miri build --verify</code>, a score, an SBOM, the advisories and <code>SHA256SUMS</code>.</dd>
+      <dt>Evidence</dt><dd>the score report and the checksums ship beside the wheel.</dd>
+    </dl>
+
+    <h3>Pinned actions and read-only workflows</h3>
+    <dl class="entry">
+      <dt>Stops</dt><dd>a moved tag in a third-party action changing what CI runs, and a job with more access than it needs.</dd>
+      <dt>Runs</dt><dd>every workflow.</dd>
+      <dt>Enforced by</dt><dd>each action pinned to a commit SHA, and <code>permissions: contents: read</code> on CI.</dd>
+      <dt>Evidence</dt><dd>the workflow files themselves; no test checks the pins yet.</dd>
+    </dl>
+
+    <h2 id="prose">Prose</h2>
+    <h3>Documentation checked with arghos <span class="tag convention">convention</span></h3>
+    <dl class="entry">
+      <dt>Stops</dt><dd>pages that read as machine-written, and sentences a reader will misread.</dd>
+      <dt>Runs</dt><dd>when an agent or a person loads the <code>prose-check</code> skill before editing prose.</dd>
+      <dt>Enforced by</dt><dd>nothing automatic yet; no hook or CI step runs arghos in miri-py.</dd>
+      <dt>Evidence</dt><dd>every page of this site passes the two free checks. The <a href="../tools/arghos/index.html">arghos page</a> gives the thresholds.</dd>
+    </dl>
+
+    <h2 id="proposed-guardrails">Proposed guardrails <span class="tag proposal">proposal</span></h2>
+    <p>Audits of the checks in several other repositories led to a written proposal for release and testing rails. None of these proposals is built. They are listed here because they extend the same ideas to work that crosses repositories.</p>
+    <ul>
+      <li><strong>One shared runner per check.</strong> One entry point reads each repository's config, and the commit hook, CI and make all call it the same way.</li>
+      <li><strong>Every commit names its work item.</strong> A commit-message hook checks that the trailer names an item that exists, or gives a reason for having none.</li>
+      <li><strong>A doc map.</strong> A commit that touches a mapped code path also touches its document, or says why not.</li>
+      <li><strong>Branch coverage of the diff.</strong> New and changed branches must be covered, because coverage of the whole repository hides an untested new <code>if</code>.</li>
+      <li><strong>A mutation report on the release candidate.</strong> A test that survives a flipped <code>&lt;</code> runs the code without checking what it does.</li>
+      <li><strong>Schemas compatible both ways.</strong> A field newly required in a response or a request fails the pull request unless the release is a breaking one.</li>
+      <li><strong>Property tests where input is open.</strong> New parsers and anything that reads outside input get a property test with a list of boundaries.</li>
+      <li><strong>Every escaped bug gets a check.</strong> A bug found in production records which guardrail should have caught it.</li>
+    </ul>
+
+    <section class="sources">
+      <h2 id="sources">Sources</h2>
+      <ul>
+        <li><code>.github/workflows/ci.yml</code> (the comment above each step), <code>.github/workflows/release.yml</code></li>
+        <li><code>make/test.mk</code>, <code>pyproject.toml</code> (<code>[tool.mypy]</code>, <code>[tool.basedpyright]</code>), <code>house-rules.toml</code>, <code>.claude/settings.json</code></li>
+        <li><code>scripts/isinstance_audit.py</code>, <code>scripts/index_literal_audit.py</code>, <code>scripts/check_id_audit.py</code>, <code>scripts/import_direction_audit.py</code>, <code>scripts/file_size_audit.py</code>, <code>scripts/dead_constant_audit.py</code>, <code>scripts/declarative_audit.py</code>, <code>scripts/conformance_map_audit.py</code>; each was run on December 24, 2026</li>
+        <li><code>tests/unit/test_layers.py</code>, <code>tests/unit/test_layout.py</code>, <code>tests/unit/test_house_rules_gate.py</code></li>
+        <li><code>house-rules/src/house_rules/rules/state-compare.yml</code>, <code>house-rules/src/house_rules/rules/state-write.yml</code>, <code>house-rules/rule-tests/</code>, <code>docs/project/house-rules/plan.md</code> (step H4d); <code>house-rules check</code>, run on December 26, 2026</li>
+        <li>The proposed rails come from two internal write-ups, a checks audit and a release coordination proposal, both dated December 22, 2026.</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="site">
+    <p>Questions, corrections or ideas? Reach out at <a href="mailto:miri@patitur.com">miri@patitur.com</a>.</p>
+    <p>EDLC, a first draft. Every page ends with its sources. Tags: <span class="tag runs">runs</span> today, <span class="tag proposal">proposal</span> not built, <span class="tag convention">convention</span> written but unchecked.</p>
+  </footer>
+</body>
+</html>

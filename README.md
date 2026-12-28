@@ -1,48 +1,64 @@
 # EDLC: the Enterprise Development Lifecycle
 
-EDLC is the path a change takes from the first edit to a tagged release, together with the checks that run along that
-path. A coding agent now makes most of the edits, and a person reviews and commits them, so the checks have to work for
-both. This site documents those checks: the guardrails, the code patterns they enforce and the tools that run them.
+EDLC is our play on SDLC, the software development lifecycle, and ADLC, the agent development lifecycle. ADLC usually
+means building AI agents. EDLC is about building enterprise software with them: a coding agent makes most of the edits,
+and a person reviews and commits them.
+
+Agentic coding is a loop, and the loop is only as good as the checks in it. This site goes into the detail of those
+checks, from the first edit to a tagged release: the guardrails, the code patterns they enforce and the tools that run
+them.
 
 ## Reading the site
 
-Run `make site` and open the address it prints, or open `index.html` in a browser straight from this folder. The site is
-static HTML with no build step and no framework. Its one script is the light and dark switch. It makes no network request
-and works offline.
+Run `make site` and open the address it prints, or open `docs/index.html` in a browser. The site is static HTML with no
+framework. Two small scripts add the light and dark switch and the "On this page" list. The site makes no network
+request and works offline.
 
 ## The layout
 
 ```
 edlc/
-  index.html                 the home page: what EDLC is, and what a guardrail means here
-  lifecycle/index.html       where each guardrail runs, from an edit to a release
-  guardrails/index.html      the catalogue: each guardrail, the risk it stops, where it runs, its evidence
-  patterns/index.html        the code patterns we enforce, and how each is enforced
-  testing/index.html         random test order, the test levels, and where tests run
-  lessons/index.html         general lessons from audits of our checks
-  tools/index.html           how the tools fit together
-  tools/<tool>/index.html    one page per tool: miri, house-rules, ast-grep, ruff, mypy,
-                             claude-code, arghos, wayfinder
-  tools/house-rules/rules/   the rule catalogue, linking to each rule's generated page
-  Makefile, make/            local commands: `make site` serves the site, `make lint` checks its prose
-  assets/style.css           the one stylesheet
-  assets/theme.js            the light and dark switch, the only script
-  assets/logo.svg            the logo in every page header
+  src/                         what we edit
+    site.toml                  the pages in the sidebar, their names, and the contact address
+    templates/base.html        the frame around every page: head, sidebar, breadcrumbs, footer
+    templates/macros.html      small pieces the pages repeat
+    pages/                     each page's own content, in one folder per page
+    static/                    the stylesheet, the two scripts and the logo, copied as they are
+  docs/                        the finished site, built from src/; never edit it by hand
+  scripts/build.py             renders src/ into docs/ with Jinja, for `make build`
+  scripts/check_docs.py        fails when docs/ is out of step with src/, for the hooks and CI
+  scripts/check_links.py       checks every link inside the site, for `make links`
+  scripts/python_rules.py      writes the Python rule pages from a house-rules release, for `make rules`
+  .pre-commit-config.yaml      the commit and push hooks, for `make hooks`
+  .github/workflows/site.yml   the build and link checks in CI
+  Makefile, make/              local commands; `make` lists them
 ```
 
-Every page is one folder with an `index.html`. A new page therefore never changes another page's address.
+After a change in `src/`, run `make build` and commit `src/` and `docs/` together. The first run makes a `.venv` folder
+with Jinja in it, and needs Python 3.11 or newer.
+
+Run `make hooks` once in each clone. A commit then stops when `docs/` does not match `src/`, and a push also checks the
+links and the prose. The prose checks need arghos on your `PATH`. CI repeats the build and link checks on every pull
+request, in case a hook was skipped.
+
+Only `docs/` is meant to be published. Every page is one folder with an `index.html`. A new page therefore never changes
+another page's address.
 
 ## Publishing
 
-The site is meant for GitHub Pages, served from the root of the `main` branch. To turn it on, open the repository's
-Settings, then Pages, and choose to deploy from the `main` branch and the `/ (root)` folder. After that, each push to
-`main` publishes the change. The empty `.nojekyll` file at the root tells Pages to serve the files as they are instead
+The site is meant for GitHub Pages, served from the `docs/` folder of the `main` branch. To turn it on, open the
+repository's Settings, then Pages, and choose to deploy from the `main` branch and the `/docs` folder. After that, each
+push to `main` publishes the change. The empty `docs/.nojekyll` file tells Pages to serve the files as they are instead
 of running them through Jekyll.
 
 ## Contributing
 
 [CONTRIBUTING.md](CONTRIBUTING.md) explains how to add a page, the rules for the content, the checks each page must
 pass, and how the figures, stylesheet and logo work.
+
+## Contact
+
+Questions, corrections or ideas? Reach out at [miri@patitur.com](mailto:miri@patitur.com).
 
 ## License
 
