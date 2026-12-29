@@ -144,7 +144,7 @@ CI | It must hold before a merge, or it is too slow for a commit | No
 Skill | The step takes judgment: drafting, reviewing, proposing | Yes, so a skill is never the only guard
 {% endcall %}
 
-The table generalises the lesson of our audits: every check that matters runs in CI, and the earlier copies exist to give faster feedback. The [lessons page](../lessons/index.html) tells how that lesson was learned.
+The table generalises the lesson of our audits: every check that matters runs in CI, and the earlier copies exist to give faster feedback. The page on [checks that run](../lessons/checks-that-run/index.html) tells how that lesson was learned.
 
 {% call sources() %}
 `.claude/settings.json`, `house-rules.toml`, `house-rules/src/house_rules/docs/claude-code-hooks.md`, `house-rules/src/house_rules/docs/upgrading.md`, `.claude/skills/`, `.claude/commands/`

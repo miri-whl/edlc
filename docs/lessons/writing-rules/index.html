@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Write a rule that holds</title>
+  <meta name="claude:search" content="Lessons on writing a new check: when a review finding should become one, how to test it against the checker it replaces, and what to do about a false alarm.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script src="../../assets/theme.js"></script>
+  <script src="../../assets/toc.js" defer></script>
+</head>
+<body>
+  <!-- Built from src/pages/lessons/writing-rules/index.md. Do not edit: change the source and run `make build`. -->
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="site">
+    <a class="brand" href="../../index.html"><img src="../../assets/logo.svg" alt="EDLC home" width="132" height="30"></a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../lifecycle/index.html">Lifecycle</a></li>
+        <li><a href="../../guardrails/index.html">Guardrails</a></li>
+        <li><a href="../../skills/index.html">Skills</a></li>
+        <li><a href="../../mcp/index.html">MCP servers</a></li>
+        <li><a href="../../testing/index.html">Testing</a></li>
+        <li><a href="../../lessons/index.html" aria-current="true">Lessons</a>
+          <ul>
+            <li><a href="../../lessons/one-check/index.html">One copy of a check</a></li>
+            <li><a href="../../lessons/checks-that-run/index.html">Checks that run</a></li>
+            <li><a href="../../lessons/writing-rules/index.html" aria-current="page">Writing rules</a></li>
+            <li><a href="../../lessons/trusting-results/index.html">Trusting results</a></li>
+            <li><a href="../../lessons/commonality/index.html">Commonality</a></li>
+          </ul>
+        </li>
+        <li><a href="../../tools/index.html">Tools</a></li>
+        <li><a href="../../contribute/index.html">Contribute</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main">
+    <p class="crumbs"><a href="../../index.html">Home</a> / <a href="../../lessons/index.html">Lessons</a> / <span aria-current="page">Writing rules</span></p>
+<h1>Write a rule that holds</h1>
+<p class="lede">These lessons are about the rule itself: when to write one, how to test it and how to fix it.</p>
+<h2 id="a-finding-seen-twice-becomes-a-check">A finding seen twice becomes a check</h2>
+<p>Review findings repeat when the standard lives only in a document or a skill. The release proposal turned this into a principle: fix a finding the first time, and write the check that stops a third the second time. miri-py's check-id audit exists because two check ids matched nothing for as long as they existed, and its local house rule <code>outcome-status-compare</code> exists because the same comparison kept coming back after the type sweep removed it.</p>
+<h2 id="compare-a-new-rule-with-the-checker-it-replaces">Compare a new rule with the checker it replaces</h2>
+<p>Pattern rules can be wrong without anyone noticing. In a trial that rewrote five existing checkers as ast-grep rules, two of the drafts were faulty: one raised 3 false alarms and one missed 509 cases. Running each draft beside the checker it replaced exposed both. For the other checks, the counts matched line for line.</p>
+<h2 id="fix-a-false-alarm-in-the-rule">Fix a false alarm in the rule</h2>
+<p>The house rule <code>record-spill</code> flags a call that passes two fields of one record as separate arguments. wayfinder reported a false alarm on <code>make_archive(..., root_dir=out.parent, base_dir=out.name)</code>. The two values are parts of a path, and the function needs them apart.</p>
+<p>An ignore comment would have silenced that one line and left the same alarm waiting in every other repository. house-rules 0.2.0 changed the rule: it now skips a pair when both fields are path parts. We ran the old and the new rule on the same two calls. The old one flagged the archive call and a real spill, <code>Person(p.name, p.age)</code>. The new one flags only <code>Person</code>.</p>
+<p><strong>The lesson:</strong> correct the rule, and add the false alarm to its tests as code it must leave alone. Then check that the rule still finds a real case. Keep ignore comments for a line that breaks the rule on purpose.</p>
+    <section class="sources">
+      <h2 id="sources">Sources</h2>
+      <ul>
+        <li>An internal release coordination proposal, dated December 22, 2026</li>
+        <li>An internal proposal for ast-grep house rules, dated December 23, 2026</li>
+        <li>miri-py: <code>docs/project/house-rules/explained.md</code>, sections 2 and 5 (at commit <code>58d07bd</code>)</li>
+        <li><code>house-rules/CHANGELOG.md</code> (0.1.2 and 0.2.0), <code>house-rules/src/house_rules/rules/record-spill.yml</code> at tags <code>house-rules-v0.1.2</code> and <code>house-rules-v0.2.0</code>, both run on December 26, 2026</li>
+      </ul>
+    </section>
+
+  </main>
+  <footer class="site">
+    <p>Questions, corrections or ideas? Reach out at <a href="mailto:miri@patitur.com">miri@patitur.com</a>, or see <a href="../../contribute/index.html">how to contribute</a>.</p>
+    <p>EDLC, a first draft. Every page ends with its sources. Tags: <span class="tag runs">runs</span> today, <span class="tag proposal">proposal</span> not built, <span class="tag convention">convention</span> written but unchecked.</p>
+    <p class="analytics" hidden>We count visits with Google Analytics if you allow it. <button type="button">Change your choice</button></p>
+  </footer>
+  <script src="../../assets/analytics.js" data-id="G-1WT5BL504P" data-host="miri-whl.github.io"></script>
+</body>
+</html>
