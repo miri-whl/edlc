@@ -84,7 +84,7 @@ The report also names any condition the agent had to invent. A failure that appe
 
 ## What it has found
 
-A pass on our release proposal refuted two of its eleven claim groups and found six more only partly correct. The [lessons page](../../lessons/index.html) says what we took from it. In arghos, version 0.2.8 fixed the defects a pass had found in a real report.
+A pass on our release proposal refuted two of its eleven claim groups and found six more only partly correct. The [lesson on agreement](../../lessons/trusting-results/index.html#agreement-between-agents-is-no-evidence) says what we took from it. In arghos, version 0.2.8 fixed the defects a pass had found in a real report.
 
 ## When to use it
 

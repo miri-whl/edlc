@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Check the result before you trust it</title>
+  <meta name="claude:search" content="Lessons on results that looked right and were not: numbers typed by hand, agents that agreed, a tool that found nothing, and two errors that matched.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script src="../../assets/theme.js"></script>
+  <script src="../../assets/toc.js" defer></script>
+</head>
+<body>
+  <!-- Built from src/pages/lessons/trusting-results/index.md. Do not edit: change the source and run `make build`. -->
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="site">
+    <a class="brand" href="../../index.html"><img src="../../assets/logo.svg" alt="EDLC home" width="132" height="30"></a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../lifecycle/index.html">Lifecycle</a></li>
+        <li><a href="../../guardrails/index.html">Guardrails</a></li>
+        <li><a href="../../skills/index.html">Skills</a></li>
+        <li><a href="../../mcp/index.html">MCP servers</a></li>
+        <li><a href="../../testing/index.html">Testing</a></li>
+        <li><a href="../../lessons/index.html" aria-current="true">Lessons</a>
+          <ul>
+            <li><a href="../../lessons/one-check/index.html">One copy of a check</a></li>
+            <li><a href="../../lessons/checks-that-run/index.html">Checks that run</a></li>
+            <li><a href="../../lessons/writing-rules/index.html">Writing rules</a></li>
+            <li><a href="../../lessons/trusting-results/index.html" aria-current="page">Trusting results</a></li>
+            <li><a href="../../lessons/commonality/index.html">Commonality</a></li>
+          </ul>
+        </li>
+        <li><a href="../../tools/index.html">Tools</a></li>
+        <li><a href="../../contribute/index.html">Contribute</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main">
+    <p class="crumbs"><a href="../../index.html">Home</a> / <a href="../../lessons/index.html">Lessons</a> / <span aria-current="page">Trusting results</span></p>
+<h1>Check the result before you trust it</h1>
+<p class="lede">A result can look right and still be wrong. These lessons are about testing the answer before you act on it.</p>
+<h2 id="compute-numbers-never-type-them">Compute numbers; never type them</h2>
+<p>Any number a person or an agent has to remember to update goes stale. In one audited repository, a plan's progress percentage, typed by hand, still read 39 per cent weeks later. In miri-py's CI, a printed line kept stating old dogfood scores for several commits after the pins moved, because a print cannot fail. The line now prints from the pinned values themselves.</p>
+<h2 id="agreement-between-agents-is-no-evidence">Agreement between agents is no evidence</h2>
+<p>Two agents that agree prove nothing on their own. An agent's objection should cite a file and a line in the objector's own repository. We use a <a href="../../skills/falsify/index.html"><code>/falsify</code></a> command for claims that matter: a fresh agent tries to disprove the claim, and the agent that wrote the claim is never the one to attack it. A falsify pass on the release proposal refuted two of its eleven claim groups and found six more only partly correct.</p>
+<h2 id="ask-a-tool-something-you-already-know">Ask a tool something you already know</h2>
+<p>Serena, the server we use to find code by symbol, leaves callers out when its language server cannot resolve the installed packages. It reports no error, so a wrong answer looks the same as &quot;nothing calls this&quot;.</p>
+<p><strong>The lesson:</strong> before trusting a tool's &quot;nothing found&quot;, ask it for something you know is there. miri-py's <a href="../../mcp/serena/index.html#prove-it-first">Serena setup</a> does this, and turns its hooks on only after the right answer.</p>
+<h2 id="two-errors-also-match">Two errors also match</h2>
+<p>We built 144 documents before and after a refactor and compared them byte for byte. The first run matched, because both versions had failed with the same error.</p>
+<p><strong>The lesson:</strong> check that the recorded runs succeeded before you trust a match. Then break something on purpose and see the comparison fail. In the next refactor, one broken marker changed 726 of 1,514 outputs.</p>
+    <section class="sources">
+      <h2 id="sources">Sources</h2>
+      <ul>
+        <li>An internal audit of checks across four repositories, dated December 22, 2026</li>
+        <li>An internal release coordination proposal, dated December 22, 2026</li>
+        <li>miri-py: <code>.github/workflows/ci.yml</code>, <code>.claude/commands/falsify.md</code></li>
+        <li>miri-py: <code>docs/project/serena/plan.md</code>, on a branch, December 27, 2026</li>
+      </ul>
+    </section>
+
+  </main>
+  <footer class="site">
+    <p>Questions, corrections or ideas? Reach out at <a href="mailto:miri@patitur.com">miri@patitur.com</a>, or see <a href="../../contribute/index.html">how to contribute</a>.</p>
+    <p>EDLC, a first draft. Every page ends with its sources. Tags: <span class="tag runs">runs</span> today, <span class="tag proposal">proposal</span> not built, <span class="tag convention">convention</span> written but unchecked.</p>
+    <p class="analytics" hidden>We count visits with Google Analytics if you allow it. <button type="button">Change your choice</button></p>
+  </footer>
+  <script src="../../assets/analytics.js" data-id="G-1WT5BL504P" data-host="miri-whl.github.io"></script>
+</body>
+</html>

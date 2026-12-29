@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Commonality: finding copies that should be one</title>
+  <meta name="claude:search" content="How to find code that was copied and renamed, decide which copies to merge, and merge them without changing a public API. Covers a test of eight clone detectors, the merge rules, and a proposed check.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script src="../../assets/theme.js"></script>
+  <script src="../../assets/toc.js" defer></script>
+</head>
+<body>
+  <!-- Built from src/pages/lessons/commonality/index.md. Do not edit: change the source and run `make build`. -->
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="site">
+    <a class="brand" href="../../index.html"><img src="../../assets/logo.svg" alt="EDLC home" width="132" height="30"></a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../lifecycle/index.html">Lifecycle</a></li>
+        <li><a href="../../guardrails/index.html">Guardrails</a></li>
+        <li><a href="../../skills/index.html">Skills</a></li>
+        <li><a href="../../mcp/index.html">MCP servers</a></li>
+        <li><a href="../../testing/index.html">Testing</a></li>
+        <li><a href="../../lessons/index.html" aria-current="true">Lessons</a>
+          <ul>
+            <li><a href="../../lessons/one-check/index.html">One copy of a check</a></li>
+            <li><a href="../../lessons/checks-that-run/index.html">Checks that run</a></li>
+            <li><a href="../../lessons/writing-rules/index.html">Writing rules</a></li>
+            <li><a href="../../lessons/trusting-results/index.html">Trusting results</a></li>
+            <li><a href="../../lessons/commonality/index.html" aria-current="page">Commonality</a></li>
+          </ul>
+        </li>
+        <li><a href="../../tools/index.html">Tools</a></li>
+        <li><a href="../../contribute/index.html">Contribute</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main">
+    <p class="crumbs"><a href="../../index.html">Home</a> / <a href="../../lessons/index.html">Lessons</a> / <span aria-current="page">Commonality</span></p>
+<h1>Commonality: finding copies that should be one</h1>
+<p class="lede">Coding agents copy well. Ask for a second report like the first, and the agent copies the method into a new class and renames the nouns. Both versions work. Then someone fixes a bug in one of them.</p>
+    <div class="status">
+      <p><span class="tag runs">runs</span> We audited one Python service of about 465,000 lines and tested eight detectors on it, on December 29, 2026. <span class="tag proposal">proposal</span> The check described at the end is not built yet. We plan to add it to <a href="../../tools/house-rules/index.html">house-rules</a>.</p>
+    </div>
+<h2 id="what-a-renamed-copy-looks-like">What a renamed copy looks like</h2>
+<p>These two methods are made up, but the pattern is the one we found. The first counts orders by customer:</p>
+<pre><code class="language-python">return cls(
+    customers=[
+        CustomerCount(
+            customer_id=customer.customer_id,
+            customer_name=customer.customer_name,
+            order_count=customer.order_count,
+            percentage=share(customer.order_count, result.total_orders),
+        )
+        for customer in result.customers
+    ],
+    total_orders=result.total_orders,
+    total_customers=result.total_customers,
+)
+</code></pre>
+<p>The second counts them by product. Only the noun changes:</p>
+<pre><code class="language-python">return cls(
+    products=[
+        ProductCount(
+            product_id=product.product_id,
+            product_name=product.product_name,
+            order_count=product.order_count,
+            percentage=share(product.order_count, result.total_orders),
+        )
+        for product in result.products
+    ],
+    total_orders=result.total_orders,
+    total_products=result.total_products,
+)
+</code></pre>
+<p>A duplicate check that compares whole lines finds almost nothing here, because nearly every line contains the noun. Research calls this <em>code clone detection</em>, and it sorts copies into four types:</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Type</th><th>What it means</th><th>Found by comparing lines?</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>The same code, apart from spacing and comments</td><td>Often</td></tr>
+          <tr><td>2</td><td>The same structure with other names or values, as above</td><td>No</td></tr>
+          <tr><td>3</td><td>Type 2, with a few statements added or changed</td><td>No</td></tr>
+          <tr><td>4</td><td>Different code that does the same thing</td><td>No, and we did not test for it</td></tr>
+        </tbody>
+      </table>
+    </div>
+<h2 id="what-to-look-for">What to look for</h2>
+<p>Our audit looked for five kinds of commonality. A detector reports copied code without saying which kind it is. Our own scanner sorts the copies, because it reads classes and fields.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Kind</th><th>Example</th><th>Usual fix</th></tr></thead>
+        <tbody>
+          <tr><td>Sibling methods with renamed fields</td><td>The two methods above</td><td>A generic function</td></tr>
+          <tr><td>Parallel classes</td><td>The same fields in the same order, with one noun changed</td><td>One generic record, for internal classes only</td></tr>
+          <tr><td>Repeated field declarations</td><td>The same <code>Field(...)</code> in many models</td><td>An <code>Annotated</code> alias, which leaves the schema alone</td></tr>
+          <tr><td>Functions that differ only by a type</td><td>The same query for six tables</td><td>A function with a type variable</td></tr>
+          <tr><td>Repeated blocks in route handlers</td><td>The same <code>except</code> block in every route</td><td>One handler for the whole app</td></tr>
+        </tbody>
+      </table>
+    </div>
+<p>The scanner reported 759 groups in that service. It graded 323 of them as worth acting on, and estimated that merging them would remove about 4,500 lines. The largest finding was error handling: 110 copies of a similar <code>except</code> block across 24 route files.</p>
+<h2 id="from-a-report-to-a-merge">From a report to a merge</h2>
+    <figure>
+      <div class="scroll">
+      <svg class="map" viewBox="0 0 736 176" role="img" aria-labelledby="figure-1-title figure-1-desc">
+        <title id="figure-1-title">From a report to a merge</title>
+        <desc id="figure-1-desc">Five stations from left to right: find, rank, judge, merge and lock. A tool does the first two, a person decides at the third, the agent does the fourth and a check holds the fifth. A long return track leads from lock back to find for the next group of copies.</desc>
+        <defs><marker id="arrow-1" viewBox="0 0 10 10" refX="4" refY="5" markerWidth="2.2" markerHeight="2.2" orient="auto"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+        <path class="map-line types" d="M72 116H664"/>
+<path class="map-loop" d="M664 106V52l-10 -10H82l-10 10V88" marker-end="url(#arrow-1)"/>
+<text class="mid" x="368" y="28">next group of copies</text>
+<rect class="map-stop" x="62" y="106" width="20" height="20" rx="10"/>
+<rect class="map-stop" x="210" y="106" width="20" height="20" rx="10"/>
+<rect class="map-stop" x="358" y="106" width="20" height="20" rx="10"/>
+<rect class="map-stop" x="506" y="106" width="20" height="20" rx="10"/>
+<rect class="map-stop" x="654" y="106" width="20" height="20" rx="10"/>
+<text class="name mid" x="72" y="150">1. Find</text><text class="muted mid" x="72" y="168">a detector</text>
+<text class="name mid" x="220" y="150">2. Rank</text><text class="muted mid" x="220" y="168">size and repeats</text>
+<text class="name mid" x="368" y="150">3. Judge</text><text class="muted mid" x="368" y="168">merge or leave</text>
+<text class="name mid" x="516" y="150">4. Merge</text><text class="muted mid" x="516" y="168">the right shape</text>
+<text class="name mid" x="664" y="150">5. Lock</text><text class="muted mid" x="664" y="168">lower the count</text>
+      </svg>
+      </div>
+      <figcaption>Figure 1. Tools do the first two steps well. The third one needs a person.</figcaption>
+    </figure>
+<h2 id="find-use-a-tool-that-ignores-names">1. Find: use a tool that ignores names</h2>
+<p>We gave each detector 30 copies that we already knew about. Seven of them were renamed.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Detector</th><th>Renamed copies</th><th>All copies</th><th>Time</th><th>Reports</th></tr></thead>
+        <tbody>
+          <tr><td>jscpd 5.5, told to ignore names and literals</td><td>7 of 7</td><td>30 of 30</td><td>0.9 s</td><td>7,256</td></tr>
+          <tr><td>Our own scanner</td><td>7 of 7</td><td>30 of 30</td><td>3.9 s</td><td>758</td></tr>
+          <tr><td>Clone Digger, at distance 20</td><td>7 of 7</td><td>30 of 30</td><td>52 s</td><td>583,069</td></tr>
+          <tr><td>pyDoppelgangerHunt, with <code>--complex-expressions</code></td><td>7 of 7</td><td>26 of 30</td><td>126 s</td><td>6,902</td></tr>
+          <tr><td>PyChase</td><td>7 of 7</td><td>26 of 30</td><td>39 s</td><td>50,832</td></tr>
+          <tr><td>Our line-based check</td><td>0 of 7</td><td>16 of 30</td><td>1.8 s</td><td>6,082</td></tr>
+          <tr><td>PMD CPD</td><td>0 of 7</td><td>14 of 30</td><td>3.2 s</td><td>3,894</td></tr>
+          <tr><td>pylint's <code>symilar</code></td><td>0 of 7</td><td>11 of 30</td><td>425 s</td><td>881</td></tr>
+          <tr><td>jscpd 5.5, default settings</td><td>0 of 7</td><td>8 of 30</td><td>0.5 s</td><td>1,054</td></tr>
+        </tbody>
+      </table>
+    </div>
+<p>Every tool that ignores names found all seven renamed copies. Every tool that compares names found none. jscpd appears twice because two flags move it from the last row to the first:</p>
+<pre><code>npx -y jscpd@5.5.0 src -f python --ignore-identifiers --ignore-literals
+</code></pre>
+<p>We ran it on the two methods above. With the flags it reports the pair, and without them it reports nothing.</p>
+<p>Check that a flag does something before you rely on it. PMD CPD accepts the same two flags for Python, and its report is identical with and without them.</p>
+<p>We had written our own scanner before we ran this test, and jscpd found the same 30 copies in a quarter of the time.</p>
+<p><strong>The lesson:</strong> adopt the detector, and own the judgment. Try the existing tools, with their options, before you build one. Spend the effort on the steps below, which no tool does for you.</p>
+<h2 id="rank-most-reports-are-noise">2. Rank: most reports are noise</h2>
+<p>Reviewer agents judged samples of the reports without knowing which tool made them. Of 90 reports picked at random, 10 were worth merging. The largest reports were better: 6 of the top 10 from jscpd, and all 10 from pyDoppelgangerHunt.</p>
+<p>Four things separate a copy worth merging from a coincidence:</p>
+<ul>
+<li><strong>Size.</strong> A copied function of 60 lines is worth more than a copied block of six.</li>
+<li><strong>Repetition.</strong> A block of five lines looks trivial until it appears 57 times.</li>
+<li><strong>What differs.</strong> Copies that differ by one noun or one type are usually worth merging. Two lists of unrelated fields only look alike.</li>
+<li><strong>The package.</strong> Two packages that ship separately cannot always share code, so a pair across them is often deliberate.</li>
+</ul>
+<h2 id="judge-merge-it-or-leave-it">3. Judge: merge it or leave it</h2>
+<p>A copy is not always a mistake. One <a href="https://doi.org/10.1007/s10664-008-9076-6">study of cloned code</a> judged up to 71 per cent of the clones it looked at to be good for maintenance. Leave the copies alone when:</p>
+<ul>
+<li>the shared part is two lines</li>
+<li>the copies sit in packages that cannot import each other</li>
+<li>the code is about to be removed</li>
+<li>the copies are layers that are kept apart on purpose, such as a database row and an API model</li>
+</ul>
+<p>Merge them when a fix to one would have to be made in the others. In <a href="https://arxiv.org/abs/1701.05472">another study</a>, about half of the unintended differences between clones were faults.</p>
+<h2 id="merge-keep-the-public-shape">4. Merge: keep the public shape</h2>
+<p>&quot;Move it to a base class&quot; is the usual advice, and in a Pydantic codebase it can change your API. Pydantic puts inherited fields first. We ran the same model three ways, with Pydantic 2.11:</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>How the model is written</th><th>The JSON it produces</th></tr></thead>
+        <tbody>
+          <tr><td>All fields in the class</td><td><code>{&quot;customers&quot;:[&quot;a&quot;],&quot;total_orders&quot;:1}</code></td></tr>
+          <tr><td><code>total_orders</code> moved to a base class</td><td><code>{&quot;total_orders&quot;:1,&quot;customers&quot;:[&quot;a&quot;]}</code></td></tr>
+          <tr><td>A mixin that has methods and no fields</td><td><code>{&quot;customers&quot;:[&quot;a&quot;],&quot;total_orders&quot;:1}</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+<p>The OpenAPI schema changes in the same way. A shared field also needs one name, so <code>customers</code> and <code>products</code> would both become something like <code>items</code>. Our merge rules follow from that:</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Where the copies are</th><th>How to merge them</th><th>What users of the API see</th></tr></thead>
+        <tbody>
+          <tr><td>Internal records</td><td>One generic record</td><td>No change</td></tr>
+          <tr><td>Public models</td><td>Keep the classes and their field names. Share the steps through a generic function, or a mixin without fields</td><td>No change</td></tr>
+          <tr><td>Public models, with a base class that holds the fields</td><td>Only if the owner of the API accepts it</td><td>A new key order and a new schema</td></tr>
+        </tbody>
+      </table>
+    </div>
+<p>For the two methods above, the internal records become one <code>OrdersByGroup</code>, and one generic function builds the rows:</p>
+<pre><code class="language-python">def count_rows[Row](result: OrdersByGroup, make: Callable[[GroupCount, float], Row]) -&gt; list[Row]:
+    return [make(group, share(group.order_count, result.total_orders)) for group in result.groups]
+</code></pre>
+<p>Each public class keeps its own names and passes in a small function that builds its row. The JSON stays the same.</p>
+<h2 id="lock-a-count-that-only-falls">5. Lock: a count that only falls <span class="tag proposal">proposal</span></h2>
+<p>The check would work like the other <a href="../../tools/house-rules/index.html">house rules</a>: one command for the hook, <code>make</code> and CI, with a ceiling that may only fall. The audit and the test suggest how to build it:</p>
+<ul>
+<li><strong>Adopt the detector.</strong> Let jscpd find the copies. Write only the part that groups and ranks them and marks public modules.</li>
+<li><strong>Start with a report.</strong> Let it block nothing until the thresholds stop moving.</li>
+<li><strong>Count copies.</strong> A count of lines would move with every small edit.</li>
+<li><strong>List the deliberate copies.</strong> Give each one a reason, and only ever shorten the list.</li>
+<li><strong>Leave the merge to a person.</strong> The check counts, and a reviewer decides what to merge and how.</li>
+</ul>
+<h2 id="what-we-don-t-know">What we don't know</h2>
+<p>This was one codebase. Each sample held ten reports and each report had one judge, so read those numbers as most, half or few. The 30 known copies came from an audit that used our own scanner, which favours it in the detector table. Times come from one laptop with other work running.</p>
+    <section class="sources">
+      <h2 id="sources">Sources</h2>
+      <ul>
+        <li>Two internal reports, an audit of repeated code and an evaluation of clone detectors, both dated December 29, 2026: jscpd 5.5.0, pyDoppelgangerHunt at commit <code>b9966dd</code>, Clone Digger at <code>db4aa59</code>, PyChase at <code>aa2548e</code>, PMD 7.31.0 and pylint 3.3.9</li>
+        <li>The example, run on December 29, 2026 with jscpd 5.5.0 and Pydantic 2.11.7</li>
+        <li>The detectors: <a href="https://github.com/kucherenko/jscpd">jscpd</a>, <a href="https://github.com/jonathanschaab/pyDoppelgangerHunt">pyDoppelgangerHunt</a>, <a href="https://github.com/mathbeal/clonedigger-revival">Clone Digger</a>, <a href="https://github.com/Rudra644/PyChase">PyChase</a> and <a href="https://docs.pmd-code.org/latest/pmd_userdocs_cpd.html">PMD CPD</a></li>
+        <li>Finding renamed copies: B. S. Baker, <a href="https://doi.org/10.1109/WCRE.1995.514697">On finding duplication and near-duplication in large software systems</a>, WCRE 1995</li>
+        <li>The four types: C. K. Roy, J. R. Cordy and R. Koschke, <a href="https://doi.org/10.1016/j.scico.2009.02.007">Comparison and evaluation of code clone detection techniques and tools</a>, Science of Computer Programming, 2009</li>
+        <li>When copies help: C. J. Kapser and M. W. Godfrey, <a href="https://doi.org/10.1007/s10664-008-9076-6">&quot;Cloning considered harmful&quot; considered harmful</a>, Empirical Software Engineering, 2008</li>
+        <li>When copies hurt: E. Juergens and others, <a href="https://arxiv.org/abs/1701.05472">Do code clones matter?</a>, ICSE 2009</li>
+        <li>When a merge is safe: N. Tsantalis, D. Mazinanian and G. P. Krishnan, <a href="https://doi.org/10.1109/TSE.2015.2448531">Assessing the refactorability of software clones</a>, IEEE TSE, 2015</li>
+        <li>Refactoring tools: M. Mondal, C. K. Roy and K. A. Schneider, <a href="https://clones.usask.ca/pubfiles/articles/Mondal_SurveyCloneRefactoringJSS2019.pdf">A survey on clone refactoring and tracking</a>, Journal of Systems and Software, 2020</li>
+      </ul>
+    </section>
+
+  </main>
+  <footer class="site">
+    <p>Questions, corrections or ideas? Reach out at <a href="mailto:miri@patitur.com">miri@patitur.com</a>, or see <a href="../../contribute/index.html">how to contribute</a>.</p>
+    <p>EDLC, a first draft. Every page ends with its sources. Tags: <span class="tag runs">runs</span> today, <span class="tag proposal">proposal</span> not built, <span class="tag convention">convention</span> written but unchecked.</p>
+    <p class="analytics" hidden>We count visits with Google Analytics if you allow it. <button type="button">Change your choice</button></p>
+  </footer>
+  <script src="../../assets/analytics.js" data-id="G-1WT5BL504P" data-host="miri-whl.github.io"></script>
+</body>
+</html>

@@ -90,7 +90,7 @@ A rule that lacks these is still useful, as guidance. We call it a convention, a
 [Skills](skills/index.html)<br>The skills our agents use, how they pair with hooks, where each came from, and how [/falsify](skills/falsify/index.html) attacks a claim.
 [MCP servers](mcp/index.html)<br>The servers our agents call, how often, and how [Serena](mcp/serena/index.html) edits Python by symbol.
 [Testing](testing/index.html)<br>Randomness as a guardrail: random test order, random inputs with Hypothesis, and the test levels.
-[Lessons](lessons/index.html)<br>What audits of our checks across several repositories taught us.
+[Lessons](lessons/index.html)<br>What audits of our checks taught us, one theme to a page. [Commonality](lessons/commonality/index.html) shows how to find and merge copied code.
 [Tools](tools/index.html)<br>One page per tool: miri, house-rules, ast-grep, Ruff, mypy, Claude Code, arghos and wayfinder. The [house-rules page](tools/house-rules/index.html) leads to the Python rules and the code patterns.
 [Contribute](contribute/index.html)<br>How to report a mistake, share a lesson or change a page.
 {% endcall %}
@@ -100,5 +100,5 @@ A rule that lacks these is still useful, as guidance. We call it a convention, a
 `docs/project/house-rules/explained.md` (at commit `58d07bd`)
 wayfinder: `docs/architecture/method.md`
 [What is the agent development lifecycle (ADLC)?](https://www.ibm.com/think/topics/agent-development-lifecycle-adlc), for the usual meaning of ADLC
-The release coordination proposal behind the "what must happen is a check" idea is an internal document; its lessons are on the [lessons page](lessons/index.html).
+The release coordination proposal behind the "what must happen is a check" idea is an internal document; its lessons are in the [lessons section](lessons/index.html).
 {% endcall %}

@@ -92,7 +92,7 @@
 poetry run ruff check src/ miri-framework/src/
 </code></pre>
 <p>For fixing, <code>make ruff-fix</code> and <code>make format-fix</code> apply Ruff's fixes. The house-rules package has its own Ruff configuration with the same ten prefixes and the same pinned version, 0.6.9.</p>
-<p>One difference between the callers turned up while writing this page. The make targets scan the test folders as well as the source trees, and on December 24, 2026 <code>ruff format --check</code> over that wider scope reported one test file that would be reformatted. The gates do not scan that folder and passed. The fix is small, but the difference itself is the failure the <a href="../../lessons/index.html">lessons page</a> describes first: one tool, called with different scopes.</p>
+<p>One difference between the callers turned up while writing this page. The make targets scan the test folders as well as the source trees, and on December 24, 2026 <code>ruff format --check</code> over that wider scope reported one test file that would be reformatted. The gates do not scan that folder and passed. The fix is small, but the difference itself is a failure from our <a href="../../lessons/one-check/index.html#one-tool-scored-several-ways">lessons</a>: one tool, called with different scopes.</p>
 <h2 id="what-the-history-taught-us">What the history taught us</h2>
 <p>Three Ruff mistakes are recorded in miri-py's own config comments, and each one hid real defects.</p>
 <ul>
