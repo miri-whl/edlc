@@ -1,0 +1,608 @@
+<?xml version="1.0" encoding="UTF-8"?><pmd-cpd pmdVersion="7.31.0" timestamp="2026-12-29T16:52:23.281-05:00" version="1.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://pmd-code.org/schema/cpd-report https://pmd.github.io/schema/cpd-report_1_0_0.xsd" xmlns="https://pmd-code.org/schema/cpd-report">
+<file path="cases/g1_responses.py" totalNumberOfTokens="1272"/>
+<file path="cases/g2_brand_repository.py" totalNumberOfTokens="455"/>
+<file path="cases/g2_category_repository.py" totalNumberOfTokens="410"/>
+<file path="cases/g2_supplier_repository.py" totalNumberOfTokens="414"/>
+<file path="cases/g3_catalog_filters.py" totalNumberOfTokens="687"/>
+<file path="cases/g3_item_filters.py" totalNumberOfTokens="161"/>
+<file path="cases/g3_sort_filters.py" totalNumberOfTokens="161"/>
+<file path="cases/g3_stock_filters.py" totalNumberOfTokens="245"/>
+<file path="cases/g4_coupon_routes.py" totalNumberOfTokens="1271"/>
+<file path="cases/g4_supplier_routes.py" totalNumberOfTokens="1362"/>
+<duplication lines="13" tokens="52">
+<file begintoken="228" column="77" endcolumn="33" endline="88" endtoken="279" line="76" path="cases/g1_responses.py"/>
+<file begintoken="527" column="76" endcolumn="33" endline="176" endtoken="578" line="164" path="cases/g1_responses.py"/>
+<file begintoken="826" column="74" endcolumn="21" endline="263" endtoken="877" line="250" path="cases/g1_responses.py"/>
+<file begintoken="1130" column="78" endcolumn="33" endline="353" endtoken="1181" line="341" path="cases/g1_responses.py"/>
+<codefragment><![CDATA[        description="Total number of unique customers that generated orders",
+        ge=0,
+    )
+    date_range: DateRangeInfo = Field(
+        description="Date range that was queried",
+    )
+    meta: ResponseMeta = Field(
+        default_factory=lambda: ResponseMeta(filter_count=None, processing_time=None),
+        description="Response metadata including timestamp",
+    )
+
+    @classmethod
+    def from_result(cls, result: OrdersByCustomerResult, window: OrderCountWindow) -> Self:
+]]></codefragment>
+</duplication>
+<duplication lines="11" tokens="48">
+<file begintoken="3285" column="51" endcolumn="40" endline="45" endtoken="3332" line="35" path="cases/g3_item_filters.py"/>
+<file begintoken="3441" column="52" endcolumn="40" endline="40" endtoken="3488" line="30" path="cases/g3_sort_filters.py"/>
+<codefragment><![CDATA[    def _missing_(cls, value: object) -> ItemKind | None:
+        """Allow case-insensitive lookup."""
+        if isinstance(value, str):
+            lower = value.lower()
+            for member in cls:
+                if member.value == lower:
+                    return member
+        return None
+
+    @classmethod
+    def from_string(cls, value: str) -> ItemKind:
+]]></codefragment>
+</duplication>
+<duplication lines="10" tokens="46">
+<file begintoken="5771" column="55" endcolumn="11" endline="211" endtoken="5816" line="202" path="cases/g4_supplier_routes.py"/>
+<file begintoken="6139" column="59" endcolumn="11" endline="317" endtoken="6184" line="308" path="cases/g4_supplier_routes.py"/>
+<codefragment><![CDATA[        supplier = supplier_repository.get_supplier(db, supplier_id)
+        return SupplierResponseModel.from_record(supplier)
+
+    except NotFoundError as e:
+        logger.warning("Supplier not found: {}", str(e))
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=str(e),
+        ) from e
+    except RepositoryInternalError as e:
+]]></codefragment>
+</duplication>
+<duplication lines="13" tokens="45">
+<file begintoken="4005" column="34" endcolumn="27" endline="69" endtoken="4049" line="57" path="cases/g4_coupon_routes.py"/>
+<file begintoken="5227" column="36" endcolumn="27" endline="57" endtoken="5271" line="45" path="cases/g4_supplier_routes.py"/>
+<codefragment><![CDATA[    summary="Create a New Coupon",
+    responses={
+        status.HTTP_400_BAD_REQUEST: {
+            "model": ErrorResponse,
+            "description": "Bad Request",
+        },
+        status.HTTP_401_UNAUTHORIZED: {
+            "model": ErrorResponse,
+            "description": "Unauthorized",
+        },
+        status.HTTP_409_CONFLICT: {
+            "model": ErrorResponse,
+            "description": "Coupon already exists",
+]]></codefragment>
+</duplication>
+<duplication lines="10" tokens="45">
+<file begintoken="5780" column="58" endcolumn="22" endline="212" endtoken="5824" line="203" path="cases/g4_supplier_routes.py"/>
+<file begintoken="6379" column="72" endcolumn="22" endline="378" endtoken="6423" line="369" path="cases/g4_supplier_routes.py"/>
+<codefragment><![CDATA[        return SupplierResponseModel.from_record(supplier)
+
+    except NotFoundError as e:
+        logger.warning("Supplier not found: {}", str(e))
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=str(e),
+        ) from e
+    except RepositoryInternalError as e:
+        logger.error("Internal error getting supplier: {}", str(e))
+]]></codefragment>
+</duplication>
+<duplication lines="6" tokens="44">
+<file begintoken="4480" column="80" endcolumn="22" endline="171" endtoken="4523" line="166" path="cases/g4_coupon_routes.py"/>
+<file begintoken="5017" column="68" endcolumn="22" endline="290" endtoken="5060" line="285" path="cases/g4_coupon_routes.py"/>
+<codefragment><![CDATA[        return CouponResponseModel.from_record(get_stored_coupon(db, coupon_id))
+    except NotFoundError as e:
+        logger.warning("Coupon not found: {}", str(e))
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(e)) from e
+    except RepositoryInternalError as e:
+        logger.error("Internal error getting coupon: {}", str(e))
+]]></codefragment>
+</duplication>
+<duplication lines="9" tokens="41">
+<file begintoken="1274" column="1" endcolumn="27" endline="14" endtoken="1314" line="6" path="cases/g2_brand_repository.py"/>
+<file begintoken="1730" column="1" endcolumn="27" endline="14" endtoken="1770" line="6" path="cases/g2_category_repository.py"/>
+<file begintoken="2141" column="1" endcolumn="27" endline="14" endtoken="2181" line="6" path="cases/g2_supplier_repository.py"/>
+<codefragment><![CDATA[from uuid import UUID
+
+from loguru import logger
+from pydantic import BaseModel
+from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.orm import Session
+
+from shop.db.errors import NotFoundError, RepositoryInternalError
+from shop.db.models import Brand, BrandInput, BrandState, EntityType
+]]></codefragment>
+</duplication>
+<duplication lines="9" tokens="41">
+<file begintoken="1525" column="57" endcolumn="15" endline="94" endtoken="1565" line="86" path="cases/g2_brand_repository.py"/>
+<file begintoken="1957" column="60" endcolumn="15" endline="87" endtoken="1997" line="79" path="cases/g2_category_repository.py"/>
+<codefragment><![CDATA[            logger.error("Database error updating brand", exc_info=True)
+            raise RepositoryInternalError(f"Database error: {e!s}") from e
+
+    def delete(
+        self,
+        session: Session,
+        entity_id: int | str | UUID,
+        commit: bool = True,
+    ) -> None:
+]]></codefragment>
+</duplication>
+<duplication lines="9" tokens="41">
+<file begintoken="1641" column="57" endcolumn="9" endline="136" endtoken="1681" line="128" path="cases/g2_brand_repository.py"/>
+<file begintoken="2073" column="60" endcolumn="9" endline="130" endtoken="2113" line="122" path="cases/g2_category_repository.py"/>
+<codefragment><![CDATA[            logger.error("Database error deleting brand", exc_info=True)
+            raise RepositoryInternalError(f"Database error: {e!s}") from e
+
+    def get_by_id(
+        self,
+        session: Session,
+        entity_id: int | str | UUID,
+        shop_id: int | None = None,
+    ) -> Brand | None:
+]]></codefragment>
+</duplication>
+<duplication lines="10" tokens="40">
+<file begintoken="4364" column="83" endcolumn="13" endline="144" endtoken="4403" line="135" path="cases/g4_coupon_routes.py"/>
+<file begintoken="5624" column="9" endcolumn="13" endline="167" endtoken="5663" line="158" path="cases/g4_supplier_routes.py"/>
+<codefragment><![CDATA[        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e)) from e
+    except RepositoryInternalError as e:
+        logger.error("Internal error in upsert: {}", str(e))
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Internal server error",
+        ) from e
+
+
+@router.get(
+]]></codefragment>
+</duplication>
+<duplication lines="12" tokens="40">
+<file begintoken="6024" column="9" endcolumn="4" endline="283" endtoken="6063" line="272" path="cases/g4_supplier_routes.py"/>
+<file begintoken="6275" column="9" endcolumn="4" endline="348" endtoken="6314" line="337" path="cases/g4_supplier_routes.py"/>
+<codefragment><![CDATA[        status.HTTP_401_UNAUTHORIZED: {
+            "model": ErrorResponse,
+            "description": "Unauthorized",
+        },
+        status.HTTP_404_NOT_FOUND: {
+            "model": ErrorResponse,
+            "description": "Supplier not found",
+        },
+        status.HTTP_403_FORBIDDEN: ADMIN_KEY_403_RESPONSE,
+    },
+)
+def update_supplier(
+]]></codefragment>
+</duplication>
+<duplication lines="4" tokens="38">
+<file begintoken="4326" column="35" endcolumn="83" endline="135" endtoken="4363" line="132" path="cases/g4_coupon_routes.py"/>
+<file begintoken="5585" column="37" endcolumn="26" endline="157" endtoken="5622" line="151" path="cases/g4_supplier_routes.py"/>
+<codefragment><![CDATA[        return CouponResponseModel.from_record(outcome.entity)
+    except ValidationError as e:
+        logger.warning("Validation error in upsert: {}", str(e))
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e)) from e
+]]></codefragment>
+</duplication>
+<duplication lines="9" tokens="37">
+<file begintoken="6148" column="58" endcolumn="11" endline="317" endtoken="6184" line="309" path="cases/g4_supplier_routes.py"/>
+<file begintoken="6379" column="72" endcolumn="11" endline="377" endtoken="6415" line="369" path="cases/g4_supplier_routes.py"/>
+<codefragment><![CDATA[        return SupplierResponseModel.from_record(supplier)
+
+    except NotFoundError as e:
+        logger.warning("Supplier not found: {}", str(e))
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=str(e),
+        ) from e
+    except ValidationError as e:
+]]></codefragment>
+</duplication>
+<duplication lines="10" tokens="36">
+<file begintoken="3285" column="51" endcolumn="6" endline="44" endtoken="3320" line="35" path="cases/g3_item_filters.py"/>
+<file begintoken="3609" column="54" endcolumn="6" endline="44" endtoken="3644" line="35" path="cases/g3_stock_filters.py"/>
+<file begintoken="3753" column="56" endcolumn="6" endline="97" endtoken="3788" line="88" path="cases/g3_stock_filters.py"/>
+<codefragment><![CDATA[    def _missing_(cls, value: object) -> ItemKind | None:
+        """Allow case-insensitive lookup."""
+        if isinstance(value, str):
+            lower = value.lower()
+            for member in cls:
+                if member.value == lower:
+                    return member
+        return None
+
+    @classmethod
+]]></codefragment>
+</duplication>
+<duplication lines="11" tokens="36">
+<file begintoken="4005" column="34" endcolumn="16" endline="67" endtoken="4040" line="57" path="cases/g4_coupon_routes.py"/>
+<file begintoken="5474" column="49" endcolumn="16" endline="120" endtoken="5509" line="110" path="cases/g4_supplier_routes.py"/>
+<file begintoken="6005" column="30" endcolumn="16" endline="276" endtoken="6040" line="266" path="cases/g4_supplier_routes.py"/>
+<codefragment><![CDATA[    summary="Create a New Coupon",
+    responses={
+        status.HTTP_400_BAD_REQUEST: {
+            "model": ErrorResponse,
+            "description": "Bad Request",
+        },
+        status.HTTP_401_UNAUTHORIZED: {
+            "model": ErrorResponse,
+            "description": "Unauthorized",
+        },
+        status.HTTP_409_CONFLICT: {
+]]></codefragment>
+</duplication>
+<duplication lines="5" tokens="36">
+<file begintoken="4480" column="80" endcolumn="11" endline="170" endtoken="4515" line="166" path="cases/g4_coupon_routes.py"/>
+<file begintoken="4816" column="54" endcolumn="11" endline="249" endtoken="4851" line="245" path="cases/g4_coupon_routes.py"/>
+<file begintoken="5017" column="68" endcolumn="11" endline="289" endtoken="5052" line="285" path="cases/g4_coupon_routes.py"/>
+<codefragment><![CDATA[        return CouponResponseModel.from_record(get_stored_coupon(db, coupon_id))
+    except NotFoundError as e:
+        logger.warning("Coupon not found: {}", str(e))
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(e)) from e
+    except RepositoryInternalError as e:
+]]></codefragment>
+</duplication>
+<duplication lines="5" tokens="35">
+<file begintoken="4065" column="18" endcolumn="26" endline="78" endtoken="4099" line="74" path="cases/g4_coupon_routes.py"/>
+<file begintoken="4262" column="18" endcolumn="26" endline="118" endtoken="4296" line="114" path="cases/g4_coupon_routes.py"/>
+<codefragment><![CDATA[def create_coupon(
+    coupon_in: CouponCreateModel = Body(...),  # noqa: B008
+    db: DbSession = Depends(get_db),
+    shop_id: int = Depends(require_admin_key),
+) -> CouponResponseModel:
+]]></codefragment>
+</duplication>
+<duplication lines="4" tokens="35">
+<file begintoken="4423" column="15" endcolumn="28" endline="153" endtoken="4457" line="150" path="cases/g4_coupon_routes.py"/>
+<file begintoken="4951" column="18" endcolumn="28" endline="270" endtoken="4985" line="267" path="cases/g4_coupon_routes.py"/>
+<codefragment><![CDATA[def get_coupon(
+    coupon_id: int = Path(..., description="Coupon ID", ge=1),
+    db: DbSession = Depends(get_db),
+    shop_id: int = Depends(require_read_key),
+]]></codefragment>
+</duplication>
+<duplication lines="5" tokens="35">
+<file begintoken="5287" column="20" endcolumn="28" endline="66" endtoken="5321" line="62" path="cases/g4_supplier_routes.py"/>
+<file begintoken="5519" column="20" endcolumn="28" endline="127" endtoken="5553" line="123" path="cases/g4_supplier_routes.py"/>
+<codefragment><![CDATA[def create_supplier(
+    supplier_in: SupplierCreateModel = Body(...),  # noqa: B008
+    db: DbSession = Depends(get_db),
+    shop_id: int = Depends(require_admin_key),
+) -> SupplierResponseModel:
+]]></codefragment>
+</duplication>
+<duplication lines="4" tokens="35">
+<file begintoken="5718" column="17" endcolumn="28" endline="186" endtoken="5752" line="183" path="cases/g4_supplier_routes.py"/>
+<file begintoken="6316" column="20" endcolumn="28" endline="351" endtoken="6350" line="348" path="cases/g4_supplier_routes.py"/>
+<codefragment><![CDATA[def get_supplier(
+    supplier_id: int = Path(..., description="Supplier ID", ge=1),
+    db: DbSession = Depends(get_db),
+    shop_id: int = Depends(require_read_key),
+]]></codefragment>
+</duplication>
+<duplication lines="9" tokens="34">
+<file begintoken="2598" column="9" endcolumn="8" endline="48" endtoken="2631" line="40" path="cases/g3_catalog_filters.py"/>
+<file begintoken="2717" column="9" endcolumn="8" endline="111" endtoken="2750" line="103" path="cases/g3_catalog_filters.py"/>
+<file begintoken="2836" column="9" endcolumn="8" endline="174" endtoken="2869" line="166" path="cases/g3_catalog_filters.py"/>
+<file begintoken="3613" column="9" endcolumn="8" endline="45" endtoken="3646" line="37" path="cases/g3_stock_filters.py"/>
+<file begintoken="3757" column="9" endcolumn="8" endline="98" endtoken="3790" line="90" path="cases/g3_stock_filters.py"/>
+<codefragment><![CDATA[        if isinstance(value, str):
+            lower = value.lower()
+            for member in cls:
+                if member.value == lower:
+                    return member
+        return None
+
+    @property
+    def is_domestic(self) -> bool:
+]]></codefragment>
+</duplication>
+<duplication lines="10" tokens="34">
+<file begintoken="5679" column="33" endcolumn="11" endline="180" endtoken="5712" line="171" path="cases/g4_supplier_routes.py"/>
+<file begintoken="6271" column="30" endcolumn="11" endline="344" endtoken="6304" line="335" path="cases/g4_supplier_routes.py"/>
+<codefragment><![CDATA[    summary="Get Supplier by ID",
+    responses={
+        status.HTTP_401_UNAUTHORIZED: {
+            "model": ErrorResponse,
+            "description": "Unauthorized",
+        },
+        status.HTTP_404_NOT_FOUND: {
+            "model": ErrorResponse,
+            "description": "Supplier not found",
+        },
+]]></codefragment>
+</duplication>
+<duplication lines="8" tokens="33">
+<file begintoken="1425" column="9" endcolumn="18" endline="69" endtoken="1457" line="62" path="cases/g2_brand_repository.py"/>
+<file begintoken="1567" column="9" endcolumn="18" endline="116" endtoken="1599" line="109" path="cases/g2_brand_repository.py"/>
+<codefragment><![CDATA[        try:
+            brand = self.get_by_id(session, entity_id)
+            if not brand:
+                raise NotFoundError(
+                    f"Brand with id {entity_id} not found",
+                    entity_type=EntityType.BRAND,
+                    entity_id=entity_id,
+                )
+]]></codefragment>
+</duplication>
+<duplication lines="8" tokens="33">
+<file begintoken="1869" column="9" endcolumn="18" endline="62" endtoken="1901" line="55" path="cases/g2_category_repository.py"/>
+<file begintoken="1999" column="9" endcolumn="18" endline="110" endtoken="2031" line="103" path="cases/g2_category_repository.py"/>
+<codefragment><![CDATA[        try:
+            category = self.get_by_id(session, entity_id)
+            if not category:
+                raise NotFoundError(
+                    f"Category with id {entity_id} not found",
+                    entity_type=EntityType.CATEGORY,
+                    entity_id=entity_id,
+                )
+]]></codefragment>
+</duplication>
+<duplication lines="9" tokens="33">
+<file begintoken="2280" column="9" endcolumn="18" endline="67" endtoken="2312" line="59" path="cases/g2_supplier_repository.py"/>
+<file begintoken="2412" column="9" endcolumn="18" endline="121" endtoken="2444" line="113" path="cases/g2_supplier_repository.py"/>
+<codefragment><![CDATA[        try:
+            supplier = self.get_by_id(session, entity_id)
+
+            if not supplier:
+                raise NotFoundError(
+                    f"Supplier with id {entity_id} not found",
+                    entity_type=EntityType.SUPPLIER,
+                    entity_id=entity_id,
+                )
+]]></codefragment>
+</duplication>
+<duplication lines="8" tokens="32">
+<file begintoken="2598" column="9" endcolumn="6" endline="47" endtoken="2629" line="40" path="cases/g3_catalog_filters.py"/>
+<file begintoken="3289" column="9" endcolumn="6" endline="44" endtoken="3320" line="37" path="cases/g3_item_filters.py"/>
+<file begintoken="3445" column="9" endcolumn="6" endline="39" endtoken="3476" line="32" path="cases/g3_sort_filters.py"/>
+<codefragment><![CDATA[        if isinstance(value, str):
+            lower = value.lower()
+            for member in cls:
+                if member.value == lower:
+                    return member
+        return None
+
+    @property
+]]></codefragment>
+</duplication>
+<duplication lines="8" tokens="31">
+<file begintoken="1535" column="67" endcolumn="15" endline="94" endtoken="1565" line="87" path="cases/g2_brand_repository.py"/>
+<file begintoken="2380" column="13" endcolumn="15" endline="98" endtoken="2410" line="91" path="cases/g2_supplier_repository.py"/>
+<codefragment><![CDATA[            raise RepositoryInternalError(f"Database error: {e!s}") from e
+
+    def delete(
+        self,
+        session: Session,
+        entity_id: int | str | UUID,
+        commit: bool = True,
+    ) -> None:
+]]></codefragment>
+</duplication>
+<duplication lines="8" tokens="31">
+<file begintoken="1651" column="67" endcolumn="9" endline="136" endtoken="1681" line="129" path="cases/g2_brand_repository.py"/>
+<file begintoken="2498" column="13" endcolumn="9" endline="147" endtoken="2528" line="140" path="cases/g2_supplier_repository.py"/>
+<codefragment><![CDATA[            raise RepositoryInternalError(f"Database error: {e!s}") from e
+
+    def get_by_id(
+        self,
+        session: Session,
+        entity_id: int | str | UUID,
+        shop_id: int | None = None,
+    ) -> Brand | None:
+]]></codefragment>
+</duplication>
+<duplication lines="8" tokens="31">
+<file begintoken="1967" column="67" endcolumn="15" endline="87" endtoken="1997" line="80" path="cases/g2_category_repository.py"/>
+<file begintoken="2380" column="13" endcolumn="15" endline="98" endtoken="2410" line="91" path="cases/g2_supplier_repository.py"/>
+<codefragment><![CDATA[            raise RepositoryInternalError(f"Database error: {e!s}") from e
+
+    def delete(
+        self,
+        session: Session,
+        entity_id: int | str | UUID,
+        commit: bool = True,
+    ) -> None:
+]]></codefragment>
+</duplication>
+<duplication lines="8" tokens="31">
+<file begintoken="2083" column="67" endcolumn="9" endline="130" endtoken="2113" line="123" path="cases/g2_category_repository.py"/>
+<file begintoken="2498" column="13" endcolumn="9" endline="147" endtoken="2528" line="140" path="cases/g2_supplier_repository.py"/>
+<codefragment><![CDATA[            raise RepositoryInternalError(f"Database error: {e!s}") from e
+
+    def get_by_id(
+        self,
+        session: Session,
+        entity_id: int | str | UUID,
+        shop_id: int | None = None,
+    ) -> Category | None:
+]]></codefragment>
+</duplication>
+<duplication lines="6" tokens="31">
+<file begintoken="2598" column="9" endcolumn="20" endline="45" endtoken="2628" line="40" path="cases/g3_catalog_filters.py"/>
+<file begintoken="2967" column="9" endcolumn="20" endline="237" endtoken="2997" line="232" path="cases/g3_catalog_filters.py"/>
+<file begintoken="3051" column="9" endcolumn="20" endline="289" endtoken="3081" line="284" path="cases/g3_catalog_filters.py"/>
+<file begintoken="3119" column="9" endcolumn="20" endline="324" endtoken="3149" line="319" path="cases/g3_catalog_filters.py"/>
+<file begintoken="3211" column="9" endcolumn="20" endline="374" endtoken="3241" line="369" path="cases/g3_catalog_filters.py"/>
+<file begintoken="3289" column="9" endcolumn="20" endline="42" endtoken="3319" line="37" path="cases/g3_item_filters.py"/>
+<file begintoken="3445" column="9" endcolumn="20" endline="37" endtoken="3475" line="32" path="cases/g3_sort_filters.py"/>
+<file begintoken="3613" column="9" endcolumn="20" endline="42" endtoken="3643" line="37" path="cases/g3_stock_filters.py"/>
+<file begintoken="3757" column="9" endcolumn="20" endline="95" endtoken="3787" line="90" path="cases/g3_stock_filters.py"/>
+<codefragment><![CDATA[        if isinstance(value, str):
+            lower = value.lower()
+            for member in cls:
+                if member.value == lower:
+                    return member
+        return None
+]]></codefragment>
+</duplication>
+<duplication lines="4" tokens="31">
+<file begintoken="4069" column="34" endcolumn="26" endline="78" endtoken="4099" line="75" path="cases/g4_coupon_routes.py"/>
+<file begintoken="4758" column="34" endcolumn="26" endline="230" endtoken="4788" line="227" path="cases/g4_coupon_routes.py"/>
+<codefragment><![CDATA[    coupon_in: CouponCreateModel = Body(...),  # noqa: B008
+    db: DbSession = Depends(get_db),
+    shop_id: int = Depends(require_admin_key),
+) -> CouponResponseModel:
+]]></codefragment>
+</duplication>
+<duplication lines="10" tokens="31">
+<file begintoken="4206" column="58" endcolumn="20" endline="109" endtoken="4236" line="100" path="cases/g4_coupon_routes.py"/>
+<file begintoken="5432" column="60" endcolumn="20" endline="108" endtoken="5462" line="99" path="cases/g4_supplier_routes.py"/>
+<codefragment><![CDATA[        logger.error("Internal error creating coupon: {}", str(e))
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Internal server error",
+        ) from e
+
+
+@router.put(
+    "/upsert",
+    response_model=CouponResponseModel,
+]]></codefragment>
+</duplication>
+<duplication lines="4" tokens="31">
+<file begintoken="4266" column="34" endcolumn="26" endline="118" endtoken="4296" line="115" path="cases/g4_coupon_routes.py"/>
+<file begintoken="4758" column="34" endcolumn="26" endline="230" endtoken="4788" line="227" path="cases/g4_coupon_routes.py"/>
+<codefragment><![CDATA[    coupon_in: CouponCreateModel = Body(...),  # noqa: B008
+    db: DbSession = Depends(get_db),
+    shop_id: int = Depends(require_admin_key),
+) -> CouponResponseModel:
+]]></codefragment>
+</duplication>
+<duplication lines="8" tokens="30">
+<file begintoken="5683" column="9" endcolumn="11" endline="180" endtoken="5712" line="173" path="cases/g4_supplier_routes.py"/>
+<file begintoken="6024" column="9" endcolumn="11" endline="279" endtoken="6053" line="272" path="cases/g4_supplier_routes.py"/>
+<codefragment><![CDATA[        status.HTTP_401_UNAUTHORIZED: {
+            "model": ErrorResponse,
+            "description": "Unauthorized",
+        },
+        status.HTTP_404_NOT_FOUND: {
+            "model": ErrorResponse,
+            "description": "Supplier not found",
+        },
+]]></codefragment>
+</duplication>
+<duplication lines="9" tokens="29">
+<file begintoken="3830" column="73" endcolumn="13" endline="17" endtoken="3858" line="9" path="cases/g4_coupon_routes.py"/>
+<file begintoken="5100" column="66" endcolumn="13" endline="17" endtoken="5128" line="9" path="cases/g4_supplier_routes.py"/>
+<codefragment><![CDATA[from fastapi import APIRouter, Body, Depends, HTTPException, Path, Query, status
+
+from shop.api.auth import (
+    ADMIN_KEY_403_RESPONSE,
+    require_admin_key,
+    require_read_key,
+)
+from shop.api.errors import ErrorResponse
+from shop.db.errors import (
+]]></codefragment>
+</duplication>
+<duplication lines="4" tokens="29">
+<file begintoken="4069" column="34" endcolumn="5" endline="78" endtoken="4097" line="75" path="cases/g4_coupon_routes.py"/>
+<file begintoken="5291" column="38" endcolumn="5" endline="66" endtoken="5319" line="63" path="cases/g4_supplier_routes.py"/>
+<file begintoken="5523" column="38" endcolumn="5" endline="127" endtoken="5551" line="124" path="cases/g4_supplier_routes.py"/>
+<file begintoken="6088" column="38" endcolumn="5" endline="288" endtoken="6116" line="285" path="cases/g4_supplier_routes.py"/>
+<codefragment><![CDATA[    coupon_in: CouponCreateModel = Body(...),  # noqa: B008
+    db: DbSession = Depends(get_db),
+    shop_id: int = Depends(require_admin_key),
+) -> CouponResponseModel:
+]]></codefragment>
+</duplication>
+<duplication lines="4" tokens="29">
+<file begintoken="4266" column="34" endcolumn="5" endline="118" endtoken="4294" line="115" path="cases/g4_coupon_routes.py"/>
+<file begintoken="5291" column="38" endcolumn="5" endline="66" endtoken="5319" line="63" path="cases/g4_supplier_routes.py"/>
+<file begintoken="5523" column="38" endcolumn="5" endline="127" endtoken="5551" line="124" path="cases/g4_supplier_routes.py"/>
+<file begintoken="6088" column="38" endcolumn="5" endline="288" endtoken="6116" line="285" path="cases/g4_supplier_routes.py"/>
+<codefragment><![CDATA[    coupon_in: CouponCreateModel = Body(...),  # noqa: B008
+    db: DbSession = Depends(get_db),
+    shop_id: int = Depends(require_admin_key),
+) -> CouponResponseModel:
+]]></codefragment>
+</duplication>
+<duplication lines="4" tokens="29">
+<file begintoken="4965" column="55" endcolumn="11" endline="271" endtoken="4993" line="268" path="cases/g4_coupon_routes.py"/>
+<file begintoken="6330" column="59" endcolumn="11" endline="352" endtoken="6358" line="349" path="cases/g4_supplier_routes.py"/>
+<codefragment><![CDATA[    coupon_id: int = Path(..., description="Coupon ID", ge=1),
+    db: DbSession = Depends(get_db),
+    shop_id: int = Depends(require_admin_key),
+) -> None:
+]]></codefragment>
+</duplication>
+<duplication lines="6" tokens="27">
+<file begintoken="1382" column="5" endcolumn="29" endline="38" endtoken="1408" line="33" path="cases/g2_brand_repository.py"/>
+<file begintoken="1836" column="5" endcolumn="29" endline="38" endtoken="1862" line="33" path="cases/g2_category_repository.py"/>
+<file begintoken="2247" column="5" endcolumn="29" endline="42" endtoken="2273" line="37" path="cases/g2_supplier_repository.py"/>
+<codefragment><![CDATA[    def update(
+        self,
+        session: Session,
+        entity_id: int | str | UUID,
+        data: BaseModel,
+        commit: bool = True,
+]]></codefragment>
+</duplication>
+<duplication lines="4" tokens="27">
+<file begintoken="4437" column="55" endcolumn="5" endline="154" endtoken="4463" line="151" path="cases/g4_coupon_routes.py"/>
+<file begintoken="5732" column="59" endcolumn="5" endline="187" endtoken="5758" line="184" path="cases/g4_supplier_routes.py"/>
+<codefragment><![CDATA[    coupon_id: int = Path(..., description="Coupon ID", ge=1),
+    db: DbSession = Depends(get_db),
+    shop_id: int = Depends(require_read_key),
+) -> CouponResponseModel:
+]]></codefragment>
+</duplication>
+<duplication lines="6" tokens="26">
+<file begintoken="5362" column="64" endcolumn="11" endline="92" endtoken="5387" line="87" path="cases/g4_supplier_routes.py"/>
+<file begintoken="5602" column="56" endcolumn="11" endline="159" endtoken="5627" line="154" path="cases/g4_supplier_routes.py"/>
+<file begintoken="6194" column="64" endcolumn="11" endline="323" endtoken="6219" line="318" path="cases/g4_supplier_routes.py"/>
+<codefragment><![CDATA[        logger.warning("Validation error creating supplier: {}", str(e))
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=str(e),
+        ) from e
+    except DuplicateError as e:
+]]></codefragment>
+</duplication>
+<duplication lines="6" tokens="25">
+<file begintoken="3935" column="42" endcolumn="27" endline="42" endtoken="3959" line="37" path="cases/g4_coupon_routes.py"/>
+<file begintoken="5157" column="20" endcolumn="27" endline="30" endtoken="5181" line="25" path="cases/g4_supplier_routes.py"/>
+<codefragment><![CDATA[    upsert_coupon as upsert_stored_coupon,
+)
+from shop.db.session import get_db
+from shop.db.session_handle import DbSession
+
+from .models.crud import (
+]]></codefragment>
+</duplication>
+<duplication lines="3" tokens="25">
+<file begintoken="4138" column="62" endcolumn="11" endline="96" endtoken="4162" line="94" path="cases/g4_coupon_routes.py"/>
+<file begintoken="4343" column="56" endcolumn="11" endline="136" endtoken="4367" line="134" path="cases/g4_coupon_routes.py"/>
+<file begintoken="4861" column="62" endcolumn="11" endline="252" endtoken="4885" line="250" path="cases/g4_coupon_routes.py"/>
+<codefragment><![CDATA[        logger.warning("Validation error creating coupon: {}", str(e))
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e)) from e
+    except DuplicateError as e:
+]]></codefragment>
+</duplication>
+<duplication lines="8" tokens="25">
+<file begintoken="4206" column="58" endcolumn="9" endline="107" endtoken="4230" line="100" path="cases/g4_coupon_routes.py"/>
+<file begintoken="4377" column="52" endcolumn="9" endline="144" endtoken="4401" line="137" path="cases/g4_coupon_routes.py"/>
+<file begintoken="4525" column="57" endcolumn="9" endline="178" endtoken="4549" line="171" path="cases/g4_coupon_routes.py"/>
+<file begintoken="4679" column="58" endcolumn="9" endline="218" endtoken="4703" line="211" path="cases/g4_coupon_routes.py"/>
+<file begintoken="4895" column="58" endcolumn="9" endline="260" endtoken="4919" line="253" path="cases/g4_coupon_routes.py"/>
+<file begintoken="5432" column="60" endcolumn="9" endline="106" endtoken="5456" line="99" path="cases/g4_supplier_routes.py"/>
+<file begintoken="5637" column="52" endcolumn="9" endline="167" endtoken="5661" line="160" path="cases/g4_supplier_routes.py"/>
+<file begintoken="5826" column="59" endcolumn="9" endline="219" endtoken="5850" line="212" path="cases/g4_supplier_routes.py"/>
+<file begintoken="5963" column="60" endcolumn="9" endline="262" endtoken="5987" line="255" path="cases/g4_supplier_routes.py"/>
+<file begintoken="6229" column="60" endcolumn="9" endline="331" endtoken="6253" line="324" path="cases/g4_supplier_routes.py"/>
+<codefragment><![CDATA[        logger.error("Internal error creating coupon: {}", str(e))
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Internal server error",
+        ) from e
+
+
+@router.put(
+]]></codefragment>
+</duplication>
+</pmd-cpd>

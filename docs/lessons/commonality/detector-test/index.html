@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Testing eight clone detectors</title>
+  <meta name="claude:search" content="How eight clone detectors did on one Python codebase of 465,000 lines: which copies each one found, how much it reported and how many reports were worth merging. Includes a small public version that you can run.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <script src="../../../assets/theme.js"></script>
+  <script src="../../../assets/toc.js" defer></script>
+</head>
+<body>
+  <!-- Built from src/pages/lessons/commonality/detector-test/index.md. Do not edit: change the source and run `make build`. -->
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="site">
+    <a class="brand" href="../../../index.html"><img src="../../../assets/logo.svg" alt="EDLC home" width="132" height="30"></a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="../../../index.html">Home</a></li>
+        <li><a href="../../../lifecycle/index.html">Lifecycle</a></li>
+        <li><a href="../../../guardrails/index.html">Guardrails</a></li>
+        <li><a href="../../../skills/index.html">Skills</a></li>
+        <li><a href="../../../mcp/index.html">MCP servers</a></li>
+        <li><a href="../../../testing/index.html">Testing</a></li>
+        <li><a href="../../../lessons/index.html" aria-current="true">Lessons</a>
+          <ul>
+            <li><a href="../../../lessons/one-check/index.html">One copy of a check</a></li>
+            <li><a href="../../../lessons/checks-that-run/index.html">Checks that run</a></li>
+            <li><a href="../../../lessons/writing-rules/index.html">Writing rules</a></li>
+            <li><a href="../../../lessons/trusting-results/index.html">Trusting results</a></li>
+            <li><a href="../../../lessons/commonality/index.html" aria-current="true">Commonality</a>
+              <ul>
+                <li><a href="../../../lessons/commonality/detector-test/index.html" aria-current="page">Detector test</a></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li><a href="../../../tools/index.html">Tools</a></li>
+        <li><a href="../../../contribute/index.html">Contribute</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main">
+    <p class="crumbs"><a href="../../../index.html">Home</a> / <a href="../../../lessons/index.html">Lessons</a> / <a href="../../../lessons/commonality/index.html">Commonality</a> / <span aria-current="page">Detector test</span></p>
+<h1>Testing eight clone detectors</h1>
+<p class="lede">This is the test behind the <a href="../index.html">Commonality</a> lesson. We wanted a tool that finds a method after someone copies it into another class and renames the nouns. We ran eight detectors on one codebase and measured what each one found, how much it reported and whether the reports were worth acting on.</p>
+    <div class="status">
+      <p><span class="tag runs">runs</span> Everything was measured on December 29, 2026, on one Python service and its client library: 2,313 files and about 465,000 lines. The code is private. A <a href="https://github.com/miri-whl/edlc/tree/main/examples/clone-bench">public version</a> of the first measurement is in our repository. See <a href="#run-it-yourself">Run it yourself</a>.</p>
+    </div>
+<h2 id="the-short-answer">The short answer</h2>
+<ul>
+<li><strong>Best detector: jscpd 5.5, with two flags.</strong> It found all 30 known copies in under a second. Its reports are many and come in no useful order.</li>
+<li><strong>Best reports: pyDoppelgangerHunt.</strong> All ten of its largest reports were worth merging. It took two minutes and missed four copies.</li>
+<li><strong>Our own scanner</strong> found all 30 as well. Its detection added little to jscpd. Its ranking was worth keeping, because it knows what differs between two copies and which modules are public.</li>
+</ul>
+<h2 id="how-we-tested">How we tested</h2>
+<p>We took four measurements, and each answers a different question.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Measurement</th><th>The question</th><th>How</th></tr></thead>
+        <tbody>
+          <tr><td>Recall</td><td>Does it find the copies we know about?</td><td>30 copies in four groups, checked in the source</td></tr>
+          <tr><td>Volume</td><td>How much would a person have to read?</td><td>The reports, places and lines each tool flags</td></tr>
+          <tr><td>Precision</td><td>Are the reports worth merging?</td><td>Reviewer agents judged samples without seeing the tool's name</td></tr>
+          <tr><td>Overlap</td><td>Do the tools find different things?</td><td>Each copy judged worth merging, looked up in every tool's output</td></tr>
+        </tbody>
+      </table>
+    </div>
+<p>The four groups cover different kinds of copy:</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Group</th><th>What was copied</th><th>Copies</th><th>Type</th></tr></thead>
+        <tbody>
+          <tr><td>G1</td><td>A constructor in four response classes, in one file</td><td>4</td><td>2, and one copy with an extra call is type 3</td></tr>
+          <tr><td>G2</td><td>A <code>delete</code> method in three repositories, in three files</td><td>3</td><td>2</td></tr>
+          <tr><td>G3</td><td>The same case-insensitive lookup in eleven enums</td><td>11</td><td>1, with docstrings of different lengths</td></tr>
+          <tr><td>G4</td><td>The same <code>except</code> block in twelve route handlers</td><td>12</td><td>1 or 2, inside a longer function</td></tr>
+        </tbody>
+      </table>
+    </div>
+<p>A copy counts as found when <strong>one</strong> report covers at least half of its lines and also touches another copy in its group. We tried two looser rules and dropped both, because they rewarded noise:</p>
+<ul>
+<li><strong>Any overlap.</strong> A line matcher &quot;found&quot; G1 through four identical docstring lines.</li>
+<li><strong>All reports added together.</strong> A tool that reports thousands of small overlapping windows &quot;found&quot; whole methods that none of its reports showed.</li>
+</ul>
+<p>Each tool ran with its default settings, and with the setting it documents for renamed code. When a tool missed a group, we tried its other options and kept the best run.</p>
+<h2 id="recall-which-copies-each-tool-found">Recall: which copies each tool found</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Detector</th><th>G1, renamed</th><th>G2, renamed</th><th>G3, identical</th><th>G4, block</th><th>All 30</th></tr></thead>
+        <tbody>
+          <tr><td>jscpd, told to ignore names</td><td>4 of 4</td><td>3 of 3</td><td>11 of 11</td><td>12 of 12</td><td><strong>30</strong></td></tr>
+          <tr><td>Clone Digger, at distance 20</td><td>4 of 4</td><td>3 of 3</td><td>11 of 11</td><td>12 of 12</td><td><strong>30</strong></td></tr>
+          <tr><td>Our scanner</td><td>4 of 4</td><td>3 of 3</td><td>11 of 11</td><td>12 of 12</td><td><strong>30</strong></td></tr>
+          <tr><td>pyDoppelgangerHunt</td><td>4 of 4</td><td>3 of 3</td><td>11 of 11</td><td>8 of 12</td><td><strong>26</strong></td></tr>
+          <tr><td>PyChase</td><td>4 of 4</td><td>3 of 3</td><td>11 of 11</td><td>8 of 12</td><td><strong>26</strong></td></tr>
+          <tr><td>Our line-based check</td><td>0 of 4</td><td>0 of 3</td><td>4 of 11</td><td>12 of 12</td><td><strong>16</strong></td></tr>
+          <tr><td>PMD CPD</td><td>0 of 4</td><td>0 of 3</td><td>4 of 11</td><td>10 of 12</td><td><strong>14</strong></td></tr>
+          <tr><td>pylint's <code>symilar</code></td><td>0 of 4</td><td>0 of 3</td><td>4 of 11</td><td>7 of 12</td><td><strong>11</strong></td></tr>
+          <tr><td>jscpd, default settings</td><td>0 of 4</td><td>0 of 3</td><td>8 of 11</td><td>0 of 12</td><td><strong>8</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+<p>The split is clean. Every tool that ignores names found both renamed groups, and no tool that compares names found either. The method of matching matters less: jscpd goes from 8 to 30 with two flags.</p>
+<h2 id="volume-how-much-there-is-to-read">Volume: how much there is to read</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Detector</th><th>Time</th><th>Reports</th><th>Separate places</th><th>Lines flagged</th></tr></thead>
+        <tbody>
+          <tr><td>jscpd, default settings</td><td>0.5 s</td><td>1,054</td><td>1,968</td><td>23,552</td></tr>
+          <tr><td>jscpd, told to ignore names</td><td>0.9 s</td><td>7,256</td><td>13,042</td><td>115,725</td></tr>
+          <tr><td>Our line-based check</td><td>1.8 s</td><td>6,082</td><td>15,616</td><td>59,514</td></tr>
+          <tr><td>PMD CPD</td><td>3.2 s</td><td>3,894</td><td>8,757</td><td>46,599</td></tr>
+          <tr><td>Our scanner</td><td>3.9 s</td><td>758</td><td>3,082</td><td>41,714</td></tr>
+          <tr><td>PyChase</td><td>39 s</td><td>50,832</td><td>4,647</td><td>102,525</td></tr>
+          <tr><td>Clone Digger, at distance 20</td><td>52 s</td><td>583,069</td><td>35,188</td><td>136,132</td></tr>
+          <tr><td>pyDoppelgangerHunt</td><td>126 s</td><td>6,902</td><td>2,649</td><td>35,991</td></tr>
+          <tr><td>pylint's <code>symilar</code></td><td>425 s</td><td>881</td><td>1,760</td><td>23,543</td></tr>
+        </tbody>
+      </table>
+    </div>
+<p>The tools count reports in different ways, so compare the places and the lines. jscpd with its two flags marks a quarter of the codebase, and Clone Digger marks nearly a third. Nobody will read that much, so the order of the reports matters.</p>
+<h2 id="precision-are-the-reports-worth-merging">Precision: are the reports worth merging?</h2>
+<p>We drew pairs of copies from every tool's output, removed the tool names and shuffled the pairs. A reviewer agent then gave each pair one of three verdicts:</p>
+<ul>
+<li><strong>Merge:</strong> the same logic, worth one shared definition.</li>
+<li><strong>Weak:</strong> similar, and not worth merging. Examples are a few trivial lines, or two layers that are kept apart on purpose.</li>
+<li><strong>No:</strong> the same shape and different logic.</li>
+</ul>
+    <figure>
+      <div class="scroll">
+      <svg class="map" viewBox="0 0 736 424" role="img" aria-labelledby="figure-1-title figure-1-desc">
+        <title id="figure-1-title">Ten random reports and the top ten, for each detector</title>
+        <desc id="figure-1-desc">One row for each detector, with ten stops for ten random reports and ten stops for its top ten. A filled stop is a report worth merging. At random, no detector has more than three filled stops. In the top ten, pyDoppelgangerHunt has ten, our scanner has nine by its own ranking, jscpd has six when it ignores names, PyChase has four, and the others have two or fewer. The table below has every number.</desc>
+        <text class="name" x="212" y="22">10 random reports</text>
+<text class="name" x="480" y="22">Its top 10 reports</text>
+<text class="end" x="192" y="59">pyDoppelgangerHunt</text>
+<path class="map-axis" d="M220 54h180"/>
+<circle class="map-dot weak" cx="220" cy="54" r="7"/>
+<circle class="map-dot weak" cx="240" cy="54" r="7"/>
+<circle class="map-dot weak" cx="260" cy="54" r="7"/>
+<circle class="map-dot weak" cx="280" cy="54" r="7"/>
+<circle class="map-dot weak" cx="300" cy="54" r="7"/>
+<circle class="map-dot weak" cx="320" cy="54" r="7"/>
+<circle class="map-dot weak" cx="340" cy="54" r="7"/>
+<circle class="map-dot weak" cx="360" cy="54" r="7"/>
+<circle class="map-dot weak" cx="380" cy="54" r="7"/>
+<circle class="map-dot weak" cx="400" cy="54" r="7"/>
+<text class="name" x="420" y="59">0</text>
+<path class="map-axis" d="M488 54h180"/>
+<circle class="map-dot merge" cx="488" cy="54" r="7"/>
+<circle class="map-dot merge" cx="508" cy="54" r="7"/>
+<circle class="map-dot merge" cx="528" cy="54" r="7"/>
+<circle class="map-dot merge" cx="548" cy="54" r="7"/>
+<circle class="map-dot merge" cx="568" cy="54" r="7"/>
+<circle class="map-dot merge" cx="588" cy="54" r="7"/>
+<circle class="map-dot merge" cx="608" cy="54" r="7"/>
+<circle class="map-dot merge" cx="628" cy="54" r="7"/>
+<circle class="map-dot merge" cx="648" cy="54" r="7"/>
+<circle class="map-dot merge" cx="668" cy="54" r="7"/>
+<text class="name" x="688" y="59">10</text>
+<text class="end" x="192" y="91">our scanner, own ranking</text>
+<text class="muted" x="212" y="91">the same ten as by size</text>
+<path class="map-axis" d="M488 86h180"/>
+<circle class="map-dot merge" cx="488" cy="86" r="7"/>
+<circle class="map-dot merge" cx="508" cy="86" r="7"/>
+<circle class="map-dot merge" cx="528" cy="86" r="7"/>
+<circle class="map-dot merge" cx="548" cy="86" r="7"/>
+<circle class="map-dot merge" cx="568" cy="86" r="7"/>
+<circle class="map-dot merge" cx="588" cy="86" r="7"/>
+<circle class="map-dot merge" cx="608" cy="86" r="7"/>
+<circle class="map-dot merge" cx="628" cy="86" r="7"/>
+<circle class="map-dot merge" cx="648" cy="86" r="7"/>
+<circle class="map-dot weak" cx="668" cy="86" r="7"/>
+<text class="name" x="688" y="91">9</text>
+<text class="end" x="192" y="123">jscpd, ignoring names</text>
+<path class="map-axis" d="M220 118h180"/>
+<circle class="map-dot merge" cx="220" cy="118" r="7"/>
+<circle class="map-dot weak" cx="240" cy="118" r="7"/>
+<circle class="map-dot weak" cx="260" cy="118" r="7"/>
+<circle class="map-dot weak" cx="280" cy="118" r="7"/>
+<circle class="map-dot weak" cx="300" cy="118" r="7"/>
+<circle class="map-dot no" cx="320" cy="118" r="3"/>
+<circle class="map-dot no" cx="340" cy="118" r="3"/>
+<circle class="map-dot no" cx="360" cy="118" r="3"/>
+<circle class="map-dot no" cx="380" cy="118" r="3"/>
+<circle class="map-dot no" cx="400" cy="118" r="3"/>
+<text class="name" x="420" y="123">1</text>
+<path class="map-axis" d="M488 118h180"/>
+<circle class="map-dot merge" cx="488" cy="118" r="7"/>
+<circle class="map-dot merge" cx="508" cy="118" r="7"/>
+<circle class="map-dot merge" cx="528" cy="118" r="7"/>
+<circle class="map-dot merge" cx="548" cy="118" r="7"/>
+<circle class="map-dot merge" cx="568" cy="118" r="7"/>
+<circle class="map-dot merge" cx="588" cy="118" r="7"/>
+<circle class="map-dot weak" cx="608" cy="118" r="7"/>
+<circle class="map-dot weak" cx="628" cy="118" r="7"/>
+<circle class="map-dot weak" cx="648" cy="118" r="7"/>
+<circle class="map-dot weak" cx="668" cy="118" r="7"/>
+<text class="name" x="688" y="123">6</text>
+<text class="end" x="192" y="155">PyChase</text>
+<path class="map-axis" d="M220 150h180"/>
+<circle class="map-dot no" cx="220" cy="150" r="3"/>
+<circle class="map-dot no" cx="240" cy="150" r="3"/>
+<circle class="map-dot no" cx="260" cy="150" r="3"/>
+<circle class="map-dot no" cx="280" cy="150" r="3"/>
+<circle class="map-dot no" cx="300" cy="150" r="3"/>
+<circle class="map-dot no" cx="320" cy="150" r="3"/>
+<circle class="map-dot no" cx="340" cy="150" r="3"/>
+<circle class="map-dot no" cx="360" cy="150" r="3"/>
+<circle class="map-dot no" cx="380" cy="150" r="3"/>
+<circle class="map-dot no" cx="400" cy="150" r="3"/>
+<text class="name" x="420" y="155">0</text>
+<path class="map-axis" d="M488 150h180"/>
+<circle class="map-dot merge" cx="488" cy="150" r="7"/>
+<circle class="map-dot merge" cx="508" cy="150" r="7"/>
+<circle class="map-dot merge" cx="528" cy="150" r="7"/>
+<circle class="map-dot merge" cx="548" cy="150" r="7"/>
+<circle class="map-dot weak" cx="568" cy="150" r="7"/>
+<circle class="map-dot weak" cx="588" cy="150" r="7"/>
+<circle class="map-dot weak" cx="608" cy="150" r="7"/>
+<circle class="map-dot weak" cx="628" cy="150" r="7"/>
+<circle class="map-dot weak" cx="648" cy="150" r="7"/>
+<circle class="map-dot no" cx="668" cy="150" r="3"/>
+<text class="name" x="688" y="155">4</text>
+<text class="end" x="192" y="187">our scanner, by size</text>
+<path class="map-axis" d="M220 182h180"/>
+<circle class="map-dot merge" cx="220" cy="182" r="7"/>
+<circle class="map-dot weak" cx="240" cy="182" r="7"/>
+<circle class="map-dot weak" cx="260" cy="182" r="7"/>
+<circle class="map-dot weak" cx="280" cy="182" r="7"/>
+<circle class="map-dot weak" cx="300" cy="182" r="7"/>
+<circle class="map-dot weak" cx="320" cy="182" r="7"/>
+<circle class="map-dot weak" cx="340" cy="182" r="7"/>
+<circle class="map-dot weak" cx="360" cy="182" r="7"/>
+<circle class="map-dot weak" cx="380" cy="182" r="7"/>
+<circle class="map-dot no" cx="400" cy="182" r="3"/>
+<text class="name" x="420" y="187">1</text>
+<path class="map-axis" d="M488 182h180"/>
+<circle class="map-dot merge" cx="488" cy="182" r="7"/>
+<circle class="map-dot merge" cx="508" cy="182" r="7"/>
+<circle class="map-dot weak" cx="528" cy="182" r="7"/>
+<circle class="map-dot weak" cx="548" cy="182" r="7"/>
+<circle class="map-dot weak" cx="568" cy="182" r="7"/>
+<circle class="map-dot weak" cx="588" cy="182" r="7"/>
+<circle class="map-dot weak" cx="608" cy="182" r="7"/>
+<circle class="map-dot weak" cx="628" cy="182" r="7"/>
+<circle class="map-dot weak" cx="648" cy="182" r="7"/>
+<circle class="map-dot no" cx="668" cy="182" r="3"/>
+<text class="name" x="688" y="187">2</text>
+<text class="end" x="192" y="219">our line-based check</text>
+<path class="map-axis" d="M220 214h180"/>
+<circle class="map-dot merge" cx="220" cy="214" r="7"/>
+<circle class="map-dot weak" cx="240" cy="214" r="7"/>
+<circle class="map-dot weak" cx="260" cy="214" r="7"/>
+<circle class="map-dot weak" cx="280" cy="214" r="7"/>
+<circle class="map-dot weak" cx="300" cy="214" r="7"/>
+<circle class="map-dot weak" cx="320" cy="214" r="7"/>
+<circle class="map-dot weak" cx="340" cy="214" r="7"/>
+<circle class="map-dot weak" cx="360" cy="214" r="7"/>
+<circle class="map-dot weak" cx="380" cy="214" r="7"/>
+<circle class="map-dot weak" cx="400" cy="214" r="7"/>
+<text class="name" x="420" y="219">1</text>
+<path class="map-axis" d="M488 214h180"/>
+<circle class="map-dot merge" cx="488" cy="214" r="7"/>
+<circle class="map-dot merge" cx="508" cy="214" r="7"/>
+<circle class="map-dot weak" cx="528" cy="214" r="7"/>
+<circle class="map-dot weak" cx="548" cy="214" r="7"/>
+<circle class="map-dot weak" cx="568" cy="214" r="7"/>
+<circle class="map-dot weak" cx="588" cy="214" r="7"/>
+<circle class="map-dot weak" cx="608" cy="214" r="7"/>
+<circle class="map-dot weak" cx="628" cy="214" r="7"/>
+<circle class="map-dot weak" cx="648" cy="214" r="7"/>
+<circle class="map-dot weak" cx="668" cy="214" r="7"/>
+<text class="name" x="688" y="219">2</text>
+<text class="end" x="192" y="251">PMD CPD</text>
+<path class="map-axis" d="M220 246h180"/>
+<circle class="map-dot merge" cx="220" cy="246" r="7"/>
+<circle class="map-dot merge" cx="240" cy="246" r="7"/>
+<circle class="map-dot merge" cx="260" cy="246" r="7"/>
+<circle class="map-dot weak" cx="280" cy="246" r="7"/>
+<circle class="map-dot weak" cx="300" cy="246" r="7"/>
+<circle class="map-dot weak" cx="320" cy="246" r="7"/>
+<circle class="map-dot weak" cx="340" cy="246" r="7"/>
+<circle class="map-dot weak" cx="360" cy="246" r="7"/>
+<circle class="map-dot weak" cx="380" cy="246" r="7"/>
+<circle class="map-dot weak" cx="400" cy="246" r="7"/>
+<text class="name" x="420" y="251">3</text>
+<path class="map-axis" d="M488 246h180"/>
+<circle class="map-dot merge" cx="488" cy="246" r="7"/>
+<circle class="map-dot merge" cx="508" cy="246" r="7"/>
+<circle class="map-dot weak" cx="528" cy="246" r="7"/>
+<circle class="map-dot weak" cx="548" cy="246" r="7"/>
+<circle class="map-dot weak" cx="568" cy="246" r="7"/>
+<circle class="map-dot weak" cx="588" cy="246" r="7"/>
+<circle class="map-dot weak" cx="608" cy="246" r="7"/>
+<circle class="map-dot weak" cx="628" cy="246" r="7"/>
+<circle class="map-dot weak" cx="648" cy="246" r="7"/>
+<circle class="map-dot weak" cx="668" cy="246" r="7"/>
+<text class="name" x="688" y="251">2</text>
+<text class="end" x="192" y="283">symilar</text>
+<path class="map-axis" d="M220 278h180"/>
+<circle class="map-dot merge" cx="220" cy="278" r="7"/>
+<circle class="map-dot merge" cx="240" cy="278" r="7"/>
+<circle class="map-dot merge" cx="260" cy="278" r="7"/>
+<circle class="map-dot weak" cx="280" cy="278" r="7"/>
+<circle class="map-dot weak" cx="300" cy="278" r="7"/>
+<circle class="map-dot weak" cx="320" cy="278" r="7"/>
+<circle class="map-dot weak" cx="340" cy="278" r="7"/>
+<circle class="map-dot weak" cx="360" cy="278" r="7"/>
+<circle class="map-dot weak" cx="380" cy="278" r="7"/>
+<circle class="map-dot no" cx="400" cy="278" r="3"/>
+<text class="name" x="420" y="283">3</text>
+<path class="map-axis" d="M488 278h180"/>
+<circle class="map-dot merge" cx="488" cy="278" r="7"/>
+<circle class="map-dot merge" cx="508" cy="278" r="7"/>
+<circle class="map-dot weak" cx="528" cy="278" r="7"/>
+<circle class="map-dot weak" cx="548" cy="278" r="7"/>
+<circle class="map-dot weak" cx="568" cy="278" r="7"/>
+<circle class="map-dot weak" cx="588" cy="278" r="7"/>
+<circle class="map-dot weak" cx="608" cy="278" r="7"/>
+<circle class="map-dot weak" cx="628" cy="278" r="7"/>
+<circle class="map-dot weak" cx="648" cy="278" r="7"/>
+<circle class="map-dot weak" cx="668" cy="278" r="7"/>
+<text class="name" x="688" y="283">2</text>
+<text class="end" x="192" y="315">jscpd, default settings</text>
+<path class="map-axis" d="M220 310h180"/>
+<circle class="map-dot merge" cx="220" cy="310" r="7"/>
+<circle class="map-dot weak" cx="240" cy="310" r="7"/>
+<circle class="map-dot weak" cx="260" cy="310" r="7"/>
+<circle class="map-dot weak" cx="280" cy="310" r="7"/>
+<circle class="map-dot weak" cx="300" cy="310" r="7"/>
+<circle class="map-dot weak" cx="320" cy="310" r="7"/>
+<circle class="map-dot weak" cx="340" cy="310" r="7"/>
+<circle class="map-dot weak" cx="360" cy="310" r="7"/>
+<circle class="map-dot weak" cx="380" cy="310" r="7"/>
+<circle class="map-dot weak" cx="400" cy="310" r="7"/>
+<text class="name" x="420" y="315">1</text>
+<path class="map-axis" d="M488 310h180"/>
+<circle class="map-dot merge" cx="488" cy="310" r="7"/>
+<circle class="map-dot weak" cx="508" cy="310" r="7"/>
+<circle class="map-dot weak" cx="528" cy="310" r="7"/>
+<circle class="map-dot weak" cx="548" cy="310" r="7"/>
+<circle class="map-dot weak" cx="568" cy="310" r="7"/>
+<circle class="map-dot weak" cx="588" cy="310" r="7"/>
+<circle class="map-dot weak" cx="608" cy="310" r="7"/>
+<circle class="map-dot weak" cx="628" cy="310" r="7"/>
+<circle class="map-dot weak" cx="648" cy="310" r="7"/>
+<circle class="map-dot weak" cx="668" cy="310" r="7"/>
+<text class="name" x="688" y="315">1</text>
+<text class="end" x="192" y="347">Clone Digger</text>
+<path class="map-axis" d="M220 342h180"/>
+<circle class="map-dot weak" cx="220" cy="342" r="7"/>
+<circle class="map-dot no" cx="240" cy="342" r="3"/>
+<circle class="map-dot no" cx="260" cy="342" r="3"/>
+<circle class="map-dot no" cx="280" cy="342" r="3"/>
+<circle class="map-dot no" cx="300" cy="342" r="3"/>
+<circle class="map-dot no" cx="320" cy="342" r="3"/>
+<circle class="map-dot no" cx="340" cy="342" r="3"/>
+<circle class="map-dot no" cx="360" cy="342" r="3"/>
+<circle class="map-dot no" cx="380" cy="342" r="3"/>
+<circle class="map-dot no" cx="400" cy="342" r="3"/>
+<text class="name" x="420" y="347">0</text>
+<path class="map-axis" d="M488 342h180"/>
+<circle class="map-dot weak" cx="488" cy="342" r="7"/>
+<circle class="map-dot weak" cx="508" cy="342" r="7"/>
+<circle class="map-dot weak" cx="528" cy="342" r="7"/>
+<circle class="map-dot weak" cx="548" cy="342" r="7"/>
+<circle class="map-dot weak" cx="568" cy="342" r="7"/>
+<circle class="map-dot weak" cx="588" cy="342" r="7"/>
+<circle class="map-dot weak" cx="608" cy="342" r="7"/>
+<circle class="map-dot no" cx="628" cy="342" r="3"/>
+<circle class="map-dot no" cx="648" cy="342" r="3"/>
+<circle class="map-dot no" cx="668" cy="342" r="3"/>
+<text class="name" x="688" y="347">0</text>
+<circle class="map-dot merge" cx="220" cy="398" r="7"/><text class="key" x="234" y="403">worth merging</text>
+<circle class="map-dot weak" cx="368" cy="398" r="7"/><text class="key" x="382" y="403">similar, leave it</text>
+<circle class="map-dot no" cx="520" cy="398" r="3"/><text class="key" x="532" y="403">not the same logic</text>
+      </svg>
+      </div>
+      <figcaption>Figure 1. Each stop is one report. The top 10 are the largest reports, except where our scanner uses its own ranking.</figcaption>
+    </figure>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Detector</th><th>10 random reports: merge, weak, no</th><th>10 largest reports: merge, weak, no</th></tr></thead>
+        <tbody>
+          <tr><td>pyDoppelgangerHunt</td><td>0, 10, 0</td><td><strong>10</strong>, 0, 0</td></tr>
+          <tr><td>jscpd, told to ignore names</td><td>1, 4, 5</td><td><strong>6</strong>, 4, 0</td></tr>
+          <tr><td>PyChase</td><td>0, 0, 10</td><td><strong>4</strong>, 5, 1</td></tr>
+          <tr><td>Our scanner</td><td>1, 8, 1</td><td><strong>2</strong>, 7, 1</td></tr>
+          <tr><td>Our line-based check</td><td>1, 9, 0</td><td><strong>2</strong>, 8, 0</td></tr>
+          <tr><td>PMD CPD</td><td>3, 7, 0</td><td><strong>2</strong>, 8, 0</td></tr>
+          <tr><td>pylint's <code>symilar</code></td><td>3, 6, 1</td><td><strong>2</strong>, 8, 0</td></tr>
+          <tr><td>jscpd, default settings</td><td>1, 9, 0</td><td><strong>1</strong>, 9, 0</td></tr>
+          <tr><td>Clone Digger, at distance 20</td><td>0, 1, 9</td><td><strong>0</strong>, 7, 3</td></tr>
+        </tbody>
+      </table>
+    </div>
+<p>Our scanner also has its own ranking, by the number of lines a merge would remove. Nine of its top ten were worth merging. That judge was told how often each block repeats, and the other judges were not. Without that help the score is five of ten.</p>
+<p>Three results stand out:</p>
+<ul>
+<li><strong>A random report is rarely worth merging.</strong> Only 10 of 90 were, across all the tools.</li>
+<li><strong>Ranking matters more than detection.</strong> pyDoppelgangerHunt goes from 0 of 10 at random to 10 of 10 on its largest reports. jscpd goes from 1 to 6.</li>
+<li><strong>Ignoring every name has a cost.</strong> PyChase drops every name, and Clone Digger at distance 20 accepts most differences, so two unrelated enums look the same. Of their 20 random reports, 19 were wrong.</li>
+</ul>
+<h2 id="overlap-do-the-tools-find-different-things">Overlap: do the tools find different things?</h2>
+<p>The judges marked 48 pairs as worth merging. We looked for each pair in every tool's full output:</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Detector</th><th>Of the 48 pairs</th><th>Found by no other tool</th></tr></thead>
+        <tbody>
+          <tr><td>Clone Digger, at distance 20</td><td>37</td><td>0</td></tr>
+          <tr><td>PyChase</td><td>32</td><td>2</td></tr>
+          <tr><td>jscpd, told to ignore names</td><td>27</td><td>1</td></tr>
+          <tr><td>pyDoppelgangerHunt</td><td>25</td><td>1</td></tr>
+          <tr><td>Our scanner</td><td>24</td><td>2</td></tr>
+          <tr><td>PMD CPD</td><td>13</td><td>0</td></tr>
+          <tr><td>pylint's <code>symilar</code></td><td>9</td><td>1</td></tr>
+          <tr><td>Our line-based check</td><td>9</td><td>0</td></tr>
+          <tr><td>jscpd, default settings</td><td>8</td><td>0</td></tr>
+        </tbody>
+      </table>
+    </div>
+<p>The tools that report the most also contain the most. The best pair of tools, PyChase with Clone Digger, contains 43 of the 48. Without Clone Digger, the best is jscpd with PyChase, at 39.</p>
+<p>This measurement favours tools that report long passages. Our scanner and pyDoppelgangerHunt report one function at a time. When the copy is a whole class, none of their reports covers half of it.</p>
+<h2 id="the-tools-one-by-one">The tools, one by one</h2>
+    <h3>jscpd 5.5.0</h3>
+    <dl class="entry">
+      <dt>How it works</dt><dd>It splits code into tokens and looks for repeated runs. <code>--ignore-identifiers</code> and <code>--ignore-literals</code> make it ignore names and values. It reads many languages.</dd>
+      <dt>Good</dt><dd>It is fast, mature and widely used, and it writes JSON, SARIF, HTML and Markdown.</dd>
+      <dt>Watch for</dt><dd>It reports pairs in no useful order, and it knows nothing about classes or public APIs. It needs Node.</dd>
+    </dl>
+    <h3>pyDoppelgangerHunt 1.0.0</h3>
+    <dl class="entry">
+      <dt>How it works</dt><dd>It compares functions and blocks as syntax trees. Each name gets a placeholder, and the same name always gets the same one. Python only.</dd>
+      <dt>Good</dt><dd>Its largest reports were whole functions of 60 to 80 lines. It has a baseline file and a mode that reads only the changes in a pull request.</dd>
+      <dt>Watch for</dt><dd>By default it skips a function whose body is one statement. Our constructors are a single <code>return cls(...)</code>, so it saw none of them until we passed <code>--complex-expressions</code>. Its defaults found 14 of the 30 copies. It can write a patch, but it types the new parameters as <code>Any</code>. It is a new project with one author.</dd>
+    </dl>
+    <h3>Clone Digger, the 2026 revival</h3>
+    <dl class="entry">
+      <dt>How it works</dt><dd>It finds the pattern that two pieces of code share, and counts the holes where they differ. Python only.</dd>
+      <dt>Good</dt><dd>It found every copy at distance 20. The holes are the parameters that a shared function would need, but its JSON report leaves them out.</dd>
+      <dt>Watch for</dt><dd>At its default distance of 5 it found 23 copies and neither renamed group, because each renamed field counts as a hole. At 20 it reports 583,069 pairs. The licence is GPL-3.0.</dd>
+    </dl>
+    <h3>PyChase 0.1.0</h3>
+    <dl class="entry">
+      <dt>How it works</dt><dd>It keeps only the kind of each node in the syntax tree and drops every name and value. Python only.</dd>
+      <dt>Good</dt><dd>It found two pairs worth merging that no other tool found.</dd>
+      <dt>Watch for</dt><dd>All ten of its random reports were wrong. The project calls itself an alpha.</dd>
+    </dl>
+    <h3>PMD CPD 7.31.0</h3>
+    <dl class="entry">
+      <dt>How it works</dt><dd>It looks for repeated runs of tokens, like jscpd. It needs Java.</dd>
+      <dt>Watch for</dt><dd>It accepts <code>--ignore-identifiers</code> and <code>--ignore-literals</code> for Python and does nothing with them. The two reports were identical to the byte. It also skipped one file that has an f-string over several lines.</dd>
+    </dl>
+    <h3><code>symilar</code>, from pylint 3.3.9</h3>
+    <dl class="entry">
+      <dt>How it works</dt><dd>It looks for identical lines, and can leave out comments, docstrings, imports and signatures.</dd>
+      <dt>Watch for</dt><dd>It found no renamed copies, and it took seven minutes.</dd>
+    </dl>
+    <h3>Our scanner and our line-based check</h3>
+    <dl class="entry">
+      <dt>The scanner</dt><dd>A prototype that compares function bodies three times and ignores more names each time. It then grades a group by what differs: one noun, one type, only values, or unrelated fields. It also marks public modules. The code is <a href="https://github.com/miri-whl/edlc/blob/main/examples/clone-bench/scanner.py">in the example</a>.</dd>
+      <dt>The line-based check</dt><dd>The duplicate finder we already ran. It looks for identical lines, so it cannot see a renamed copy. Its code is private.</dd>
+    </dl>
+<h3>Two tools we could not score</h3>
+<ul>
+<li><strong>NiCad 7.0</strong> ran, but it could not parse nine of the ten test files. Its Python grammar is older than annotated assignments such as <code>total: int = Field(...)</code>, which every Pydantic model uses.</li>
+<li><strong>Dolos 2.10</strong> compares whole files, because it was built to find plagiarism. It cannot see copies inside one file, and it cannot point at a method.</li>
+</ul>
+<p>We did not run SonarQube or the duplicate inspection in PyCharm and Qodana.</p>
+<h2 id="run-it-yourself">Run it yourself</h2>
+<p>The <a href="https://github.com/miri-whl/edlc/tree/main/examples/clone-bench">clone-bench example</a> holds the 30 copies, the exact command for each detector, the script that runs and scores them, and the raw output. The copies come from private code, so we rewrote them as a made-up shop and kept their structure. You need Python 3.11 or newer:</p>
+<pre><code>git clone https://github.com/miri-whl/edlc
+cd edlc/examples/clone-bench
+python run.py
+</code></pre>
+<p>The first run downloads the tools at the versions we tested. The script skips a tool when the program that starts it is missing, and the <a href="https://github.com/miri-whl/edlc/blob/main/examples/clone-bench/README.md">README</a> lists what each one needs.</p>
+<p>The script covers recall only. It runs eight setups, two of them jscpd, and leaves out our line-based check. Five of the eight find as many copies as they did in the private codebase. Three differ:</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Detector</th><th>Private codebase</th><th>Public copies</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>Our scanner</td><td>30 of 30</td><td>18 of 30</td><td>It reports a repeated route block only when three files have it, and the public set has two</td></tr>
+          <tr><td>pyDoppelgangerHunt</td><td>26 of 30</td><td>15 of 30</td><td>It ignores code that is very common in what it scans, and in a small set the 11 identical copies are common</td></tr>
+          <tr><td>pylint's <code>symilar</code></td><td>11 of 30</td><td>14 of 30</td><td>We did not look into it</td></tr>
+        </tbody>
+      </table>
+    </div>
+<p>The other measurements need the whole codebase, so you cannot repeat them. The repository has their totals and <a href="https://github.com/miri-whl/edlc/blob/main/examples/clone-bench/results/judged.csv">a verdict for each judged pair</a>.</p>
+<h2 id="thirty-years-of-research">Thirty years of research</h2>
+<p>Finding renamed copies is an old problem with known answers. The tools in this test use ideas from these papers:</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Year</th><th>Work</th><th>The idea</th><th>Where it appears here</th></tr></thead>
+        <tbody>
+          <tr><td>1995</td><td>Baker, <em>dup</em></td><td>Two passages match when consistent renaming turns one into the other</td><td>The two jscpd flags, pyDoppelgangerHunt</td></tr>
+          <tr><td>1998</td><td>Baxter and others, <em>CloneDR</em></td><td>Compare syntax trees by hashing their parts</td><td>Our scanner</td></tr>
+          <tr><td>2002</td><td>Kamiya and others, <em>CCFinder</em></td><td>Compare tokens, with names replaced by one symbol</td><td>jscpd, PMD CPD</td></tr>
+          <tr><td>2007</td><td>Jiang and others, <em>DECKARD</em></td><td>Describe each tree with numbers and group the near matches</td><td>PyChase</td></tr>
+          <tr><td>2007</td><td>Bellon and others</td><td>Test detectors against copies that a person has judged</td><td>This test</td></tr>
+          <tr><td>2008</td><td>Roy and Cordy, <em>NiCad</em></td><td>Lay the code out the same way, rename, then compare lines</td><td>NiCad</td></tr>
+          <tr><td>2008</td><td>Bulychev and Minea, <em>Clone Digger</em></td><td>Find the pattern two trees share, and measure the holes</td><td>Clone Digger</td></tr>
+          <tr><td>2016</td><td>Sajnani and others, <em>SourcererCC</em></td><td>Use an index to compare very large codebases</td><td>pyDoppelgangerHunt</td></tr>
+        </tbody>
+      </table>
+    </div>
+<p>Deciding what to merge is the harder half, and there is less help with it for Python. A <a href="https://www.comp.nus.edu.sg/~damithch/files/An%20Empirical%20Study%20on%20Limits%20of%20Clone%20Unification%20Using%20Generics%20SEKE2005.pdf">2005 study</a> looked at the limits of merging copies with generics: many copies differ in more than their types. A 2015 study asked when two copies can be merged without changing what the code does, and it covered Java. We found no tool that asks this for a Pydantic model, so the <a href="../index.html#merge-keep-the-public-shape">merge rules</a> in the lesson are our own.</p>
+<p>Asking a language model is no shortcut yet. A <a href="https://arxiv.org/abs/2407.02402">2024 study</a> of GPT-3.5 and GPT-4 found that neither was impressively accurate at spotting copies. Both were weakest on different code that does the same thing.</p>
+<h2 id="the-limits-of-this-test">The limits of this test</h2>
+<ul>
+<li><strong>One codebase.</strong> It is mostly one style of Python, with FastAPI, Pydantic and SQLAlchemy.</li>
+<li><strong>The known copies came from our own scanner's audit.</strong> That favours our scanner on recall. The other three measurements do not share the problem.</li>
+<li><strong>Small samples.</strong> Each sample has ten reports, and one of two judges read each pair. In the round of largest reports, one judge said merge 18 times out of 45 and the other 11 times. A difference of two between tools means nothing.</li>
+<li><strong>Rough times.</strong> They come from one laptop with other work running. Use them to tell seconds from minutes.</li>
+<li><strong>Type 4 was not tested.</strong> We also left out jscpd's experimental mode that compares meaning.</li>
+</ul>
+    <section class="sources">
+      <h2 id="sources">Sources</h2>
+      <ul>
+        <li>The public test: <a href="https://github.com/miri-whl/edlc/tree/main/examples/clone-bench">examples/clone-bench</a>, with the copies, commands, scorer and raw output</li>
+        <li>Internal report: an evaluation of clone detectors, December 29, 2026</li>
+        <li>The tools: <a href="https://github.com/kucherenko/jscpd">jscpd</a>, <a href="https://github.com/jonathanschaab/pyDoppelgangerHunt">pyDoppelgangerHunt</a> at commit <code>b9966dd</code>, <a href="https://github.com/mathbeal/clonedigger-revival">Clone Digger</a> at <code>db4aa59</code>, <a href="https://github.com/Rudra644/PyChase">PyChase</a> at <code>aa2548e</code>, <a href="https://docs.pmd-code.org/latest/pmd_userdocs_cpd.html">PMD CPD</a>, <a href="https://github.com/pylint-dev/pylint">pylint</a>, <a href="https://github.com/CordyJ/Open-NiCad">NiCad</a> and <a href="https://github.com/dodona-edu/dolos">Dolos</a></li>
+        <li>B. S. Baker, <a href="https://doi.org/10.1109/WCRE.1995.514697">On finding duplication and near-duplication in large software systems</a>, WCRE 1995</li>
+        <li>I. D. Baxter and others, Clone detection using abstract syntax trees, ICSM 1998</li>
+        <li>T. Kamiya, S. Kusumoto and K. Inoue, CCFinder: a multilinguistic token-based code clone detection system for large scale source code, IEEE TSE, 2002</li>
+        <li>L. Jiang and others, <a href="https://www.cs.ucdavis.edu/~su/publications/icse07.pdf">DECKARD: scalable and accurate tree-based detection of code clones</a>, ICSE 2007</li>
+        <li>S. Bellon and others, <a href="https://plg.uwaterloo.ca/~migod/846/papers/bellon-tse07.pdf">Comparison and evaluation of clone detection tools</a>, IEEE TSE, 2007</li>
+        <li>C. K. Roy and J. R. Cordy, <a href="https://www.cs.usask.ca/~croy/papers/2008/RC_ICPC08_NICAD.pdf">NICAD</a>, ICPC 2008</li>
+        <li>P. Bulychev and M. Minea, <a href="https://clonedigger.sourceforge.net/duplicate_code_detection_bulychev_minea.pdf">Duplicate code detection using anti-unification</a>, SYRCoSE 2008</li>
+        <li>H. Sajnani and others, <a href="https://arxiv.org/abs/1512.06448">SourcererCC: scaling code clone detection to big code</a>, ICSE 2016</li>
+        <li>H. A. Basit, D. C. Rajapakse and S. Jarzabek, <a href="https://www.comp.nus.edu.sg/~damithch/files/An%20Empirical%20Study%20on%20Limits%20of%20Clone%20Unification%20Using%20Generics%20SEKE2005.pdf">An empirical study on limits of clone unification using generics</a>, SEKE 2005</li>
+        <li>N. Tsantalis, D. Mazinanian and G. P. Krishnan, <a href="https://doi.org/10.1109/TSE.2015.2448531">Assessing the refactorability of software clones</a>, IEEE TSE, 2015</li>
+        <li>Z. Zhang and T. Saber, <a href="https://arxiv.org/abs/2407.02402">Assessing the code clone detection capability of large language models</a>, 2024</li>
+      </ul>
+    </section>
+
+  </main>
+  <footer class="site">
+    <p>Questions, corrections or ideas? Reach out at <a href="mailto:miri@patitur.com">miri@patitur.com</a>, or see <a href="../../../contribute/index.html">how to contribute</a>.</p>
+    <p>EDLC, a first draft. Every page ends with its sources. Tags: <span class="tag runs">runs</span> today, <span class="tag proposal">proposal</span> not built, <span class="tag convention">convention</span> written but unchecked.</p>
+    <p class="analytics" hidden>We count visits with Google Analytics if you allow it. <button type="button">Change your choice</button></p>
+  </footer>
+  <script src="../../../assets/analytics.js" data-id="G-1WT5BL504P" data-host="miri-whl.github.io"></script>
+</body>
+</html>

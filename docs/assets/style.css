@@ -596,6 +596,24 @@ figure svg .map-axis {
   stroke-width: 2;
 }
 
+/* One report in a row of ten. The shape gives the verdict, and not only the colour. */
+
+figure svg .map-dot.merge {
+  fill: var(--line-types);
+  stroke: var(--line-types);
+  stroke-width: 2.5;
+}
+
+figure svg .map-dot.weak {
+  fill: var(--paper);
+  stroke: var(--line-return);
+  stroke-width: 2.5;
+}
+
+figure svg .map-dot.no {
+  fill: var(--line-return);
+}
+
 figure svg .map-ban {
   stroke: var(--muted);
   stroke-width: 2.5;

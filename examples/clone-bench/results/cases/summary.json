@@ -1,0 +1,116 @@
+{
+ "tools": {
+  "jscpd-renamed": {
+   "status": "ran",
+   "exit_code": 0,
+   "seconds": 0.6,
+   "reports": 64,
+   "found": {
+    "G1": 4,
+    "G2": 3,
+    "G3": 11,
+    "G4": 12
+   },
+   "total": 30
+  },
+  "jscpd-default": {
+   "status": "ran",
+   "exit_code": 0,
+   "seconds": 0.5,
+   "reports": 13,
+   "found": {
+    "G1": 0,
+    "G2": 0,
+    "G3": 8,
+    "G4": 0
+   },
+   "total": 8
+  },
+  "scanner": {
+   "status": "ran",
+   "exit_code": 0,
+   "seconds": 0.1,
+   "reports": 7,
+   "found": {
+    "G1": 4,
+    "G2": 3,
+    "G3": 11,
+    "G4": 0
+   },
+   "total": 18
+  },
+  "clonedigger": {
+   "status": "ran",
+   "exit_code": 1,
+   "seconds": 1.0,
+   "reports": 298,
+   "found": {
+    "G1": 4,
+    "G2": 3,
+    "G3": 11,
+    "G4": 12
+   },
+   "total": 30
+  },
+  "pdh": {
+   "status": "ran",
+   "exit_code": 1,
+   "seconds": 0.8,
+   "reports": 22,
+   "found": {
+    "G1": 4,
+    "G2": 3,
+    "G3": 0,
+    "G4": 8
+   },
+   "total": 15
+  },
+  "pychase": {
+   "status": "ran",
+   "exit_code": 0,
+   "seconds": 0.6,
+   "reports": 112,
+   "found": {
+    "G1": 4,
+    "G2": 3,
+    "G3": 11,
+    "G4": 8
+   },
+   "total": 26
+  },
+  "pmd-cpd": {
+   "status": "ran",
+   "exit_code": 0,
+   "seconds": 0.6,
+   "version": "7.31.0",
+   "reports": 45,
+   "found": {
+    "G1": 0,
+    "G2": 0,
+    "G3": 4,
+    "G4": 10
+   },
+   "total": 14
+  },
+  "symilar": {
+   "status": "ran",
+   "exit_code": 0,
+   "seconds": 0.5,
+   "reports": 11,
+   "found": {
+    "G1": 0,
+    "G2": 0,
+    "G3": 4,
+    "G4": 10
+   },
+   "total": 14
+  }
+ },
+ "rule": "A copy counts as found when one report covers at least half of its lines and also touches another copy in the same group.",
+ "groups": {
+  "G1": 4,
+  "G2": 3,
+  "G3": 11,
+  "G4": 12
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "about": "Full-tree volume and runtime from the original run, on private code that readers cannot rerun. Seconds are wall-clock on one laptop. A 'report' is the tool's own unit (pair, group or block).",
+ "tree_lines": 465000,
+ "tree_files": 2313,
+ "tools": {
+  "scanner": {
+   "seconds": 3.9,
+   "reports": 758,
+   "distinct_fragments": 3082,
+   "clusters": 509,
+   "lines_flagged": 41714
+  },
+  "jscpd-renamed": {
+   "seconds": 0.9,
+   "reports": 7256,
+   "distinct_fragments": 13042,
+   "clusters": 1200,
+   "lines_flagged": 115725
+  },
+  "jscpd-default": {
+   "seconds": 0.5,
+   "reports": 1054,
+   "distinct_fragments": 1968,
+   "clusters": 651,
+   "lines_flagged": 23552
+  },
+  "pdh": {
+   "seconds": 125.7,
+   "reports": 6902,
+   "distinct_fragments": 2649,
+   "clusters": 662,
+   "lines_flagged": 35991
+  },
+  "pychase": {
+   "seconds": 38.8,
+   "reports": 50832,
+   "distinct_fragments": 4647,
+   "clusters": 815,
+   "lines_flagged": 102525
+  },
+  "clonedigger": {
+   "seconds": 52.4,
+   "reports": 583069,
+   "distinct_fragments": 35188,
+   "clusters": 630,
+   "lines_flagged": 136132
+  },
+  "pmd-cpd": {
+   "seconds": 3.2,
+   "reports": 3894,
+   "distinct_fragments": 8757,
+   "clusters": 1433,
+   "lines_flagged": 46599
+  },
+  "symilar": {
+   "seconds": 424.5,
+   "reports": 881,
+   "distinct_fragments": 1760,
+   "clusters": 573,
+   "lines_flagged": 23543
+  },
+  "line-based-check": {
+   "seconds": 1.8,
+   "reports": 6082,
+   "distinct_fragments": 15616,
+   "clusters": 2719,
+   "lines_flagged": 59514,
+   "note": "6,082 groups (19,304 pairs)"
+  }
+ }
+}

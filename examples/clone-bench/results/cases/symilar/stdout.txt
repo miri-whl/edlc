@@ -1,0 +1,371 @@
+
+9 similar lines in 2 files
+==cases/g3_item_filters.py:[36:56]
+==cases/g3_sort_filters.py:[31:51]
+           if isinstance(value, str):
+               lower = value.lower()
+               for member in cls:
+                   if member.value == lower:
+                       return member
+           return None
+
+       @classmethod
+       def from_string(cls, value: str) -> ListOrder:
+           """Read a list order in any casing, and fall back to ASC.
+
+           Args:
+               value: The text to read, such as a query parameter.
+
+           Returns:
+               The order it names, or ASC when it names none.
+           """
+           try:
+               return cls(value)
+           except ValueError:
+
+6 similar lines in 2 files
+==cases/g4_coupon_routes.py:[135:165]
+==cases/g4_supplier_routes.py:[158:201]
+       except RepositoryInternalError as e:
+           logger.error("Internal error in upsert: {}", str(e))
+           raise HTTPException(
+               status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+               detail="Internal server error",
+           ) from e
+
+
+   @router.get(
+       "/{supplier_id}",
+       response_model=SupplierResponseModel,
+       status_code=status.HTTP_200_OK,
+       summary="Get Supplier by ID",
+       responses={
+           status.HTTP_401_UNAUTHORIZED: {
+               "model": ErrorResponse,
+               "description": "Unauthorized",
+           },
+           status.HTTP_404_NOT_FOUND: {
+               "model": ErrorResponse,
+               "description": "Supplier not found",
+           },
+       },
+   )
+   def get_supplier(
+       supplier_id: int = Path(..., description="Supplier ID", ge=1),
+       db: DbSession = Depends(get_db),
+       shop_id: int = Depends(require_read_key),
+   ) -> SupplierResponseModel:
+       """Get a supplier by ID.
+
+       Args:
+           supplier_id: Supplier ID
+           db: Database session
+           shop_id: Shop ID from API key
+
+       Returns:
+           Supplier details
+
+       Raises:
+           HTTPException: 404 if supplier not found
+       """
+       try:
+
+6 similar lines in 2 files
+==cases/g3_catalog_filters.py:[231:239]
+==cases/g3_stock_filters.py:[89:99]
+           if isinstance(value, str):
+               lower = value.lower()
+               for member in cls:
+                   if member.value == lower:
+                       return member
+           return None
+
+       @property
+       def is_urgent(self) -> bool:
+           """Whether this priority level requires prompt attention (CRITICAL or HIGH)."""
+
+6 similar lines in 2 files
+==cases/g3_catalog_filters.py:[165:179]
+==cases/g3_stock_filters.py:[36:46]
+           if isinstance(value, str):
+               lower = value.lower()
+               for member in cls:
+                   if member.value == lower:
+                       return member
+           return None
+
+       @property
+       def is_in_stock(self) -> bool:
+           """Whether the item is in stock."""
+
+6 similar lines in 2 files
+==cases/g3_catalog_filters.py:[102:116]
+==cases/g3_sort_filters.py:[31:48]
+           if isinstance(value, str):
+               lower = value.lower()
+               for member in cls:
+                   if member.value == lower:
+                       return member
+           return None
+
+       @classmethod
+       def from_string(cls, value: str) -> ListOrder:
+           """Read a list order in any casing, and fall back to ASC.
+
+           Args:
+               value: The text to read, such as a query parameter.
+
+           Returns:
+               The order it names, or ASC when it names none.
+           """
+
+6 similar lines in 2 files
+==cases/g3_catalog_filters.py:[39:53]
+==cases/g3_item_filters.py:[36:53]
+           if isinstance(value, str):
+               lower = value.lower()
+               for member in cls:
+                   if member.value == lower:
+                       return member
+           return None
+
+       @classmethod
+       def from_string(cls, value: str) -> ItemKind:
+           """Case-insensitive parsing with PRODUCT default for unrecognized values.
+
+           Args:
+               value: Item kind string (any casing).
+
+           Returns:
+               Matching ItemKind, or PRODUCT if not recognized.
+           """
+
+5 similar lines in 2 files
+==cases/g4_coupon_routes.py:[253:282]
+==cases/g4_supplier_routes.py:[324:366]
+           raise HTTPException(
+               status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+               detail="Internal server error",
+           ) from e
+
+
+   @router.delete(
+       "/{supplier_id}",
+       status_code=status.HTTP_204_NO_CONTENT,
+       response_model=None,
+       summary="Delete Supplier",
+       responses={
+           status.HTTP_401_UNAUTHORIZED: {
+               "model": ErrorResponse,
+               "description": "Unauthorized",
+           },
+           status.HTTP_404_NOT_FOUND: {
+               "model": ErrorResponse,
+               "description": "Supplier not found",
+           },
+           status.HTTP_403_FORBIDDEN: ADMIN_KEY_403_RESPONSE,
+       },
+   )
+   def delete_supplier(
+       supplier_id: int = Path(..., description="Supplier ID", ge=1),
+       db: DbSession = Depends(get_db),
+       shop_id: int = Depends(require_admin_key),
+   ) -> None:
+       """Delete a supplier.
+
+       Args:
+           supplier_id: Supplier ID
+           db: Database session
+           shop_id: Shop ID from API key
+
+       Returns:
+           None
+
+       Raises:
+           HTTPException: 404 if supplier not found
+       """
+       try:
+
+5 similar lines in 2 files
+==cases/g4_coupon_routes.py:[211:242]
+==cases/g4_supplier_routes.py:[255:303]
+           raise HTTPException(
+               status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+               detail="Internal server error",
+           ) from e
+
+
+   @router.patch(
+       "/{supplier_id}",
+       response_model=SupplierResponseModel,
+       status_code=status.HTTP_200_OK,
+       summary="Update Supplier",
+       responses={
+           status.HTTP_400_BAD_REQUEST: {
+               "model": ErrorResponse,
+               "description": "Bad Request",
+           },
+           status.HTTP_401_UNAUTHORIZED: {
+               "model": ErrorResponse,
+               "description": "Unauthorized",
+           },
+           status.HTTP_404_NOT_FOUND: {
+               "model": ErrorResponse,
+               "description": "Supplier not found",
+           },
+           status.HTTP_403_FORBIDDEN: ADMIN_KEY_403_RESPONSE,
+       },
+   )
+   def update_supplier(
+       supplier_id: int = Path(..., description="Supplier ID", ge=1),
+       supplier_in: SupplierUpdateModel = Body(...),  # noqa: B008
+       db: DbSession = Depends(get_db),
+       shop_id: int = Depends(require_admin_key),
+   ) -> SupplierResponseModel:
+       """Update an existing supplier.
+
+       Args:
+           supplier_id: Supplier ID
+           supplier_in: Supplier update data
+           db: Database session
+           shop_id: Shop ID from API key
+
+       Returns:
+           Updated supplier
+
+       Raises:
+           HTTPException: 404 if supplier not found, 400 for validation errors
+       """
+       try:
+
+5 similar lines in 2 files
+==cases/g4_coupon_routes.py:[171:204]
+==cases/g4_supplier_routes.py:[160:201]
+           raise HTTPException(
+               status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+               detail="Internal server error",
+           ) from e
+
+
+   @router.get(
+       "/{supplier_id}",
+       response_model=SupplierResponseModel,
+       status_code=status.HTTP_200_OK,
+       summary="Get Supplier by ID",
+       responses={
+           status.HTTP_401_UNAUTHORIZED: {
+               "model": ErrorResponse,
+               "description": "Unauthorized",
+           },
+           status.HTTP_404_NOT_FOUND: {
+               "model": ErrorResponse,
+               "description": "Supplier not found",
+           },
+       },
+   )
+   def get_supplier(
+       supplier_id: int = Path(..., description="Supplier ID", ge=1),
+       db: DbSession = Depends(get_db),
+       shop_id: int = Depends(require_read_key),
+   ) -> SupplierResponseModel:
+       """Get a supplier by ID.
+
+       Args:
+           supplier_id: Supplier ID
+           db: Database session
+           shop_id: Shop ID from API key
+
+       Returns:
+           Supplier details
+
+       Raises:
+           HTTPException: 404 if supplier not found
+       """
+       try:
+
+5 similar lines in 2 files
+==cases/g4_coupon_routes.py:[137:165]
+==cases/g4_supplier_routes.py:[212:244]
+           raise HTTPException(
+               status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+               detail="Internal server error",
+           ) from e
+
+
+   @router.get(
+       "",
+       response_model=SupplierListResponse,
+       status_code=status.HTTP_200_OK,
+       summary="List All Suppliers",
+       responses={
+           status.HTTP_401_UNAUTHORIZED: {
+               "model": ErrorResponse,
+               "description": "Unauthorized",
+           },
+       },
+   )
+   def list_suppliers(
+       db: DbSession = Depends(get_db),
+       shop_id: int = Depends(require_read_key),
+   ) -> SupplierListResponse:
+       """List all suppliers.
+
+       Args:
+           db: Database session
+           shop_id: Shop ID from API key
+
+       Returns:
+           List of all suppliers
+       """
+       try:
+
+5 similar lines in 2 files
+==cases/g4_coupon_routes.py:[100:129]
+==cases/g4_supplier_routes.py:[99:144]
+           raise HTTPException(
+               status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+               detail="Internal server error",
+           ) from e
+
+
+   @router.put(
+       "/upsert",
+       response_model=SupplierResponseModel,
+       status_code=status.HTTP_200_OK,
+       summary="Create or Update Supplier (Upsert)",
+       responses={
+           status.HTTP_400_BAD_REQUEST: {
+               "model": ErrorResponse,
+               "description": "Bad Request",
+           },
+           status.HTTP_401_UNAUTHORIZED: {
+               "model": ErrorResponse,
+               "description": "Unauthorized",
+           },
+           status.HTTP_403_FORBIDDEN: ADMIN_KEY_403_RESPONSE,
+       },
+   )
+   def upsert_supplier(
+       supplier_in: SupplierCreateModel = Body(...),  # noqa: B008
+       db: DbSession = Depends(get_db),
+       shop_id: int = Depends(require_admin_key),
+   ) -> SupplierResponseModel:
+       """Create or update a supplier (upsert pattern).
+
+       If a supplier with the same name exists, it will be updated.
+       Otherwise, a new supplier will be created.
+
+       Args:
+           supplier_in: Supplier creation/update data
+           db: Database session
+           shop_id: Shop ID from API key
+
+       Returns:
+           Created or updated supplier
+
+       Raises:
+           HTTPException: 400 for validation errors
+       """
+       try:
+TOTAL lines=2130 duplicates=64 percent=3.00
+

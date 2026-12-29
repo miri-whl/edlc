@@ -1,0 +1,2465 @@
+{
+  "duplicates": [
+    {
+      "firstFile": {
+        "end": 55,
+        "endLoc": {
+          "column": 53,
+          "line": 55,
+          "position": 1569
+        },
+        "name": "g1_responses.py",
+        "start": 26,
+        "startLoc": {
+          "column": 4,
+          "line": 26,
+          "position": 828
+        }
+      },
+      "format": "python",
+      "fragment": "    \"\"\"\n\n    model_config = ConfigDict(\n        extra=\"forbid\",\n        strict=True,\n        validate_assignment=True,\n        frozen=True,\n    )\n\n    customer_id: int = Field(\n        description=\"Unique identifier for the customer\",\n        ge=1,\n    )\n    customer_name: str | None = Field(\n        default=None,\n        description=\"Name of the customer (if available)\",\n    )\n    order_count: int = Field(\n        description=\"Number of orders placed by this customer\",\n        ge=0,\n    )\n    percentage: float = Field(\n        description=\"Percentage of total orders from this customer\",\n        ge=0.0,\n        le=PERCENTAGE_MAX,\n    )\n\n\nclass OrdersByCustomerResponse(BaseResponse):\n    \"\"\"Response model for orders grouped by customer.",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 30,
+      "secondFile": {
+        "end": 147,
+        "endLoc": {
+          "column": 53,
+          "line": 147,
+          "position": 4434
+        },
+        "name": "g1_responses.py",
+        "start": 118,
+        "startLoc": {
+          "column": 6,
+          "line": 118,
+          "position": 3647
+        }
+      },
+      "tokens": 97
+    },
+    {
+      "firstFile": {
+        "end": 101,
+        "endLoc": {
+          "column": 35,
+          "line": 101,
+          "position": 3046
+        },
+        "name": "g1_responses.py",
+        "start": 59,
+        "startLoc": {
+          "column": 4,
+          "line": 59,
+          "position": 1672
+        }
+      },
+      "format": "python",
+      "fragment": "    \"\"\"\n\n    model_config = ConfigDict(\n        extra=\"forbid\",\n        strict=True,\n        validate_assignment=True,\n        frozen=True,\n    )\n\n    customers: list[CustomerOrderCount] = Field(\n        description=\"List of customers with order counts, ordered by count descending\",\n    )\n    total_orders: int = Field(\n        description=\"Total number of orders across all customers\",\n        ge=0,\n    )\n    total_customers: int = Field(\n        description=\"Total number of unique customers that generated orders\",\n        ge=0,\n    )\n    date_range: DateRangeInfo = Field(\n        description=\"Date range that was queried\",\n    )\n    meta: ResponseMeta = Field(\n        default_factory=lambda: ResponseMeta(filter_count=None, processing_time=None),\n        description=\"Response metadata including timestamp\",\n    )\n\n    @classmethod\n    def from_result(cls, result: OrdersByCustomerResult, window: OrderCountWindow) -> Self:\n        \"\"\"Shape the grouped counts, each customer with its share of the total.\n\n        Args:\n            result: The per-customer counts and the totals, over one window.\n            window: The first and last day of the count.\n\n        Returns:\n            The response, with the window as its ``date_range``.\n        \"\"\"\n        return cls(\n            status=ResponseStatus.SUCCESS,\n            customers=[\n                CustomerOrderCount(",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 43,
+      "secondFile": {
+        "end": 189,
+        "endLoc": {
+          "column": 34,
+          "line": 189,
+          "position": 5796
+        },
+        "name": "g1_responses.py",
+        "start": 147,
+        "startLoc": {
+          "column": 6,
+          "line": 147,
+          "position": 4387
+        }
+      },
+      "tokens": 185
+    },
+    {
+      "firstFile": {
+        "end": 217,
+        "endLoc": {
+          "column": 15,
+          "line": 217,
+          "position": 6604
+        },
+        "name": "g1_responses.py",
+        "start": 102,
+        "startLoc": {
+          "column": 20,
+          "line": 102,
+          "position": 3067
+        }
+      },
+      "format": "python",
+      "fragment": "                    customer_id=customer.customer_id,\n                    customer_name=customer.customer_name,\n                    order_count=customer.order_count,\n                    percentage=calculate_percentage(\n                        customer.order_count, result.total_orders\n                    ),\n                )\n                for customer in result.customers\n            ],\n            total_orders=result.total_orders,\n            total_customers=result.total_customers,\n            date_range=DateRangeInfo.from_window(window),\n        )\n\n\nclass ProductOrderCount(BaseModel):\n    \"\"\"Single product with its order count.\"\"\"\n\n    model_config = ConfigDict(\n        extra=\"forbid\",\n        strict=True,\n        validate_assignment=True,\n        frozen=True,\n    )\n\n    product_id: int = Field(\n        description=\"Unique identifier for the product\",\n        ge=1,\n    )\n    product_title: str | None = Field(\n        default=None,\n        description=\"Catalog title of the product (if available)\",\n    )\n    order_count: int = Field(\n        description=\"Number of orders associated with this product\",\n        ge=0,\n    )\n    percentage: float = Field(\n        description=\"Percentage of total orders from this product\",\n        ge=0.0,\n        le=PERCENTAGE_MAX,\n    )\n\n\nclass OrdersByProductResponse(BaseResponse):\n    \"\"\"Response model for orders grouped by product.\"\"\"\n\n    model_config = ConfigDict(\n        extra=\"forbid\",\n        strict=True,\n        validate_assignment=True,\n        frozen=True,\n    )\n\n    products: list[ProductOrderCount] = Field(\n        description=\"List of products with order counts, ordered by count descending\",\n    )\n    total_orders: int = Field(\n        description=\"Total number of orders across all products\",\n        ge=0,\n    )\n    total_products: int = Field(\n        description=\"Total number of unique products that generated orders\",\n        ge=0,\n    )\n    date_range: DateRangeInfo = Field(\n        description=\"Date range that was queried\",\n    )\n    meta: ResponseMeta = Field(\n        default_factory=lambda: ResponseMeta(filter_count=None, processing_time=None),\n        description=\"Response metadata including timestamp\",\n    )\n\n    @classmethod\n    def from_result(cls, result: OrdersByProductResult, window: OrderCountWindow) -> Self:\n        \"\"\"Shape the grouped counts, each product with its share of the total.\n\n        Args:\n            result: The per-product counts and the totals, over one window.\n            window: The first and last day of the count.\n\n        Returns:\n            The response, with the window as its ``date_range``.\n        \"\"\"\n        return cls(\n            status=ResponseStatus.SUCCESS,\n            products=[\n                ProductOrderCount(\n                    product_id=p.product_id,\n                    product_title=p.product_title,\n                    order_count=p.order_count,\n                    percentage=calculate_percentage(p.order_count, result.total_orders),\n                )\n                for p in result.products\n            ],\n            total_orders=result.total_orders,\n            total_products=result.total_products,\n            date_range=DateRangeInfo.from_window(window),\n        )\n\n\nclass StoreOrderCount(BaseModel):\n    \"\"\"Single store with its order count.\"\"\"\n\n    model_config = ConfigDict(\n        extra=\"forbid\",\n        strict=True,\n        validate_assignment=True,\n        frozen=True,\n    )\n\n    store_id: int = Field(\n        description=\"Unique identifier for the store\",\n        ge=1,\n    )\n    store_name: str | None = Field(",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 116,
+      "secondFile": {
+        "end": 305,
+        "endLoc": {
+          "column": 19,
+          "line": 305,
+          "position": 9234
+        },
+        "name": "g1_responses.py",
+        "start": 190,
+        "startLoc": {
+          "column": 20,
+          "line": 190,
+          "position": 5817
+        }
+      },
+      "tokens": 459
+    },
+    {
+      "firstFile": {
+        "end": 114,
+        "endLoc": {
+          "column": 9,
+          "line": 114,
+          "position": 3602
+        },
+        "name": "g1_responses.py",
+        "start": 103,
+        "startLoc": {
+          "column": 56,
+          "line": 103,
+          "position": 3157
+        }
+      },
+      "format": "python",
+      "fragment": "                    customer_name=customer.customer_name,\n                    order_count=customer.order_count,\n                    percentage=calculate_percentage(\n                        customer.order_count, result.total_orders\n                    ),\n                )\n                for customer in result.customers\n            ],\n            total_orders=result.total_orders,\n            total_customers=result.total_customers,\n            date_range=DateRangeInfo.from_window(window),\n        )",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 12,
+      "secondFile": {
+        "end": 377,
+        "endLoc": {
+          "column": 9,
+          "line": 377,
+          "position": 11748
+        },
+        "name": "g1_responses.py",
+        "start": 368,
+        "startLoc": {
+          "column": 75,
+          "line": 368,
+          "position": 11364
+        }
+      },
+      "tokens": 51
+    },
+    {
+      "firstFile": {
+        "end": 191,
+        "endLoc": {
+          "column": 34,
+          "line": 191,
+          "position": 5876
+        },
+        "name": "g1_responses.py",
+        "start": 133,
+        "startLoc": {
+          "column": 65,
+          "line": 133,
+          "position": 4059
+        }
+      },
+      "format": "python",
+      "fragment": "        description=\"Catalog title of the product (if available)\",\n    )\n    order_count: int = Field(\n        description=\"Number of orders associated with this product\",\n        ge=0,\n    )\n    percentage: float = Field(\n        description=\"Percentage of total orders from this product\",\n        ge=0.0,\n        le=PERCENTAGE_MAX,\n    )\n\n\nclass OrdersByProductResponse(BaseResponse):\n    \"\"\"Response model for orders grouped by product.\"\"\"\n\n    model_config = ConfigDict(\n        extra=\"forbid\",\n        strict=True,\n        validate_assignment=True,\n        frozen=True,\n    )\n\n    products: list[ProductOrderCount] = Field(\n        description=\"List of products with order counts, ordered by count descending\",\n    )\n    total_orders: int = Field(\n        description=\"Total number of orders across all products\",\n        ge=0,\n    )\n    total_products: int = Field(\n        description=\"Total number of unique products that generated orders\",\n        ge=0,\n    )\n    date_range: DateRangeInfo = Field(\n        description=\"Date range that was queried\",\n    )\n    meta: ResponseMeta = Field(\n        default_factory=lambda: ResponseMeta(filter_count=None, processing_time=None),\n        description=\"Response metadata including timestamp\",\n    )\n\n    @classmethod\n    def from_result(cls, result: OrdersByProductResult, window: OrderCountWindow) -> Self:\n        \"\"\"Shape the grouped counts, each product with its share of the total.\n\n        Args:\n            result: The per-product counts and the totals, over one window.\n            window: The first and last day of the count.\n\n        Returns:\n            The response, with the window as its ``date_range``.\n        \"\"\"\n        return cls(\n            status=ResponseStatus.SUCCESS,\n            products=[\n                ProductOrderCount(\n                    product_id=p.product_id,\n                    product_title=p.product_title,",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 59,
+      "secondFile": {
+        "end": 368,
+        "endLoc": {
+          "column": 35,
+          "line": 368,
+          "position": 11324
+        },
+        "name": "g1_responses.py",
+        "start": 310,
+        "startLoc": {
+          "column": 9,
+          "line": 310,
+          "position": 9471
+        }
+      },
+      "tokens": 236
+    },
+    {
+      "firstFile": {
+        "end": 14,
+        "endLoc": {
+          "column": 56,
+          "line": 14,
+          "position": 410
+        },
+        "name": "g2_brand_repository.py",
+        "start": 1,
+        "startLoc": {
+          "column": 0,
+          "line": 1,
+          "position": 0
+        }
+      },
+      "format": "python",
+      "fragment": "\"\"\"Brand repository for a made-up shop.\n\nGroup G2: ``delete`` is the same method in three repositories, renamed per entity.\n\"\"\"\n\nfrom uuid import UUID\n\nfrom loguru import logger\nfrom pydantic import BaseModel\nfrom sqlalchemy.exc import SQLAlchemyError\nfrom sqlalchemy.orm import Session\n\nfrom shop.db.errors import NotFoundError, RepositoryInternalError\nfrom shop.db.models import Brand, BrandInput, BrandState, EntityType",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 14,
+      "secondFile": {
+        "end": 14,
+        "endLoc": {
+          "column": 62,
+          "line": 14,
+          "position": 419
+        },
+        "name": "g2_category_repository.py",
+        "start": 1,
+        "startLoc": {
+          "column": 0,
+          "line": 1,
+          "position": 0
+        }
+      },
+      "tokens": 70
+    },
+    {
+      "firstFile": {
+        "end": 14,
+        "endLoc": {
+          "column": 56,
+          "line": 14,
+          "position": 410
+        },
+        "name": "g2_brand_repository.py",
+        "start": 1,
+        "startLoc": {
+          "column": 0,
+          "line": 1,
+          "position": 0
+        }
+      },
+      "format": "python",
+      "fragment": "\"\"\"Brand repository for a made-up shop.\n\nGroup G2: ``delete`` is the same method in three repositories, renamed per entity.\n\"\"\"\n\nfrom uuid import UUID\n\nfrom loguru import logger\nfrom pydantic import BaseModel\nfrom sqlalchemy.exc import SQLAlchemyError\nfrom sqlalchemy.orm import Session\n\nfrom shop.db.errors import NotFoundError, RepositoryInternalError\nfrom shop.db.models import Brand, BrandInput, BrandState, EntityType",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 14,
+      "secondFile": {
+        "end": 14,
+        "endLoc": {
+          "column": 62,
+          "line": 14,
+          "position": 419
+        },
+        "name": "g2_supplier_repository.py",
+        "start": 1,
+        "startLoc": {
+          "column": 0,
+          "line": 1,
+          "position": 0
+        }
+      },
+      "tokens": 70
+    },
+    {
+      "firstFile": {
+        "end": 38,
+        "endLoc": {
+          "column": 28,
+          "line": 38,
+          "position": 1245
+        },
+        "name": "g2_brand_repository.py",
+        "start": 14,
+        "startLoc": {
+          "column": 56,
+          "line": 14,
+          "position": 410
+        }
+      },
+      "format": "python",
+      "fragment": "from shop.db.models import Brand, BrandInput, BrandState, EntityType\nfrom shop.db.repository import StandardRepository, apply_partial_update\nfrom shop.db.update_rules import BRAND_UPDATE_RULES as _BRAND_UPDATE_RULES\n\nclass BrandRepository(StandardRepository[Brand, BrandInput]): \n    \"\"\"Repository for brand operations.\n\n    Provides standard CRUD plus lookup methods:\n    - find_by_code: lookup by the brand's string code\n    - find_or_create: idempotent create that tolerates a concurrent insert\n    \"\"\"\n\n    def __init__(self) -> None:\n        \"\"\"Initialize the repository.\"\"\"\n        super().__init__(Brand)\n        self._duplicate_error_msg = \"Brand with this code already exists\"\n        self._duplicate_log_msg = \"Duplicate brand code\"\n\n\n    def update(\n        self,\n        session: Session,\n        entity_id: int | str | UUID,\n        data: BaseModel,\n        commit: bool = True,",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 25,
+      "secondFile": {
+        "end": 38,
+        "endLoc": {
+          "column": 28,
+          "line": 38,
+          "position": 1272
+        },
+        "name": "g2_category_repository.py",
+        "start": 14,
+        "startLoc": {
+          "column": 50,
+          "line": 14,
+          "position": 407
+        }
+      },
+      "tokens": 119
+    },
+    {
+      "firstFile": {
+        "end": 102,
+        "endLoc": {
+          "column": 16,
+          "line": 102,
+          "position": 3401
+        },
+        "name": "g2_brand_repository.py",
+        "start": 72,
+        "startLoc": {
+          "column": 35,
+          "line": 72,
+          "position": 2514
+        }
+      },
+      "format": "python",
+      "fragment": "                brand.move_to(state)\n            apply_partial_update(brand, data, _BRAND_UPDATE_RULES, entity_id=entity_id)\n\n            if commit:\n                session.commit()\n                session.refresh(brand)\n\n            logger.info(\"Brand updated: id={}\", entity_id)\n            return brand\n\n        except NotFoundError:\n            raise\n        except SQLAlchemyError as e:\n            session.rollback()\n            logger.error(\"Database error updating brand\", exc_info=True)\n            raise RepositoryInternalError(f\"Database error: {e!s}\") from e\n\n    def delete(\n        self,\n        session: Session,\n        entity_id: int | str | UUID,\n        commit: bool = True,\n    ) -> None:\n        \"\"\"Delete a brand.\n\n        Args:\n            session: Database session.\n            entity_id: Synthetic ID of the brand to delete.\n            commit: Whether to commit the transaction.\n\n        Returns:",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 31,
+      "secondFile": {
+        "end": 95,
+        "endLoc": {
+          "column": 15,
+          "line": 95,
+          "position": 3002
+        },
+        "name": "g2_category_repository.py",
+        "start": 62,
+        "startLoc": {
+          "column": 16,
+          "line": 62,
+          "position": 2061
+        }
+      },
+      "tokens": 126
+    },
+    {
+      "firstFile": {
+        "end": 86,
+        "endLoc": {
+          "column": 71,
+          "line": 86,
+          "position": 2973
+        },
+        "name": "g2_brand_repository.py",
+        "start": 73,
+        "startLoc": {
+          "column": 12,
+          "line": 73,
+          "position": 2528
+        }
+      },
+      "format": "python",
+      "fragment": "            apply_partial_update(brand, data, _BRAND_UPDATE_RULES, entity_id=entity_id)\n\n            if commit:\n                session.commit()\n                session.refresh(brand)\n\n            logger.info(\"Brand updated: id={}\", entity_id)\n            return brand\n\n        except NotFoundError:\n            raise\n        except SQLAlchemyError as e:\n            session.rollback()\n            logger.error(\"Database error updating brand\", exc_info=True)",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 14,
+      "secondFile": {
+        "end": 87,
+        "endLoc": {
+          "column": 29,
+          "line": 87,
+          "position": 2834
+        },
+        "name": "g2_supplier_repository.py",
+        "start": 70,
+        "startLoc": {
+          "column": 12,
+          "line": 70,
+          "position": 2295
+        }
+      },
+      "tokens": 59
+    },
+    {
+      "firstFile": {
+        "end": 93,
+        "endLoc": {
+          "column": 15,
+          "line": 93,
+          "position": 3159
+        },
+        "name": "g2_brand_repository.py",
+        "start": 82,
+        "startLoc": {
+          "column": 8,
+          "line": 82,
+          "position": 2794
+        }
+      },
+      "format": "python",
+      "fragment": "        except NotFoundError:\n            raise\n        except SQLAlchemyError as e:\n            session.rollback()\n            logger.error(\"Database error updating brand\", exc_info=True)\n            raise RepositoryInternalError(f\"Database error: {e!s}\") from e\n\n    def delete(\n        self,\n        session: Session,\n        entity_id: int | str | UUID,\n        commit: bool = True,",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 12,
+      "secondFile": {
+        "end": 135,
+        "endLoc": {
+          "column": 16,
+          "line": 135,
+          "position": 4383
+        },
+        "name": "g2_brand_repository.py",
+        "start": 124,
+        "startLoc": {
+          "column": 8,
+          "line": 124,
+          "position": 4014
+        }
+      },
+      "tokens": 51
+    },
+    {
+      "firstFile": {
+        "end": 116,
+        "endLoc": {
+          "column": 17,
+          "line": 116,
+          "position": 3853
+        },
+        "name": "g2_brand_repository.py",
+        "start": 103,
+        "startLoc": {
+          "column": 16,
+          "line": 103,
+          "position": 3418
+        }
+      },
+      "format": "python",
+      "fragment": "            None.\n\n        Raises:\n            NotFoundError: If brand not found.\n            RepositoryInternalError: For database errors.\n        \"\"\"\n        try:\n            brand = self.get_by_id(session, entity_id)\n            if not brand:\n                raise NotFoundError(\n                    f\"Brand with id {entity_id} not found\",\n                    entity_type=EntityType.BRAND,\n                    entity_id=entity_id,\n                )",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 14,
+      "secondFile": {
+        "end": 62,
+        "endLoc": {
+          "column": 17,
+          "line": 62,
+          "position": 2062
+        },
+        "name": "g2_category_repository.py",
+        "start": 49,
+        "startLoc": {
+          "column": 32,
+          "line": 49,
+          "position": 1612
+        }
+      },
+      "tokens": 51
+    },
+    {
+      "firstFile": {
+        "end": 135,
+        "endLoc": {
+          "column": 22,
+          "line": 135,
+          "position": 4389
+        },
+        "name": "g2_brand_repository.py",
+        "start": 107,
+        "startLoc": {
+          "column": 50,
+          "line": 107,
+          "position": 3534
+        }
+      },
+      "format": "python",
+      "fragment": "            RepositoryInternalError: For database errors.\n        \"\"\"\n        try:\n            brand = self.get_by_id(session, entity_id)\n            if not brand:\n                raise NotFoundError(\n                    f\"Brand with id {entity_id} not found\",\n                    entity_type=EntityType.BRAND,\n                    entity_id=entity_id,\n                )\n\n            session.delete(brand)\n            if commit:\n                session.commit()\n\n            logger.info(\"Brand deleted: id={}\", entity_id)\n\n        except NotFoundError:\n            raise\n        except SQLAlchemyError as e:\n            session.rollback()\n            logger.error(\"Database error deleting brand\", exc_info=True)\n            raise RepositoryInternalError(f\"Database error: {e!s}\") from e\n\n    def get_by_id(\n        self,\n        session: Session,\n        entity_id: int | str | UUID,\n        shop_id: int | None = None,",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 29,
+      "secondFile": {
+        "end": 129,
+        "endLoc": {
+          "column": 22,
+          "line": 129,
+          "position": 4022
+        },
+        "name": "g2_category_repository.py",
+        "start": 100,
+        "startLoc": {
+          "column": 18,
+          "line": 100,
+          "position": 3147
+        }
+      },
+      "tokens": 112
+    },
+    {
+      "firstFile": {
+        "end": 21,
+        "endLoc": {
+          "column": 26,
+          "line": 21,
+          "position": 716
+        },
+        "name": "g2_category_repository.py",
+        "start": 1,
+        "startLoc": {
+          "column": 0,
+          "line": 1,
+          "position": 0
+        }
+      },
+      "format": "python",
+      "fragment": "\"\"\"Category repository for a made-up shop.\n\nGroup G2: ``delete`` is the same method in three repositories, renamed per entity.\n\"\"\"\n\nfrom uuid import UUID\n\nfrom loguru import logger\nfrom pydantic import BaseModel\nfrom sqlalchemy.exc import SQLAlchemyError\nfrom sqlalchemy.orm import Session\n\nfrom shop.db.errors import NotFoundError, RepositoryInternalError\nfrom shop.db.models import Category, CategoryInput, EntityType\nfrom shop.db.repository import StandardRepository, apply_partial_update\nfrom shop.db.update_rules import CATEGORY_UPDATE_RULES as _CATEGORY_UPDATE_RULES\n\nclass CategoryRepository(StandardRepository[Category, CategoryInput]): \n    \"\"\"Repository for category operations.\n\n    Provides standard CRUD plus lookup methods:",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 21,
+      "secondFile": {
+        "end": 21,
+        "endLoc": {
+          "column": 25,
+          "line": 21,
+          "position": 748
+        },
+        "name": "g2_supplier_repository.py",
+        "start": 1,
+        "startLoc": {
+          "column": 0,
+          "line": 1,
+          "position": 0
+        }
+      },
+      "tokens": 106
+    },
+    {
+      "firstFile": {
+        "end": 122,
+        "endLoc": {
+          "column": 74,
+          "line": 122,
+          "position": 3826
+        },
+        "name": "g2_category_repository.py",
+        "start": 99,
+        "startLoc": {
+          "column": 8,
+          "line": 99,
+          "position": 3120
+        }
+      },
+      "format": "python",
+      "fragment": "        Returns:\n            None: None.\n\n        \"\"\"\n        try:\n            category = self.get_by_id(session, entity_id)\n            if not category:\n                raise NotFoundError(\n                    f\"Category with id {entity_id} not found\",\n                    entity_type=EntityType.CATEGORY,\n                    entity_id=entity_id,\n                )\n\n            session.delete(category)\n            if commit:\n                session.commit()\n\n            logger.info(\"Category deleted: id={}\", entity_id)\n\n        except NotFoundError:\n            raise\n        except SQLAlchemyError as e:\n            session.rollback()\n            logger.error(\"Database error deleting category\", exc_info=True)",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 24,
+      "secondFile": {
+        "end": 136,
+        "endLoc": {
+          "column": 29,
+          "line": 136,
+          "position": 4164
+        },
+        "name": "g2_supplier_repository.py",
+        "start": 109,
+        "startLoc": {
+          "column": 8,
+          "line": 109,
+          "position": 3410
+        }
+      },
+      "tokens": 86
+    },
+    {
+      "firstFile": {
+        "end": 97,
+        "endLoc": {
+          "column": 15,
+          "line": 97,
+          "position": 3065
+        },
+        "name": "g2_supplier_repository.py",
+        "start": 81,
+        "startLoc": {
+          "column": 8,
+          "line": 81,
+          "position": 2619
+        }
+      },
+      "format": "python",
+      "fragment": "        except NotFoundError:\n            raise\n        except SQLAlchemyError as e:\n            session.rollback()\n            logger.error(\n                \"Database error updating supplier\",\n                exc_info=True,\n            )\n            raise RepositoryInternalError(\n                f\"Database error: {e!s}\",\n            ) from e\n\n    def delete(\n        self,\n        session: Session,\n        entity_id: int | str | UUID,\n        commit: bool = True,",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 17,
+      "secondFile": {
+        "end": 146,
+        "endLoc": {
+          "column": 16,
+          "line": 146,
+          "position": 4399
+        },
+        "name": "g2_supplier_repository.py",
+        "start": 130,
+        "startLoc": {
+          "column": 8,
+          "line": 130,
+          "position": 3949
+        }
+      },
+      "tokens": 53
+    },
+    {
+      "firstFile": {
+        "end": 37,
+        "endLoc": {
+          "column": 15,
+          "line": 37,
+          "position": 1189
+        },
+        "name": "g3_catalog_filters.py",
+        "start": 11,
+        "startLoc": {
+          "column": 0,
+          "line": 11,
+          "position": 318
+        }
+      },
+      "format": "python",
+      "fragment": "class DeliveryZone(StrEnum):\n    \"\"\"Where a product can be delivered: inside the country, abroad, or both.\n\n    Closed enum: only the three declared values are valid. An unknown\n    zone is represented as ``None`` on the field (absent), never as an enum\n    member, so there is no ``OTHER``/``UNKNOWN`` value here.\n\n    Examples:\n        >>> from shop_client.filters import DeliveryZone\n        >>>\n        >>> DeliveryZone.INTERNATIONAL.is_international  # True\n        >>> DeliveryZone(\"DOMESTIC\")  # case-insensitive\n    \"\"\"\n\n    DOMESTIC = \"domestic\"\n    INTERNATIONAL = \"international\"\n    BOTH = \"both\"\n\n    @classmethod\n    def _missing_(cls, value: object) -> DeliveryZone | None:\n        \"\"\"Case-insensitive lookup for the three known delivery zones.\n\n        Args:\n            value: Candidate delivery zone value (any casing).\n\n        Returns:\n            The matching member, or ``None`` when no member has that value",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 27,
+      "secondFile": {
+        "end": 101,
+        "endLoc": {
+          "column": 15,
+          "line": 101,
+          "position": 3055
+        },
+        "name": "g3_catalog_filters.py",
+        "start": 75,
+        "startLoc": {
+          "column": 0,
+          "line": 75,
+          "position": 2198
+        }
+      },
+      "tokens": 138
+    },
+    {
+      "firstFile": {
+        "end": 34,
+        "endLoc": {
+          "column": 37,
+          "line": 34,
+          "position": 1130
+        },
+        "name": "g3_catalog_filters.py",
+        "start": 16,
+        "startLoc": {
+          "column": 55,
+          "line": 16,
+          "position": 627
+        }
+      },
+      "format": "python",
+      "fragment": "    member, so there is no ``OTHER``/``UNKNOWN`` value here.\n\n    Examples:\n        >>> from shop_client.filters import DeliveryZone\n        >>>\n        >>> DeliveryZone.INTERNATIONAL.is_international  # True\n        >>> DeliveryZone(\"DOMESTIC\")  # case-insensitive\n    \"\"\"\n\n    DOMESTIC = \"domestic\"\n    INTERNATIONAL = \"international\"\n    BOTH = \"both\"\n\n    @classmethod\n    def _missing_(cls, value: object) -> DeliveryZone | None:\n        \"\"\"Case-insensitive lookup for the three known delivery zones.\n\n        Args:\n            value: Candidate delivery zone value (any casing).",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 19,
+      "secondFile": {
+        "end": 161,
+        "endLoc": {
+          "column": 34,
+          "line": 161,
+          "position": 4685
+        },
+        "name": "g3_catalog_filters.py",
+        "start": 143,
+        "startLoc": {
+          "column": 4,
+          "line": 143,
+          "position": 4221
+        }
+      },
+      "tokens": 69
+    },
+    {
+      "firstFile": {
+        "end": 79,
+        "endLoc": {
+          "column": 13,
+          "line": 79,
+          "position": 2369
+        },
+        "name": "g3_catalog_filters.py",
+        "start": 38,
+        "startLoc": {
+          "column": 45,
+          "line": 38,
+          "position": 1294
+        }
+      },
+      "format": "python",
+      "fragment": "            (Pydantic then rejects the input).\n        \"\"\"\n        if isinstance(value, str):\n            lower = value.lower()\n            for member in cls:\n                if member.value == lower:\n                    return member\n        return None\n\n    @property\n    def is_domestic(self) -> bool:\n        \"\"\"Whether this product ships inside the country only.\n\n        Returns:\n            True if the zone is DOMESTIC.\n        \"\"\"\n        return self is DeliveryZone.DOMESTIC\n\n    @property\n    def is_international(self) -> bool:\n        \"\"\"Whether this product ships abroad only.\n\n        Returns:\n            True if the zone is INTERNATIONAL.\n        \"\"\"\n        return self is DeliveryZone.INTERNATIONAL\n\n    @property\n    def is_both(self) -> bool:\n        \"\"\"Whether this product ships both inside the country and abroad.\n\n        Returns:\n            True if the zone is BOTH.\n        \"\"\"\n        return self is DeliveryZone.BOTH\n\n\nclass StorageCondition(StrEnum):\n    \"\"\"How a product must be stored in the warehouse.\n\n    Closed enum: only the three declared values are valid. An unknown\n    condition is represented as ``None`` on the field (absent), never as an enum",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 42,
+      "secondFile": {
+        "end": 141,
+        "endLoc": {
+          "column": 74,
+          "line": 141,
+          "position": 4140
+        },
+        "name": "g3_catalog_filters.py",
+        "start": 101,
+        "startLoc": {
+          "column": 70,
+          "line": 101,
+          "position": 3110
+        }
+      },
+      "tokens": 147
+    },
+    {
+      "firstFile": {
+        "end": 63,
+        "endLoc": {
+          "column": 49,
+          "line": 63,
+          "position": 1966
+        },
+        "name": "g3_catalog_filters.py",
+        "start": 45,
+        "startLoc": {
+          "column": 15,
+          "line": 45,
+          "position": 1499
+        }
+      },
+      "format": "python",
+      "fragment": "        return None\n\n    @property\n    def is_domestic(self) -> bool:\n        \"\"\"Whether this product ships inside the country only.\n\n        Returns:\n            True if the zone is DOMESTIC.\n        \"\"\"\n        return self is DeliveryZone.DOMESTIC\n\n    @property\n    def is_international(self) -> bool:\n        \"\"\"Whether this product ships abroad only.\n\n        Returns:\n            True if the zone is INTERNATIONAL.\n        \"\"\"\n        return self is DeliveryZone.INTERNATIONAL",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 19,
+      "secondFile": {
+        "end": 72,
+        "endLoc": {
+          "column": 40,
+          "line": 72,
+          "position": 2195
+        },
+        "name": "g3_catalog_filters.py",
+        "start": 54,
+        "startLoc": {
+          "column": 36,
+          "line": 54,
+          "position": 1725
+        }
+      },
+      "tokens": 61
+    },
+    {
+      "firstFile": {
+        "end": 108,
+        "endLoc": {
+          "column": 19,
+          "line": 108,
+          "position": 3319
+        },
+        "name": "g3_catalog_filters.py",
+        "start": 87,
+        "startLoc": {
+          "column": 6,
+          "line": 87,
+          "position": 2708
+        }
+      },
+      "format": "python",
+      "fragment": "    \"\"\"\n\n    AMBIENT = \"ambient\"\n    CHILLED = \"chilled\"\n    FROZEN = \"frozen\"\n\n    @classmethod\n    def _missing_(cls, value: object) -> StorageCondition | None:\n        \"\"\"Case-insensitive lookup for the three known storage conditions.\n\n        Args:\n            value: Candidate storage condition value (any casing).\n\n        Returns:\n            The member with that value, or ``None`` when there is none.\n        \"\"\"\n        if isinstance(value, str):\n            lower = value.lower()\n            for member in cls:\n                if member.value == lower:\n                    return member\n        return None",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 22,
+      "secondFile": {
+        "end": 237,
+        "endLoc": {
+          "column": 19,
+          "line": 237,
+          "position": 6821
+        },
+        "name": "g3_catalog_filters.py",
+        "start": 217,
+        "startLoc": {
+          "column": 17,
+          "line": 217,
+          "position": 6206
+        }
+      },
+      "tokens": 95
+    },
+    {
+      "firstFile": {
+        "end": 115,
+        "endLoc": {
+          "column": 33,
+          "line": 115,
+          "position": 3483
+        },
+        "name": "g3_catalog_filters.py",
+        "start": 98,
+        "startLoc": {
+          "column": 47,
+          "line": 98,
+          "position": 3002
+        }
+      },
+      "format": "python",
+      "fragment": "            value: Candidate storage condition value (any casing).\n\n        Returns:\n            The member with that value, or ``None`` when there is none.\n        \"\"\"\n        if isinstance(value, str):\n            lower = value.lower()\n            for member in cls:\n                if member.value == lower:\n                    return member\n        return None\n\n    @property\n    def is_ambient(self) -> bool:\n        \"\"\"Whether this product is stored at room temperature.\n\n        Returns:\n            True if the condition is AMBIENT.",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 18,
+      "secondFile": {
+        "end": 178,
+        "endLoc": {
+          "column": 29,
+          "line": 178,
+          "position": 5168
+        },
+        "name": "g3_catalog_filters.py",
+        "start": 161,
+        "startLoc": {
+          "column": 40,
+          "line": 161,
+          "position": 4691
+        }
+      },
+      "tokens": 78
+    },
+    {
+      "firstFile": {
+        "end": 108,
+        "endLoc": {
+          "column": 19,
+          "line": 108,
+          "position": 3319
+        },
+        "name": "g3_catalog_filters.py",
+        "start": 98,
+        "startLoc": {
+          "column": 29,
+          "line": 98,
+          "position": 2984
+        }
+      },
+      "format": "python",
+      "fragment": "            value: Candidate storage condition value (any casing).\n\n        Returns:\n            The member with that value, or ``None`` when there is none.\n        \"\"\"\n        if isinstance(value, str):\n            lower = value.lower()\n            for member in cls:\n                if member.value == lower:\n                    return member\n        return None",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 11,
+      "secondFile": {
+        "end": 289,
+        "endLoc": {
+          "column": 19,
+          "line": 289,
+          "position": 8769
+        },
+        "name": "g3_catalog_filters.py",
+        "start": 279,
+        "startLoc": {
+          "column": 19,
+          "line": 279,
+          "position": 8433
+        }
+      },
+      "tokens": 61
+    },
+    {
+      "firstFile": {
+        "end": 189,
+        "endLoc": {
+          "column": 43,
+          "line": 189,
+          "position": 5475
+        },
+        "name": "g3_catalog_filters.py",
+        "start": 171,
+        "startLoc": {
+          "column": 15,
+          "line": 171,
+          "position": 5004
+        }
+      },
+      "format": "python",
+      "fragment": "        return None\n\n    @property\n    def is_fixed(self) -> bool:\n        \"\"\"Whether this price is fixed (the list price applies).\n\n        Returns:\n            True if the price type is FIXED.\n        \"\"\"\n        return self is PriceType.FIXED\n\n    @property\n    def is_discounted(self) -> bool:\n        \"\"\"Whether this price is discounted (a sale is running).\n\n        Returns:\n            True if the price type is DISCOUNTED.\n        \"\"\"\n        return self is PriceType.DISCOUNTED",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 19,
+      "secondFile": {
+        "end": 198,
+        "endLoc": {
+          "column": 40,
+          "line": 198,
+          "position": 5700
+        },
+        "name": "g3_catalog_filters.py",
+        "start": 180,
+        "startLoc": {
+          "column": 33,
+          "line": 180,
+          "position": 5229
+        }
+      },
+      "tokens": 63
+    },
+    {
+      "firstFile": {
+        "end": 241,
+        "endLoc": {
+          "column": 87,
+          "line": 241,
+          "position": 6942
+        },
+        "name": "g3_catalog_filters.py",
+        "start": 230,
+        "startLoc": {
+          "column": 23,
+          "line": 230,
+          "position": 6565
+        }
+      },
+      "format": "python",
+      "fragment": "            The member with that value, or ``None`` when there is none.\n        \"\"\"\n        if isinstance(value, str):\n            lower = value.lower()\n            for member in cls:\n                if member.value == lower:\n                    return member\n        return None\n\n\nclass ReviewEvidence(StrEnum):\n    \"\"\"What backs a product review: a checked purchase, a seller statement, or nothing.",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 12,
+      "secondFile": {
+        "end": 293,
+        "endLoc": {
+          "column": 51,
+          "line": 293,
+          "position": 8853
+        },
+        "name": "g3_catalog_filters.py",
+        "start": 282,
+        "startLoc": {
+          "column": 23,
+          "line": 282,
+          "position": 8513
+        }
+      },
+      "tokens": 57
+    },
+    {
+      "firstFile": {
+        "end": 295,
+        "endLoc": {
+          "column": 10,
+          "line": 295,
+          "position": 8865
+        },
+        "name": "g3_catalog_filters.py",
+        "start": 274,
+        "startLoc": {
+          "column": 4,
+          "line": 274,
+          "position": 8257
+        }
+      },
+      "format": "python",
+      "fragment": "    @classmethod\n    def _missing_(cls, value: object) -> ReviewEvidence | None:\n        \"\"\"Case-insensitive lookup for the known evidence kinds.\n\n        Args:\n            value: Candidate evidence value (any casing).\n\n        Returns:\n            The member with that value, or ``None`` when there is none.\n        \"\"\"\n        if isinstance(value, str):\n            lower = value.lower()\n            for member in cls:\n                if member.value == lower:\n                    return member\n        return None\n\n\nclass ListingSource(StrEnum):\n    \"\"\"Where a product listing's details came from.\n\n    Closed enum: a listing whose source nobody recorded has ``None`` here,",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 22,
+      "secondFile": {
+        "end": 330,
+        "endLoc": {
+          "column": 8,
+          "line": 330,
+          "position": 9830
+        },
+        "name": "g3_catalog_filters.py",
+        "start": 309,
+        "startLoc": {
+          "column": 4,
+          "line": 309,
+          "position": 9236
+        }
+      },
+      "tokens": 93
+    },
+    {
+      "firstFile": {
+        "end": 289,
+        "endLoc": {
+          "column": 19,
+          "line": 289,
+          "position": 8769
+        },
+        "name": "g3_catalog_filters.py",
+        "start": 274,
+        "startLoc": {
+          "column": 4,
+          "line": 274,
+          "position": 8257
+        }
+      },
+      "format": "python",
+      "fragment": "    @classmethod\n    def _missing_(cls, value: object) -> ReviewEvidence | None:\n        \"\"\"Case-insensitive lookup for the known evidence kinds.\n\n        Args:\n            value: Candidate evidence value (any casing).\n\n        Returns:\n            The member with that value, or ``None`` when there is none.\n        \"\"\"\n        if isinstance(value, str):\n            lower = value.lower()\n            for member in cls:\n                if member.value == lower:\n                    return member\n        return None",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 16,
+      "secondFile": {
+        "end": 374,
+        "endLoc": {
+          "column": 19,
+          "line": 374,
+          "position": 11330
+        },
+        "name": "g3_catalog_filters.py",
+        "start": 359,
+        "startLoc": {
+          "column": 4,
+          "line": 359,
+          "position": 10830
+        }
+      },
+      "tokens": 84
+    },
+    {
+      "firstFile": {
+        "end": 44,
+        "endLoc": {
+          "column": 5,
+          "line": 44,
+          "position": 1099
+        },
+        "name": "g3_item_filters.py",
+        "start": 21,
+        "startLoc": {
+          "column": 8,
+          "line": 21,
+          "position": 514
+        }
+      },
+      "format": "python",
+      "fragment": "        >>>\n        >>> ItemKind(\"BUNDLE\")  # case-insensitive\n    \"\"\"\n\n    PRODUCT = \"product\"\n    \"\"\"Line item is a single product.\"\"\"\n\n    BUNDLE = \"bundle\"\n    \"\"\"Line item is a bundle of products.\"\"\"\n\n    GIFT_CARD = \"gift_card\"\n    \"\"\"Line item is a gift card.\"\"\"\n\n    @classmethod\n    def _missing_(cls, value: object) -> ItemKind | None:\n        \"\"\"Allow case-insensitive lookup.\"\"\"\n        if isinstance(value, str):\n            lower = value.lower()\n            for member in cls:\n                if member.value == lower:\n                    return member\n        return None\n\n    @classmethod",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 24,
+      "secondFile": {
+        "end": 44,
+        "endLoc": {
+          "column": 5,
+          "line": 44,
+          "position": 1164
+        },
+        "name": "g3_stock_filters.py",
+        "start": 21,
+        "startLoc": {
+          "column": 8,
+          "line": 21,
+          "position": 550
+        }
+      },
+      "tokens": 84
+    },
+    {
+      "firstFile": {
+        "end": 44,
+        "endLoc": {
+          "column": 5,
+          "line": 44,
+          "position": 1099
+        },
+        "name": "g3_item_filters.py",
+        "start": 23,
+        "startLoc": {
+          "column": 4,
+          "line": 23,
+          "position": 573
+        }
+      },
+      "format": "python",
+      "fragment": "    \"\"\"\n\n    PRODUCT = \"product\"\n    \"\"\"Line item is a single product.\"\"\"\n\n    BUNDLE = \"bundle\"\n    \"\"\"Line item is a bundle of products.\"\"\"\n\n    GIFT_CARD = \"gift_card\"\n    \"\"\"Line item is a gift card.\"\"\"\n\n    @classmethod\n    def _missing_(cls, value: object) -> ItemKind | None:\n        \"\"\"Allow case-insensitive lookup.\"\"\"\n        if isinstance(value, str):\n            lower = value.lower()\n            for member in cls:\n                if member.value == lower:\n                    return member\n        return None\n\n    @classmethod",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 22,
+      "secondFile": {
+        "end": 97,
+        "endLoc": {
+          "column": 5,
+          "line": 97,
+          "position": 2655
+        },
+        "name": "g3_stock_filters.py",
+        "start": 76,
+        "startLoc": {
+          "column": 6,
+          "line": 76,
+          "position": 2043
+        }
+      },
+      "tokens": 73
+    },
+    {
+      "firstFile": {
+        "end": 49,
+        "endLoc": {
+          "column": 35,
+          "line": 49,
+          "position": 1293
+        },
+        "name": "g3_item_filters.py",
+        "start": 32,
+        "startLoc": {
+          "column": 33,
+          "line": 32,
+          "position": 773
+        }
+      },
+      "format": "python",
+      "fragment": "    \"\"\"Line item is a gift card.\"\"\"\n\n    @classmethod\n    def _missing_(cls, value: object) -> ItemKind | None:\n        \"\"\"Allow case-insensitive lookup.\"\"\"\n        if isinstance(value, str):\n            lower = value.lower()\n            for member in cls:\n                if member.value == lower:\n                    return member\n        return None\n\n    @classmethod\n    def from_string(cls, value: str) -> ItemKind:\n        \"\"\"Case-insensitive parsing with PRODUCT default for unrecognized values.\n\n        Args:\n            value: Item kind string (any casing).",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 18,
+      "secondFile": {
+        "end": 44,
+        "endLoc": {
+          "column": 30,
+          "line": 44,
+          "position": 1253
+        },
+        "name": "g3_sort_filters.py",
+        "start": 27,
+        "startLoc": {
+          "column": 11,
+          "line": 27,
+          "position": 748
+        }
+      },
+      "tokens": 77
+    },
+    {
+      "firstFile": {
+        "end": 75,
+        "endLoc": {
+          "column": 38,
+          "line": 75,
+          "position": 1891
+        },
+        "name": "g3_item_filters.py",
+        "start": 59,
+        "startLoc": {
+          "column": 4,
+          "line": 59,
+          "position": 1505
+        }
+      },
+      "format": "python",
+      "fragment": "    @property\n    def is_product(self) -> bool:\n        \"\"\"Whether this is a product item.\n\n        Returns:\n            True for PRODUCT alone.\n        \"\"\"\n        return self == ItemKind.PRODUCT\n\n    @property\n    def is_bundle(self) -> bool:\n        \"\"\"Whether this is a bundle item.\n\n        Returns:\n            True for BUNDLE alone.\n        \"\"\"\n        return self == ItemKind.BUNDLE",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 17,
+      "secondFile": {
+        "end": 84,
+        "endLoc": {
+          "column": 41,
+          "line": 84,
+          "position": 2097
+        },
+        "name": "g3_item_filters.py",
+        "start": 68,
+        "startLoc": {
+          "column": 4,
+          "line": 68,
+          "position": 1703
+        }
+      },
+      "tokens": 58
+    },
+    {
+      "firstFile": {
+        "end": 47,
+        "endLoc": {
+          "column": 19,
+          "line": 47,
+          "position": 1271
+        },
+        "name": "g3_stock_filters.py",
+        "start": 23,
+        "startLoc": {
+          "column": 4,
+          "line": 23,
+          "position": 618
+        }
+      },
+      "format": "python",
+      "fragment": "    \"\"\"\n\n    IN_STOCK = \"in_stock\"\n    \"\"\"Item is on the shelf and can ship now.\"\"\"\n\n    OUT_OF_STOCK = \"out_of_stock\"\n    \"\"\"Item is not on the shelf.\"\"\"\n\n    UNKNOWN = \"unknown\"\n    \"\"\"Stock level cannot be determined.\"\"\"\n\n    @classmethod\n    def _missing_(cls, value: object) -> StockStatus | None:\n        \"\"\"Allow case-insensitive lookup.\"\"\"\n        if isinstance(value, str):\n            lower = value.lower()\n            for member in cls:\n                if member.value == lower:\n                    return member\n        return None\n\n    @property\n    def is_in_stock(self) -> bool:\n        \"\"\"Whether the item is in stock.\"\"\"\n        return self == StockStatus.IN_STOCK",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 25,
+      "secondFile": {
+        "end": 100,
+        "endLoc": {
+          "column": 19,
+          "line": 100,
+          "position": 2804
+        },
+        "name": "g3_stock_filters.py",
+        "start": 76,
+        "startLoc": {
+          "column": 6,
+          "line": 76,
+          "position": 2043
+        }
+      },
+      "tokens": 88
+    },
+    {
+      "firstFile": {
+        "end": 57,
+        "endLoc": {
+          "column": 42,
+          "line": 57,
+          "position": 1587
+        },
+        "name": "g3_stock_filters.py",
+        "start": 42,
+        "startLoc": {
+          "column": 15,
+          "line": 42,
+          "position": 1153
+        }
+      },
+      "format": "python",
+      "fragment": "        return None\n\n    @property\n    def is_in_stock(self) -> bool:\n        \"\"\"Whether the item is in stock.\"\"\"\n        return self == StockStatus.IN_STOCK\n\n    @property\n    def is_out_of_stock(self) -> bool:\n        \"\"\"Whether the item is out of stock.\"\"\"\n        return self == StockStatus.OUT_OF_STOCK\n\n    @property\n    def is_unknown(self) -> bool:\n        \"\"\"Whether the stock level is unknown.\"\"\"\n        return self == StockStatus.UNKNOWN",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 16,
+      "secondFile": {
+        "end": 62,
+        "endLoc": {
+          "column": 43,
+          "line": 62,
+          "position": 1740
+        },
+        "name": "g3_stock_filters.py",
+        "start": 47,
+        "startLoc": {
+          "column": 35,
+          "line": 47,
+          "position": 1287
+        }
+      },
+      "tokens": 64
+    },
+    {
+      "firstFile": {
+        "end": 86,
+        "endLoc": {
+          "column": 12,
+          "line": 86,
+          "position": 2197
+        },
+        "name": "g4_coupon_routes.py",
+        "start": 37,
+        "startLoc": {
+          "column": 21,
+          "line": 37,
+          "position": 924
+        }
+      },
+      "format": "python",
+      "fragment": "    upsert_coupon as upsert_stored_coupon,\n)\nfrom shop.db.session import get_db\nfrom shop.db.session_handle import DbSession\n\nfrom .models.crud import (\n    CouponCreateModel,\n    CouponListResponse,\n    CouponResponseModel,\n    CouponUpdateModel,\n)\n\nrouter = APIRouter(prefix=\"/v1/coupons\")\nlogger = logging.getLogger(__name__)\n\n\n@router.post(\n    \"\",\n    response_model=CouponResponseModel,\n    status_code=status.HTTP_201_CREATED,\n    summary=\"Create a New Coupon\",\n    responses={\n        status.HTTP_400_BAD_REQUEST: {\n            \"model\": ErrorResponse,\n            \"description\": \"Bad Request\",\n        },\n        status.HTTP_401_UNAUTHORIZED: {\n            \"model\": ErrorResponse,\n            \"description\": \"Unauthorized\",\n        },\n        status.HTTP_409_CONFLICT: {\n            \"model\": ErrorResponse,\n            \"description\": \"Coupon already exists\",\n        },\n        status.HTTP_403_FORBIDDEN: ADMIN_KEY_403_RESPONSE,\n    },\n)\ndef create_coupon(\n    coupon_in: CouponCreateModel = Body(...),  # noqa: B008\n    db: DbSession = Depends(get_db),\n    shop_id: int = Depends(require_admin_key),\n) -> CouponResponseModel:\n    \"\"\"Create a new coupon.\n\n    Args:\n        coupon_in: Coupon creation data\n        db: Database session\n        shop_id: Shop ID from API key\n\n    Returns:",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 50,
+      "secondFile": {
+        "end": 74,
+        "endLoc": {
+          "column": 12,
+          "line": 74,
+          "position": 1919
+        },
+        "name": "g4_supplier_routes.py",
+        "start": 25,
+        "startLoc": {
+          "column": 4,
+          "line": 25,
+          "position": 621
+        }
+      },
+      "tokens": 189
+    },
+    {
+      "firstFile": {
+        "end": 67,
+        "endLoc": {
+          "column": 33,
+          "line": 67,
+          "position": 1679
+        },
+        "name": "g4_coupon_routes.py",
+        "start": 53,
+        "startLoc": {
+          "column": 0,
+          "line": 53,
+          "position": 1234
+        }
+      },
+      "format": "python",
+      "fragment": "@router.post(\n    \"\",\n    response_model=CouponResponseModel,\n    status_code=status.HTTP_201_CREATED,\n    summary=\"Create a New Coupon\",\n    responses={\n        status.HTTP_400_BAD_REQUEST: {\n            \"model\": ErrorResponse,\n            \"description\": \"Bad Request\",\n        },\n        status.HTTP_401_UNAUTHORIZED: {\n            \"model\": ErrorResponse,\n            \"description\": \"Unauthorized\",\n        },\n        status.HTTP_409_CONFLICT: {",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 15,
+      "secondFile": {
+        "end": 120,
+        "endLoc": {
+          "column": 34,
+          "line": 120,
+          "position": 3423
+        },
+        "name": "g4_supplier_routes.py",
+        "start": 106,
+        "startLoc": {
+          "column": 0,
+          "line": 106,
+          "position": 2959
+        }
+      },
+      "tokens": 58
+    },
+    {
+      "firstFile": {
+        "end": 75,
+        "endLoc": {
+          "column": 43,
+          "line": 75,
+          "position": 1911
+        },
+        "name": "g4_coupon_routes.py",
+        "start": 55,
+        "startLoc": {
+          "column": 19,
+          "line": 55,
+          "position": 1275
+        }
+      },
+      "format": "python",
+      "fragment": "    response_model=CouponResponseModel,\n    status_code=status.HTTP_201_CREATED,\n    summary=\"Create a New Coupon\",\n    responses={\n        status.HTTP_400_BAD_REQUEST: {\n            \"model\": ErrorResponse,\n            \"description\": \"Bad Request\",\n        },\n        status.HTTP_401_UNAUTHORIZED: {\n            \"model\": ErrorResponse,\n            \"description\": \"Unauthorized\",\n        },\n        status.HTTP_409_CONFLICT: {\n            \"model\": ErrorResponse,\n            \"description\": \"Coupon already exists\",\n        },\n        status.HTTP_403_FORBIDDEN: ADMIN_KEY_403_RESPONSE,\n    },\n)\ndef create_coupon(\n    coupon_in: CouponCreateModel = Body(...),  # noqa: B008",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 21,
+      "secondFile": {
+        "end": 284,
+        "endLoc": {
+          "column": 31,
+          "line": 284,
+          "position": 8078
+        },
+        "name": "g4_supplier_routes.py",
+        "start": 264,
+        "startLoc": {
+          "column": 19,
+          "line": 264,
+          "position": 7461
+        }
+      },
+      "tokens": 81
+    },
+    {
+      "firstFile": {
+        "end": 81,
+        "endLoc": {
+          "column": 8,
+          "line": 81,
+          "position": 2075
+        },
+        "name": "g4_coupon_routes.py",
+        "start": 63,
+        "startLoc": {
+          "column": 8,
+          "line": 63,
+          "position": 1524
+        }
+      },
+      "format": "python",
+      "fragment": "        status.HTTP_401_UNAUTHORIZED: {\n            \"model\": ErrorResponse,\n            \"description\": \"Unauthorized\",\n        },\n        status.HTTP_409_CONFLICT: {\n            \"model\": ErrorResponse,\n            \"description\": \"Coupon already exists\",\n        },\n        status.HTTP_403_FORBIDDEN: ADMIN_KEY_403_RESPONSE,\n    },\n)\ndef create_coupon(\n    coupon_in: CouponCreateModel = Body(...),  # noqa: B008\n    db: DbSession = Depends(get_db),\n    shop_id: int = Depends(require_admin_key),\n) -> CouponResponseModel:\n    \"\"\"Create a new coupon.\n\n    Args:",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 19,
+      "secondFile": {
+        "end": 130,
+        "endLoc": {
+          "column": 6,
+          "line": 130,
+          "position": 3714
+        },
+        "name": "g4_supplier_routes.py",
+        "start": 112,
+        "startLoc": {
+          "column": 8,
+          "line": 112,
+          "position": 3139
+        }
+      },
+      "tokens": 80
+    },
+    {
+      "firstFile": {
+        "end": 87,
+        "endLoc": {
+          "column": 36,
+          "line": 87,
+          "position": 2234
+        },
+        "name": "g4_coupon_routes.py",
+        "start": 72,
+        "startLoc": {
+          "column": 4,
+          "line": 72,
+          "position": 1844
+        }
+      },
+      "format": "python",
+      "fragment": "    },\n)\ndef create_coupon(\n    coupon_in: CouponCreateModel = Body(...),  # noqa: B008\n    db: DbSession = Depends(get_db),\n    shop_id: int = Depends(require_admin_key),\n) -> CouponResponseModel:\n    \"\"\"Create a new coupon.\n\n    Args:\n        coupon_in: Coupon creation data\n        db: Database session\n        shop_id: Shop ID from API key\n\n    Returns:\n        CouponResponseModel: Created coupon",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 16,
+      "secondFile": {
+        "end": 127,
+        "endLoc": {
+          "column": 36,
+          "line": 127,
+          "position": 3698
+        },
+        "name": "g4_coupon_routes.py",
+        "start": 112,
+        "startLoc": {
+          "column": 64,
+          "line": 112,
+          "position": 3285
+        }
+      },
+      "tokens": 66
+    },
+    {
+      "firstFile": {
+        "end": 95,
+        "endLoc": {
+          "column": 82,
+          "line": 95,
+          "position": 2622
+        },
+        "name": "g4_coupon_routes.py",
+        "start": 90,
+        "startLoc": {
+          "column": 17,
+          "line": 90,
+          "position": 2276
+        }
+      },
+      "format": "python",
+      "fragment": "        coupon = create_stored_coupon(db, coupon_in)\n        logger.info(\"Coupon created successfully: id={}\", coupon.id)\n        return CouponResponseModel.from_record(coupon)\n    except ValidationError as e:\n        logger.warning(\"Validation error creating coupon: {}\", str(e))\n        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e)) from e",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 6,
+      "secondFile": {
+        "end": 90,
+        "endLoc": {
+          "column": 25,
+          "line": 90,
+          "position": 2463
+        },
+        "name": "g4_supplier_routes.py",
+        "start": 81,
+        "startLoc": {
+          "column": 39,
+          "line": 81,
+          "position": 2083
+        }
+      },
+      "tokens": 54
+    },
+    {
+      "firstFile": {
+        "end": 108,
+        "endLoc": {
+          "column": 14,
+          "line": 108,
+          "position": 3096
+        },
+        "name": "g4_coupon_routes.py",
+        "start": 91,
+        "startLoc": {
+          "column": 65,
+          "line": 91,
+          "position": 2377
+        }
+      },
+      "format": "python",
+      "fragment": "        logger.info(\"Coupon created successfully: id={}\", coupon.id)\n        return CouponResponseModel.from_record(coupon)\n    except ValidationError as e:\n        logger.warning(\"Validation error creating coupon: {}\", str(e))\n        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e)) from e\n    except DuplicateError as e:\n        logger.warning(\"Duplicate coupon: {}\", str(e))\n        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(e)) from e\n    except RepositoryInternalError as e:\n        logger.error(\"Internal error creating coupon: {}\", str(e))\n        raise HTTPException(\n            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,\n            detail=\"Internal server error\",\n        ) from e\n\n\n@router.put(\n    \"/upsert\",",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 18,
+      "secondFile": {
+        "end": 261,
+        "endLoc": {
+          "column": 19,
+          "line": 261,
+          "position": 8322
+        },
+        "name": "g4_coupon_routes.py",
+        "start": 244,
+        "startLoc": {
+          "column": 58,
+          "line": 244,
+          "position": 7588
+        }
+      },
+      "tokens": 116
+    },
+    {
+      "firstFile": {
+        "end": 98,
+        "endLoc": {
+          "column": 73,
+          "line": 98,
+          "position": 2791
+        },
+        "name": "g4_coupon_routes.py",
+        "start": 94,
+        "startLoc": {
+          "column": 22,
+          "line": 94,
+          "position": 2491
+        }
+      },
+      "format": "python",
+      "fragment": "        logger.warning(\"Validation error creating coupon: {}\", str(e))\n        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e)) from e\n    except DuplicateError as e:\n        logger.warning(\"Duplicate coupon: {}\", str(e))\n        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(e)) from e",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 5,
+      "secondFile": {
+        "end": 103,
+        "endLoc": {
+          "column": 19,
+          "line": 103,
+          "position": 3025
+        },
+        "name": "g4_coupon_routes.py",
+        "start": 97,
+        "startLoc": {
+          "column": 22,
+          "line": 97,
+          "position": 2685
+        }
+      },
+      "tokens": 53
+    },
+    {
+      "firstFile": {
+        "end": 111,
+        "endLoc": {
+          "column": 47,
+          "line": 111,
+          "position": 3220
+        },
+        "name": "g4_coupon_routes.py",
+        "start": 96,
+        "startLoc": {
+          "column": 4,
+          "line": 96,
+          "position": 2635
+        }
+      },
+      "format": "python",
+      "fragment": "    except DuplicateError as e:\n        logger.warning(\"Duplicate coupon: {}\", str(e))\n        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(e)) from e\n    except RepositoryInternalError as e:\n        logger.error(\"Internal error creating coupon: {}\", str(e))\n        raise HTTPException(\n            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,\n            detail=\"Internal server error\",\n        ) from e\n\n\n@router.put(\n    \"/upsert\",\n    response_model=CouponResponseModel,\n    status_code=status.HTTP_200_OK,\n    summary=\"Create or Update Coupon (Upsert)\",",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 16,
+      "secondFile": {
+        "end": 148,
+        "endLoc": {
+          "column": 31,
+          "line": 148,
+          "position": 4525
+        },
+        "name": "g4_coupon_routes.py",
+        "start": 133,
+        "startLoc": {
+          "column": 4,
+          "line": 133,
+          "position": 3943
+        }
+      },
+      "tokens": 87
+    },
+    {
+      "firstFile": {
+        "end": 112,
+        "endLoc": {
+          "column": 41,
+          "line": 112,
+          "position": 3262
+        },
+        "name": "g4_coupon_routes.py",
+        "start": 98,
+        "startLoc": {
+          "column": 79,
+          "line": 98,
+          "position": 2797
+        }
+      },
+      "format": "python",
+      "fragment": "        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(e)) from e\n    except RepositoryInternalError as e:\n        logger.error(\"Internal error creating coupon: {}\", str(e))\n        raise HTTPException(\n            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,\n            detail=\"Internal server error\",\n        ) from e\n\n\n@router.put(\n    \"/upsert\",\n    response_model=CouponResponseModel,\n    status_code=status.HTTP_200_OK,\n    summary=\"Create or Update Coupon (Upsert)\",\n    responses={status.HTTP_403_FORBIDDEN: ADMIN_KEY_403_RESPONSE},",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 15,
+      "secondFile": {
+        "end": 112,
+        "endLoc": {
+          "column": 36,
+          "line": 112,
+          "position": 3167
+        },
+        "name": "g4_supplier_routes.py",
+        "start": 97,
+        "startLoc": {
+          "column": 8,
+          "line": 97,
+          "position": 2685
+        }
+      },
+      "tokens": 63
+    },
+    {
+      "firstFile": {
+        "end": 115,
+        "endLoc": {
+          "column": 43,
+          "line": 115,
+          "position": 3352
+        },
+        "name": "g4_coupon_routes.py",
+        "start": 99,
+        "startLoc": {
+          "column": 4,
+          "line": 99,
+          "position": 2810
+        }
+      },
+      "format": "python",
+      "fragment": "    except RepositoryInternalError as e:\n        logger.error(\"Internal error creating coupon: {}\", str(e))\n        raise HTTPException(\n            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,\n            detail=\"Internal server error\",\n        ) from e\n\n\n@router.put(\n    \"/upsert\",\n    response_model=CouponResponseModel,\n    status_code=status.HTTP_200_OK,\n    summary=\"Create or Update Coupon (Upsert)\",\n    responses={status.HTTP_403_FORBIDDEN: ADMIN_KEY_403_RESPONSE},\n)\ndef upsert_coupon(\n    coupon_in: CouponCreateModel = Body(...),  # noqa: B008",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 17,
+      "secondFile": {
+        "end": 226,
+        "endLoc": {
+          "column": 29,
+          "line": 226,
+          "position": 7008
+        },
+        "name": "g4_coupon_routes.py",
+        "start": 210,
+        "startLoc": {
+          "column": 4,
+          "line": 210,
+          "position": 6492
+        }
+      },
+      "tokens": 76
+    },
+    {
+      "firstFile": {
+        "end": 135,
+        "endLoc": {
+          "column": 82,
+          "line": 135,
+          "position": 4119
+        },
+        "name": "g4_coupon_routes.py",
+        "start": 130,
+        "startLoc": {
+          "column": 18,
+          "line": 130,
+          "position": 3752
+        }
+      },
+      "format": "python",
+      "fragment": "        outcome = upsert_stored_coupon(db, coupon_in)\n        logger.info(\"Coupon {} successfully: id={}\", outcome.action, outcome.entity.id)\n        return CouponResponseModel.from_record(outcome.entity)\n    except ValidationError as e:\n        logger.warning(\"Validation error in upsert: {}\", str(e))\n        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e)) from e",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 6,
+      "secondFile": {
+        "end": 157,
+        "endLoc": {
+          "column": 25,
+          "line": 157,
+          "position": 4534
+        },
+        "name": "g4_supplier_routes.py",
+        "start": 145,
+        "startLoc": {
+          "column": 38,
+          "line": 145,
+          "position": 4116
+        }
+      },
+      "tokens": 62
+    },
+    {
+      "firstFile": {
+        "end": 151,
+        "endLoc": {
+          "column": 14,
+          "line": 151,
+          "position": 4558
+        },
+        "name": "g4_coupon_routes.py",
+        "start": 132,
+        "startLoc": {
+          "column": 61,
+          "line": 132,
+          "position": 3937
+        }
+      },
+      "format": "python",
+      "fragment": "        return CouponResponseModel.from_record(outcome.entity)\n    except ValidationError as e:\n        logger.warning(\"Validation error in upsert: {}\", str(e))\n        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e)) from e\n    except RepositoryInternalError as e:\n        logger.error(\"Internal error in upsert: {}\", str(e))\n        raise HTTPException(\n            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,\n            detail=\"Internal server error\",\n        ) from e\n\n\n@router.get(\n    \"/{coupon_id}\",\n    response_model=CouponResponseModel,\n    status_code=status.HTTP_200_OK,\n    summary=\"Get Coupon by ID\",\n)\ndef get_coupon(\n    coupon_id: int = Path(..., description=\"Coupon ID\", ge=1),",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 20,
+      "secondFile": {
+        "end": 185,
+        "endLoc": {
+          "column": 11,
+          "line": 185,
+          "position": 5598
+        },
+        "name": "g4_coupon_routes.py",
+        "start": 166,
+        "startLoc": {
+          "column": 79,
+          "line": 166,
+          "position": 5004
+        }
+      },
+      "tokens": 94
+    },
+    {
+      "firstFile": {
+        "end": 141,
+        "endLoc": {
+          "column": 16,
+          "line": 141,
+          "position": 4382
+        },
+        "name": "g4_coupon_routes.py",
+        "start": 132,
+        "startLoc": {
+          "column": 55,
+          "line": 132,
+          "position": 3931
+        }
+      },
+      "format": "python",
+      "fragment": "        return CouponResponseModel.from_record(outcome.entity)\n    except ValidationError as e:\n        logger.warning(\"Validation error in upsert: {}\", str(e))\n        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e)) from e\n    except RepositoryInternalError as e:\n        logger.error(\"Internal error in upsert: {}\", str(e))\n        raise HTTPException(\n            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,\n            detail=\"Internal server error\",\n        ) from e",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 10,
+      "secondFile": {
+        "end": 294,
+        "endLoc": {
+          "column": 16,
+          "line": 294,
+          "position": 9415
+        },
+        "name": "g4_coupon_routes.py",
+        "start": 285,
+        "startLoc": {
+          "column": 58,
+          "line": 285,
+          "position": 8969
+        }
+      },
+      "tokens": 68
+    },
+    {
+      "firstFile": {
+        "end": 163,
+        "endLoc": {
+          "column": 27,
+          "line": 163,
+          "position": 4891
+        },
+        "name": "g4_coupon_routes.py",
+        "start": 148,
+        "startLoc": {
+          "column": 30,
+          "line": 148,
+          "position": 4524
+        }
+      },
+      "format": "python",
+      "fragment": "    summary=\"Get Coupon by ID\",\n)\ndef get_coupon(\n    coupon_id: int = Path(..., description=\"Coupon ID\", ge=1),\n    db: DbSession = Depends(get_db),\n    shop_id: int = Depends(require_read_key),\n) -> CouponResponseModel:\n    \"\"\"Get a coupon by ID.\n\n    Args:\n        coupon_id: Coupon ID\n        db: Database session\n        shop_id: Shop ID from API key\n\n    Returns:\n        CouponResponseModel: Coupon details",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 16,
+      "secondFile": {
+        "end": 280,
+        "endLoc": {
+          "column": 12,
+          "line": 280,
+          "position": 8824
+        },
+        "name": "g4_coupon_routes.py",
+        "start": 265,
+        "startLoc": {
+          "column": 65,
+          "line": 265,
+          "position": 8486
+        }
+      },
+      "tokens": 69
+    },
+    {
+      "firstFile": {
+        "end": 223,
+        "endLoc": {
+          "column": 41,
+          "line": 223,
+          "position": 6932
+        },
+        "name": "g4_coupon_routes.py",
+        "start": 207,
+        "startLoc": {
+          "column": 19,
+          "line": 207,
+          "position": 6384
+        }
+      },
+      "format": "python",
+      "fragment": "            coupons=[CouponResponseModel.from_record(coupon) for coupon in found],\n            total=len(found),\n        )\n    except RepositoryInternalError as e:\n        logger.error(\"Internal error listing coupons: {}\", str(e))\n        raise HTTPException(\n            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,\n            detail=\"Internal server error\",\n        ) from e\n\n\n@router.patch(\n    \"/{coupon_id}\",\n    response_model=CouponResponseModel,\n    status_code=status.HTTP_200_OK,\n    summary=\"Update Coupon\",\n    responses={status.HTTP_403_FORBIDDEN: ADMIN_KEY_403_RESPONSE},",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 17,
+      "secondFile": {
+        "end": 268,
+        "endLoc": {
+          "column": 36,
+          "line": 268,
+          "position": 7603
+        },
+        "name": "g4_supplier_routes.py",
+        "start": 248,
+        "startLoc": {
+          "column": 21,
+          "line": 248,
+          "position": 7005
+        }
+      },
+      "tokens": 82
+    },
+    {
+      "firstFile": {
+        "end": 239,
+        "endLoc": {
+          "column": 12,
+          "line": 239,
+          "position": 7404
+        },
+        "name": "g4_coupon_routes.py",
+        "start": 223,
+        "startLoc": {
+          "column": 64,
+          "line": 223,
+          "position": 6955
+        }
+      },
+      "format": "python",
+      "fragment": "    responses={status.HTTP_403_FORBIDDEN: ADMIN_KEY_403_RESPONSE},\n)\ndef update_coupon(\n    coupon_id: int = Path(..., description=\"Coupon ID\", ge=1),\n    coupon_in: CouponUpdateModel = Body(...),  # noqa: B008\n    db: DbSession = Depends(get_db),\n    shop_id: int = Depends(require_admin_key),\n) -> CouponResponseModel:\n    \"\"\"Update an existing coupon.\n\n    Args:\n        coupon_id: Coupon ID\n        coupon_in: Coupon update data\n        db: Database session\n        shop_id: Shop ID from API key\n\n    Returns:",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 17,
+      "secondFile": {
+        "end": 297,
+        "endLoc": {
+          "column": 12,
+          "line": 297,
+          "position": 8492
+        },
+        "name": "g4_supplier_routes.py",
+        "start": 281,
+        "startLoc": {
+          "column": 4,
+          "line": 281,
+          "position": 8021
+        }
+      },
+      "tokens": 86
+    },
+    {
+      "firstFile": {
+        "end": 248,
+        "endLoc": {
+          "column": 80,
+          "line": 248,
+          "position": 7820
+        },
+        "name": "g4_coupon_routes.py",
+        "start": 243,
+        "startLoc": {
+          "column": 17,
+          "line": 243,
+          "position": 7483
+        }
+      },
+      "format": "python",
+      "fragment": "        coupon = update_stored_coupon(db, coupon_id, coupon_in)\n        logger.info(\"Coupon updated successfully: id={}\", coupon_id)\n        return CouponResponseModel.from_record(coupon)\n    except NotFoundError as e:\n        logger.warning(\"Coupon not found: {}\", str(e))\n        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(e)) from e",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 6,
+      "secondFile": {
+        "end": 315,
+        "endLoc": {
+          "column": 25,
+          "line": 315,
+          "position": 9058
+        },
+        "name": "g4_supplier_routes.py",
+        "start": 304,
+        "startLoc": {
+          "column": 39,
+          "line": 304,
+          "position": 8663
+        }
+      },
+      "tokens": 54
+    },
+    {
+      "firstFile": {
+        "end": 265,
+        "endLoc": {
+          "column": 41,
+          "line": 265,
+          "position": 8462
+        },
+        "name": "g4_coupon_routes.py",
+        "start": 251,
+        "startLoc": {
+          "column": 82,
+          "line": 251,
+          "position": 8015
+        }
+      },
+      "format": "python",
+      "fragment": "        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e)) from e\n    except RepositoryInternalError as e:\n        logger.error(\"Internal error updating coupon: {}\", str(e))\n        raise HTTPException(\n            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,\n            detail=\"Internal server error\",\n        ) from e\n\n\n@router.delete(\n    \"/{coupon_id}\",\n    status_code=status.HTTP_204_NO_CONTENT,\n    response_model=None,\n    summary=\"Delete Coupon\",\n    responses={status.HTTP_403_FORBIDDEN: ADMIN_KEY_403_RESPONSE},",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 15,
+      "secondFile": {
+        "end": 337,
+        "endLoc": {
+          "column": 37,
+          "line": 337,
+          "position": 9765
+        },
+        "name": "g4_supplier_routes.py",
+        "start": 322,
+        "startLoc": {
+          "column": 8,
+          "line": 322,
+          "position": 9300
+        }
+      },
+      "tokens": 63
+    },
+    {
+      "firstFile": {
+        "end": 279,
+        "endLoc": {
+          "column": 12,
+          "line": 279,
+          "position": 8811
+        },
+        "name": "g4_coupon_routes.py",
+        "start": 265,
+        "startLoc": {
+          "column": 64,
+          "line": 265,
+          "position": 8485
+        }
+      },
+      "format": "python",
+      "fragment": "    responses={status.HTTP_403_FORBIDDEN: ADMIN_KEY_403_RESPONSE},\n)\ndef delete_coupon(\n    coupon_id: int = Path(..., description=\"Coupon ID\", ge=1),\n    db: DbSession = Depends(get_db),\n    shop_id: int = Depends(require_admin_key),\n) -> None:\n    \"\"\"Delete a coupon.\n\n    Args:\n        coupon_id: Coupon ID\n        db: Database session\n        shop_id: Shop ID from API key\n\n    Returns:",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 15,
+      "secondFile": {
+        "end": 195,
+        "endLoc": {
+          "column": 12,
+          "line": 195,
+          "position": 5594
+        },
+        "name": "g4_supplier_routes.py",
+        "start": 181,
+        "startLoc": {
+          "column": 4,
+          "line": 181,
+          "position": 5240
+        }
+      },
+      "tokens": 69
+    },
+    {
+      "firstFile": {
+        "end": 93,
+        "endLoc": {
+          "column": 15,
+          "line": 93,
+          "position": 2529
+        },
+        "name": "g4_supplier_routes.py",
+        "start": 83,
+        "startLoc": {
+          "column": 69,
+          "line": 83,
+          "position": 2186
+        }
+      },
+      "format": "python",
+      "fragment": "        logger.info(\"Supplier created successfully: id={}\", supplier.id)\n        return SupplierResponseModel.from_record(supplier)\n\n    except ValidationError as e:\n        logger.warning(\"Validation error creating supplier: {}\", str(e))\n        raise HTTPException(\n            status_code=status.HTTP_400_BAD_REQUEST,\n            detail=str(e),\n        ) from e\n    except DuplicateError as e:\n        logger.warning(\"Duplicate supplier: {}\", str(e))",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 11,
+      "secondFile": {
+        "end": 212,
+        "endLoc": {
+          "column": 15,
+          "line": 212,
+          "position": 6096
+        },
+        "name": "g4_supplier_routes.py",
+        "start": 202,
+        "startLoc": {
+          "column": 56,
+          "line": 202,
+          "position": 5755
+        }
+      },
+      "tokens": 51
+    },
+    {
+      "firstFile": {
+        "end": 96,
+        "endLoc": {
+          "column": 19,
+          "line": 96,
+          "position": 2669
+        },
+        "name": "g4_supplier_routes.py",
+        "start": 87,
+        "startLoc": {
+          "column": 22,
+          "line": 87,
+          "position": 2305
+        }
+      },
+      "format": "python",
+      "fragment": "        logger.warning(\"Validation error creating supplier: {}\", str(e))\n        raise HTTPException(\n            status_code=status.HTTP_400_BAD_REQUEST,\n            detail=str(e),\n        ) from e\n    except DuplicateError as e:\n        logger.warning(\"Duplicate supplier: {}\", str(e))\n        raise HTTPException(\n            status_code=status.HTTP_409_CONFLICT,\n            detail=str(e),",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 10,
+      "secondFile": {
+        "end": 102,
+        "endLoc": {
+          "column": 19,
+          "line": 102,
+          "position": 2915
+        },
+        "name": "g4_supplier_routes.py",
+        "start": 93,
+        "startLoc": {
+          "column": 22,
+          "line": 93,
+          "position": 2536
+        }
+      },
+      "tokens": 54
+    },
+    {
+      "firstFile": {
+        "end": 107,
+        "endLoc": {
+          "column": 14,
+          "line": 107,
+          "position": 2986
+        },
+        "name": "g4_supplier_routes.py",
+        "start": 87,
+        "startLoc": {
+          "column": 69,
+          "line": 87,
+          "position": 2352
+        }
+      },
+      "format": "python",
+      "fragment": "        logger.warning(\"Validation error creating supplier: {}\", str(e))\n        raise HTTPException(\n            status_code=status.HTTP_400_BAD_REQUEST,\n            detail=str(e),\n        ) from e\n    except DuplicateError as e:\n        logger.warning(\"Duplicate supplier: {}\", str(e))\n        raise HTTPException(\n            status_code=status.HTTP_409_CONFLICT,\n            detail=str(e),\n        ) from e\n    except RepositoryInternalError as e:\n        logger.error(\"Internal error creating supplier: {}\", str(e))\n        raise HTTPException(\n            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,\n            detail=\"Internal server error\",\n        ) from e\n\n\n@router.put(\n    \"/upsert\",",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 21,
+      "secondFile": {
+        "end": 332,
+        "endLoc": {
+          "column": 21,
+          "line": 332,
+          "position": 9611
+        },
+        "name": "g4_supplier_routes.py",
+        "start": 312,
+        "startLoc": {
+          "column": 53,
+          "line": 312,
+          "position": 8949
+        }
+      },
+      "tokens": 96
+    },
+    {
+      "firstFile": {
+        "end": 119,
+        "endLoc": {
+          "column": 10,
+          "line": 119,
+          "position": 3388
+        },
+        "name": "g4_supplier_routes.py",
+        "start": 92,
+        "startLoc": {
+          "column": 4,
+          "line": 92,
+          "position": 2486
+        }
+      },
+      "format": "python",
+      "fragment": "    except DuplicateError as e:\n        logger.warning(\"Duplicate supplier: {}\", str(e))\n        raise HTTPException(\n            status_code=status.HTTP_409_CONFLICT,\n            detail=str(e),\n        ) from e\n    except RepositoryInternalError as e:\n        logger.error(\"Internal error creating supplier: {}\", str(e))\n        raise HTTPException(\n            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,\n            detail=\"Internal server error\",\n        ) from e\n\n\n@router.put(\n    \"/upsert\",\n    response_model=SupplierResponseModel,\n    status_code=status.HTTP_200_OK,\n    summary=\"Create or Update Supplier (Upsert)\",\n    responses={\n        status.HTTP_400_BAD_REQUEST: {\n            \"model\": ErrorResponse,\n            \"description\": \"Bad Request\",\n        },\n        status.HTTP_401_UNAUTHORIZED: {\n            \"model\": ErrorResponse,\n            \"description\": \"Unauthorized\",\n        },",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 28,
+      "secondFile": {
+        "end": 180,
+        "endLoc": {
+          "column": 10,
+          "line": 180,
+          "position": 5235
+        },
+        "name": "g4_supplier_routes.py",
+        "start": 153,
+        "startLoc": {
+          "column": 4,
+          "line": 153,
+          "position": 4333
+        }
+      },
+      "tokens": 121
+    },
+    {
+      "firstFile": {
+        "end": 115,
+        "endLoc": {
+          "column": 10,
+          "line": 115,
+          "position": 3258
+        },
+        "name": "g4_supplier_routes.py",
+        "start": 93,
+        "startLoc": {
+          "column": 53,
+          "line": 93,
+          "position": 2567
+        }
+      },
+      "format": "python",
+      "fragment": "        logger.warning(\"Duplicate supplier: {}\", str(e))\n        raise HTTPException(\n            status_code=status.HTTP_409_CONFLICT,\n            detail=str(e),\n        ) from e\n    except RepositoryInternalError as e:\n        logger.error(\"Internal error creating supplier: {}\", str(e))\n        raise HTTPException(\n            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,\n            detail=\"Internal server error\",\n        ) from e\n\n\n@router.put(\n    \"/upsert\",\n    response_model=SupplierResponseModel,\n    status_code=status.HTTP_200_OK,\n    summary=\"Create or Update Supplier (Upsert)\",\n    responses={\n        status.HTTP_400_BAD_REQUEST: {\n            \"model\": ErrorResponse,\n            \"description\": \"Bad Request\",\n        },",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 23,
+      "secondFile": {
+        "end": 228,
+        "endLoc": {
+          "column": 10,
+          "line": 228,
+          "position": 6581
+        },
+        "name": "g4_supplier_routes.py",
+        "start": 206,
+        "startLoc": {
+          "column": 53,
+          "line": 206,
+          "position": 5912
+        }
+      },
+      "tokens": 93
+    },
+    {
+      "firstFile": {
+        "end": 120,
+        "endLoc": {
+          "column": 34,
+          "line": 120,
+          "position": 3423
+        },
+        "name": "g4_supplier_routes.py",
+        "start": 98,
+        "startLoc": {
+          "column": 4,
+          "line": 98,
+          "position": 2698
+        }
+      },
+      "format": "python",
+      "fragment": "    except RepositoryInternalError as e:\n        logger.error(\"Internal error creating supplier: {}\", str(e))\n        raise HTTPException(\n            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,\n            detail=\"Internal server error\",\n        ) from e\n\n\n@router.put(\n    \"/upsert\",\n    response_model=SupplierResponseModel,\n    status_code=status.HTTP_200_OK,\n    summary=\"Create or Update Supplier (Upsert)\",\n    responses={\n        status.HTTP_400_BAD_REQUEST: {\n            \"model\": ErrorResponse,\n            \"description\": \"Bad Request\",\n        },\n        status.HTTP_401_UNAUTHORIZED: {\n            \"model\": ErrorResponse,\n            \"description\": \"Unauthorized\",\n        },\n        status.HTTP_403_FORBIDDEN: ADMIN_KEY_403_RESPONSE,",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 23,
+      "secondFile": {
+        "end": 276,
+        "endLoc": {
+          "column": 34,
+          "line": 276,
+          "position": 7859
+        },
+        "name": "g4_supplier_routes.py",
+        "start": 254,
+        "startLoc": {
+          "column": 4,
+          "line": 254,
+          "position": 7144
+        }
+      },
+      "tokens": 90
+    },
+    {
+      "firstFile": {
+        "end": 124,
+        "endLoc": {
+          "column": 47,
+          "line": 124,
+          "position": 3525
+        },
+        "name": "g4_supplier_routes.py",
+        "start": 109,
+        "startLoc": {
+          "column": 23,
+          "line": 109,
+          "position": 3052
+        }
+      },
+      "format": "python",
+      "fragment": "    status_code=status.HTTP_200_OK,\n    summary=\"Create or Update Supplier (Upsert)\",\n    responses={\n        status.HTTP_400_BAD_REQUEST: {\n            \"model\": ErrorResponse,\n            \"description\": \"Bad Request\",\n        },\n        status.HTTP_401_UNAUTHORIZED: {\n            \"model\": ErrorResponse,\n            \"description\": \"Unauthorized\",\n        },\n        status.HTTP_403_FORBIDDEN: ADMIN_KEY_403_RESPONSE,\n    },\n)\ndef upsert_supplier(\n    supplier_in: SupplierCreateModel = Body(...),  # noqa: B008",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 16,
+      "secondFile": {
+        "end": 349,
+        "endLoc": {
+          "column": 31,
+          "line": 349,
+          "position": 10111
+        },
+        "name": "g4_supplier_routes.py",
+        "start": 334,
+        "startLoc": {
+          "column": 19,
+          "line": 334,
+          "position": 9675
+        }
+      },
+      "tokens": 60
+    },
+    {
+      "firstFile": {
+        "end": 164,
+        "endLoc": {
+          "column": 16,
+          "line": 164,
+          "position": 4807
+        },
+        "name": "g4_supplier_routes.py",
+        "start": 151,
+        "startLoc": {
+          "column": 57,
+          "line": 151,
+          "position": 4320
+        }
+      },
+      "format": "python",
+      "fragment": "        return SupplierResponseModel.from_record(outcome.entity)\n\n    except ValidationError as e:\n        logger.warning(\"Validation error in upsert: {}\", str(e))\n        raise HTTPException(\n            status_code=status.HTTP_400_BAD_REQUEST,\n            detail=str(e),\n        ) from e\n    except RepositoryInternalError as e:\n        logger.error(\"Internal error in upsert: {}\", str(e))\n        raise HTTPException(\n            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,\n            detail=\"Internal server error\",\n        ) from e",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 14,
+      "secondFile": {
+        "end": 382,
+        "endLoc": {
+          "column": 16,
+          "line": 382,
+          "position": 11087
+        },
+        "name": "g4_supplier_routes.py",
+        "start": 369,
+        "startLoc": {
+          "column": 60,
+          "line": 369,
+          "position": 10599
+        }
+      },
+      "tokens": 69
+    },
+    {
+      "firstFile": {
+        "end": 195,
+        "endLoc": {
+          "column": 12,
+          "line": 195,
+          "position": 5594
+        },
+        "name": "g4_supplier_routes.py",
+        "start": 180,
+        "startLoc": {
+          "column": 9,
+          "line": 180,
+          "position": 5234
+        }
+      },
+      "format": "python",
+      "fragment": "        },\n    },\n)\ndef get_supplier(\n    supplier_id: int = Path(..., description=\"Supplier ID\", ge=1),\n    db: DbSession = Depends(get_db),\n    shop_id: int = Depends(require_read_key),\n) -> SupplierResponseModel:\n    \"\"\"Get a supplier by ID.\n\n    Args:\n        supplier_id: Supplier ID\n        db: Database session\n        shop_id: Shop ID from API key\n\n    Returns:",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 16,
+      "secondFile": {
+        "end": 360,
+        "endLoc": {
+          "column": 12,
+          "line": 360,
+          "position": 10392
+        },
+        "name": "g4_supplier_routes.py",
+        "start": 345,
+        "startLoc": {
+          "column": 57,
+          "line": 345,
+          "position": 10048
+        }
+      },
+      "tokens": 70
+    },
+    {
+      "firstFile": {
+        "end": 212,
+        "endLoc": {
+          "column": 15,
+          "line": 212,
+          "position": 6096
+        },
+        "name": "g4_supplier_routes.py",
+        "start": 202,
+        "startLoc": {
+          "column": 54,
+          "line": 202,
+          "position": 5753
+        }
+      },
+      "format": "python",
+      "fragment": "        supplier = supplier_repository.get_supplier(db, supplier_id)\n        return SupplierResponseModel.from_record(supplier)\n\n    except NotFoundError as e:\n        logger.warning(\"Supplier not found: {}\", str(e))\n        raise HTTPException(\n            status_code=status.HTTP_404_NOT_FOUND,\n            detail=str(e),\n        ) from e\n    except RepositoryInternalError as e:\n        logger.error(\"Internal error getting supplier: {}\", str(e))",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 11,
+      "secondFile": {
+        "end": 318,
+        "endLoc": {
+          "column": 15,
+          "line": 318,
+          "position": 9125
+        },
+        "name": "g4_supplier_routes.py",
+        "start": 308,
+        "startLoc": {
+          "column": 58,
+          "line": 308,
+          "position": 8790
+        }
+      },
+      "tokens": 52
+    },
+    {
+      "firstFile": {
+        "end": 285,
+        "endLoc": {
+          "column": 44,
+          "line": 285,
+          "position": 8158
+        },
+        "name": "g4_supplier_routes.py",
+        "start": 272,
+        "startLoc": {
+          "column": 15,
+          "line": 272,
+          "position": 7710
+        }
+      },
+      "format": "python",
+      "fragment": "        status.HTTP_401_UNAUTHORIZED: {\n            \"model\": ErrorResponse,\n            \"description\": \"Unauthorized\",\n        },\n        status.HTTP_404_NOT_FOUND: {\n            \"model\": ErrorResponse,\n            \"description\": \"Supplier not found\",\n        },\n        status.HTTP_403_FORBIDDEN: ADMIN_KEY_403_RESPONSE,\n    },\n)\ndef update_supplier(\n    supplier_id: int = Path(..., description=\"Supplier ID\", ge=1),\n    supplier_in: SupplierUpdateModel = Body(...),  # noqa: B008",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 14,
+      "secondFile": {
+        "end": 350,
+        "endLoc": {
+          "column": 28,
+          "line": 350,
+          "position": 10175
+        },
+        "name": "g4_supplier_routes.py",
+        "start": 337,
+        "startLoc": {
+          "column": 15,
+          "line": 337,
+          "position": 9743
+        }
+      },
+      "tokens": 65
+    }
+  ],
+  "statistics": {
+    "detectionDate": "2026-12-29T21:52:19.650Z",
+    "formats": {
+      "python": {
+        "clones": 64,
+        "duplicatedLines": 1331,
+        "duplicatedTokens": 5712,
+        "lines": 2130,
+        "newClones": 0,
+        "newDuplicatedLines": 0,
+        "percentage": 62.48826291079812,
+        "percentageTokens": 60.973526900085396,
+        "sources": 10,
+        "tokens": 9368
+      }
+    },
+    "total": {
+      "clones": 64,
+      "duplicatedLines": 1331,
+      "duplicatedTokens": 5712,
+      "lines": 2130,
+      "newClones": 0,
+      "newDuplicatedLines": 0,
+      "percentage": 62.48826291079812,
+      "percentageTokens": 60.973526900085396,
+      "sources": 10,
+      "tokens": 9368
+    }
+  }
+}

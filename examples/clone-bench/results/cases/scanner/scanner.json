@@ -1,0 +1,377 @@
+[
+ {
+  "kind": "M",
+  "tier": "exact",
+  "label": "sibling methods",
+  "members": [
+   {
+    "path": "cases/g3_catalog_filters.py",
+    "line": 30,
+    "end": 45,
+    "name": "DeliveryZone._missing_",
+    "lines": 6,
+    "public": false
+   },
+   {
+    "path": "cases/g3_catalog_filters.py",
+    "line": 94,
+    "end": 108,
+    "name": "StorageCondition._missing_",
+    "lines": 6,
+    "public": false
+   },
+   {
+    "path": "cases/g3_catalog_filters.py",
+    "line": 157,
+    "end": 171,
+    "name": "PriceType._missing_",
+    "lines": 6,
+    "public": false
+   },
+   {
+    "path": "cases/g3_catalog_filters.py",
+    "line": 223,
+    "end": 237,
+    "name": "GiftOccasion._missing_",
+    "lines": 6,
+    "public": false
+   },
+   {
+    "path": "cases/g3_catalog_filters.py",
+    "line": 275,
+    "end": 289,
+    "name": "ReviewEvidence._missing_",
+    "lines": 6,
+    "public": false
+   },
+   {
+    "path": "cases/g3_catalog_filters.py",
+    "line": 310,
+    "end": 324,
+    "name": "ListingSource._missing_",
+    "lines": 6,
+    "public": false
+   },
+   {
+    "path": "cases/g3_catalog_filters.py",
+    "line": 360,
+    "end": 374,
+    "name": "PriceSource._missing_",
+    "lines": 6,
+    "public": false
+   },
+   {
+    "path": "cases/g3_item_filters.py",
+    "line": 35,
+    "end": 42,
+    "name": "ItemKind._missing_",
+    "lines": 6,
+    "public": false
+   },
+   {
+    "path": "cases/g3_sort_filters.py",
+    "line": 30,
+    "end": 37,
+    "name": "ListOrder._missing_",
+    "lines": 6,
+    "public": false
+   },
+   {
+    "path": "cases/g3_stock_filters.py",
+    "line": 35,
+    "end": 42,
+    "name": "StockStatus._missing_",
+    "lines": 6,
+    "public": false
+   },
+   {
+    "path": "cases/g3_stock_filters.py",
+    "line": 88,
+    "end": 95,
+    "name": "OrderPriority._missing_",
+    "lines": 6,
+    "public": false
+   }
+  ],
+  "saved": 60,
+  "fix": "move to one shared function / base-class method",
+  "public": false,
+  "note": "",
+  "extra": {}
+ },
+ {
+  "kind": "M",
+  "tier": "deep/stem",
+  "label": "sibling methods",
+  "members": [
+   {
+    "path": "cases/g2_category_repository.py",
+    "line": 33,
+    "end": 80,
+    "name": "CategoryRepository.update",
+    "lines": 26,
+    "public": false
+   },
+   {
+    "path": "cases/g2_supplier_repository.py",
+    "line": 37,
+    "end": 91,
+    "name": "SupplierRepository.update",
+    "lines": 33,
+    "public": false
+   },
+   {
+    "path": "cases/g2_brand_repository.py",
+    "line": 33,
+    "end": 87,
+    "name": "~BrandRepository.update",
+    "lines": 26,
+    "public": false
+   }
+  ],
+  "saved": 52,
+  "fix": "parallel family: a Generic[T] template function or Protocol + one function",
+  "public": false,
+  "note": "",
+  "extra": {
+   "differs": "attr=1,const=3,name=6",
+   "swaps_per_member": "1",
+   "swaps": "category->supplier"
+  }
+ },
+ {
+  "kind": "M",
+  "tier": "deep/stem",
+  "label": "sibling methods",
+  "members": [
+   {
+    "path": "cases/g2_brand_repository.py",
+    "line": 89,
+    "end": 129,
+    "name": "BrandRepository.delete",
+    "lines": 21,
+    "public": false
+   },
+   {
+    "path": "cases/g2_category_repository.py",
+    "line": 82,
+    "end": 123,
+    "name": "CategoryRepository.delete",
+    "lines": 21,
+    "public": false
+   },
+   {
+    "path": "cases/g2_supplier_repository.py",
+    "line": 93,
+    "end": 140,
+    "name": "SupplierRepository.delete",
+    "lines": 28,
+    "public": false
+   }
+  ],
+  "saved": 43,
+  "fix": "parallel family: a Generic[T] template function or Protocol + one function",
+  "public": false,
+  "note": "",
+  "extra": {
+   "differs": "attr=2,const=6,name=6",
+   "swaps_per_member": "1",
+   "swaps": "brand->category,brand->supplier"
+  }
+ },
+ {
+  "kind": "F",
+  "tier": "stem",
+  "label": "parallel class family",
+  "members": [
+   {
+    "path": "cases/g1_responses.py",
+    "line": 54,
+    "end": 114,
+    "name": "OrdersByCustomerResponse",
+    "lines": 61,
+    "public": false
+   },
+   {
+    "path": "cases/g1_responses.py",
+    "line": 146,
+    "end": 200,
+    "name": "OrdersByProductResponse",
+    "lines": 55,
+    "public": false
+   },
+   {
+    "path": "cases/g1_responses.py",
+    "line": 232,
+    "end": 288,
+    "name": "OrdersByStoreResponse",
+    "lines": 57,
+    "public": false
+   },
+   {
+    "path": "cases/g1_responses.py",
+    "line": 323,
+    "end": 377,
+    "name": "OrdersByWarehouseResponse",
+    "lines": 55,
+    "public": false
+   }
+  ],
+  "saved": 15,
+  "fix": "internal: one Generic[T] record keyed by a role (e.g. EntityOrderCount) or a base",
+  "public": false,
+  "note": "fields=X,total_orders,total_X,date_range,meta",
+  "extra": {}
+ },
+ {
+  "kind": "F",
+  "tier": "stem",
+  "label": "parallel class family",
+  "members": [
+   {
+    "path": "cases/g1_responses.py",
+    "line": 22,
+    "end": 51,
+    "name": "CustomerOrderCount",
+    "lines": 30,
+    "public": false
+   },
+   {
+    "path": "cases/g1_responses.py",
+    "line": 203,
+    "end": 229,
+    "name": "StoreOrderCount",
+    "lines": 27,
+    "public": false
+   }
+  ],
+  "saved": 4,
+  "fix": "internal: one Generic[T] record keyed by a role (e.g. EntityOrderCount) or a base",
+  "public": false,
+  "note": "fields=X_id,X_name,order_count,percentage",
+  "extra": {}
+ },
+ {
+  "kind": "D",
+  "tier": "config",
+  "label": "same model_config",
+  "members": [
+   {
+    "path": "cases/g1_responses.py",
+    "line": 28,
+    "end": 28,
+    "name": "CustomerOrderCount",
+    "lines": 1,
+    "public": false
+   },
+   {
+    "path": "cases/g1_responses.py",
+    "line": 61,
+    "end": 61,
+    "name": "OrdersByCustomerResponse",
+    "lines": 1,
+    "public": false
+   },
+   {
+    "path": "cases/g1_responses.py",
+    "line": 120,
+    "end": 120,
+    "name": "ProductOrderCount",
+    "lines": 1,
+    "public": false
+   },
+   {
+    "path": "cases/g1_responses.py",
+    "line": 149,
+    "end": 149,
+    "name": "OrdersByProductResponse",
+    "lines": 1,
+    "public": false
+   },
+   {
+    "path": "cases/g1_responses.py",
+    "line": 206,
+    "end": 206,
+    "name": "StoreOrderCount",
+    "lines": 1,
+    "public": false
+   },
+   {
+    "path": "cases/g1_responses.py",
+    "line": 235,
+    "end": 235,
+    "name": "OrdersByStoreResponse",
+    "lines": 1,
+    "public": false
+   },
+   {
+    "path": "cases/g1_responses.py",
+    "line": 294,
+    "end": 294,
+    "name": "WarehouseOrderCount",
+    "lines": 1,
+    "public": false
+   },
+   {
+    "path": "cases/g1_responses.py",
+    "line": 326,
+    "end": 326,
+    "name": "OrdersByWarehouseResponse",
+    "lines": 1,
+    "public": false
+   }
+  ],
+  "saved": 0,
+  "fix": "a config base (no fields, so key order is unchanged) or a shared ConfigDict constant",
+  "public": false,
+  "note": "ConfigDict(extra='forbid', strict=True, validate_assignment=True, frozen=True)",
+  "extra": {}
+ },
+ {
+  "kind": "M",
+  "tier": "deep/fields",
+  "label": "sibling methods",
+  "members": [
+   {
+    "path": "cases/g1_responses.py",
+    "line": 88,
+    "end": 114,
+    "name": "OrdersByCustomerResponse.from_result",
+    "lines": 17,
+    "public": false
+   },
+   {
+    "path": "cases/g1_responses.py",
+    "line": 176,
+    "end": 200,
+    "name": "OrdersByProductResponse.from_result",
+    "lines": 15,
+    "public": false
+   },
+   {
+    "path": "cases/g1_responses.py",
+    "line": 262,
+    "end": 288,
+    "name": "OrdersByStoreResponse.from_result",
+    "lines": 15,
+    "public": false
+   },
+   {
+    "path": "cases/g1_responses.py",
+    "line": 353,
+    "end": 377,
+    "name": "~OrdersByWarehouseResponse.from_result",
+    "lines": 15,
+    "public": false
+   }
+  ],
+  "saved": 0,
+  "fix": "probably leave: same shape, unrelated fields (boundary copies)",
+  "public": false,
+  "note": "",
+  "extra": {
+   "differs": "attr=8,kw=8,name=10,type=2",
+   "swaps_per_member": "3"
+  }
+ }
+]

@@ -1,0 +1,164 @@
+{
+ "about": "Blind-judged precision on the full private tree, 2026-12-29. Pairs of fragments were drawn from each tool's output, shuffled together with tool names removed, and labelled once by one of two reviewer agents: MERGE (worth one shared definition), WEAK (similar, not worth merging), NO (same shape only). Per-pair rows are in ../judged.csv.",
+ "samples": {
+  "random-10": "10 reports per tool, fixed seed",
+  "top-10-by-size": "largest fragment first, one per cluster",
+  "own-ranking-top-10": "the scanner's top 10 by its own estimate of lines saved"
+ },
+ "counts": {
+  "jscpd-renamed": {
+   "random-10": {
+    "MERGE": 1,
+    "WEAK": 4,
+    "NO": 5
+   },
+   "top-10-by-size": {
+    "MERGE": 6,
+    "WEAK": 4,
+    "NO": 0
+   }
+  },
+  "pmd-cpd": {
+   "random-10": {
+    "MERGE": 3,
+    "WEAK": 7,
+    "NO": 0
+   },
+   "top-10-by-size": {
+    "MERGE": 2,
+    "WEAK": 8,
+    "NO": 0
+   }
+  },
+  "pychase": {
+   "random-10": {
+    "MERGE": 0,
+    "WEAK": 0,
+    "NO": 10
+   },
+   "top-10-by-size": {
+    "MERGE": 4,
+    "WEAK": 5,
+    "NO": 1
+   }
+  },
+  "jscpd-default": {
+   "random-10": {
+    "MERGE": 1,
+    "WEAK": 9,
+    "NO": 0
+   },
+   "top-10-by-size": {
+    "MERGE": 1,
+    "WEAK": 9,
+    "NO": 0
+   }
+  },
+  "clonedigger": {
+   "random-10": {
+    "MERGE": 0,
+    "WEAK": 1,
+    "NO": 9
+   },
+   "top-10-by-size": {
+    "MERGE": 0,
+    "WEAK": 7,
+    "NO": 3
+   }
+  },
+  "symilar": {
+   "random-10": {
+    "MERGE": 3,
+    "WEAK": 6,
+    "NO": 1
+   },
+   "top-10-by-size": {
+    "MERGE": 2,
+    "WEAK": 8,
+    "NO": 0
+   }
+  },
+  "line-based-check": {
+   "random-10": {
+    "MERGE": 1,
+    "WEAK": 9,
+    "NO": 0
+   },
+   "top-10-by-size": {
+    "MERGE": 2,
+    "WEAK": 8,
+    "NO": 0
+   }
+  },
+  "scanner": {
+   "random-10": {
+    "MERGE": 1,
+    "WEAK": 8,
+    "NO": 1
+   },
+   "top-10-by-size": {
+    "MERGE": 2,
+    "WEAK": 7,
+    "NO": 1
+   },
+   "own-ranking-top-10": {
+    "MERGE": 9,
+    "WEAK": 1,
+    "NO": 0
+   }
+  },
+  "pdh": {
+   "random-10": {
+    "MERGE": 0,
+    "WEAK": 10,
+    "NO": 0
+   },
+   "top-10-by-size": {
+    "MERGE": 10,
+    "WEAK": 0,
+    "NO": 0
+   }
+  }
+ },
+ "caveat": "The own-ranking judge had an allowance for repetition (a small block repeated many times) that the other two judges lacked; under the stricter rule it scores 5 MERGE of 10.",
+ "overlap": {
+  "about": "For the 48 pairs judged MERGE in any sample: how many each tool's full-tree output also contains (one report covering at least half of both fragments), and how many no other tool contains.",
+  "merge_pairs": 48,
+  "contains": {
+   "clonedigger": 37,
+   "pychase": 32,
+   "jscpd-renamed": 27,
+   "pdh": 25,
+   "scanner": 24,
+   "pmd-cpd": 13,
+   "symilar": 9,
+   "line-based-check": 9,
+   "jscpd-default": 8
+  },
+  "only_this_tool": {
+   "clonedigger": 0,
+   "pychase": 2,
+   "jscpd-renamed": 1,
+   "pdh": 1,
+   "scanner": 2,
+   "pmd-cpd": 0,
+   "symilar": 1,
+   "line-based-check": 0,
+   "jscpd-default": 0
+  },
+  "best_pair": {
+   "tools": [
+    "pychase",
+    "clonedigger"
+   ],
+   "contains": 43
+  },
+  "best_pair_without_clonedigger": {
+   "tools": [
+    "jscpd-renamed",
+    "pychase"
+   ],
+   "contains": 39
+  }
+ }
+}

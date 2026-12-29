@@ -1,0 +1,126 @@
+{
+ "about": "Members found per group under the single-report rule, from the original 2026-12-29 run on private code. 'test_set' is the ten private files that hold the 30 copies (about 4,300 lines); 'full_tree' is the whole private codebase (about 465,000 lines, 2,313 files). Neither can be reproduced outside the company: the cases/ directory is the public stand-in for the test set.",
+ "groups": {
+  "G1": 4,
+  "G2": 3,
+  "G3": 11,
+  "G4": 12
+ },
+ "test_set": {
+  "jscpd-renamed": {
+   "G1": 4,
+   "G2": 3,
+   "G3": 11,
+   "G4": 12
+  },
+  "jscpd-default": {
+   "G1": 0,
+   "G2": 0,
+   "G3": 8,
+   "G4": 0
+  },
+  "scanner": {
+   "G1": 4,
+   "G2": 3,
+   "G3": 11,
+   "G4": 0
+  },
+  "clonedigger": {
+   "G1": 4,
+   "G2": 3,
+   "G3": 11,
+   "G4": 12
+  },
+  "pdh": {
+   "G1": 4,
+   "G2": 3,
+   "G3": 11,
+   "G4": 8
+  },
+  "pychase": {
+   "G1": 4,
+   "G2": 3,
+   "G3": 11,
+   "G4": 8
+  },
+  "pmd-cpd": {
+   "G1": 0,
+   "G2": 0,
+   "G3": 4,
+   "G4": 10
+  },
+  "symilar": {
+   "G1": 0,
+   "G2": 0,
+   "G3": 4,
+   "G4": 10
+  },
+  "line-based-check": {
+   "G1": 0,
+   "G2": 0,
+   "G3": 4,
+   "G4": 12
+  }
+ },
+ "full_tree": {
+  "jscpd-renamed": {
+   "G1": 4,
+   "G2": 3,
+   "G3": 11,
+   "G4": 12
+  },
+  "jscpd-default": {
+   "G1": 0,
+   "G2": 0,
+   "G3": 8,
+   "G4": 0
+  },
+  "scanner": {
+   "G1": 4,
+   "G2": 3,
+   "G3": 11,
+   "G4": 12
+  },
+  "clonedigger": {
+   "G1": 4,
+   "G2": 3,
+   "G3": 11,
+   "G4": 12
+  },
+  "pdh": {
+   "G1": 4,
+   "G2": 3,
+   "G3": 11,
+   "G4": 8
+  },
+  "pychase": {
+   "G1": 4,
+   "G2": 3,
+   "G3": 11,
+   "G4": 8
+  },
+  "pmd-cpd": {
+   "G1": 0,
+   "G2": 0,
+   "G3": 4,
+   "G4": 10
+  },
+  "symilar": {
+   "G1": 0,
+   "G2": 0,
+   "G3": 4,
+   "G4": 7
+  },
+  "line-based-check": {
+   "G1": 0,
+   "G2": 0,
+   "G3": 4,
+   "G4": 12
+  }
+ },
+ "notes": {
+  "pdh": "Both runs used --complex-expressions --threshold 0.8. At its defaults (threshold 0.9) it found 0/3/11/0 on the test set.",
+  "line-based-check": "An in-house line-hashing duplicate finder, defaults; its code is not published. Groups formed from its pair output.",
+  "scanner": "Its route-block rule needs the block in three or more files; the test set has two, the full tree many."
+ }
+}

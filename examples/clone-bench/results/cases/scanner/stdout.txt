@@ -1,0 +1,69 @@
+== counts (kind:tier  groups  est. lines that would go)
+   D:config                   1       0
+   F:stem                     2      19
+   M:deep/fields              1       0
+   M:deep/stem                2      95
+   M:exact                    1      60
+   TOTAL                      7     174
+
+#1 [M:exact] sibling methods x11 ~60 lines
+   fix: move to one shared function / base-class method
+   cases/g3_catalog_filters.py:30 DeliveryZone._missing_ (6 lines)
+   cases/g3_catalog_filters.py:94 StorageCondition._missing_ (6 lines)
+   cases/g3_catalog_filters.py:157 PriceType._missing_ (6 lines)
+   cases/g3_catalog_filters.py:223 GiftOccasion._missing_ (6 lines)
+   cases/g3_catalog_filters.py:275 ReviewEvidence._missing_ (6 lines)
+   cases/g3_catalog_filters.py:310 ListingSource._missing_ (6 lines)
+   cases/g3_catalog_filters.py:360 PriceSource._missing_ (6 lines)
+   cases/g3_item_filters.py:35 ItemKind._missing_ (6 lines)
+   cases/g3_sort_filters.py:30 ListOrder._missing_ (6 lines)
+   cases/g3_stock_filters.py:35 StockStatus._missing_ (6 lines)
+   cases/g3_stock_filters.py:88 OrderPriority._missing_ (6 lines)
+
+#2 [M:deep/stem] sibling methods x3 ~52 lines
+   fix: parallel family: a Generic[T] template function or Protocol + one function
+   diff: {'differs': 'attr=1,const=3,name=6', 'swaps_per_member': '1', 'swaps': 'category->supplier'}
+   cases/g2_category_repository.py:33 CategoryRepository.update (26 lines)
+   cases/g2_supplier_repository.py:37 SupplierRepository.update (33 lines)
+   cases/g2_brand_repository.py:33 ~BrandRepository.update (26 lines)
+
+#3 [M:deep/stem] sibling methods x3 ~43 lines
+   fix: parallel family: a Generic[T] template function or Protocol + one function
+   diff: {'differs': 'attr=2,const=6,name=6', 'swaps_per_member': '1', 'swaps': 'brand->category,brand->supplier'}
+   cases/g2_brand_repository.py:89 BrandRepository.delete (21 lines)
+   cases/g2_category_repository.py:82 CategoryRepository.delete (21 lines)
+   cases/g2_supplier_repository.py:93 SupplierRepository.delete (28 lines)
+
+#4 [F:stem] parallel class family x4 ~15 lines
+   fix: internal: one Generic[T] record keyed by a role (e.g. EntityOrderCount) or a base
+   note: fields=X,total_orders,total_X,date_range,meta
+   cases/g1_responses.py:54 OrdersByCustomerResponse (61 lines)
+   cases/g1_responses.py:146 OrdersByProductResponse (55 lines)
+   cases/g1_responses.py:232 OrdersByStoreResponse (57 lines)
+   cases/g1_responses.py:323 OrdersByWarehouseResponse (55 lines)
+
+#5 [F:stem] parallel class family x2 ~4 lines
+   fix: internal: one Generic[T] record keyed by a role (e.g. EntityOrderCount) or a base
+   note: fields=X_id,X_name,order_count,percentage
+   cases/g1_responses.py:22 CustomerOrderCount (30 lines)
+   cases/g1_responses.py:203 StoreOrderCount (27 lines)
+
+#6 [D:config] same model_config x8 ~0 lines
+   fix: a config base (no fields, so key order is unchanged) or a shared ConfigDict constant
+   note: ConfigDict(extra='forbid', strict=True, validate_assignment=True, frozen=True)
+   cases/g1_responses.py:28 CustomerOrderCount (1 lines)
+   cases/g1_responses.py:61 OrdersByCustomerResponse (1 lines)
+   cases/g1_responses.py:120 ProductOrderCount (1 lines)
+   cases/g1_responses.py:149 OrdersByProductResponse (1 lines)
+   cases/g1_responses.py:206 StoreOrderCount (1 lines)
+   cases/g1_responses.py:235 OrdersByStoreResponse (1 lines)
+   cases/g1_responses.py:294 WarehouseOrderCount (1 lines)
+   cases/g1_responses.py:326 OrdersByWarehouseResponse (1 lines)
+
+#7 [M:deep/fields] sibling methods x4 ~0 lines
+   fix: probably leave: same shape, unrelated fields (boundary copies)
+   diff: {'differs': 'attr=8,kw=8,name=10,type=2', 'swaps_per_member': '3'}
+   cases/g1_responses.py:88 OrdersByCustomerResponse.from_result (17 lines)
+   cases/g1_responses.py:176 OrdersByProductResponse.from_result (15 lines)
+   cases/g1_responses.py:262 OrdersByStoreResponse.from_result (15 lines)
+   cases/g1_responses.py:353 ~OrdersByWarehouseResponse.from_result (15 lines)

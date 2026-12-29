@@ -1,0 +1,3876 @@
+[
+  {
+    "first": {
+      "path": "cases/g2_supplier_repository.py",
+      "start": 25,
+      "end": 158
+    },
+    "second": {
+      "path": "cases/g2_category_repository.py",
+      "start": 26,
+      "end": 141
+    },
+    "distance": 11.0
+  },
+  {
+    "first": {
+      "path": "cases/g1_responses.py",
+      "start": 117,
+      "end": 199
+    },
+    "second": {
+      "path": "cases/g1_responses.py",
+      "start": 22,
+      "end": 113
+    },
+    "distance": 14.0
+  },
+  {
+    "first": {
+      "path": "cases/g1_responses.py",
+      "start": 203,
+      "end": 287
+    },
+    "second": {
+      "path": "cases/g1_responses.py",
+      "start": 22,
+      "end": 113
+    },
+    "distance": 14.0
+  },
+  {
+    "first": {
+      "path": "cases/g1_responses.py",
+      "start": 203,
+      "end": 287
+    },
+    "second": {
+      "path": "cases/g1_responses.py",
+      "start": 117,
+      "end": 199
+    },
+    "distance": 14.0
+  },
+  {
+    "first": {
+      "path": "cases/g1_responses.py",
+      "start": 323,
+      "end": 376
+    },
+    "second": {
+      "path": "cases/g1_responses.py",
+      "start": 54,
+      "end": 113
+    },
+    "distance": 14.0
+  },
+  {
+    "first": {
+      "path": "cases/g1_responses.py",
+      "start": 323,
+      "end": 376
+    },
+    "second": {
+      "path": "cases/g1_responses.py",
+      "start": 146,
+      "end": 199
+    },
+    "distance": 14.0
+  },
+  {
+    "first": {
+      "path": "cases/g1_responses.py",
+      "start": 323,
+      "end": 376
+    },
+    "second": {
+      "path": "cases/g1_responses.py",
+      "start": 232,
+      "end": 287
+    },
+    "distance": 14.0
+  },
+  {
+    "first": {
+      "path": "cases/g2_supplier_repository.py",
+      "start": 93,
+      "end": 140
+    },
+    "second": {
+      "path": "cases/g2_brand_repository.py",
+      "start": 89,
+      "end": 129
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 303,
+      "end": 328
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 242,
+      "end": 257
+    },
+    "distance": 10.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_sort_filters.py",
+      "start": 26,
+      "end": 62
+    },
+    "second": {
+      "path": "cases/g3_item_filters.py",
+      "start": 28,
+      "end": 75
+    },
+    "distance": 9.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 80,
+      "end": 103
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 89,
+      "end": 104
+    },
+    "distance": 9.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 75,
+      "end": 135
+    },
+    "second": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 11,
+      "end": 72
+    },
+    "distance": 10.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 138,
+      "end": 198
+    },
+    "second": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 11,
+      "end": 72
+    },
+    "distance": 10.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 138,
+      "end": 198
+    },
+    "second": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 75,
+      "end": 135
+    },
+    "distance": 10.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 25,
+      "end": 72
+    },
+    "second": {
+      "path": "cases/g3_stock_filters.py",
+      "start": 25,
+      "end": 57
+    },
+    "distance": 11.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 89,
+      "end": 135
+    },
+    "second": {
+      "path": "cases/g3_stock_filters.py",
+      "start": 25,
+      "end": 57
+    },
+    "distance": 11.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 152,
+      "end": 198
+    },
+    "second": {
+      "path": "cases/g3_stock_filters.py",
+      "start": 25,
+      "end": 57
+    },
+    "distance": 11.0
+  },
+  {
+    "first": {
+      "path": "cases/g2_category_repository.py",
+      "start": 82,
+      "end": 123
+    },
+    "second": {
+      "path": "cases/g2_brand_repository.py",
+      "start": 89,
+      "end": 129
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 144,
+      "end": 164
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 129,
+      "end": 141
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 346,
+      "end": 374
+    },
+    "second": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 261,
+      "end": 289
+    },
+    "distance": 12.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_stock_filters.py",
+      "start": 78,
+      "end": 100
+    },
+    "second": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 25,
+      "end": 54
+    },
+    "distance": 12.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_stock_filters.py",
+      "start": 78,
+      "end": 100
+    },
+    "second": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 89,
+      "end": 117
+    },
+    "distance": 12.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_stock_filters.py",
+      "start": 78,
+      "end": 100
+    },
+    "second": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 152,
+      "end": 180
+    },
+    "distance": 12.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_stock_filters.py",
+      "start": 78,
+      "end": 100
+    },
+    "second": {
+      "path": "cases/g3_stock_filters.py",
+      "start": 25,
+      "end": 47
+    },
+    "distance": 12.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 217,
+      "end": 237
+    },
+    "second": {
+      "path": "cases/g3_stock_filters.py",
+      "start": 75,
+      "end": 95
+    },
+    "distance": 8.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 304,
+      "end": 324
+    },
+    "second": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 217,
+      "end": 237
+    },
+    "distance": 8.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 304,
+      "end": 324
+    },
+    "second": {
+      "path": "cases/g3_stock_filters.py",
+      "start": 75,
+      "end": 95
+    },
+    "distance": 8.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 218,
+      "end": 237
+    },
+    "second": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 25,
+      "end": 45
+    },
+    "distance": 6.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 218,
+      "end": 237
+    },
+    "second": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 89,
+      "end": 108
+    },
+    "distance": 6.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 218,
+      "end": 237
+    },
+    "second": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 152,
+      "end": 171
+    },
+    "distance": 6.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 218,
+      "end": 237
+    },
+    "second": {
+      "path": "cases/g3_item_filters.py",
+      "start": 25,
+      "end": 42
+    },
+    "distance": 6.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 218,
+      "end": 237
+    },
+    "second": {
+      "path": "cases/g3_stock_filters.py",
+      "start": 25,
+      "end": 42
+    },
+    "distance": 6.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 305,
+      "end": 324
+    },
+    "second": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 25,
+      "end": 45
+    },
+    "distance": 6.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 305,
+      "end": 324
+    },
+    "second": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 89,
+      "end": 108
+    },
+    "distance": 6.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 305,
+      "end": 324
+    },
+    "second": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 152,
+      "end": 171
+    },
+    "distance": 6.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 305,
+      "end": 324
+    },
+    "second": {
+      "path": "cases/g3_item_filters.py",
+      "start": 25,
+      "end": 42
+    },
+    "distance": 6.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 305,
+      "end": 324
+    },
+    "second": {
+      "path": "cases/g3_stock_filters.py",
+      "start": 25,
+      "end": 42
+    },
+    "distance": 6.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_item_filters.py",
+      "start": 25,
+      "end": 42
+    },
+    "second": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 25,
+      "end": 45
+    },
+    "distance": 6.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_item_filters.py",
+      "start": 25,
+      "end": 42
+    },
+    "second": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 89,
+      "end": 108
+    },
+    "distance": 6.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_item_filters.py",
+      "start": 25,
+      "end": 42
+    },
+    "second": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 152,
+      "end": 171
+    },
+    "distance": 6.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_item_filters.py",
+      "start": 25,
+      "end": 42
+    },
+    "second": {
+      "path": "cases/g3_stock_filters.py",
+      "start": 25,
+      "end": 42
+    },
+    "distance": 6.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_item_filters.py",
+      "start": 25,
+      "end": 42
+    },
+    "second": {
+      "path": "cases/g3_stock_filters.py",
+      "start": 78,
+      "end": 95
+    },
+    "distance": 6.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 219,
+      "end": 237
+    },
+    "second": {
+      "path": "cases/g3_sort_filters.py",
+      "start": 26,
+      "end": 37
+    },
+    "distance": 4.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 306,
+      "end": 324
+    },
+    "second": {
+      "path": "cases/g3_sort_filters.py",
+      "start": 26,
+      "end": 37
+    },
+    "distance": 4.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_sort_filters.py",
+      "start": 26,
+      "end": 37
+    },
+    "second": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 26,
+      "end": 45
+    },
+    "distance": 4.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_sort_filters.py",
+      "start": 26,
+      "end": 37
+    },
+    "second": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 90,
+      "end": 108
+    },
+    "distance": 4.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_sort_filters.py",
+      "start": 26,
+      "end": 37
+    },
+    "second": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 153,
+      "end": 171
+    },
+    "distance": 4.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_sort_filters.py",
+      "start": 26,
+      "end": 37
+    },
+    "second": {
+      "path": "cases/g3_stock_filters.py",
+      "start": 28,
+      "end": 42
+    },
+    "distance": 4.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_sort_filters.py",
+      "start": 26,
+      "end": 37
+    },
+    "second": {
+      "path": "cases/g3_stock_filters.py",
+      "start": 81,
+      "end": 95
+    },
+    "distance": 4.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_item_filters.py",
+      "start": 59,
+      "end": 84
+    },
+    "second": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 47,
+      "end": 72
+    },
+    "distance": 8.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_item_filters.py",
+      "start": 59,
+      "end": 84
+    },
+    "second": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 110,
+      "end": 135
+    },
+    "distance": 8.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_item_filters.py",
+      "start": 59,
+      "end": 84
+    },
+    "second": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 173,
+      "end": 198
+    },
+    "distance": 8.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_item_filters.py",
+      "start": 59,
+      "end": 84
+    },
+    "second": {
+      "path": "cases/g3_stock_filters.py",
+      "start": 44,
+      "end": 57
+    },
+    "distance": 7.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_stock_filters.py",
+      "start": 49,
+      "end": 62
+    },
+    "second": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 47,
+      "end": 72
+    },
+    "distance": 8.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_stock_filters.py",
+      "start": 49,
+      "end": 62
+    },
+    "second": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 110,
+      "end": 135
+    },
+    "distance": 8.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_stock_filters.py",
+      "start": 49,
+      "end": 62
+    },
+    "second": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 173,
+      "end": 198
+    },
+    "distance": 8.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_stock_filters.py",
+      "start": 49,
+      "end": 62
+    },
+    "second": {
+      "path": "cases/g3_item_filters.py",
+      "start": 59,
+      "end": 84
+    },
+    "distance": 7.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_stock_filters.py",
+      "start": 49,
+      "end": 62
+    },
+    "second": {
+      "path": "cases/g3_stock_filters.py",
+      "start": 44,
+      "end": 57
+    },
+    "distance": 6.0
+  },
+  {
+    "first": {
+      "path": "cases/g1_responses.py",
+      "start": 294,
+      "end": 303
+    },
+    "second": {
+      "path": "cases/g1_responses.py",
+      "start": 28,
+      "end": 37
+    },
+    "distance": 2.0
+  },
+  {
+    "first": {
+      "path": "cases/g1_responses.py",
+      "start": 294,
+      "end": 303
+    },
+    "second": {
+      "path": "cases/g1_responses.py",
+      "start": 120,
+      "end": 129
+    },
+    "distance": 2.0
+  },
+  {
+    "first": {
+      "path": "cases/g1_responses.py",
+      "start": 294,
+      "end": 303
+    },
+    "second": {
+      "path": "cases/g1_responses.py",
+      "start": 206,
+      "end": 215
+    },
+    "distance": 2.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 274,
+      "end": 289
+    },
+    "second": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 29,
+      "end": 45
+    },
+    "distance": 0.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 274,
+      "end": 289
+    },
+    "second": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 93,
+      "end": 108
+    },
+    "distance": 0.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 274,
+      "end": 289
+    },
+    "second": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 156,
+      "end": 171
+    },
+    "distance": 0.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 274,
+      "end": 289
+    },
+    "second": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 222,
+      "end": 237
+    },
+    "distance": 0.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 274,
+      "end": 289
+    },
+    "second": {
+      "path": "cases/g3_item_filters.py",
+      "start": 34,
+      "end": 42
+    },
+    "distance": 0.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 274,
+      "end": 289
+    },
+    "second": {
+      "path": "cases/g3_sort_filters.py",
+      "start": 29,
+      "end": 37
+    },
+    "distance": 0.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 274,
+      "end": 289
+    },
+    "second": {
+      "path": "cases/g3_stock_filters.py",
+      "start": 34,
+      "end": 42
+    },
+    "distance": 0.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 274,
+      "end": 289
+    },
+    "second": {
+      "path": "cases/g3_stock_filters.py",
+      "start": 87,
+      "end": 95
+    },
+    "distance": 0.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 309,
+      "end": 324
+    },
+    "second": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 274,
+      "end": 289
+    },
+    "distance": 0.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 359,
+      "end": 374
+    },
+    "second": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 29,
+      "end": 45
+    },
+    "distance": 0.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 359,
+      "end": 374
+    },
+    "second": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 93,
+      "end": 108
+    },
+    "distance": 0.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 359,
+      "end": 374
+    },
+    "second": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 156,
+      "end": 171
+    },
+    "distance": 0.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 359,
+      "end": 374
+    },
+    "second": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 222,
+      "end": 237
+    },
+    "distance": 0.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 359,
+      "end": 374
+    },
+    "second": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 309,
+      "end": 324
+    },
+    "distance": 0.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 359,
+      "end": 374
+    },
+    "second": {
+      "path": "cases/g3_item_filters.py",
+      "start": 34,
+      "end": 42
+    },
+    "distance": 0.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 359,
+      "end": 374
+    },
+    "second": {
+      "path": "cases/g3_sort_filters.py",
+      "start": 29,
+      "end": 37
+    },
+    "distance": 0.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 359,
+      "end": 374
+    },
+    "second": {
+      "path": "cases/g3_stock_filters.py",
+      "start": 34,
+      "end": 42
+    },
+    "distance": 0.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 359,
+      "end": 374
+    },
+    "second": {
+      "path": "cases/g3_stock_filters.py",
+      "start": 87,
+      "end": 95
+    },
+    "distance": 0.0
+  },
+  {
+    "first": {
+      "path": "cases/g1_responses.py",
+      "start": 312,
+      "end": 319
+    },
+    "second": {
+      "path": "cases/g1_responses.py",
+      "start": 43,
+      "end": 50
+    },
+    "distance": 2.0
+  },
+  {
+    "first": {
+      "path": "cases/g1_responses.py",
+      "start": 312,
+      "end": 319
+    },
+    "second": {
+      "path": "cases/g1_responses.py",
+      "start": 135,
+      "end": 142
+    },
+    "distance": 2.0
+  },
+  {
+    "first": {
+      "path": "cases/g1_responses.py",
+      "start": 312,
+      "end": 319
+    },
+    "second": {
+      "path": "cases/g1_responses.py",
+      "start": 221,
+      "end": 228
+    },
+    "distance": 2.0
+  },
+  {
+    "first": {
+      "path": "cases/g2_category_repository.py",
+      "start": 64,
+      "end": 73
+    },
+    "second": {
+      "path": "cases/g2_brand_repository.py",
+      "start": 73,
+      "end": 80
+    },
+    "distance": 3.0
+  },
+  {
+    "first": {
+      "path": "cases/g2_supplier_repository.py",
+      "start": 70,
+      "end": 79
+    },
+    "second": {
+      "path": "cases/g2_brand_repository.py",
+      "start": 73,
+      "end": 80
+    },
+    "distance": 3.0
+  },
+  {
+    "first": {
+      "path": "cases/g2_supplier_repository.py",
+      "start": 133,
+      "end": 140
+    },
+    "second": {
+      "path": "cases/g2_supplier_repository.py",
+      "start": 84,
+      "end": 91
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g2_brand_repository.py",
+      "start": 110,
+      "end": 115
+    },
+    "second": {
+      "path": "cases/g2_brand_repository.py",
+      "start": 63,
+      "end": 68
+    },
+    "distance": 0.0
+  },
+  {
+    "first": {
+      "path": "cases/g2_category_repository.py",
+      "start": 56,
+      "end": 61
+    },
+    "second": {
+      "path": "cases/g2_brand_repository.py",
+      "start": 63,
+      "end": 68
+    },
+    "distance": 3.0
+  },
+  {
+    "first": {
+      "path": "cases/g2_category_repository.py",
+      "start": 56,
+      "end": 61
+    },
+    "second": {
+      "path": "cases/g2_brand_repository.py",
+      "start": 110,
+      "end": 115
+    },
+    "distance": 3.0
+  },
+  {
+    "first": {
+      "path": "cases/g2_category_repository.py",
+      "start": 56,
+      "end": 61
+    },
+    "second": {
+      "path": "cases/g2_category_repository.py",
+      "start": 104,
+      "end": 109
+    },
+    "distance": 0.0
+  },
+  {
+    "first": {
+      "path": "cases/g2_category_repository.py",
+      "start": 104,
+      "end": 109
+    },
+    "second": {
+      "path": "cases/g2_brand_repository.py",
+      "start": 63,
+      "end": 68
+    },
+    "distance": 3.0
+  },
+  {
+    "first": {
+      "path": "cases/g2_supplier_repository.py",
+      "start": 60,
+      "end": 66
+    },
+    "second": {
+      "path": "cases/g2_brand_repository.py",
+      "start": 63,
+      "end": 68
+    },
+    "distance": 3.0
+  },
+  {
+    "first": {
+      "path": "cases/g2_supplier_repository.py",
+      "start": 60,
+      "end": 66
+    },
+    "second": {
+      "path": "cases/g2_brand_repository.py",
+      "start": 110,
+      "end": 115
+    },
+    "distance": 3.0
+  },
+  {
+    "first": {
+      "path": "cases/g2_supplier_repository.py",
+      "start": 60,
+      "end": 66
+    },
+    "second": {
+      "path": "cases/g2_supplier_repository.py",
+      "start": 114,
+      "end": 120
+    },
+    "distance": 0.0
+  },
+  {
+    "first": {
+      "path": "cases/g2_supplier_repository.py",
+      "start": 114,
+      "end": 120
+    },
+    "second": {
+      "path": "cases/g2_brand_repository.py",
+      "start": 63,
+      "end": 68
+    },
+    "distance": 3.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 56,
+      "end": 72
+    },
+    "second": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 47,
+      "end": 63
+    },
+    "distance": 4.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 56,
+      "end": 72
+    },
+    "second": {
+      "path": "cases/g3_item_filters.py",
+      "start": 59,
+      "end": 75
+    },
+    "distance": 6.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 56,
+      "end": 72
+    },
+    "second": {
+      "path": "cases/g3_sort_filters.py",
+      "start": 54,
+      "end": 62
+    },
+    "distance": 6.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 56,
+      "end": 72
+    },
+    "second": {
+      "path": "cases/g3_stock_filters.py",
+      "start": 44,
+      "end": 52
+    },
+    "distance": 6.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 119,
+      "end": 135
+    },
+    "second": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 110,
+      "end": 126
+    },
+    "distance": 4.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 119,
+      "end": 135
+    },
+    "second": {
+      "path": "cases/g3_item_filters.py",
+      "start": 59,
+      "end": 75
+    },
+    "distance": 6.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 119,
+      "end": 135
+    },
+    "second": {
+      "path": "cases/g3_sort_filters.py",
+      "start": 54,
+      "end": 62
+    },
+    "distance": 6.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 119,
+      "end": 135
+    },
+    "second": {
+      "path": "cases/g3_stock_filters.py",
+      "start": 44,
+      "end": 52
+    },
+    "distance": 6.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 182,
+      "end": 198
+    },
+    "second": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 173,
+      "end": 189
+    },
+    "distance": 4.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 182,
+      "end": 198
+    },
+    "second": {
+      "path": "cases/g3_item_filters.py",
+      "start": 59,
+      "end": 75
+    },
+    "distance": 6.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 182,
+      "end": 198
+    },
+    "second": {
+      "path": "cases/g3_sort_filters.py",
+      "start": 54,
+      "end": 62
+    },
+    "distance": 6.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 182,
+      "end": 198
+    },
+    "second": {
+      "path": "cases/g3_stock_filters.py",
+      "start": 44,
+      "end": 52
+    },
+    "distance": 6.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 215,
+      "end": 220
+    },
+    "second": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 214,
+      "end": 219
+    },
+    "distance": 12.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_item_filters.py",
+      "start": 68,
+      "end": 84
+    },
+    "second": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 47,
+      "end": 63
+    },
+    "distance": 6.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_item_filters.py",
+      "start": 68,
+      "end": 84
+    },
+    "second": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 110,
+      "end": 126
+    },
+    "distance": 6.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_item_filters.py",
+      "start": 68,
+      "end": 84
+    },
+    "second": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 173,
+      "end": 189
+    },
+    "distance": 6.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_item_filters.py",
+      "start": 68,
+      "end": 84
+    },
+    "second": {
+      "path": "cases/g3_item_filters.py",
+      "start": 59,
+      "end": 75
+    },
+    "distance": 4.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_item_filters.py",
+      "start": 68,
+      "end": 84
+    },
+    "second": {
+      "path": "cases/g3_sort_filters.py",
+      "start": 54,
+      "end": 62
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_item_filters.py",
+      "start": 68,
+      "end": 84
+    },
+    "second": {
+      "path": "cases/g3_stock_filters.py",
+      "start": 44,
+      "end": 52
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_sort_filters.py",
+      "start": 54,
+      "end": 62
+    },
+    "second": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 47,
+      "end": 63
+    },
+    "distance": 6.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_sort_filters.py",
+      "start": 54,
+      "end": 62
+    },
+    "second": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 110,
+      "end": 126
+    },
+    "distance": 6.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_sort_filters.py",
+      "start": 54,
+      "end": 62
+    },
+    "second": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 173,
+      "end": 189
+    },
+    "distance": 6.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_sort_filters.py",
+      "start": 54,
+      "end": 62
+    },
+    "second": {
+      "path": "cases/g3_stock_filters.py",
+      "start": 44,
+      "end": 52
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_sort_filters.py",
+      "start": 54,
+      "end": 62
+    },
+    "second": {
+      "path": "cases/g3_stock_filters.py",
+      "start": 49,
+      "end": 57
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_stock_filters.py",
+      "start": 54,
+      "end": 62
+    },
+    "second": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 47,
+      "end": 63
+    },
+    "distance": 6.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_stock_filters.py",
+      "start": 54,
+      "end": 62
+    },
+    "second": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 110,
+      "end": 126
+    },
+    "distance": 6.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_stock_filters.py",
+      "start": 54,
+      "end": 62
+    },
+    "second": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 173,
+      "end": 189
+    },
+    "distance": 6.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_stock_filters.py",
+      "start": 54,
+      "end": 62
+    },
+    "second": {
+      "path": "cases/g3_item_filters.py",
+      "start": 59,
+      "end": 75
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_stock_filters.py",
+      "start": 54,
+      "end": 62
+    },
+    "second": {
+      "path": "cases/g3_sort_filters.py",
+      "start": 54,
+      "end": 62
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_stock_filters.py",
+      "start": 54,
+      "end": 62
+    },
+    "second": {
+      "path": "cases/g3_stock_filters.py",
+      "start": 44,
+      "end": 52
+    },
+    "distance": 4.0
+  },
+  {
+    "first": {
+      "path": "cases/g1_responses.py",
+      "start": 61,
+      "end": 65
+    },
+    "second": {
+      "path": "cases/g1_responses.py",
+      "start": 28,
+      "end": 32
+    },
+    "distance": 0.0
+  },
+  {
+    "first": {
+      "path": "cases/g1_responses.py",
+      "start": 61,
+      "end": 65
+    },
+    "second": {
+      "path": "cases/g1_responses.py",
+      "start": 294,
+      "end": 298
+    },
+    "distance": 0.0
+  },
+  {
+    "first": {
+      "path": "cases/g1_responses.py",
+      "start": 149,
+      "end": 153
+    },
+    "second": {
+      "path": "cases/g1_responses.py",
+      "start": 120,
+      "end": 124
+    },
+    "distance": 0.0
+  },
+  {
+    "first": {
+      "path": "cases/g1_responses.py",
+      "start": 149,
+      "end": 153
+    },
+    "second": {
+      "path": "cases/g1_responses.py",
+      "start": 294,
+      "end": 298
+    },
+    "distance": 0.0
+  },
+  {
+    "first": {
+      "path": "cases/g1_responses.py",
+      "start": 235,
+      "end": 239
+    },
+    "second": {
+      "path": "cases/g1_responses.py",
+      "start": 206,
+      "end": 210
+    },
+    "distance": 0.0
+  },
+  {
+    "first": {
+      "path": "cases/g1_responses.py",
+      "start": 235,
+      "end": 239
+    },
+    "second": {
+      "path": "cases/g1_responses.py",
+      "start": 294,
+      "end": 298
+    },
+    "distance": 0.0
+  },
+  {
+    "first": {
+      "path": "cases/g1_responses.py",
+      "start": 326,
+      "end": 330
+    },
+    "second": {
+      "path": "cases/g1_responses.py",
+      "start": 28,
+      "end": 32
+    },
+    "distance": 0.0
+  },
+  {
+    "first": {
+      "path": "cases/g1_responses.py",
+      "start": 326,
+      "end": 330
+    },
+    "second": {
+      "path": "cases/g1_responses.py",
+      "start": 120,
+      "end": 124
+    },
+    "distance": 0.0
+  },
+  {
+    "first": {
+      "path": "cases/g1_responses.py",
+      "start": 326,
+      "end": 330
+    },
+    "second": {
+      "path": "cases/g1_responses.py",
+      "start": 206,
+      "end": 210
+    },
+    "distance": 0.0
+  },
+  {
+    "first": {
+      "path": "cases/g1_responses.py",
+      "start": 326,
+      "end": 330
+    },
+    "second": {
+      "path": "cases/g1_responses.py",
+      "start": 294,
+      "end": 298
+    },
+    "distance": 0.0
+  },
+  {
+    "first": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 216,
+      "end": 220
+    },
+    "second": {
+      "path": "cases/g3_catalog_filters.py",
+      "start": 214,
+      "end": 218
+    },
+    "distance": 10.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 137,
+      "end": 141
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 100,
+      "end": 104
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 171,
+      "end": 175
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 100,
+      "end": 104
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 171,
+      "end": 175
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 137,
+      "end": 141
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 211,
+      "end": 215
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 100,
+      "end": 104
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 211,
+      "end": 215
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 137,
+      "end": 141
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 211,
+      "end": 215
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 171,
+      "end": 175
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 253,
+      "end": 257
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 100,
+      "end": 104
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 253,
+      "end": 257
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 137,
+      "end": 141
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 253,
+      "end": 257
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 171,
+      "end": 175
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 253,
+      "end": 257
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 211,
+      "end": 215
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 290,
+      "end": 294
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 100,
+      "end": 104
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 290,
+      "end": 294
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 137,
+      "end": 141
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 290,
+      "end": 294
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 171,
+      "end": 175
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 290,
+      "end": 294
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 211,
+      "end": 215
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 290,
+      "end": 294
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 253,
+      "end": 257
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 87,
+      "end": 91
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 137,
+      "end": 141
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 87,
+      "end": 91
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 171,
+      "end": 175
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 87,
+      "end": 91
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 211,
+      "end": 215
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 87,
+      "end": 91
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 253,
+      "end": 257
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 87,
+      "end": 91
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 290,
+      "end": 294
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 93,
+      "end": 97
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 137,
+      "end": 141
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 93,
+      "end": 97
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 171,
+      "end": 175
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 93,
+      "end": 97
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 211,
+      "end": 215
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 93,
+      "end": 97
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 253,
+      "end": 257
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 93,
+      "end": 97
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 290,
+      "end": 294
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 93,
+      "end": 97
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 87,
+      "end": 91
+    },
+    "distance": 2.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 99,
+      "end": 103
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 137,
+      "end": 141
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 99,
+      "end": 103
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 171,
+      "end": 175
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 99,
+      "end": 103
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 211,
+      "end": 215
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 99,
+      "end": 103
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 253,
+      "end": 257
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 99,
+      "end": 103
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 290,
+      "end": 294
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 99,
+      "end": 103
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 87,
+      "end": 91
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 99,
+      "end": 103
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 93,
+      "end": 97
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 154,
+      "end": 158
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 100,
+      "end": 104
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 154,
+      "end": 158
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 171,
+      "end": 175
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 154,
+      "end": 158
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 211,
+      "end": 215
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 154,
+      "end": 158
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 253,
+      "end": 257
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 154,
+      "end": 158
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 290,
+      "end": 294
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 154,
+      "end": 158
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 87,
+      "end": 91
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 154,
+      "end": 158
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 93,
+      "end": 97
+    },
+    "distance": 2.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 154,
+      "end": 158
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 99,
+      "end": 103
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 160,
+      "end": 164
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 100,
+      "end": 104
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 160,
+      "end": 164
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 171,
+      "end": 175
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 160,
+      "end": 164
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 211,
+      "end": 215
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 160,
+      "end": 164
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 253,
+      "end": 257
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 160,
+      "end": 164
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 290,
+      "end": 294
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 160,
+      "end": 164
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 87,
+      "end": 91
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 160,
+      "end": 164
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 93,
+      "end": 97
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 160,
+      "end": 164
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 99,
+      "end": 103
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 160,
+      "end": 164
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 154,
+      "end": 158
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 206,
+      "end": 210
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 100,
+      "end": 104
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 206,
+      "end": 210
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 137,
+      "end": 141
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 206,
+      "end": 210
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 171,
+      "end": 175
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 206,
+      "end": 210
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 211,
+      "end": 215
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 206,
+      "end": 210
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 253,
+      "end": 257
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 206,
+      "end": 210
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 290,
+      "end": 294
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 206,
+      "end": 210
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 87,
+      "end": 91
+    },
+    "distance": 2.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 206,
+      "end": 210
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 93,
+      "end": 97
+    },
+    "distance": 2.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 206,
+      "end": 210
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 99,
+      "end": 103
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 206,
+      "end": 210
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 154,
+      "end": 158
+    },
+    "distance": 2.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 206,
+      "end": 210
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 160,
+      "end": 164
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 212,
+      "end": 216
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 100,
+      "end": 104
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 212,
+      "end": 216
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 137,
+      "end": 141
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 212,
+      "end": 216
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 171,
+      "end": 175
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 212,
+      "end": 216
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 211,
+      "end": 215
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 212,
+      "end": 216
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 253,
+      "end": 257
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 212,
+      "end": 216
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 290,
+      "end": 294
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 212,
+      "end": 216
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 87,
+      "end": 91
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 212,
+      "end": 216
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 93,
+      "end": 97
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 212,
+      "end": 216
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 99,
+      "end": 103
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 212,
+      "end": 216
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 154,
+      "end": 158
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 212,
+      "end": 216
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 160,
+      "end": 164
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 212,
+      "end": 216
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 206,
+      "end": 210
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 255,
+      "end": 259
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 100,
+      "end": 104
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 255,
+      "end": 259
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 137,
+      "end": 141
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 255,
+      "end": 259
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 171,
+      "end": 175
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 255,
+      "end": 259
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 211,
+      "end": 215
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 255,
+      "end": 259
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 253,
+      "end": 257
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 255,
+      "end": 259
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 290,
+      "end": 294
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 255,
+      "end": 259
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 87,
+      "end": 91
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 255,
+      "end": 259
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 93,
+      "end": 97
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 255,
+      "end": 259
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 99,
+      "end": 103
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 255,
+      "end": 259
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 154,
+      "end": 158
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 255,
+      "end": 259
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 160,
+      "end": 164
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 255,
+      "end": 259
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 206,
+      "end": 210
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 255,
+      "end": 259
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 212,
+      "end": 216
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 312,
+      "end": 316
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 100,
+      "end": 104
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 312,
+      "end": 316
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 137,
+      "end": 141
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 312,
+      "end": 316
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 171,
+      "end": 175
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 312,
+      "end": 316
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 211,
+      "end": 215
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 312,
+      "end": 316
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 290,
+      "end": 294
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 312,
+      "end": 316
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 87,
+      "end": 91
+    },
+    "distance": 2.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 312,
+      "end": 316
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 93,
+      "end": 97
+    },
+    "distance": 2.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 312,
+      "end": 316
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 99,
+      "end": 103
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 312,
+      "end": 316
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 154,
+      "end": 158
+    },
+    "distance": 2.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 312,
+      "end": 316
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 160,
+      "end": 164
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 312,
+      "end": 316
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 206,
+      "end": 210
+    },
+    "distance": 0.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 312,
+      "end": 316
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 212,
+      "end": 216
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 312,
+      "end": 316
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 255,
+      "end": 259
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 318,
+      "end": 322
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 100,
+      "end": 104
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 318,
+      "end": 322
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 137,
+      "end": 141
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 318,
+      "end": 322
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 171,
+      "end": 175
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 318,
+      "end": 322
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 211,
+      "end": 215
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 318,
+      "end": 322
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 290,
+      "end": 294
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 318,
+      "end": 322
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 87,
+      "end": 91
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 318,
+      "end": 322
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 93,
+      "end": 97
+    },
+    "distance": 2.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 318,
+      "end": 322
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 99,
+      "end": 103
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 318,
+      "end": 322
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 154,
+      "end": 158
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 318,
+      "end": 322
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 160,
+      "end": 164
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 318,
+      "end": 322
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 206,
+      "end": 210
+    },
+    "distance": 2.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 318,
+      "end": 322
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 212,
+      "end": 216
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 318,
+      "end": 322
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 255,
+      "end": 259
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 318,
+      "end": 322
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 312,
+      "end": 316
+    },
+    "distance": 2.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 324,
+      "end": 328
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 100,
+      "end": 104
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 324,
+      "end": 328
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 137,
+      "end": 141
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 324,
+      "end": 328
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 171,
+      "end": 175
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 324,
+      "end": 328
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 211,
+      "end": 215
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 324,
+      "end": 328
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 290,
+      "end": 294
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 324,
+      "end": 328
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 87,
+      "end": 91
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 324,
+      "end": 328
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 93,
+      "end": 97
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 324,
+      "end": 328
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 99,
+      "end": 103
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 324,
+      "end": 328
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 154,
+      "end": 158
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 324,
+      "end": 328
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 160,
+      "end": 164
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 324,
+      "end": 328
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 206,
+      "end": 210
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 324,
+      "end": 328
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 212,
+      "end": 216
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 324,
+      "end": 328
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 255,
+      "end": 259
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 324,
+      "end": 328
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 312,
+      "end": 316
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 324,
+      "end": 328
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 318,
+      "end": 322
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 372,
+      "end": 376
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 100,
+      "end": 104
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 372,
+      "end": 376
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 137,
+      "end": 141
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 372,
+      "end": 376
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 171,
+      "end": 175
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 372,
+      "end": 376
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 211,
+      "end": 215
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 372,
+      "end": 376
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 253,
+      "end": 257
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 372,
+      "end": 376
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 290,
+      "end": 294
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 372,
+      "end": 376
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 87,
+      "end": 91
+    },
+    "distance": 2.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 372,
+      "end": 376
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 93,
+      "end": 97
+    },
+    "distance": 2.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 372,
+      "end": 376
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 99,
+      "end": 103
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 372,
+      "end": 376
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 154,
+      "end": 158
+    },
+    "distance": 2.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 372,
+      "end": 376
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 160,
+      "end": 164
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 372,
+      "end": 376
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 206,
+      "end": 210
+    },
+    "distance": 0.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 372,
+      "end": 376
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 212,
+      "end": 216
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 372,
+      "end": 376
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 255,
+      "end": 259
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 372,
+      "end": 376
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 312,
+      "end": 316
+    },
+    "distance": 0.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 372,
+      "end": 376
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 318,
+      "end": 322
+    },
+    "distance": 2.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 372,
+      "end": 376
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 324,
+      "end": 328
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 378,
+      "end": 382
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 100,
+      "end": 104
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 378,
+      "end": 382
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 137,
+      "end": 141
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 378,
+      "end": 382
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 171,
+      "end": 175
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 378,
+      "end": 382
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 211,
+      "end": 215
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 378,
+      "end": 382
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 253,
+      "end": 257
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 378,
+      "end": 382
+    },
+    "second": {
+      "path": "cases/g4_coupon_routes.py",
+      "start": 290,
+      "end": 294
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 378,
+      "end": 382
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 87,
+      "end": 91
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 378,
+      "end": 382
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 93,
+      "end": 97
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 378,
+      "end": 382
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 99,
+      "end": 103
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 378,
+      "end": 382
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 154,
+      "end": 158
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 378,
+      "end": 382
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 160,
+      "end": 164
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 378,
+      "end": 382
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 206,
+      "end": 210
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 378,
+      "end": 382
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 212,
+      "end": 216
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 378,
+      "end": 382
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 255,
+      "end": 259
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 378,
+      "end": 382
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 312,
+      "end": 316
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 378,
+      "end": 382
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 318,
+      "end": 322
+    },
+    "distance": 5.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 378,
+      "end": 382
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 324,
+      "end": 328
+    },
+    "distance": 1.0
+  },
+  {
+    "first": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 378,
+      "end": 382
+    },
+    "second": {
+      "path": "cases/g4_supplier_routes.py",
+      "start": 372,
+      "end": 376
+    },
+    "distance": 5.0
+  }
+]

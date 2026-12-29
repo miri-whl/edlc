@@ -20,6 +20,7 @@ nav = [
     { path = "lessons/writing-rules", label = "Writing rules" },
     { path = "lessons/trusting-results", label = "Trusting results" },
     { path = "lessons/commonality", label = "Commonality" },
+    { path = "lessons/commonality/detector-test", label = "Detector test" },
     { path = "tools", label = "Tools" },
     { path = "tools/house-rules", label = "house-rules" },
     { path = "tools/house-rules/python", label = "Python" },

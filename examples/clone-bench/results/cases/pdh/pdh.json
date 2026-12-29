@@ -1,0 +1,427 @@
+{
+  "tool": "pyDoppelgangerHunt",
+  "version": "1.0.0",
+  "target": "cases",
+  "threshold": 0.8,
+  "clone_count": 22,
+  "clones": [
+    {
+      "similarity": 1.0,
+      "unit_a": {
+        "name": "expr:98",
+        "file": "clone-bench/cases/g1_responses.py",
+        "start": 98,
+        "end": 114,
+        "kind": "complex_expr",
+        "tokens": 65
+      },
+      "unit_b": {
+        "name": "expr:186",
+        "file": "clone-bench/cases/g1_responses.py",
+        "start": 186,
+        "end": 200,
+        "kind": "complex_expr",
+        "tokens": 65
+      }
+    },
+    {
+      "similarity": 1.0,
+      "unit_a": {
+        "name": "expr:98",
+        "file": "clone-bench/cases/g1_responses.py",
+        "start": 98,
+        "end": 114,
+        "kind": "complex_expr",
+        "tokens": 65
+      },
+      "unit_b": {
+        "name": "expr:274",
+        "file": "clone-bench/cases/g1_responses.py",
+        "start": 274,
+        "end": 288,
+        "kind": "complex_expr",
+        "tokens": 65
+      }
+    },
+    {
+      "similarity": 1.0,
+      "unit_a": {
+        "name": "expr:186",
+        "file": "clone-bench/cases/g1_responses.py",
+        "start": 186,
+        "end": 200,
+        "kind": "complex_expr",
+        "tokens": 65
+      },
+      "unit_b": {
+        "name": "expr:274",
+        "file": "clone-bench/cases/g1_responses.py",
+        "start": 274,
+        "end": 288,
+        "kind": "complex_expr",
+        "tokens": 65
+      }
+    },
+    {
+      "similarity": 1.0,
+      "unit_a": {
+        "name": "delete:Try",
+        "file": "clone-bench/cases/g2_brand_repository.py",
+        "start": 109,
+        "end": 129,
+        "kind": "compound_block",
+        "tokens": 95
+      },
+      "unit_b": {
+        "name": "delete:Try",
+        "file": "clone-bench/cases/g2_category_repository.py",
+        "start": 103,
+        "end": 123,
+        "kind": "compound_block",
+        "tokens": 95
+      }
+    },
+    {
+      "similarity": 1.0,
+      "unit_a": {
+        "name": "delete:Try",
+        "file": "clone-bench/cases/g2_brand_repository.py",
+        "start": 109,
+        "end": 129,
+        "kind": "compound_block",
+        "tokens": 95
+      },
+      "unit_b": {
+        "name": "delete:Try",
+        "file": "clone-bench/cases/g2_supplier_repository.py",
+        "start": 113,
+        "end": 140,
+        "kind": "compound_block",
+        "tokens": 95
+      }
+    },
+    {
+      "similarity": 1.0,
+      "unit_a": {
+        "name": "update:Try",
+        "file": "clone-bench/cases/g2_category_repository.py",
+        "start": 55,
+        "end": 80,
+        "kind": "compound_block",
+        "tokens": 111
+      },
+      "unit_b": {
+        "name": "update:Try",
+        "file": "clone-bench/cases/g2_supplier_repository.py",
+        "start": 59,
+        "end": 91,
+        "kind": "compound_block",
+        "tokens": 111
+      }
+    },
+    {
+      "similarity": 1.0,
+      "unit_a": {
+        "name": "delete:Try",
+        "file": "clone-bench/cases/g2_category_repository.py",
+        "start": 103,
+        "end": 123,
+        "kind": "compound_block",
+        "tokens": 95
+      },
+      "unit_b": {
+        "name": "delete:Try",
+        "file": "clone-bench/cases/g2_supplier_repository.py",
+        "start": 113,
+        "end": 140,
+        "kind": "compound_block",
+        "tokens": 95
+      }
+    },
+    {
+      "similarity": 1.0,
+      "unit_a": {
+        "name": "expr:141",
+        "file": "clone-bench/cases/g2_category_repository.py",
+        "start": 141,
+        "end": 141,
+        "kind": "complex_expr",
+        "tokens": 21
+      },
+      "unit_b": {
+        "name": "expr:158",
+        "file": "clone-bench/cases/g2_supplier_repository.py",
+        "start": 158,
+        "end": 158,
+        "kind": "complex_expr",
+        "tokens": 21
+      }
+    },
+    {
+      "similarity": 1.0,
+      "unit_a": {
+        "name": "expr:206",
+        "file": "clone-bench/cases/g4_coupon_routes.py",
+        "start": 206,
+        "end": 209,
+        "kind": "complex_expr",
+        "tokens": 23
+      },
+      "unit_b": {
+        "name": "expr:247",
+        "file": "clone-bench/cases/g4_supplier_routes.py",
+        "start": 247,
+        "end": 252,
+        "kind": "complex_expr",
+        "tokens": 23
+      }
+    },
+    {
+      "similarity": 0.8846,
+      "unit_a": {
+        "name": "update_coupon:Try",
+        "file": "clone-bench/cases/g4_coupon_routes.py",
+        "start": 242,
+        "end": 257,
+        "kind": "compound_block",
+        "tokens": 122
+      },
+      "unit_b": {
+        "name": "update_supplier:Try",
+        "file": "clone-bench/cases/g4_supplier_routes.py",
+        "start": 303,
+        "end": 328,
+        "kind": "compound_block",
+        "tokens": 124
+      }
+    },
+    {
+      "similarity": 0.8824,
+      "unit_a": {
+        "name": "create_coupon:Try",
+        "file": "clone-bench/cases/g4_coupon_routes.py",
+        "start": 89,
+        "end": 104,
+        "kind": "compound_block",
+        "tokens": 122
+      },
+      "unit_b": {
+        "name": "update_coupon:Try",
+        "file": "clone-bench/cases/g4_coupon_routes.py",
+        "start": 242,
+        "end": 257,
+        "kind": "compound_block",
+        "tokens": 122
+      }
+    },
+    {
+      "similarity": 0.8679,
+      "unit_a": {
+        "name": "upsert_coupon:Try",
+        "file": "clone-bench/cases/g4_coupon_routes.py",
+        "start": 129,
+        "end": 141,
+        "kind": "compound_block",
+        "tokens": 98
+      },
+      "unit_b": {
+        "name": "upsert_supplier:Try",
+        "file": "clone-bench/cases/g4_supplier_routes.py",
+        "start": 144,
+        "end": 164,
+        "kind": "compound_block",
+        "tokens": 100
+      }
+    },
+    {
+      "similarity": 0.8679,
+      "unit_a": {
+        "name": "create_supplier:Try",
+        "file": "clone-bench/cases/g4_supplier_routes.py",
+        "start": 80,
+        "end": 103,
+        "kind": "compound_block",
+        "tokens": 124
+      },
+      "unit_b": {
+        "name": "update_supplier:Try",
+        "file": "clone-bench/cases/g4_supplier_routes.py",
+        "start": 303,
+        "end": 328,
+        "kind": "compound_block",
+        "tokens": 124
+      }
+    },
+    {
+      "similarity": 0.8654,
+      "unit_a": {
+        "name": "create_coupon:Try",
+        "file": "clone-bench/cases/g4_coupon_routes.py",
+        "start": 89,
+        "end": 104,
+        "kind": "compound_block",
+        "tokens": 122
+      },
+      "unit_b": {
+        "name": "create_supplier:Try",
+        "file": "clone-bench/cases/g4_supplier_routes.py",
+        "start": 80,
+        "end": 103,
+        "kind": "compound_block",
+        "tokens": 124
+      }
+    },
+    {
+      "similarity": 0.8537,
+      "unit_a": {
+        "name": "expr:98",
+        "file": "clone-bench/cases/g1_responses.py",
+        "start": 98,
+        "end": 114,
+        "kind": "complex_expr",
+        "tokens": 65
+      },
+      "unit_b": {
+        "name": "expr:363",
+        "file": "clone-bench/cases/g1_responses.py",
+        "start": 363,
+        "end": 377,
+        "kind": "complex_expr",
+        "tokens": 68
+      }
+    },
+    {
+      "similarity": 0.8537,
+      "unit_a": {
+        "name": "expr:186",
+        "file": "clone-bench/cases/g1_responses.py",
+        "start": 186,
+        "end": 200,
+        "kind": "complex_expr",
+        "tokens": 65
+      },
+      "unit_b": {
+        "name": "expr:363",
+        "file": "clone-bench/cases/g1_responses.py",
+        "start": 363,
+        "end": 377,
+        "kind": "complex_expr",
+        "tokens": 68
+      }
+    },
+    {
+      "similarity": 0.8537,
+      "unit_a": {
+        "name": "expr:274",
+        "file": "clone-bench/cases/g1_responses.py",
+        "start": 274,
+        "end": 288,
+        "kind": "complex_expr",
+        "tokens": 65
+      },
+      "unit_b": {
+        "name": "expr:363",
+        "file": "clone-bench/cases/g1_responses.py",
+        "start": 363,
+        "end": 377,
+        "kind": "complex_expr",
+        "tokens": 68
+      }
+    },
+    {
+      "similarity": 0.8333,
+      "unit_a": {
+        "name": "create_supplier:Try",
+        "file": "clone-bench/cases/g4_supplier_routes.py",
+        "start": 80,
+        "end": 103,
+        "kind": "compound_block",
+        "tokens": 124
+      },
+      "unit_b": {
+        "name": "upsert_supplier:Try",
+        "file": "clone-bench/cases/g4_supplier_routes.py",
+        "start": 144,
+        "end": 164,
+        "kind": "compound_block",
+        "tokens": 100
+      }
+    },
+    {
+      "similarity": 0.8302,
+      "unit_a": {
+        "name": "create_coupon:Try",
+        "file": "clone-bench/cases/g4_coupon_routes.py",
+        "start": 89,
+        "end": 104,
+        "kind": "compound_block",
+        "tokens": 122
+      },
+      "unit_b": {
+        "name": "upsert_coupon:Try",
+        "file": "clone-bench/cases/g4_coupon_routes.py",
+        "start": 129,
+        "end": 141,
+        "kind": "compound_block",
+        "tokens": 98
+      }
+    },
+    {
+      "similarity": 0.8256,
+      "unit_a": {
+        "name": "update:Try",
+        "file": "clone-bench/cases/g2_brand_repository.py",
+        "start": 62,
+        "end": 87,
+        "kind": "compound_block",
+        "tokens": 125
+      },
+      "unit_b": {
+        "name": "update:Try",
+        "file": "clone-bench/cases/g2_category_repository.py",
+        "start": 55,
+        "end": 80,
+        "kind": "compound_block",
+        "tokens": 111
+      }
+    },
+    {
+      "similarity": 0.8256,
+      "unit_a": {
+        "name": "update:Try",
+        "file": "clone-bench/cases/g2_brand_repository.py",
+        "start": 62,
+        "end": 87,
+        "kind": "compound_block",
+        "tokens": 125
+      },
+      "unit_b": {
+        "name": "update:Try",
+        "file": "clone-bench/cases/g2_supplier_repository.py",
+        "start": 59,
+        "end": 91,
+        "kind": "compound_block",
+        "tokens": 111
+      }
+    },
+    {
+      "similarity": 0.8039,
+      "unit_a": {
+        "name": "list_coupons:Try",
+        "file": "clone-bench/cases/g4_coupon_routes.py",
+        "start": 204,
+        "end": 215,
+        "kind": "compound_block",
+        "tokens": 67
+      },
+      "unit_b": {
+        "name": "list_suppliers:Try",
+        "file": "clone-bench/cases/g4_supplier_routes.py",
+        "start": 244,
+        "end": 259,
+        "kind": "compound_block",
+        "tokens": 63
+      }
+    }
+  ]
+}
