@@ -28,7 +28,11 @@
             <li><a href="../../lessons/checks-that-run/index.html">Checks that run</a></li>
             <li><a href="../../lessons/writing-rules/index.html">Writing rules</a></li>
             <li><a href="../../lessons/trusting-results/index.html">Trusting results</a></li>
-            <li><a href="../../lessons/commonality/index.html" aria-current="page">Commonality</a></li>
+            <li><a href="../../lessons/commonality/index.html" aria-current="page">Commonality</a>
+              <ul>
+                <li><a href="../../lessons/commonality/detector-test/index.html">Detector test</a></li>
+              </ul>
+            </li>
           </ul>
         </li>
         <li><a href="../../tools/index.html">Tools</a></li>
@@ -149,9 +153,10 @@
 <p>We ran it on the two methods above. With the flags it reports the pair, and without them it reports nothing.</p>
 <p>Check that a flag does something before you rely on it. PMD CPD accepts the same two flags for Python, and its report is identical with and without them.</p>
 <p>We had written our own scanner before we ran this test, and jscpd found the same 30 copies in a quarter of the time.</p>
+<p><a href="detector-test/index.html">Testing eight clone detectors</a> has the full results: how we scored them, how each tool works, and which settings catch you out. The 30 copies, the script and the raw output are in the <a href="https://github.com/miri-whl/edlc/tree/main/examples/clone-bench">clone-bench example</a> in our repository, so you can run the test yourself.</p>
 <p><strong>The lesson:</strong> adopt the detector, and own the judgment. Try the existing tools, with their options, before you build one. Spend the effort on the steps below, which no tool does for you.</p>
 <h2 id="rank-most-reports-are-noise">2. Rank: most reports are noise</h2>
-<p>Reviewer agents judged samples of the reports without knowing which tool made them. Of 90 reports picked at random, 10 were worth merging. The largest reports were better: 6 of the top 10 from jscpd, and all 10 from pyDoppelgangerHunt.</p>
+<p>Reviewer agents judged samples of the reports without knowing which tool made them. Of 90 reports picked at random, 10 were worth merging. The largest reports were better: 6 of the top 10 from jscpd, and all 10 from pyDoppelgangerHunt. The <a href="detector-test/index.html#precision-are-the-reports-worth-merging">verdicts for each tool</a> are on the test page.</p>
 <p>Four things separate a copy worth merging from a coincidence:</p>
 <ul>
 <li><strong>Size.</strong> A copied function of 60 lines is worth more than a copied block of six.</li>
@@ -206,10 +211,11 @@
 <li><strong>Leave the merge to a person.</strong> The check counts, and a reviewer decides what to merge and how.</li>
 </ul>
 <h2 id="what-we-don-t-know">What we don't know</h2>
-<p>This was one codebase. Each sample held ten reports and each report had one judge, so read those numbers as most, half or few. The 30 known copies came from an audit that used our own scanner, which favours it in the detector table. Times come from one laptop with other work running.</p>
+<p>This was one codebase. Each sample held ten reports and each report had one judge, so read those numbers as most, half or few. The 30 known copies came from an audit that used our own scanner, which favours it in the detector table. Times come from one laptop with other work running. You can <a href="https://github.com/miri-whl/edlc/tree/main/examples/clone-bench">rerun the 30 copies</a>, but not the results for the whole codebase, because that code is private.</p>
     <section class="sources">
       <h2 id="sources">Sources</h2>
       <ul>
+        <li>The test: <a href="https://github.com/miri-whl/edlc/tree/main/examples/clone-bench">clone-bench</a>, with the copies, the commands, the raw output and <a href="https://github.com/miri-whl/edlc/blob/main/examples/clone-bench/results/judged.csv">a verdict for each judged report</a></li>
         <li>Two internal reports, an audit of repeated code and an evaluation of clone detectors, both dated December 29, 2026: jscpd 5.5.0, pyDoppelgangerHunt at commit <code>b9966dd</code>, Clone Digger at <code>db4aa59</code>, PyChase at <code>aa2548e</code>, PMD 7.31.0 and pylint 3.3.9</li>
         <li>The example, run on December 29, 2026 with jscpd 5.5.0 and Pydantic 2.11.7</li>
         <li>The detectors: <a href="https://github.com/kucherenko/jscpd">jscpd</a>, <a href="https://github.com/jonathanschaab/pyDoppelgangerHunt">pyDoppelgangerHunt</a>, <a href="https://github.com/mathbeal/clonedigger-revival">Clone Digger</a>, <a href="https://github.com/Rudra644/PyChase">PyChase</a> and <a href="https://docs.pmd-code.org/latest/pmd_userdocs_cpd.html">PMD CPD</a></li>

@@ -1,0 +1,2 @@
+Duplications detection: Found 13 exact clones with 155(7.28%) duplicated lines in 10 (1 formats) files.
+JSON report saved to results/cases/jscpd-default/jscpd-report.json

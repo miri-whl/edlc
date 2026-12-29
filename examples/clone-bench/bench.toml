@@ -1,0 +1,307 @@
+# clone-bench: seven clone detectors in eight setups (jscpd runs twice), 30 known copies.
+#
+# Placeholders in a command: {cases} the cases directory, {files} every case file as separate
+# arguments, {out} this tool's output directory under results/cases/, {python} the Python running
+# run.py. Commands run from this directory. "needs" lists the executables that must already be on
+# PATH; run.py installs nothing. "fetches" says what a launcher downloads into its own cache on
+# first use; `python run.py --no-fetch` skips those tools.
+
+[bench]
+cases = "cases"
+rule = "A copy counts as found when one report covers at least half of its lines and also touches another copy in the same group."
+measured = "2026-12-29"
+
+[[tool]]
+name = "jscpd-renamed"
+version = "5.5.0"
+about = "Token-based, many languages; identifiers and literals blanked"
+license = "MIT"
+home = "https://github.com/kucherenko/jscpd"
+needs = ["npx"]
+fetches = "the npm package jscpd@5.5.0"
+command = "npx -y jscpd@5.5.0 {cases} -f python --ignore-identifiers --ignore-literals -r json -o {out} --no-tips -s"
+output = "{out}/jscpd-report.json"
+format = "jscpd"
+
+[[tool]]
+name = "jscpd-default"
+version = "5.5.0"
+about = "jscpd with its default settings: names and literals compared as written"
+license = "MIT"
+home = "https://github.com/kucherenko/jscpd"
+needs = ["npx"]
+fetches = "the npm package jscpd@5.5.0"
+command = "npx -y jscpd@5.5.0 {cases} -f python -r json -o {out} --no-tips -s"
+output = "{out}/jscpd-report.json"
+format = "jscpd"
+
+[[tool]]
+name = "scanner"
+version = "prototype"
+about = "Our AST scanner (scanner.py): body fingerprints at three blanking levels, graded by how copies differ"
+license = "MIT, like the rest of this repository"
+home = "scanner.py"
+needs = []
+command = "{python} -I scanner.py {cases} --json {out}/scanner.json"
+output = "{out}/scanner.json"
+format = "scanner"
+
+[[tool]]
+name = "clonedigger"
+version = "0.0.1.dev0 (commit db4aa59)"
+about = "AST and anti-unification, Python only; Clone Digger revived"
+license = "GPL-3.0-or-later (called as a command; no code copied here)"
+home = "https://github.com/mathbeal/clonedigger-revival"
+needs = ["uvx", "git"]
+fetches = "clonedigger-revival at commit db4aa59 from GitHub, and Python 3.12 if uv has none"
+command = "uvx -q --python 3.12 --from git+https://github.com/mathbeal/clonedigger-revival@db4aa5959cbd19f4743bec84816737f615a4ecfb clonedigger --format json --distance-threshold 20 {cases}"
+output = "stdout"
+format = "clonedigger"
+
+[[tool]]
+name = "pdh"
+version = "1.0.0 (commit b9966dd)"
+about = "pyDoppelgangerHunt: AST units, Python only"
+license = "MIT"
+home = "https://github.com/jonathanschaab/pyDoppelgangerHunt"
+needs = ["uvx", "git"]
+fetches = "pyDoppelgangerHunt at commit b9966dd from GitHub, and Python 3.12 if uv has none"
+command = "uvx -q --python 3.12 --from git+https://github.com/jonathanschaab/pyDoppelgangerHunt@b9966dd197193a96e2556b997275b46430d6762d pydoppelgangerhunt {cases} --format json --output {out}/pdh.json --complex-expressions --threshold 0.8"
+output = "{out}/pdh.json"
+format = "pdh"
+
+[[tool]]
+name = "pychase"
+version = "0.1.0 (commit aa2548e)"
+about = "AST shape and MinHash, Python only"
+license = "MIT"
+home = "https://github.com/Rudra644/PyChase"
+needs = ["uvx", "git"]
+fetches = "PyChase at commit aa2548e from GitHub, and Python 3.12 if uv has none"
+command = "uvx -q --python 3.12 --from git+https://github.com/Rudra644/PyChase@aa2548e675679dc3817c6329e13656ba782c7cf7 pychase --json {cases}"
+output = "stdout"
+format = "pychase"
+
+[[tool]]
+name = "pmd-cpd"
+version = "7.31.0"
+about = "PMD's copy-paste detector, token-based; needs Java"
+license = "BSD-style"
+home = "https://pmd.github.io/"
+needs = ["pmd"]
+version_command = "pmd --version"
+command = "pmd cpd --language python --minimum-tokens 25 --dir {cases} --format xml --no-fail-on-violation -r {out}/cpd.xml"
+output = "{out}/cpd.xml"
+format = "cpd-xml"
+
+[[tool]]
+name = "symilar"
+version = "pylint 3.3.9"
+about = "pylint's line-based duplicate finder"
+license = "GPL-2.0"
+home = "https://github.com/pylint-dev/pylint"
+needs = ["uvx"]
+fetches = "pylint 3.3.9 from PyPI"
+command = "uvx -q --from pylint==3.3.9 symilar -d 4 -i --ignore-docstrings --ignore-imports --ignore-signatures {files}"
+output = "stdout"
+format = "symilar"
+
+[[group]]
+id = "G1"
+kind = "renamed"
+about = "The same constructor on four response models; the fourth copy wraps one value in an extra call"
+
+[[group.member]]
+file = "cases/g1_responses.py"
+name = "OrdersByCustomerResponse.from_result"
+start = 88
+end = 114
+
+[[group.member]]
+file = "cases/g1_responses.py"
+name = "OrdersByProductResponse.from_result"
+start = 176
+end = 200
+
+[[group.member]]
+file = "cases/g1_responses.py"
+name = "OrdersByStoreResponse.from_result"
+start = 262
+end = 288
+
+[[group.member]]
+file = "cases/g1_responses.py"
+name = "OrdersByWarehouseResponse.from_result"
+start = 353
+end = 377
+
+[[group]]
+id = "G2"
+kind = "renamed"
+about = "The same delete method in three repositories, three files"
+
+[[group.member]]
+file = "cases/g2_supplier_repository.py"
+name = "SupplierRepository.delete"
+start = 93
+end = 140
+
+[[group.member]]
+file = "cases/g2_category_repository.py"
+name = "CategoryRepository.delete"
+start = 82
+end = 123
+
+[[group.member]]
+file = "cases/g2_brand_repository.py"
+name = "BrandRepository.delete"
+start = 89
+end = 129
+
+[[group]]
+id = "G3"
+kind = "identical"
+about = "The same case-insensitive enum lookup on eleven enums, four files; docstrings of different lengths"
+
+[[group.member]]
+file = "cases/g3_item_filters.py"
+name = "ItemKind._missing_"
+start = 35
+end = 42
+
+[[group.member]]
+file = "cases/g3_stock_filters.py"
+name = "StockStatus._missing_"
+start = 35
+end = 42
+
+[[group.member]]
+file = "cases/g3_stock_filters.py"
+name = "OrderPriority._missing_"
+start = 88
+end = 95
+
+[[group.member]]
+file = "cases/g3_catalog_filters.py"
+name = "DeliveryZone._missing_"
+start = 30
+end = 45
+
+[[group.member]]
+file = "cases/g3_catalog_filters.py"
+name = "StorageCondition._missing_"
+start = 94
+end = 108
+
+[[group.member]]
+file = "cases/g3_catalog_filters.py"
+name = "PriceType._missing_"
+start = 157
+end = 171
+
+[[group.member]]
+file = "cases/g3_catalog_filters.py"
+name = "GiftOccasion._missing_"
+start = 223
+end = 237
+
+[[group.member]]
+file = "cases/g3_catalog_filters.py"
+name = "ReviewEvidence._missing_"
+start = 275
+end = 289
+
+[[group.member]]
+file = "cases/g3_catalog_filters.py"
+name = "ListingSource._missing_"
+start = 310
+end = 324
+
+[[group.member]]
+file = "cases/g3_catalog_filters.py"
+name = "PriceSource._missing_"
+start = 360
+end = 374
+
+[[group.member]]
+file = "cases/g3_sort_filters.py"
+name = "ListOrder._missing_"
+start = 30
+end = 37
+
+[[group]]
+id = "G4"
+kind = "block"
+about = "The same six-line except block (repository error to HTTP 500) in twelve route handlers, two files"
+
+[[group.member]]
+file = "cases/g4_supplier_routes.py"
+name = "create_supplier: except RepositoryInternalError"
+start = 98
+end = 103
+
+[[group.member]]
+file = "cases/g4_supplier_routes.py"
+name = "upsert_supplier: except RepositoryInternalError"
+start = 159
+end = 164
+
+[[group.member]]
+file = "cases/g4_supplier_routes.py"
+name = "get_supplier: except RepositoryInternalError"
+start = 211
+end = 216
+
+[[group.member]]
+file = "cases/g4_supplier_routes.py"
+name = "list_suppliers: except RepositoryInternalError"
+start = 254
+end = 259
+
+[[group.member]]
+file = "cases/g4_supplier_routes.py"
+name = "update_supplier: except RepositoryInternalError"
+start = 323
+end = 328
+
+[[group.member]]
+file = "cases/g4_supplier_routes.py"
+name = "delete_supplier: except RepositoryInternalError"
+start = 377
+end = 382
+
+[[group.member]]
+file = "cases/g4_coupon_routes.py"
+name = "create_coupon: except RepositoryInternalError"
+start = 99
+end = 104
+
+[[group.member]]
+file = "cases/g4_coupon_routes.py"
+name = "upsert_coupon: except RepositoryInternalError"
+start = 136
+end = 141
+
+[[group.member]]
+file = "cases/g4_coupon_routes.py"
+name = "get_coupon: except RepositoryInternalError"
+start = 170
+end = 175
+
+[[group.member]]
+file = "cases/g4_coupon_routes.py"
+name = "list_coupons: except RepositoryInternalError"
+start = 210
+end = 215
+
+[[group.member]]
+file = "cases/g4_coupon_routes.py"
+name = "update_coupon: except RepositoryInternalError"
+start = 252
+end = 257
+
+[[group.member]]
+file = "cases/g4_coupon_routes.py"
+name = "delete_coupon: except RepositoryInternalError"
+start = 289
+end = 294

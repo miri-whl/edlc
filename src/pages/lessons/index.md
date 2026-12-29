@@ -43,6 +43,7 @@ In December 2026 we audited every quality check in four other repositories, and 
 How to find code that was copied and renamed, decide what to merge, and keep the public API as it is.
 
 - [Adopt the detector, own the judgment](commonality/index.html#find-use-a-tool-that-ignores-names)
+- [Testing eight clone detectors](commonality/detector-test/index.html), with the copies and a script to run
 - [Merge without changing the public shape](commonality/index.html#merge-keep-the-public-shape)
 
 ## Further reading

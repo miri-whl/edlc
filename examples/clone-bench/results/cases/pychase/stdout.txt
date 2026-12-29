@@ -1,0 +1,2373 @@
+{
+  "candidates": [
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g1_responses.py",
+        "start_line": 22,
+        "end_line": 51,
+        "qualname": "CustomerOrderCount",
+        "nodes": 73
+      },
+      "right": {
+        "file": "cases/g1_responses.py",
+        "start_line": 117,
+        "end_line": 143,
+        "qualname": "ProductOrderCount",
+        "nodes": 73
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g1_responses.py",
+        "start_line": 22,
+        "end_line": 51,
+        "qualname": "CustomerOrderCount",
+        "nodes": 73
+      },
+      "right": {
+        "file": "cases/g1_responses.py",
+        "start_line": 203,
+        "end_line": 229,
+        "qualname": "StoreOrderCount",
+        "nodes": 73
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g1_responses.py",
+        "start_line": 54,
+        "end_line": 114,
+        "qualname": "OrdersByCustomerResponse",
+        "nodes": 168
+      },
+      "right": {
+        "file": "cases/g1_responses.py",
+        "start_line": 146,
+        "end_line": 200,
+        "qualname": "OrdersByProductResponse",
+        "nodes": 168
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g1_responses.py",
+        "start_line": 54,
+        "end_line": 114,
+        "qualname": "OrdersByCustomerResponse",
+        "nodes": 168
+      },
+      "right": {
+        "file": "cases/g1_responses.py",
+        "start_line": 232,
+        "end_line": 288,
+        "qualname": "OrdersByStoreResponse",
+        "nodes": 168
+      }
+    },
+    {
+      "score": 0.97,
+      "left": {
+        "file": "cases/g1_responses.py",
+        "start_line": 54,
+        "end_line": 114,
+        "qualname": "OrdersByCustomerResponse",
+        "nodes": 168
+      },
+      "right": {
+        "file": "cases/g1_responses.py",
+        "start_line": 323,
+        "end_line": 377,
+        "qualname": "OrdersByWarehouseResponse",
+        "nodes": 171
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g1_responses.py",
+        "start_line": 88,
+        "end_line": 114,
+        "qualname": "OrdersByCustomerResponse.from_result",
+        "nodes": 81
+      },
+      "right": {
+        "file": "cases/g1_responses.py",
+        "start_line": 176,
+        "end_line": 200,
+        "qualname": "OrdersByProductResponse.from_result",
+        "nodes": 81
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g1_responses.py",
+        "start_line": 88,
+        "end_line": 114,
+        "qualname": "OrdersByCustomerResponse.from_result",
+        "nodes": 81
+      },
+      "right": {
+        "file": "cases/g1_responses.py",
+        "start_line": 262,
+        "end_line": 288,
+        "qualname": "OrdersByStoreResponse.from_result",
+        "nodes": 81
+      }
+    },
+    {
+      "score": 0.95,
+      "left": {
+        "file": "cases/g1_responses.py",
+        "start_line": 88,
+        "end_line": 114,
+        "qualname": "OrdersByCustomerResponse.from_result",
+        "nodes": 81
+      },
+      "right": {
+        "file": "cases/g1_responses.py",
+        "start_line": 353,
+        "end_line": 377,
+        "qualname": "OrdersByWarehouseResponse.from_result",
+        "nodes": 84
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g1_responses.py",
+        "start_line": 117,
+        "end_line": 143,
+        "qualname": "ProductOrderCount",
+        "nodes": 73
+      },
+      "right": {
+        "file": "cases/g1_responses.py",
+        "start_line": 203,
+        "end_line": 229,
+        "qualname": "StoreOrderCount",
+        "nodes": 73
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g1_responses.py",
+        "start_line": 146,
+        "end_line": 200,
+        "qualname": "OrdersByProductResponse",
+        "nodes": 168
+      },
+      "right": {
+        "file": "cases/g1_responses.py",
+        "start_line": 232,
+        "end_line": 288,
+        "qualname": "OrdersByStoreResponse",
+        "nodes": 168
+      }
+    },
+    {
+      "score": 0.97,
+      "left": {
+        "file": "cases/g1_responses.py",
+        "start_line": 146,
+        "end_line": 200,
+        "qualname": "OrdersByProductResponse",
+        "nodes": 168
+      },
+      "right": {
+        "file": "cases/g1_responses.py",
+        "start_line": 323,
+        "end_line": 377,
+        "qualname": "OrdersByWarehouseResponse",
+        "nodes": 171
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g1_responses.py",
+        "start_line": 176,
+        "end_line": 200,
+        "qualname": "OrdersByProductResponse.from_result",
+        "nodes": 81
+      },
+      "right": {
+        "file": "cases/g1_responses.py",
+        "start_line": 262,
+        "end_line": 288,
+        "qualname": "OrdersByStoreResponse.from_result",
+        "nodes": 81
+      }
+    },
+    {
+      "score": 0.95,
+      "left": {
+        "file": "cases/g1_responses.py",
+        "start_line": 176,
+        "end_line": 200,
+        "qualname": "OrdersByProductResponse.from_result",
+        "nodes": 81
+      },
+      "right": {
+        "file": "cases/g1_responses.py",
+        "start_line": 353,
+        "end_line": 377,
+        "qualname": "OrdersByWarehouseResponse.from_result",
+        "nodes": 84
+      }
+    },
+    {
+      "score": 0.97,
+      "left": {
+        "file": "cases/g1_responses.py",
+        "start_line": 232,
+        "end_line": 288,
+        "qualname": "OrdersByStoreResponse",
+        "nodes": 168
+      },
+      "right": {
+        "file": "cases/g1_responses.py",
+        "start_line": 323,
+        "end_line": 377,
+        "qualname": "OrdersByWarehouseResponse",
+        "nodes": 171
+      }
+    },
+    {
+      "score": 0.95,
+      "left": {
+        "file": "cases/g1_responses.py",
+        "start_line": 262,
+        "end_line": 288,
+        "qualname": "OrdersByStoreResponse.from_result",
+        "nodes": 81
+      },
+      "right": {
+        "file": "cases/g1_responses.py",
+        "start_line": 353,
+        "end_line": 377,
+        "qualname": "OrdersByWarehouseResponse.from_result",
+        "nodes": 84
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g2_brand_repository.py",
+        "start_line": 26,
+        "end_line": 30,
+        "qualname": "BrandRepository.__init__",
+        "nodes": 27
+      },
+      "right": {
+        "file": "cases/g2_category_repository.py",
+        "start_line": 26,
+        "end_line": 30,
+        "qualname": "CategoryRepository.__init__",
+        "nodes": 27
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g2_brand_repository.py",
+        "start_line": 26,
+        "end_line": 30,
+        "qualname": "BrandRepository.__init__",
+        "nodes": 27
+      },
+      "right": {
+        "file": "cases/g2_supplier_repository.py",
+        "start_line": 25,
+        "end_line": 31,
+        "qualname": "SupplierRepository.__init__",
+        "nodes": 27
+      }
+    },
+    {
+      "score": 0.8347826086956521,
+      "left": {
+        "file": "cases/g2_brand_repository.py",
+        "start_line": 33,
+        "end_line": 87,
+        "qualname": "BrandRepository.update",
+        "nodes": 160
+      },
+      "right": {
+        "file": "cases/g2_category_repository.py",
+        "start_line": 33,
+        "end_line": 80,
+        "qualname": "CategoryRepository.update",
+        "nodes": 139
+      }
+    },
+    {
+      "score": 0.8347826086956521,
+      "left": {
+        "file": "cases/g2_brand_repository.py",
+        "start_line": 33,
+        "end_line": 87,
+        "qualname": "BrandRepository.update",
+        "nodes": 160
+      },
+      "right": {
+        "file": "cases/g2_supplier_repository.py",
+        "start_line": 37,
+        "end_line": 91,
+        "qualname": "SupplierRepository.update",
+        "nodes": 139
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g2_brand_repository.py",
+        "start_line": 89,
+        "end_line": 129,
+        "qualname": "BrandRepository.delete",
+        "nodes": 119
+      },
+      "right": {
+        "file": "cases/g2_category_repository.py",
+        "start_line": 82,
+        "end_line": 123,
+        "qualname": "CategoryRepository.delete",
+        "nodes": 119
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g2_brand_repository.py",
+        "start_line": 89,
+        "end_line": 129,
+        "qualname": "BrandRepository.delete",
+        "nodes": 119
+      },
+      "right": {
+        "file": "cases/g2_supplier_repository.py",
+        "start_line": 93,
+        "end_line": 140,
+        "qualname": "SupplierRepository.delete",
+        "nodes": 119
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g2_category_repository.py",
+        "start_line": 18,
+        "end_line": 141,
+        "qualname": "CategoryRepository",
+        "nodes": 351
+      },
+      "right": {
+        "file": "cases/g2_supplier_repository.py",
+        "start_line": 18,
+        "end_line": 158,
+        "qualname": "SupplierRepository",
+        "nodes": 351
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g2_category_repository.py",
+        "start_line": 26,
+        "end_line": 30,
+        "qualname": "CategoryRepository.__init__",
+        "nodes": 27
+      },
+      "right": {
+        "file": "cases/g2_supplier_repository.py",
+        "start_line": 25,
+        "end_line": 31,
+        "qualname": "SupplierRepository.__init__",
+        "nodes": 27
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g2_category_repository.py",
+        "start_line": 33,
+        "end_line": 80,
+        "qualname": "CategoryRepository.update",
+        "nodes": 139
+      },
+      "right": {
+        "file": "cases/g2_supplier_repository.py",
+        "start_line": 37,
+        "end_line": 91,
+        "qualname": "SupplierRepository.update",
+        "nodes": 139
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g2_category_repository.py",
+        "start_line": 82,
+        "end_line": 123,
+        "qualname": "CategoryRepository.delete",
+        "nodes": 119
+      },
+      "right": {
+        "file": "cases/g2_supplier_repository.py",
+        "start_line": 93,
+        "end_line": 140,
+        "qualname": "SupplierRepository.delete",
+        "nodes": 119
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g2_category_repository.py",
+        "start_line": 125,
+        "end_line": 141,
+        "qualname": "CategoryRepository.get_by_id",
+        "nodes": 53
+      },
+      "right": {
+        "file": "cases/g2_supplier_repository.py",
+        "start_line": 142,
+        "end_line": 158,
+        "qualname": "SupplierRepository.get_by_id",
+        "nodes": 53
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 11,
+        "end_line": 72,
+        "qualname": "DeliveryZone",
+        "nodes": 121
+      },
+      "right": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 75,
+        "end_line": 135,
+        "qualname": "StorageCondition",
+        "nodes": 121
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 11,
+        "end_line": 72,
+        "qualname": "DeliveryZone",
+        "nodes": 121
+      },
+      "right": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 138,
+        "end_line": 198,
+        "qualname": "PriceType",
+        "nodes": 121
+      }
+    },
+    {
+      "score": 0.8974358974358975,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 11,
+        "end_line": 72,
+        "qualname": "DeliveryZone",
+        "nodes": 121
+      },
+      "right": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 240,
+        "end_line": 289,
+        "qualname": "ReviewEvidence",
+        "nodes": 85
+      }
+    },
+    {
+      "score": 0.8292682926829268,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 11,
+        "end_line": 72,
+        "qualname": "DeliveryZone",
+        "nodes": 121
+      },
+      "right": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 327,
+        "end_line": 374,
+        "qualname": "PriceSource",
+        "nodes": 95
+      }
+    },
+    {
+      "score": 0.8641975308641975,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 11,
+        "end_line": 72,
+        "qualname": "DeliveryZone",
+        "nodes": 121
+      },
+      "right": {
+        "file": "cases/g3_stock_filters.py",
+        "start_line": 12,
+        "end_line": 62,
+        "qualname": "StockStatus",
+        "nodes": 145
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 30,
+        "end_line": 45,
+        "qualname": "DeliveryZone._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 94,
+        "end_line": 108,
+        "qualname": "StorageCondition._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 30,
+        "end_line": 45,
+        "qualname": "DeliveryZone._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 157,
+        "end_line": 171,
+        "qualname": "PriceType._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 30,
+        "end_line": 45,
+        "qualname": "DeliveryZone._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 223,
+        "end_line": 237,
+        "qualname": "GiftOccasion._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 30,
+        "end_line": 45,
+        "qualname": "DeliveryZone._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 275,
+        "end_line": 289,
+        "qualname": "ReviewEvidence._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 30,
+        "end_line": 45,
+        "qualname": "DeliveryZone._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 310,
+        "end_line": 324,
+        "qualname": "ListingSource._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 30,
+        "end_line": 45,
+        "qualname": "DeliveryZone._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 360,
+        "end_line": 374,
+        "qualname": "PriceSource._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 30,
+        "end_line": 45,
+        "qualname": "DeliveryZone._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_item_filters.py",
+        "start_line": 35,
+        "end_line": 42,
+        "qualname": "ItemKind._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 30,
+        "end_line": 45,
+        "qualname": "DeliveryZone._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_sort_filters.py",
+        "start_line": 30,
+        "end_line": 37,
+        "qualname": "ListOrder._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 30,
+        "end_line": 45,
+        "qualname": "DeliveryZone._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_stock_filters.py",
+        "start_line": 35,
+        "end_line": 42,
+        "qualname": "StockStatus._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 30,
+        "end_line": 45,
+        "qualname": "DeliveryZone._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_stock_filters.py",
+        "start_line": 88,
+        "end_line": 95,
+        "qualname": "OrderPriority._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 75,
+        "end_line": 135,
+        "qualname": "StorageCondition",
+        "nodes": 121
+      },
+      "right": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 138,
+        "end_line": 198,
+        "qualname": "PriceType",
+        "nodes": 121
+      }
+    },
+    {
+      "score": 0.8974358974358975,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 75,
+        "end_line": 135,
+        "qualname": "StorageCondition",
+        "nodes": 121
+      },
+      "right": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 240,
+        "end_line": 289,
+        "qualname": "ReviewEvidence",
+        "nodes": 85
+      }
+    },
+    {
+      "score": 0.8292682926829268,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 75,
+        "end_line": 135,
+        "qualname": "StorageCondition",
+        "nodes": 121
+      },
+      "right": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 327,
+        "end_line": 374,
+        "qualname": "PriceSource",
+        "nodes": 95
+      }
+    },
+    {
+      "score": 0.8641975308641975,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 75,
+        "end_line": 135,
+        "qualname": "StorageCondition",
+        "nodes": 121
+      },
+      "right": {
+        "file": "cases/g3_stock_filters.py",
+        "start_line": 12,
+        "end_line": 62,
+        "qualname": "StockStatus",
+        "nodes": 145
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 94,
+        "end_line": 108,
+        "qualname": "StorageCondition._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 157,
+        "end_line": 171,
+        "qualname": "PriceType._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 94,
+        "end_line": 108,
+        "qualname": "StorageCondition._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 223,
+        "end_line": 237,
+        "qualname": "GiftOccasion._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 94,
+        "end_line": 108,
+        "qualname": "StorageCondition._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 275,
+        "end_line": 289,
+        "qualname": "ReviewEvidence._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 94,
+        "end_line": 108,
+        "qualname": "StorageCondition._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 310,
+        "end_line": 324,
+        "qualname": "ListingSource._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 94,
+        "end_line": 108,
+        "qualname": "StorageCondition._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 360,
+        "end_line": 374,
+        "qualname": "PriceSource._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 94,
+        "end_line": 108,
+        "qualname": "StorageCondition._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_item_filters.py",
+        "start_line": 35,
+        "end_line": 42,
+        "qualname": "ItemKind._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 94,
+        "end_line": 108,
+        "qualname": "StorageCondition._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_sort_filters.py",
+        "start_line": 30,
+        "end_line": 37,
+        "qualname": "ListOrder._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 94,
+        "end_line": 108,
+        "qualname": "StorageCondition._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_stock_filters.py",
+        "start_line": 35,
+        "end_line": 42,
+        "qualname": "StockStatus._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 94,
+        "end_line": 108,
+        "qualname": "StorageCondition._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_stock_filters.py",
+        "start_line": 88,
+        "end_line": 95,
+        "qualname": "OrderPriority._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 0.8974358974358975,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 138,
+        "end_line": 198,
+        "qualname": "PriceType",
+        "nodes": 121
+      },
+      "right": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 240,
+        "end_line": 289,
+        "qualname": "ReviewEvidence",
+        "nodes": 85
+      }
+    },
+    {
+      "score": 0.8292682926829268,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 138,
+        "end_line": 198,
+        "qualname": "PriceType",
+        "nodes": 121
+      },
+      "right": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 327,
+        "end_line": 374,
+        "qualname": "PriceSource",
+        "nodes": 95
+      }
+    },
+    {
+      "score": 0.8641975308641975,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 138,
+        "end_line": 198,
+        "qualname": "PriceType",
+        "nodes": 121
+      },
+      "right": {
+        "file": "cases/g3_stock_filters.py",
+        "start_line": 12,
+        "end_line": 62,
+        "qualname": "StockStatus",
+        "nodes": 145
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 157,
+        "end_line": 171,
+        "qualname": "PriceType._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 223,
+        "end_line": 237,
+        "qualname": "GiftOccasion._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 157,
+        "end_line": 171,
+        "qualname": "PriceType._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 275,
+        "end_line": 289,
+        "qualname": "ReviewEvidence._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 157,
+        "end_line": 171,
+        "qualname": "PriceType._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 310,
+        "end_line": 324,
+        "qualname": "ListingSource._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 157,
+        "end_line": 171,
+        "qualname": "PriceType._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 360,
+        "end_line": 374,
+        "qualname": "PriceSource._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 157,
+        "end_line": 171,
+        "qualname": "PriceType._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_item_filters.py",
+        "start_line": 35,
+        "end_line": 42,
+        "qualname": "ItemKind._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 157,
+        "end_line": 171,
+        "qualname": "PriceType._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_sort_filters.py",
+        "start_line": 30,
+        "end_line": 37,
+        "qualname": "ListOrder._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 157,
+        "end_line": 171,
+        "qualname": "PriceType._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_stock_filters.py",
+        "start_line": 35,
+        "end_line": 42,
+        "qualname": "StockStatus._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 157,
+        "end_line": 171,
+        "qualname": "PriceType._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_stock_filters.py",
+        "start_line": 88,
+        "end_line": 95,
+        "qualname": "OrderPriority._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 201,
+        "end_line": 237,
+        "qualname": "GiftOccasion",
+        "nodes": 83
+      },
+      "right": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 292,
+        "end_line": 324,
+        "qualname": "ListingSource",
+        "nodes": 71
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 223,
+        "end_line": 237,
+        "qualname": "GiftOccasion._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 275,
+        "end_line": 289,
+        "qualname": "ReviewEvidence._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 223,
+        "end_line": 237,
+        "qualname": "GiftOccasion._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 310,
+        "end_line": 324,
+        "qualname": "ListingSource._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 223,
+        "end_line": 237,
+        "qualname": "GiftOccasion._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 360,
+        "end_line": 374,
+        "qualname": "PriceSource._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 223,
+        "end_line": 237,
+        "qualname": "GiftOccasion._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_item_filters.py",
+        "start_line": 35,
+        "end_line": 42,
+        "qualname": "ItemKind._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 223,
+        "end_line": 237,
+        "qualname": "GiftOccasion._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_sort_filters.py",
+        "start_line": 30,
+        "end_line": 37,
+        "qualname": "ListOrder._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 223,
+        "end_line": 237,
+        "qualname": "GiftOccasion._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_stock_filters.py",
+        "start_line": 35,
+        "end_line": 42,
+        "qualname": "StockStatus._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 223,
+        "end_line": 237,
+        "qualname": "GiftOccasion._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_stock_filters.py",
+        "start_line": 88,
+        "end_line": 95,
+        "qualname": "OrderPriority._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 0.85,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 240,
+        "end_line": 289,
+        "qualname": "ReviewEvidence",
+        "nodes": 85
+      },
+      "right": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 327,
+        "end_line": 374,
+        "qualname": "PriceSource",
+        "nodes": 95
+      }
+    },
+    {
+      "score": 0.8395061728395061,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 240,
+        "end_line": 289,
+        "qualname": "ReviewEvidence",
+        "nodes": 85
+      },
+      "right": {
+        "file": "cases/g3_stock_filters.py",
+        "start_line": 12,
+        "end_line": 62,
+        "qualname": "StockStatus",
+        "nodes": 145
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 275,
+        "end_line": 289,
+        "qualname": "ReviewEvidence._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 310,
+        "end_line": 324,
+        "qualname": "ListingSource._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 275,
+        "end_line": 289,
+        "qualname": "ReviewEvidence._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 360,
+        "end_line": 374,
+        "qualname": "PriceSource._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 275,
+        "end_line": 289,
+        "qualname": "ReviewEvidence._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_item_filters.py",
+        "start_line": 35,
+        "end_line": 42,
+        "qualname": "ItemKind._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 275,
+        "end_line": 289,
+        "qualname": "ReviewEvidence._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_sort_filters.py",
+        "start_line": 30,
+        "end_line": 37,
+        "qualname": "ListOrder._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 275,
+        "end_line": 289,
+        "qualname": "ReviewEvidence._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_stock_filters.py",
+        "start_line": 35,
+        "end_line": 42,
+        "qualname": "StockStatus._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 275,
+        "end_line": 289,
+        "qualname": "ReviewEvidence._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_stock_filters.py",
+        "start_line": 88,
+        "end_line": 95,
+        "qualname": "OrderPriority._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 310,
+        "end_line": 324,
+        "qualname": "ListingSource._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 360,
+        "end_line": 374,
+        "qualname": "PriceSource._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 310,
+        "end_line": 324,
+        "qualname": "ListingSource._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_item_filters.py",
+        "start_line": 35,
+        "end_line": 42,
+        "qualname": "ItemKind._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 310,
+        "end_line": 324,
+        "qualname": "ListingSource._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_sort_filters.py",
+        "start_line": 30,
+        "end_line": 37,
+        "qualname": "ListOrder._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 310,
+        "end_line": 324,
+        "qualname": "ListingSource._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_stock_filters.py",
+        "start_line": 35,
+        "end_line": 42,
+        "qualname": "StockStatus._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 310,
+        "end_line": 324,
+        "qualname": "ListingSource._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_stock_filters.py",
+        "start_line": 88,
+        "end_line": 95,
+        "qualname": "OrderPriority._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 360,
+        "end_line": 374,
+        "qualname": "PriceSource._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_item_filters.py",
+        "start_line": 35,
+        "end_line": 42,
+        "qualname": "ItemKind._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 360,
+        "end_line": 374,
+        "qualname": "PriceSource._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_sort_filters.py",
+        "start_line": 30,
+        "end_line": 37,
+        "qualname": "ListOrder._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 360,
+        "end_line": 374,
+        "qualname": "PriceSource._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_stock_filters.py",
+        "start_line": 35,
+        "end_line": 42,
+        "qualname": "StockStatus._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_catalog_filters.py",
+        "start_line": 360,
+        "end_line": 374,
+        "qualname": "PriceSource._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_stock_filters.py",
+        "start_line": 88,
+        "end_line": 95,
+        "qualname": "OrderPriority._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 0.8461538461538461,
+      "left": {
+        "file": "cases/g3_item_filters.py",
+        "start_line": 10,
+        "end_line": 84,
+        "qualname": "ItemKind",
+        "nodes": 154
+      },
+      "right": {
+        "file": "cases/g3_sort_filters.py",
+        "start_line": 10,
+        "end_line": 70,
+        "qualname": "ListOrder",
+        "nodes": 151
+      }
+    },
+    {
+      "score": 0.8351648351648352,
+      "left": {
+        "file": "cases/g3_item_filters.py",
+        "start_line": 10,
+        "end_line": 84,
+        "qualname": "ItemKind",
+        "nodes": 154
+      },
+      "right": {
+        "file": "cases/g3_stock_filters.py",
+        "start_line": 12,
+        "end_line": 62,
+        "qualname": "StockStatus",
+        "nodes": 145
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_item_filters.py",
+        "start_line": 35,
+        "end_line": 42,
+        "qualname": "ItemKind._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_sort_filters.py",
+        "start_line": 30,
+        "end_line": 37,
+        "qualname": "ListOrder._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_item_filters.py",
+        "start_line": 35,
+        "end_line": 42,
+        "qualname": "ItemKind._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_stock_filters.py",
+        "start_line": 35,
+        "end_line": 42,
+        "qualname": "StockStatus._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_item_filters.py",
+        "start_line": 35,
+        "end_line": 42,
+        "qualname": "ItemKind._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_stock_filters.py",
+        "start_line": 88,
+        "end_line": 95,
+        "qualname": "OrderPriority._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_item_filters.py",
+        "start_line": 45,
+        "end_line": 57,
+        "qualname": "ItemKind.from_string",
+        "nodes": 27
+      },
+      "right": {
+        "file": "cases/g3_sort_filters.py",
+        "start_line": 40,
+        "end_line": 52,
+        "qualname": "ListOrder.from_string",
+        "nodes": 27
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_sort_filters.py",
+        "start_line": 30,
+        "end_line": 37,
+        "qualname": "ListOrder._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_stock_filters.py",
+        "start_line": 35,
+        "end_line": 42,
+        "qualname": "StockStatus._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_sort_filters.py",
+        "start_line": 30,
+        "end_line": 37,
+        "qualname": "ListOrder._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_stock_filters.py",
+        "start_line": 88,
+        "end_line": 95,
+        "qualname": "OrderPriority._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 1.0,
+      "left": {
+        "file": "cases/g3_stock_filters.py",
+        "start_line": 35,
+        "end_line": 42,
+        "qualname": "StockStatus._missing_",
+        "nodes": 50
+      },
+      "right": {
+        "file": "cases/g3_stock_filters.py",
+        "start_line": 88,
+        "end_line": 95,
+        "qualname": "OrderPriority._missing_",
+        "nodes": 50
+      }
+    },
+    {
+      "score": 0.8727272727272727,
+      "left": {
+        "file": "cases/g4_coupon_routes.py",
+        "start_line": 74,
+        "end_line": 104,
+        "qualname": "create_coupon",
+        "nodes": 205
+      },
+      "right": {
+        "file": "cases/g4_coupon_routes.py",
+        "start_line": 114,
+        "end_line": 141,
+        "qualname": "upsert_coupon",
+        "nodes": 151
+      }
+    },
+    {
+      "score": 0.9719626168224299,
+      "left": {
+        "file": "cases/g4_coupon_routes.py",
+        "start_line": 74,
+        "end_line": 104,
+        "qualname": "create_coupon",
+        "nodes": 205
+      },
+      "right": {
+        "file": "cases/g4_supplier_routes.py",
+        "start_line": 62,
+        "end_line": 103,
+        "qualname": "create_supplier",
+        "nodes": 207
+      }
+    },
+    {
+      "score": 0.9369369369369369,
+      "left": {
+        "file": "cases/g4_coupon_routes.py",
+        "start_line": 74,
+        "end_line": 104,
+        "qualname": "create_coupon",
+        "nodes": 205
+      },
+      "right": {
+        "file": "cases/g4_supplier_routes.py",
+        "start_line": 123,
+        "end_line": 164,
+        "qualname": "upsert_supplier",
+        "nodes": 173
+      }
+    },
+    {
+      "score": 0.8706896551724138,
+      "left": {
+        "file": "cases/g4_coupon_routes.py",
+        "start_line": 74,
+        "end_line": 104,
+        "qualname": "create_coupon",
+        "nodes": 205
+      },
+      "right": {
+        "file": "cases/g4_supplier_routes.py",
+        "start_line": 283,
+        "end_line": 328,
+        "qualname": "update_supplier",
+        "nodes": 218
+      }
+    },
+    {
+      "score": 0.8348623853211009,
+      "left": {
+        "file": "cases/g4_coupon_routes.py",
+        "start_line": 114,
+        "end_line": 141,
+        "qualname": "upsert_coupon",
+        "nodes": 151
+      },
+      "right": {
+        "file": "cases/g4_coupon_routes.py",
+        "start_line": 225,
+        "end_line": 257,
+        "qualname": "update_coupon",
+        "nodes": 186
+      }
+    },
+    {
+      "score": 0.8468468468468469,
+      "left": {
+        "file": "cases/g4_coupon_routes.py",
+        "start_line": 114,
+        "end_line": 141,
+        "qualname": "upsert_coupon",
+        "nodes": 151
+      },
+      "right": {
+        "file": "cases/g4_supplier_routes.py",
+        "start_line": 62,
+        "end_line": 103,
+        "qualname": "create_supplier",
+        "nodes": 207
+      }
+    },
+    {
+      "score": 0.8828828828828829,
+      "left": {
+        "file": "cases/g4_coupon_routes.py",
+        "start_line": 114,
+        "end_line": 141,
+        "qualname": "upsert_coupon",
+        "nodes": 151
+      },
+      "right": {
+        "file": "cases/g4_supplier_routes.py",
+        "start_line": 123,
+        "end_line": 164,
+        "qualname": "upsert_supplier",
+        "nodes": 173
+      }
+    },
+    {
+      "score": 0.8640776699029126,
+      "left": {
+        "file": "cases/g4_coupon_routes.py",
+        "start_line": 225,
+        "end_line": 257,
+        "qualname": "update_coupon",
+        "nodes": 186
+      },
+      "right": {
+        "file": "cases/g4_coupon_routes.py",
+        "start_line": 267,
+        "end_line": 294,
+        "qualname": "delete_coupon",
+        "nodes": 141
+      }
+    },
+    {
+      "score": 0.8672566371681416,
+      "left": {
+        "file": "cases/g4_coupon_routes.py",
+        "start_line": 225,
+        "end_line": 257,
+        "qualname": "update_coupon",
+        "nodes": 186
+      },
+      "right": {
+        "file": "cases/g4_supplier_routes.py",
+        "start_line": 283,
+        "end_line": 328,
+        "qualname": "update_supplier",
+        "nodes": 218
+      }
+    },
+    {
+      "score": 0.963302752293578,
+      "left": {
+        "file": "cases/g4_supplier_routes.py",
+        "start_line": 62,
+        "end_line": 103,
+        "qualname": "create_supplier",
+        "nodes": 207
+      },
+      "right": {
+        "file": "cases/g4_supplier_routes.py",
+        "start_line": 123,
+        "end_line": 164,
+        "qualname": "upsert_supplier",
+        "nodes": 173
+      }
+    },
+    {
+      "score": 0.8947368421052632,
+      "left": {
+        "file": "cases/g4_supplier_routes.py",
+        "start_line": 62,
+        "end_line": 103,
+        "qualname": "create_supplier",
+        "nodes": 207
+      },
+      "right": {
+        "file": "cases/g4_supplier_routes.py",
+        "start_line": 283,
+        "end_line": 328,
+        "qualname": "update_supplier",
+        "nodes": 218
+      }
+    },
+    {
+      "score": 0.864406779661017,
+      "left": {
+        "file": "cases/g4_supplier_routes.py",
+        "start_line": 123,
+        "end_line": 164,
+        "qualname": "upsert_supplier",
+        "nodes": 173
+      },
+      "right": {
+        "file": "cases/g4_supplier_routes.py",
+        "start_line": 283,
+        "end_line": 328,
+        "qualname": "update_supplier",
+        "nodes": 218
+      }
+    },
+    {
+      "score": 0.8761061946902655,
+      "left": {
+        "file": "cases/g4_supplier_routes.py",
+        "start_line": 183,
+        "end_line": 216,
+        "qualname": "get_supplier",
+        "nodes": 152
+      },
+      "right": {
+        "file": "cases/g4_supplier_routes.py",
+        "start_line": 283,
+        "end_line": 328,
+        "qualname": "update_supplier",
+        "nodes": 218
+      }
+    }
+  ],
+  "groups": [
+    {
+      "score": 1.0,
+      "locations": [
+        {
+          "file": "cases/g1_responses.py",
+          "start_line": 22,
+          "end_line": 51,
+          "qualname": "CustomerOrderCount",
+          "nodes": 73
+        },
+        {
+          "file": "cases/g1_responses.py",
+          "start_line": 117,
+          "end_line": 143,
+          "qualname": "ProductOrderCount",
+          "nodes": 73
+        },
+        {
+          "file": "cases/g1_responses.py",
+          "start_line": 203,
+          "end_line": 229,
+          "qualname": "StoreOrderCount",
+          "nodes": 73
+        }
+      ],
+      "pairs": 3
+    },
+    {
+      "score": 0.985,
+      "locations": [
+        {
+          "file": "cases/g1_responses.py",
+          "start_line": 54,
+          "end_line": 114,
+          "qualname": "OrdersByCustomerResponse",
+          "nodes": 168
+        },
+        {
+          "file": "cases/g1_responses.py",
+          "start_line": 146,
+          "end_line": 200,
+          "qualname": "OrdersByProductResponse",
+          "nodes": 168
+        },
+        {
+          "file": "cases/g1_responses.py",
+          "start_line": 232,
+          "end_line": 288,
+          "qualname": "OrdersByStoreResponse",
+          "nodes": 168
+        },
+        {
+          "file": "cases/g1_responses.py",
+          "start_line": 323,
+          "end_line": 377,
+          "qualname": "OrdersByWarehouseResponse",
+          "nodes": 171
+        }
+      ],
+      "pairs": 6
+    },
+    {
+      "score": 0.975,
+      "locations": [
+        {
+          "file": "cases/g1_responses.py",
+          "start_line": 88,
+          "end_line": 114,
+          "qualname": "OrdersByCustomerResponse.from_result",
+          "nodes": 81
+        },
+        {
+          "file": "cases/g1_responses.py",
+          "start_line": 176,
+          "end_line": 200,
+          "qualname": "OrdersByProductResponse.from_result",
+          "nodes": 81
+        },
+        {
+          "file": "cases/g1_responses.py",
+          "start_line": 262,
+          "end_line": 288,
+          "qualname": "OrdersByStoreResponse.from_result",
+          "nodes": 81
+        },
+        {
+          "file": "cases/g1_responses.py",
+          "start_line": 353,
+          "end_line": 377,
+          "qualname": "OrdersByWarehouseResponse.from_result",
+          "nodes": 84
+        }
+      ],
+      "pairs": 6
+    },
+    {
+      "score": 1.0,
+      "locations": [
+        {
+          "file": "cases/g2_brand_repository.py",
+          "start_line": 26,
+          "end_line": 30,
+          "qualname": "BrandRepository.__init__",
+          "nodes": 27
+        },
+        {
+          "file": "cases/g2_category_repository.py",
+          "start_line": 26,
+          "end_line": 30,
+          "qualname": "CategoryRepository.__init__",
+          "nodes": 27
+        },
+        {
+          "file": "cases/g2_supplier_repository.py",
+          "start_line": 25,
+          "end_line": 31,
+          "qualname": "SupplierRepository.__init__",
+          "nodes": 27
+        }
+      ],
+      "pairs": 3
+    },
+    {
+      "score": 0.8898550724637682,
+      "locations": [
+        {
+          "file": "cases/g2_brand_repository.py",
+          "start_line": 33,
+          "end_line": 87,
+          "qualname": "BrandRepository.update",
+          "nodes": 160
+        },
+        {
+          "file": "cases/g2_category_repository.py",
+          "start_line": 33,
+          "end_line": 80,
+          "qualname": "CategoryRepository.update",
+          "nodes": 139
+        },
+        {
+          "file": "cases/g2_supplier_repository.py",
+          "start_line": 37,
+          "end_line": 91,
+          "qualname": "SupplierRepository.update",
+          "nodes": 139
+        }
+      ],
+      "pairs": 3
+    },
+    {
+      "score": 1.0,
+      "locations": [
+        {
+          "file": "cases/g2_brand_repository.py",
+          "start_line": 89,
+          "end_line": 129,
+          "qualname": "BrandRepository.delete",
+          "nodes": 119
+        },
+        {
+          "file": "cases/g2_category_repository.py",
+          "start_line": 82,
+          "end_line": 123,
+          "qualname": "CategoryRepository.delete",
+          "nodes": 119
+        },
+        {
+          "file": "cases/g2_supplier_repository.py",
+          "start_line": 93,
+          "end_line": 140,
+          "qualname": "SupplierRepository.delete",
+          "nodes": 119
+        }
+      ],
+      "pairs": 3
+    },
+    {
+      "score": 1.0,
+      "locations": [
+        {
+          "file": "cases/g2_category_repository.py",
+          "start_line": 18,
+          "end_line": 141,
+          "qualname": "CategoryRepository",
+          "nodes": 351
+        },
+        {
+          "file": "cases/g2_supplier_repository.py",
+          "start_line": 18,
+          "end_line": 158,
+          "qualname": "SupplierRepository",
+          "nodes": 351
+        }
+      ],
+      "pairs": 1
+    },
+    {
+      "score": 1.0,
+      "locations": [
+        {
+          "file": "cases/g2_category_repository.py",
+          "start_line": 125,
+          "end_line": 141,
+          "qualname": "CategoryRepository.get_by_id",
+          "nodes": 53
+        },
+        {
+          "file": "cases/g2_supplier_repository.py",
+          "start_line": 142,
+          "end_line": 158,
+          "qualname": "SupplierRepository.get_by_id",
+          "nodes": 53
+        }
+      ],
+      "pairs": 1
+    },
+    {
+      "score": 0.8839706260692033,
+      "locations": [
+        {
+          "file": "cases/g3_catalog_filters.py",
+          "start_line": 11,
+          "end_line": 72,
+          "qualname": "DeliveryZone",
+          "nodes": 121
+        },
+        {
+          "file": "cases/g3_catalog_filters.py",
+          "start_line": 75,
+          "end_line": 135,
+          "qualname": "StorageCondition",
+          "nodes": 121
+        },
+        {
+          "file": "cases/g3_catalog_filters.py",
+          "start_line": 138,
+          "end_line": 198,
+          "qualname": "PriceType",
+          "nodes": 121
+        },
+        {
+          "file": "cases/g3_catalog_filters.py",
+          "start_line": 240,
+          "end_line": 289,
+          "qualname": "ReviewEvidence",
+          "nodes": 85
+        },
+        {
+          "file": "cases/g3_catalog_filters.py",
+          "start_line": 327,
+          "end_line": 374,
+          "qualname": "PriceSource",
+          "nodes": 95
+        },
+        {
+          "file": "cases/g3_stock_filters.py",
+          "start_line": 12,
+          "end_line": 62,
+          "qualname": "StockStatus",
+          "nodes": 145
+        },
+        {
+          "file": "cases/g3_item_filters.py",
+          "start_line": 10,
+          "end_line": 84,
+          "qualname": "ItemKind",
+          "nodes": 154
+        },
+        {
+          "file": "cases/g3_sort_filters.py",
+          "start_line": 10,
+          "end_line": 70,
+          "qualname": "ListOrder",
+          "nodes": 151
+        }
+      ],
+      "pairs": 16
+    },
+    {
+      "score": 1.0,
+      "locations": [
+        {
+          "file": "cases/g3_catalog_filters.py",
+          "start_line": 30,
+          "end_line": 45,
+          "qualname": "DeliveryZone._missing_",
+          "nodes": 50
+        },
+        {
+          "file": "cases/g3_catalog_filters.py",
+          "start_line": 94,
+          "end_line": 108,
+          "qualname": "StorageCondition._missing_",
+          "nodes": 50
+        },
+        {
+          "file": "cases/g3_catalog_filters.py",
+          "start_line": 157,
+          "end_line": 171,
+          "qualname": "PriceType._missing_",
+          "nodes": 50
+        },
+        {
+          "file": "cases/g3_catalog_filters.py",
+          "start_line": 223,
+          "end_line": 237,
+          "qualname": "GiftOccasion._missing_",
+          "nodes": 50
+        },
+        {
+          "file": "cases/g3_catalog_filters.py",
+          "start_line": 275,
+          "end_line": 289,
+          "qualname": "ReviewEvidence._missing_",
+          "nodes": 50
+        },
+        {
+          "file": "cases/g3_catalog_filters.py",
+          "start_line": 310,
+          "end_line": 324,
+          "qualname": "ListingSource._missing_",
+          "nodes": 50
+        },
+        {
+          "file": "cases/g3_catalog_filters.py",
+          "start_line": 360,
+          "end_line": 374,
+          "qualname": "PriceSource._missing_",
+          "nodes": 50
+        },
+        {
+          "file": "cases/g3_item_filters.py",
+          "start_line": 35,
+          "end_line": 42,
+          "qualname": "ItemKind._missing_",
+          "nodes": 50
+        },
+        {
+          "file": "cases/g3_sort_filters.py",
+          "start_line": 30,
+          "end_line": 37,
+          "qualname": "ListOrder._missing_",
+          "nodes": 50
+        },
+        {
+          "file": "cases/g3_stock_filters.py",
+          "start_line": 35,
+          "end_line": 42,
+          "qualname": "StockStatus._missing_",
+          "nodes": 50
+        },
+        {
+          "file": "cases/g3_stock_filters.py",
+          "start_line": 88,
+          "end_line": 95,
+          "qualname": "OrderPriority._missing_",
+          "nodes": 50
+        }
+      ],
+      "pairs": 55
+    },
+    {
+      "score": 1.0,
+      "locations": [
+        {
+          "file": "cases/g3_catalog_filters.py",
+          "start_line": 201,
+          "end_line": 237,
+          "qualname": "GiftOccasion",
+          "nodes": 83
+        },
+        {
+          "file": "cases/g3_catalog_filters.py",
+          "start_line": 292,
+          "end_line": 324,
+          "qualname": "ListingSource",
+          "nodes": 71
+        }
+      ],
+      "pairs": 1
+    },
+    {
+      "score": 1.0,
+      "locations": [
+        {
+          "file": "cases/g3_item_filters.py",
+          "start_line": 45,
+          "end_line": 57,
+          "qualname": "ItemKind.from_string",
+          "nodes": 27
+        },
+        {
+          "file": "cases/g3_sort_filters.py",
+          "start_line": 40,
+          "end_line": 52,
+          "qualname": "ListOrder.from_string",
+          "nodes": 27
+        }
+      ],
+      "pairs": 1
+    },
+    {
+      "score": 0.8882150363485433,
+      "locations": [
+        {
+          "file": "cases/g4_coupon_routes.py",
+          "start_line": 74,
+          "end_line": 104,
+          "qualname": "create_coupon",
+          "nodes": 205
+        },
+        {
+          "file": "cases/g4_coupon_routes.py",
+          "start_line": 114,
+          "end_line": 141,
+          "qualname": "upsert_coupon",
+          "nodes": 151
+        },
+        {
+          "file": "cases/g4_supplier_routes.py",
+          "start_line": 62,
+          "end_line": 103,
+          "qualname": "create_supplier",
+          "nodes": 207
+        },
+        {
+          "file": "cases/g4_supplier_routes.py",
+          "start_line": 123,
+          "end_line": 164,
+          "qualname": "upsert_supplier",
+          "nodes": 173
+        },
+        {
+          "file": "cases/g4_supplier_routes.py",
+          "start_line": 283,
+          "end_line": 328,
+          "qualname": "update_supplier",
+          "nodes": 218
+        },
+        {
+          "file": "cases/g4_coupon_routes.py",
+          "start_line": 225,
+          "end_line": 257,
+          "qualname": "update_coupon",
+          "nodes": 186
+        },
+        {
+          "file": "cases/g4_coupon_routes.py",
+          "start_line": 267,
+          "end_line": 294,
+          "qualname": "delete_coupon",
+          "nodes": 141
+        },
+        {
+          "file": "cases/g4_supplier_routes.py",
+          "start_line": 183,
+          "end_line": 216,
+          "qualname": "get_supplier",
+          "nodes": 152
+        }
+      ],
+      "pairs": 13
+    }
+  ]
+}

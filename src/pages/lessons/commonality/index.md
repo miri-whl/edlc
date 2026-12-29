@@ -121,11 +121,13 @@ Check that a flag does something before you rely on it. PMD CPD accepts the same
 
 We had written our own scanner before we ran this test, and jscpd found the same 30 copies in a quarter of the time.
 
+[Testing eight clone detectors](detector-test/index.html) has the full results: how we scored them, how each tool works, and which settings catch you out. The 30 copies, the script and the raw output are in the [clone-bench example](https://github.com/miri-whl/edlc/tree/main/examples/clone-bench) in our repository, so you can run the test yourself.
+
 **The lesson:** adopt the detector, and own the judgment. Try the existing tools, with their options, before you build one. Spend the effort on the steps below, which no tool does for you.
 
 ## 2. Rank: most reports are noise
 
-Reviewer agents judged samples of the reports without knowing which tool made them. Of 90 reports picked at random, 10 were worth merging. The largest reports were better: 6 of the top 10 from jscpd, and all 10 from pyDoppelgangerHunt.
+Reviewer agents judged samples of the reports without knowing which tool made them. Of 90 reports picked at random, 10 were worth merging. The largest reports were better: 6 of the top 10 from jscpd, and all 10 from pyDoppelgangerHunt. The [verdicts for each tool](detector-test/index.html#precision-are-the-reports-worth-merging) are on the test page.
 
 Four things separate a copy worth merging from a coincidence:
 
@@ -184,9 +186,10 @@ The check would work like the other [house rules](../../tools/house-rules/index.
 
 ## What we don't know
 
-This was one codebase. Each sample held ten reports and each report had one judge, so read those numbers as most, half or few. The 30 known copies came from an audit that used our own scanner, which favours it in the detector table. Times come from one laptop with other work running.
+This was one codebase. Each sample held ten reports and each report had one judge, so read those numbers as most, half or few. The 30 known copies came from an audit that used our own scanner, which favours it in the detector table. Times come from one laptop with other work running. You can [rerun the 30 copies](https://github.com/miri-whl/edlc/tree/main/examples/clone-bench), but not the results for the whole codebase, because that code is private.
 
 {% call sources() %}
+The test: [clone-bench](https://github.com/miri-whl/edlc/tree/main/examples/clone-bench), with the copies, the commands, the raw output and [a verdict for each judged report](https://github.com/miri-whl/edlc/blob/main/examples/clone-bench/results/judged.csv)
 Two internal reports, an audit of repeated code and an evaluation of clone detectors, both dated December 29, 2026: jscpd 5.5.0, pyDoppelgangerHunt at commit `b9966dd`, Clone Digger at `db4aa59`, PyChase at `aa2548e`, PMD 7.31.0 and pylint 3.3.9
 The example, run on December 29, 2026 with jscpd 5.5.0 and Pydantic 2.11.7
 The detectors: [jscpd](https://github.com/kucherenko/jscpd), [pyDoppelgangerHunt](https://github.com/jonathanschaab/pyDoppelgangerHunt), [Clone Digger](https://github.com/mathbeal/clonedigger-revival), [PyChase](https://github.com/Rudra644/PyChase) and [PMD CPD](https://docs.pmd-code.org/latest/pmd_userdocs_cpd.html)

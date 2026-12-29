@@ -28,6 +28,7 @@ edlc/
     pages/                     each page's own content in Markdown, in one folder per page
     static/                    the stylesheet, the scripts and the logo, copied as they are
   docs/                        the finished site, built from src/; never edit it by hand
+  examples/                    code behind the lessons that you can run, one folder each, with its results
   scripts/build.py             renders src/ into docs/ with Jinja and Markdown, for `make build`
   scripts/check_docs.py        fails when docs/ is out of step with src/, for the hooks and CI
   scripts/check_links.py       checks every link inside the site, for `make links`
