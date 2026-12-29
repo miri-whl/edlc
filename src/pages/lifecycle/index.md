@@ -105,7 +105,7 @@ House rules | `house-rules check --format github`, with `--base` on a pull reque
 Index-position literals | ceiling 32
 Tests the types already answer | basedpyright at 0
 isinstance on untyped values | ceiling 215
-File size | every source file under 700 lines
+File size | every source file under the length the team agreed on; ours is 700 lines
 Constants nobody imports | 0
 Check ids | every literal resolves; 0 in source, ceiling 268 in tests
 Docs | `mkdocs build --strict`

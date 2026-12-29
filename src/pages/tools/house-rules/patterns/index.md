@@ -72,9 +72,11 @@ Inside a loop, a skipped case is a guard clause: `if not item.ready: continue`. 
 
 ## 7. Small files {{ tag("runs") }}
 
-No file grows past about 700 lines. A file near the cap is split by responsibility into a package, and the package re-exports its public names so that callers' imports keep working.
+Agree on a maximum file length for your team, and pick a number you are comfortable with. We use 700 lines, and another team may do better with 400 or 1,000. The important part is to agree on a limit and let a check hold it.
 
-**Enforced by:** `scripts/file_size_audit.py --cap 700` in miri-py; wayfinder has its own length check.
+A file near the limit is split by responsibility into a package, and the package re-exports its public names so that callers' imports keep working.
+
+**Enforced by:** `scripts/file_size_audit.py --cap 700` in miri-py, where the number is a setting; wayfinder has its own length check.
 
 ## 8. Results instead of exceptions for expected failure {{ tag("convention") }}
 

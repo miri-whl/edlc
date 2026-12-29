@@ -224,3 +224,9 @@ __marimo__/
 
 # Generated files
 .generated/
+
+# arghos panel: settings, a possible API key and paid run output
+.panel/
+.arghos
+.arghos.example
+runs/
