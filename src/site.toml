@@ -19,6 +19,7 @@ nav = [
     { path = "lessons/checks-that-run", label = "Checks that run" },
     { path = "lessons/writing-rules", label = "Writing rules" },
     { path = "lessons/ratchets", label = "Honest ratchets" },
+    { path = "lessons/named-values", label = "Named values" },
     { path = "lessons/trusting-results", label = "Trusting results" },
     { path = "lessons/commonality", label = "Commonality" },
     { path = "lessons/commonality/detector-test", label = "Detector test" },
