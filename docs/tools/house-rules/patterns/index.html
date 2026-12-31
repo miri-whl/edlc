@@ -5,35 +5,36 @@
   <title>Patterns we enforce in enterprise code</title>
   <meta name="claude:search" content="The code patterns we hold enterprise Python to, such as typed models at boundaries, no magic values and one service path for the CLI and the MCP server. Each says whether a check enforces it or it is a convention.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="../../../assets/style.css">
-  <script src="../../../assets/theme.js"></script>
-  <script src="../../../assets/toc.js" defer></script>
+  <link rel="stylesheet" href="../../../assets/style.css?v=a0ebe259">
+  <script src="../../../assets/theme.js?v=98ef8f9b"></script>
+  <script src="../../../assets/toc.js?v=fec358bd" defer></script>
 </head>
 <body>
   <!-- Built from src/pages/tools/house-rules/patterns/index.md. Do not edit: change the source and run `make build`. -->
   <a class="skip" href="#main">Skip to the content</a>
   <header class="site">
-    <a class="brand" href="../../../index.html"><img src="../../../assets/logo.svg" alt="EDLC home" width="132" height="30"></a>
+    <a class="brand" href="../../../index.html"><img src="../../../assets/logo.svg?v=a0eb0f45" alt="EDLC home" width="132" height="30"></a>
     <nav aria-label="Sections">
       <ul>
         <li><a href="../../../index.html">Home</a></li>
-        <li><a href="../../../lifecycle/index.html">Lifecycle</a></li>
-        <li><a href="../../../guardrails/index.html">Guardrails</a></li>
+        <li><a href="../../../changelog/index.html">Changelog <span class="tag new">new</span></a></li>
+        <li><a href="../../../lifecycle/index.html">Lifecycle <span class="tag updated">updated</span></a></li>
+        <li><a href="../../../guardrails/index.html">Guardrails <span class="tag updated">updated</span></a></li>
         <li><a href="../../../skills/index.html">Skills</a></li>
         <li><a href="../../../mcp/index.html">MCP servers</a></li>
         <li><a href="../../../testing/index.html">Testing</a></li>
         <li><a href="../../../lessons/index.html">Lessons</a></li>
         <li><a href="../../../tools/index.html" aria-current="true">Tools</a>
           <ul>
-            <li><a href="../../../tools/python/index.html">Python</a></li>
-            <li><a href="../../../tools/house-rules/index.html" aria-current="true">house-rules</a>
+            <li><a href="../../../tools/python/index.html">Python <span class="tag new">new</span></a></li>
+            <li><a href="../../../tools/house-rules/index.html" aria-current="true">house-rules <span class="tag updated">updated</span></a>
               <ul>
-                <li><a href="../../../tools/house-rules/python/index.html">Python</a></li>
-                <li><a href="../../../tools/house-rules/patterns/index.html" aria-current="page">Patterns</a></li>
+                <li><a href="../../../tools/house-rules/python/index.html">Python <span class="tag updated">updated</span></a></li>
+                <li><a href="../../../tools/house-rules/patterns/index.html" aria-current="page">Patterns <span class="tag updated">updated</span></a></li>
               </ul>
             </li>
-            <li><a href="../../../tools/our-checks/index.html">Our checks</a></li>
-            <li><a href="../../../tools/miri/index.html">miri</a></li>
+            <li><a href="../../../tools/our-checks/index.html">Our checks <span class="tag updated">updated</span></a></li>
+            <li><a href="../../../tools/miri/index.html">miri <span class="tag updated">updated</span></a></li>
             <li><a href="../../../tools/arghos/index.html">arghos</a></li>
             <li><a href="../../../tools/wayfinder/index.html">wayfinder</a></li>
             <li><a href="../../../tools/ast-grep/index.html">ast-grep</a></li>
@@ -54,14 +55,14 @@
 <h2 id="typed-records-at-every-boundary">1. Typed records at every boundary <span class="tag runs">runs</span></h2>
 <p>Structured data is a frozen Pydantic model or a frozen dataclass, and never a bare <code>dict</code>. A consumer that reads only part of a larger document models the slice it reads. It validates that slice once with <code>model_validate</code> where the data enters. Outside a model, a plain mapping is allowed only at a true boundary: a wheel's metadata JSON, an index API or a subprocess's output. At those boundaries the code uses one of two named aliases, <code>JsonObject</code> or <code>JsonDocument</code>, declared once in <code>miri_framework/json_types.py</code>.</p>
 <p>A record whose field names are strings fails in quiet ways. A misspelled key reads as missing, and a renamed field breaks every reader without a type error. A model names each field once and lets the type checker follow it everywhere.</p>
-<p><strong>Enforced by:</strong> five house rules (<a href="../python/raw-json-dict/index.html"><code>raw-json-dict</code></a> at 0, <a href="../python/bare-container-annotation/index.html"><code>bare-container-annotation</code></a>, <a href="../python/any-in-annotation/index.html"><code>any-in-annotation</code></a>, <a href="../python/isinstance-shape-test/index.html"><code>isinstance-shape-test</code></a> and <a href="../python/record-spill/index.html"><code>record-spill</code></a> at their ceilings), the isinstance audit and basedpyright. That models are frozen is a convention.</p>
+<p><strong>Enforced by:</strong> five house rules (<a href="../python/raw-json-dict/index.html"><code>raw-json-dict</code></a>, <a href="../python/bare-container-annotation/index.html"><code>bare-container-annotation</code></a>, <a href="../python/any-in-annotation/index.html"><code>any-in-annotation</code></a> at 1, <a href="../python/isinstance-shape-test/index.html"><code>isinstance-shape-test</code></a> and <a href="../python/record-spill/index.html"><code>record-spill</code></a>, the rest at 0), the isinstance audit and basedpyright. A sixth rule, <a href="../python/tuple-record/index.html"><code>tuple-record</code></a>, finds <a href="../../../lessons/named-values/index.html">tuples whose values have no names</a>. It runs in miri-py at a ceiling of 91 and comes in the next house-rules release. That models are frozen is a convention.</p>
 <h2 id="named-constants-instead-of-bare-literals">2. Named constants instead of bare literals <span class="tag runs">runs</span> <span class="tag convention">convention</span></h2>
 <p>String and number literals live as typed constants in a constants package, named in capitals with a prefix that says what kind of value each one is, such as <code>FIELD_</code>, <code>ERROR_</code> or <code>DEFAULT_</code>, and annotated <code>Final</code>. A fixed set of values is a <code>StrEnum</code>, and code uses the enum member itself instead of a string copy of it.</p>
 <p><strong>Enforced by:</strong> three checks. The index-literal audit counts literals used as lookup keys. The dead-constant audit fails on a constant nobody imports. The house rule <a href="../python/enum-no-str-alias/index.html"><code>enum-no-str-alias</code></a> finds a string constant set to an enum member. How constants are named and where they live are conventions.</p>
 <h2 id="ask-the-object">3. Ask the object <span class="tag runs">runs</span> <span class="tag convention">convention</span></h2>
 <p>Code asks an object a question instead of comparing its state from outside. In miri, for example, a check's outcome answers <code>passed</code>, <code>failed</code> and <code>skipped</code> itself. A caller therefore writes <code>outcome.passed</code>. A caller's own comparison of the status with an enum member builds a second answer to the same question, and that copy keeps the old meaning when the outcome's meaning changes.</p>
 <p>The same holds for a change of state: move state through its transition. A caller writes <code>job.finish()</code> and never <code>job.status = Status.DONE</code>. The method does everything that goes with the move, such as releasing a lease, and a direct write skips all of it.</p>
-<p><strong>Enforced by:</strong> three house rules. <a href="../python/state-compare/index.html"><code>state-compare</code></a> flags a <code>status</code>, <code>state</code> or <code>phase</code> compared from outside its object, at a ceiling of 8. <a href="../python/state-write/index.html"><code>state-write</code></a> flags the same fields set from outside, at 0. miri-py's own <code>outcome-status-compare</code>, also at 0, catches a bare name compared with <code>OutcomeStatus</code> as well. For any other field the pattern is a convention, which wayfinder writes down for every enum, model and sentinel.</p>
+<p><strong>Enforced by:</strong> three house rules. <a href="../python/state-compare/index.html"><code>state-compare</code></a> flags a <code>status</code>, <code>state</code> or <code>phase</code> compared from outside its object, at 0. <a href="../python/state-write/index.html"><code>state-write</code></a> flags the same fields set from outside, at 0. miri-py's own <code>outcome-status-compare</code>, also at 0, catches a bare name compared with <code>OutcomeStatus</code> as well. For any other field the pattern is a convention, which wayfinder writes down for every enum, model and sentinel.</p>
 <h2 id="one-service-path-for-the-cli-and-the-mcp-server">4. One service path for the CLI and the MCP server <span class="tag runs">runs</span></h2>
 <p>Each command's work lives in its feature's service. The service takes typed arguments and returns the command's JSON payload as a model. It raises <code>ServiceError</code> on failure, reports progress to a <code>ProgressSink</code> and never prints. The CLI command only renders the service's result. The MCP tool calls the same service and returns the same payload. A person at the terminal and an agent over MCP therefore get one answer from one code path.</p>
     <figure>
@@ -92,7 +93,7 @@
 <p><strong>Enforced by:</strong> <code>tests/unit/test_layout.py</code> in miri-py, a test that tags every module with its feature. wayfinder holds the same kind of layers with import-linter contracts.</p>
 <h2 id="guard-clauses-over-nesting">6. Guard clauses over nesting <span class="tag runs">runs</span></h2>
 <p>Inside a loop, a skipped case is a guard clause: <code>if not item.ready: continue</code>. Three nested <code>if</code> statements make a reader hold every condition at once. In that nesting, an edit one indent off changes behaviour while the diff still looks right.</p>
-<p><strong>Enforced by:</strong> the house rule <a href="../python/nested-if-in-loop/index.html"><code>nested-if-in-loop</code></a>, a warning held at a ceiling of 3 because it cannot tell a guard from real branching.</p>
+<p><strong>Enforced by:</strong> the house rule <a href="../python/nested-if-in-loop/index.html"><code>nested-if-in-loop</code></a>, a warning that miri-py holds at 0. The rule cannot tell a guard from real branching, so another repository may need a higher ceiling.</p>
 <h2 id="small-files">7. Small files <span class="tag runs">runs</span></h2>
 <p>Agree on a maximum file length for your team, and pick a number you are comfortable with. We use 700 lines, and another team may do better with 400 or 1,000. The important part is to agree on a limit and let a check hold it.</p>
 <p>A file near the limit is split by responsibility into a package, and the package re-exports its public names so that callers' imports keep working.</p>
@@ -119,9 +120,9 @@
   </main>
   <footer class="site">
     <p>Questions, corrections or ideas? Reach out at <a href="mailto:miri@patitur.com">miri@patitur.com</a>, or see <a href="../../../contribute/index.html">how to contribute</a>.</p>
-    <p>EDLC, a first draft. Every page ends with its sources. Tags: <span class="tag runs">runs</span> today, <span class="tag proposal">proposal</span> not built, <span class="tag convention">convention</span> written but unchecked.</p>
+    <p>EDLC, a first draft. Every page ends with its sources. Tags: <span class="tag runs">runs</span> today, <span class="tag proposal">proposal</span> not built, <span class="tag convention">convention</span> written but unchecked. <span class="tag new">new</span> and <span class="tag updated">updated</span> mark what the <a href="../../../changelog/index.html">latest update</a> added or changed.</p>
     <p class="analytics" hidden>We count visits with Google Analytics if you allow it. <button type="button">Change your choice</button></p>
   </footer>
-  <script src="../../../assets/analytics.js" data-id="G-1WT5BL504P" data-host="miri-whl.github.io"></script>
+  <script src="../../../assets/analytics.js?v=8db92df4" data-id="G-1WT5BL504P" data-host="miri-whl.github.io"></script>
 </body>
 </html>

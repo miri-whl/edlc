@@ -81,7 +81,7 @@ A type alias such as `Counts = tuple[int, int]` changes nothing, because it name
 
 ## Take on the rule without stopping work
 
-`tuple-record` flags a tuple type with two or more places. It leaves alone a sequence of one type, such as `tuple[Path, ...]`, and a tuple used as a mapping's key. It reads types only, so it misses a function with no return type that ends in `return low, high`.
+[`tuple-record`](../../tools/house-rules/python/tuple-record/index.html) flags a tuple type with two or more places. It leaves alone a sequence of one type, such as `tuple[Path, ...]`, and a tuple used as a mapping's key. It reads types only, so it misses a function with no return type that ends in `return low, high`.
 
 The rule found 96 of these types in the miri packages on December 29, 2026. Nobody stopped to fix them all. The count became the rule's [ceiling](../../guardrails/index.html#how-a-ceiling-works), and it was down to 91 a day later. The code of house-rules itself was cleared before the rule was merged, so none of the 96 were there.
 

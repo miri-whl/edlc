@@ -8,7 +8,7 @@ description: Our mypy configuration and why each part is there, and a proposal f
 mypy is miri-py's type checker, and CI holds it at zero errors. This page explains its configuration, then proposes a mypy plugin for the house rules that need real types.
 
 {% call status() %}
-{{ tag("runs") }} mypy 1.14.1, run on December 24, 2026, reported no issues in 414 source files. {{ tag("proposal") }} The plugin in the last sections is not built in miri-py.
+{{ tag("runs") }} mypy 1.14.1, run on December 30, 2026, reported no issues in 390 source files. {{ tag("proposal") }} The plugin in the last sections is not built in miri-py.
 {% endcall %}
 
 ## The mypy configuration, and why each part is there

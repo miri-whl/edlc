@@ -6,7 +6,7 @@ description: The nine house rules for Python, each with its own page: why it exi
 <h1>Python: the rules, explained</h1>
 <p class="lede">Nine rules for Python code that a type checker passes without a word. Each has a page with the reason for it, a drawing of the bug it stops, the code it flags, the code it leaves alone, and the fix.</p>
 <div class="status">
-<p><span class="tag runs">runs</span> These rules ship in house-rules 0.2.0. Their pages are generated from that release, and the examples on them are the cases each rule is tested on.</p>
+<p><span class="tag runs">runs</span> These rules ship in house-rules 0.3.0. Their pages are generated from that release, and the examples on them are the cases each rule is tested on.</p>
 </div>
 <h2 id="types">Types that say something</h2>
 <p>Raw data and vague annotations turn type checking off, and no error says so.</p>
@@ -45,15 +45,25 @@ description: The nine house rules for Python, each with its own page: why it exi
 </table>
 </div>
 <h2 id="next-release">In the next release</h2>
-<p>A tenth rule, <code>tuple-record</code>, is merged in house-rules and not in a release yet. It finds a tuple type with two or more places, such as <code>tuple[int, str]</code>, whose values have no names. It gets a page here once a release has it. Until then, <a href="../../../lessons/named-values/index.html">the lesson on named values</a> shows the bug and the fix.</p>
+<p>These two are merged in house-rules, and miri-py runs them today. No release has them yet, so the tag below does not install them.</p>
+<div class="scroll">
+<table class="rules">
+<thead><tr><th>Rule</th><th>What it finds</th><th>Why it matters</th></tr></thead>
+<tbody>
+<tr><td><a href="tuple-record/index.html"><code>tuple-record</code></a> <!--new 2026-12-30--><br>next release</td><td>A tuple type with two or more places, such as <code>tuple[int, str]</code></td><td>Its places have no names, so two of one type can be swapped unseen</td></tr>
+<tr><td><a href="complex-function/index.html"><code>complex-function</code></a> <!--new 2026-12-30--><br>next release</td><td>A function with more paths through it than a limit the repository sets</td><td>A linter's limit stops only a function worse than the worst one you have. This holds how many there are</td></tr>
+</tbody>
+</table>
+</div>
+<p><code>complex-function</code> is off until a repository sets a <code>threshold</code> under <code>[complexity]</code>. The runner counts it itself, because ast-grep cannot count complexity.</p>
 <h2 id="use-them">Use them in your repository</h2>
 <ol>
-<li>Install house-rules as a development dependency, pinned to the tag <code>house-rules-v0.2.0</code>.</li>
+<li>Install house-rules as a development dependency, pinned to the tag <code>house-rules-v0.3.0</code>.</li>
 <li>Name the folders to scan in <code>house-rules.toml</code>.</li>
 <li>Run <code>house-rules baseline</code>. Today's count for each rule becomes its ceiling, so old code does not block you.</li>
 <li>Run <code>house-rules check</code> before each commit and in CI. A count may fall and never rise.</li>
 </ol>
-<p>The <a href="https://github.com/miri-whl/miri-py/tree/house-rules-v0.2.0/house-rules">house-rules README</a> has the lines to paste for each step. The <a href="../index.html">house-rules page</a> explains how the runner works, and the <a href="../../ast-grep/index.html">ast-grep page</a> shows how to write a rule of your own.</p>
+<p>The <a href="https://github.com/miri-whl/miri-py/tree/house-rules-v0.3.0/house-rules">house-rules README</a> has the lines to paste for each step. The <a href="../index.html">house-rules page</a> explains how the runner works, and the <a href="../../ast-grep/index.html">ast-grep page</a> shows how to write a rule of your own.</p>
 <h2 id="local-rules">Local rules</h2>
 <p>A repository can add rules of its own in <code>.house-rules/rules/</code>, with their tests in <code>.house-rules/rule-tests/</code>. miri-py has one, <code>outcome-status-compare</code>.</p>
 <h2 id="how-the-pages-are-made">How the pages are made</h2>
@@ -68,7 +78,7 @@ description: The nine house rules for Python, each with its own page: why it exi
 <section class="sources">
 <h2 id="sources">Sources</h2>
 <ul>
-<li><a href="https://github.com/miri-whl/miri-py/blob/house-rules-v0.2.0/house-rules/src/house_rules/docs/rules.md"><code>rules.md</code></a> and the rule pages beside it, at the tag <code>house-rules-v0.2.0</code></li>
+<li><a href="https://github.com/miri-whl/miri-py/blob/house-rules-v0.3.0/house-rules/src/house_rules/docs/rules.md"><code>rules.md</code></a> and the rule pages beside it, at the tag <code>house-rules-v0.3.0</code></li>
 <li><code>house-rules/scripts/rule_docs.py</code>, <code>house-rules/tests/test_rule_docs.py</code>, <code>.house-rules/rules/outcome-status-compare.yml</code></li>
 </ul>
 </section>

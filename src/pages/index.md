@@ -8,7 +8,7 @@ description: The home page of EDLC, our play on SDLC and ADLC: how we build ente
 How we build enterprise software with coding agents, and the guardrails and tools that hold their code to a standard.
 
 {% call status() %}
-**Status: a first draft, December 24, 2026.** The facts come from miri-py and its sister tools as they stood that day, and each count was produced by running the tool. Every page tags what it describes: {{ tag("runs") }} means it runs today, {{ tag("proposal") }} means it is written up and not built, and {{ tag("convention") }} means a written rule that no check enforces yet.
+**Status: a first draft, December 24, 2026.** The facts come from miri-py and its sister tools as they stood that day, and each count was produced by running the tool. Every page tags what it describes: {{ tag("runs") }} means it runs today, {{ tag("proposal") }} means it is written up and not built, and {{ tag("convention") }} means a written rule that no check enforces yet. The site keeps growing, and the [changelog](changelog/index.html) lists each update.
 {% endcall %}
 
 ## What EDLC is

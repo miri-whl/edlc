@@ -5,24 +5,25 @@
   <title>Serena: editing Python by symbol</title>
   <meta name="claude:search" content="How we use the Serena MCP server to find, edit and rename Python by symbol, the hooks that keep an agent on it, what it cannot see, and the six-step refactoring cycle we built around it.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="../../assets/style.css">
-  <script src="../../assets/theme.js"></script>
-  <script src="../../assets/toc.js" defer></script>
+  <link rel="stylesheet" href="../../assets/style.css?v=a0ebe259">
+  <script src="../../assets/theme.js?v=98ef8f9b"></script>
+  <script src="../../assets/toc.js?v=fec358bd" defer></script>
 </head>
 <body>
   <!-- Built from src/pages/mcp/serena/index.md. Do not edit: change the source and run `make build`. -->
   <a class="skip" href="#main">Skip to the content</a>
   <header class="site">
-    <a class="brand" href="../../index.html"><img src="../../assets/logo.svg" alt="EDLC home" width="132" height="30"></a>
+    <a class="brand" href="../../index.html"><img src="../../assets/logo.svg?v=a0eb0f45" alt="EDLC home" width="132" height="30"></a>
     <nav aria-label="Sections">
       <ul>
         <li><a href="../../index.html">Home</a></li>
-        <li><a href="../../lifecycle/index.html">Lifecycle</a></li>
-        <li><a href="../../guardrails/index.html">Guardrails</a></li>
+        <li><a href="../../changelog/index.html">Changelog <span class="tag new">new</span></a></li>
+        <li><a href="../../lifecycle/index.html">Lifecycle <span class="tag updated">updated</span></a></li>
+        <li><a href="../../guardrails/index.html">Guardrails <span class="tag updated">updated</span></a></li>
         <li><a href="../../skills/index.html">Skills</a></li>
         <li><a href="../../mcp/index.html" aria-current="true">MCP servers</a>
           <ul>
-            <li><a href="../../mcp/serena/index.html" aria-current="page">Serena</a></li>
+            <li><a href="../../mcp/serena/index.html" aria-current="page">Serena <span class="tag updated">updated</span></a></li>
           </ul>
         </li>
         <li><a href="../../testing/index.html">Testing</a></li>
@@ -37,7 +38,7 @@
 <h1>Serena: editing Python by symbol</h1>
 <p class="lede">Serena lets a coding agent find, edit, rename and delete Python by symbol, where a text search sees only words. We set it up in miri-py so that every clone gets the same configuration, proved that it works before trusting it, and built tools for what it cannot do.</p>
     <div class="status">
-      <p><span class="tag runs">runs</span> In miri-py, on a branch that is not merged, as of December 27, 2026. The <code>serena</code> and <code>refactor</code> commands on this page are not in a house-rules release yet, and no other repository uses them.</p>
+      <p><span class="tag runs">runs</span> In miri-py, as of December 30, 2026. The <code>serena</code> commands and the first three <code>refactor</code> commands are in house-rules 0.3.0. arghos uses Serena with a guard script of its own, and no other repository uses these commands yet.</p>
     </div>
 <h2 id="what-serena-is">What Serena is</h2>
 <p><a href="https://github.com/oraios/serena">Serena</a> is a public MCP server from Oraios. It asks a language server, the kind of program an editor uses, which class an attribute belongs to and which calls are real. We use version 2.1.0. The application is under GPL-3.0-or-later.</p>
@@ -95,18 +96,18 @@ caller = &quot;src/miri_py/features/score/service/score.py&quot;
     </div>
 <p>The guard allows new files, files that are not Python, and the worktrees that agents use. The two <code>serena</code> hooks do nothing until the setup has passed in that checkout, so nobody needs Serena to work on miri-py.</p>
 <h3 id="the-gap-we-closed">The gap we closed</h3>
-<p>The edit hook in house-rules 0.2.0 does not see a Serena edit. It starts only after <code>Edit</code>, <code>Write</code> and <code>MultiEdit</code>, and it needs the name of the changed file. Serena's default interface runs Python code and names no file.</p>
-<p>On the branch, the hook also starts after Serena's tool. When a call names no file, it checks each file that differs from the last commit and was written in the past minute. We gave both versions the same bad change on a scratch project:</p>
+<p>The edit hook in house-rules 0.2.0 did not see a Serena edit. It started only after <code>Edit</code>, <code>Write</code> and <code>MultiEdit</code>, and it needed the name of the changed file. Serena's default interface runs Python code and names no file.</p>
+<p>In 0.3.0 the hook can also judge a tool that names no file. It then checks each file that differs from the last commit and was written in the past minute. The repository adds Serena's tool to the hook's <code>matcher</code> in <code>.claude/settings.json</code>. We gave both versions the same bad change on a scratch project:</p>
     <div class="scroll">
       <table>
         <thead><tr><th>Edit hook</th><th>Made with <code>Edit</code></th><th>Made through Serena</th></tr></thead>
         <tbody>
           <tr><td>house-rules 0.2.0</td><td>Blocked</td><td>Let through</td></tr>
-          <tr><td>The branch</td><td>Blocked</td><td>Blocked</td></tr>
+          <tr><td>house-rules 0.3.0</td><td>Blocked</td><td>Blocked</td></tr>
         </tbody>
       </table>
     </div>
-<p>We wrote the hook's input by hand for this test. arghos still runs the released hook, so there the Stop hook is the first check to see a Serena edit.</p>
+<p>We wrote the hook's input by hand for this test, on the code that became 0.3.0. arghos has upgraded to 0.3.0, but its settings do not name Serena's tool yet. There the Stop hook is still the first check to see a Serena edit.</p>
 <h2 id="what-it-cannot-see">What Serena cannot see</h2>
 <p>&quot;Serena found no callers&quot; does not mean that the code is unused. Some callers name Python as text, and a language server does not read text:</p>
 <ul>
@@ -128,6 +129,9 @@ caller = &quot;src/miri_py/features/score/service/score.py&quot;
           <tr><td><code>house-rules refactor uses</code></td><td>Lists every use of a function, class or method, including calls through a protocol</td></tr>
           <tr><td><code>house-rules refactor tree</code></td><td>Lists the classes built on a class</td></tr>
           <tr><td><code>house-rules refactor move</code></td><td>Moves a file and fixes its imports. It only shows the plan until you add <code>--apply</code></td></tr>
+          <tr><td><code>house-rules refactor unused</code></td><td>Lists the functions, methods, classes and constants that nothing uses. Next release</td></tr>
+          <tr><td><code>house-rules refactor report</code></td><td>Ranks the files to refactor first, with the reasons. Next release</td></tr>
+          <tr><td><code>house-rules refactor outside</code></td><td>Lists the data classes whose logic is written outside them. Next release</td></tr>
         </tbody>
       </table>
     </div>
@@ -183,11 +187,11 @@ caller = &quot;src/miri_py/features/score/service/score.py&quot;
 <ul>
 <li><strong>The output did not change.</strong> We rendered 757 real inputs at two widths. All 1,514 outputs matched byte for byte.</li>
 <li><strong>The comparison can fail.</strong> We broke one marker on purpose, and 726 outputs changed.</li>
-<li><strong>The limit holds the gain.</strong> Ruff now fails on any function with a complexity over 23.</li>
+<li><strong>The limit holds the gain.</strong> After this run, Ruff failed on any function with a complexity over 23. Later splits lowered that limit to 18.</li>
 </ul>
-<p>This refactor was still waiting for its commit on December 27, 2026.</p>
+<p>The refactor shipped in miri-py 0.14.0. A new house rule, <a href="../../tools/house-rules/python/complex-function/index.html"><code>complex-function</code></a>, now also counts the functions over 10 in the package source, and that count is 0.</p>
 <h2 id="set-it-up">Set it up</h2>
-<p>The guard and the health check need the unreleased commands. Serena itself can be installed today, once per person:</p>
+<p>Install house-rules 0.3.0 with its <code>serena</code> extra, <code>house-rules[serena]</code>. Then run <code>house-rules serena init</code> once per repository and commit the files it writes. Serena itself is installed once per person:</p>
 <pre><code>uv tool install -p 3.13 serena-agent
 serena init
 claude mcp add --scope user serena -- serena start-mcp-server --context claude-code --project-from-cwd
@@ -205,8 +209,8 @@ claude mcp add --scope user serena -- serena start-mcp-server --context claude-c
     <section class="sources">
       <h2 id="sources">Sources</h2>
       <ul>
-        <li><code>house-rules/src/house_rules/docs/serena/</code>, <code>house-rules/src/house_rules/docs/refactor/</code>, <code>house-rules/src/house_rules/serena/guard.py</code>, <code>house-rules/src/house_rules/hooks.py</code>, <code>.claude/settings.json</code>, <code>house-rules.toml</code> (at commit <code>fb7c22d</code>, on a branch)</li>
-        <li><code>docs/project/serena/plan.md</code>, for the first full run, with changes not yet committed on December 27, 2026</li>
+        <li><code>house-rules/src/house_rules/docs/serena/</code>, <code>house-rules/src/house_rules/docs/refactor/</code>, <code>house-rules/src/house_rules/serena/guard.py</code>, <code>house-rules/src/house_rules/hooks.py</code>, <code>.claude/settings.json</code>, <code>house-rules.toml</code> (at the tag <code>house-rules-v0.3.0</code>); the three newest <code>refactor</code> commands from <code>main</code> at commit <code>352b6cd</code></li>
+        <li><code>docs/project/serena/plan.md</code>, for the first full run; <code>pyproject.toml</code> for the complexity limit</li>
         <li>The guard, the edit hook, <code>serena check</code>, <code>refactor uses</code> and <code>refactor tree</code> were run for this page on December 27, 2026</li>
         <li>Serena: <a href="https://github.com/oraios/serena">README</a>, <a href="https://oraios.github.io/serena/02-usage/030_clients.html">client setup</a>, <a href="https://oraios.github.io/serena/02-usage/050_configuration.html">configuration</a> and <a href="https://oraios.github.io/serena/02-usage/070_security.html">security</a></li>
       </ul>
@@ -215,9 +219,9 @@ claude mcp add --scope user serena -- serena start-mcp-server --context claude-c
   </main>
   <footer class="site">
     <p>Questions, corrections or ideas? Reach out at <a href="mailto:miri@patitur.com">miri@patitur.com</a>, or see <a href="../../contribute/index.html">how to contribute</a>.</p>
-    <p>EDLC, a first draft. Every page ends with its sources. Tags: <span class="tag runs">runs</span> today, <span class="tag proposal">proposal</span> not built, <span class="tag convention">convention</span> written but unchecked.</p>
+    <p>EDLC, a first draft. Every page ends with its sources. Tags: <span class="tag runs">runs</span> today, <span class="tag proposal">proposal</span> not built, <span class="tag convention">convention</span> written but unchecked. <span class="tag new">new</span> and <span class="tag updated">updated</span> mark what the <a href="../../changelog/index.html">latest update</a> added or changed.</p>
     <p class="analytics" hidden>We count visits with Google Analytics if you allow it. <button type="button">Change your choice</button></p>
   </footer>
-  <script src="../../assets/analytics.js" data-id="G-1WT5BL504P" data-host="miri-whl.github.io"></script>
+  <script src="../../assets/analytics.js?v=8db92df4" data-id="G-1WT5BL504P" data-host="miri-whl.github.io"></script>
 </body>
 </html>

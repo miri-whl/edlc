@@ -17,7 +17,7 @@ Structured data is a frozen Pydantic model or a frozen dataclass, and never a ba
 
 A record whose field names are strings fails in quiet ways. A misspelled key reads as missing, and a renamed field breaks every reader without a type error. A model names each field once and lets the type checker follow it everywhere.
 
-**Enforced by:** five house rules ([`raw-json-dict`](../python/raw-json-dict/index.html) at 0, [`bare-container-annotation`](../python/bare-container-annotation/index.html), [`any-in-annotation`](../python/any-in-annotation/index.html), [`isinstance-shape-test`](../python/isinstance-shape-test/index.html) and [`record-spill`](../python/record-spill/index.html) at their ceilings), the isinstance audit and basedpyright. That models are frozen is a convention.
+**Enforced by:** five house rules ([`raw-json-dict`](../python/raw-json-dict/index.html), [`bare-container-annotation`](../python/bare-container-annotation/index.html), [`any-in-annotation`](../python/any-in-annotation/index.html) at 1, [`isinstance-shape-test`](../python/isinstance-shape-test/index.html) and [`record-spill`](../python/record-spill/index.html), the rest at 0), the isinstance audit and basedpyright. A sixth rule, [`tuple-record`](../python/tuple-record/index.html), finds [tuples whose values have no names](../../../lessons/named-values/index.html). It runs in miri-py at a ceiling of 91 and comes in the next house-rules release. That models are frozen is a convention.
 
 ## 2. Named constants instead of bare literals {{ tag("runs") }} {{ tag("convention") }}
 
@@ -31,7 +31,7 @@ Code asks an object a question instead of comparing its state from outside. In m
 
 The same holds for a change of state: move state through its transition. A caller writes `job.finish()` and never `job.status = Status.DONE`. The method does everything that goes with the move, such as releasing a lease, and a direct write skips all of it.
 
-**Enforced by:** three house rules. [`state-compare`](../python/state-compare/index.html) flags a `status`, `state` or `phase` compared from outside its object, at a ceiling of 8. [`state-write`](../python/state-write/index.html) flags the same fields set from outside, at 0. miri-py's own `outcome-status-compare`, also at 0, catches a bare name compared with `OutcomeStatus` as well. For any other field the pattern is a convention, which wayfinder writes down for every enum, model and sentinel.
+**Enforced by:** three house rules. [`state-compare`](../python/state-compare/index.html) flags a `status`, `state` or `phase` compared from outside its object, at 0. [`state-write`](../python/state-write/index.html) flags the same fields set from outside, at 0. miri-py's own `outcome-status-compare`, also at 0, catches a bare name compared with `OutcomeStatus` as well. For any other field the pattern is a convention, which wayfinder writes down for every enum, model and sentinel.
 
 ## 4. One service path for the CLI and the MCP server {{ tag("runs") }}
 
@@ -68,7 +68,7 @@ The package is organised by what it does. Each feature in `features/<name>/` hol
 
 Inside a loop, a skipped case is a guard clause: `if not item.ready: continue`. Three nested `if` statements make a reader hold every condition at once. In that nesting, an edit one indent off changes behaviour while the diff still looks right.
 
-**Enforced by:** the house rule [`nested-if-in-loop`](../python/nested-if-in-loop/index.html), a warning held at a ceiling of 3 because it cannot tell a guard from real branching.
+**Enforced by:** the house rule [`nested-if-in-loop`](../python/nested-if-in-loop/index.html), a warning that miri-py holds at 0. The rule cannot tell a guard from real branching, so another repository may need a higher ceiling.
 
 ## 7. Small files {{ tag("runs") }}
 

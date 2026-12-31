@@ -45,7 +45,7 @@ None of that is special to Claude Code. The [lifecycle page](../../lifecycle/ind
 
 ### The edit hook
 
-After every `Edit`, `Write` or `MultiEdit` call, Claude Code runs `poetry run house-rules hook edit` with a 30-second limit. That hook compares the edited file with its own copy at `HEAD`. When a rule's count in that file rose, it exits 2, and Claude Code shows the message to the model. Comparing with `HEAD` matters, because an agent told about every old finding in a file would start fixing unrelated code.
+After every `Edit`, `Write` or `MultiEdit` call, and after an edit through [Serena](../../mcp/serena/index.html), Claude Code runs `poetry run house-rules hook edit` with a 30-second limit. That hook compares the edited file with its own copy at `HEAD`. When a rule's count in that file rose, it exits 2, and Claude Code shows the message to the model. Comparing with `HEAD` matters, because an agent told about every old finding in a file would start fixing unrelated code.
 
 ### The Stop hook
 
@@ -63,7 +63,7 @@ Only Claude Code runs these hooks, so an edit made in another editor or by hand 
 
 `CLAUDE.md` at the root of the repository is loaded in every session. Its section "Code conventions that are actually enforced here" lists the patterns on the [patterns page](../house-rules/patterns/index.html), and it points to the skills for anything that needs judgment.
 
-A skill is a folder of instructions the agent loads when a task fits it. miri-py ships twelve skills under `.claude/skills/`. Some of them carry engineering standards (`engineering-standards`, `pydantic`, `python-enums`, `testing`, `oo-design`). Others carry a workflow: `prose-check` runs arghos on any page an agent edits, and `parallel-agents` runs several agents at once. The [skills page](../../skills/index.html) lists them all, with where each came from. A skill never replaces a check: the prose skill, for example, is a convention until a hook or CI runs arghos.
+A skill is a folder of instructions the agent loads when a task fits it. miri-py ships thirteen skills under `.claude/skills/`. Some of them carry engineering standards (`engineering-standards`, `pydantic`, `python-enums`, `testing`, `oo-design`). Others carry a workflow: `prose-check` runs arghos on any page an agent edits, and `parallel-agents` runs several agents at once. The [skills page](../../skills/index.html) lists them all, with where each came from. A skill never replaces a check: the prose skill, for example, is a convention until a hook or CI runs arghos.
 
 ## Commands and agents for review
 

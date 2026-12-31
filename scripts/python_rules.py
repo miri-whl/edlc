@@ -26,17 +26,35 @@ GROUPS = [
      ["nested-if-in-loop", "record-spill"]),
 ]
 
+# Rules merged in miri-py that no release has yet: when the site added each, what it finds, why it matters. When a
+# release has one, the check on GROUPS stops the build: move the rule from here to GROUPS.
+NEXT = [
+    ("tuple-record", "2026-12-30",
+     "A tuple type with two or more places, such as `tuple[int, str]`",
+     "Its places have no names, so two of one type can be swapped unseen"),
+    ("complex-function", "2026-12-30",
+     "A function with more paths through it than a limit the repository sets",
+     "A linter's limit stops only a function worse than the worst one you have. This holds how many there are"),
+]
+# The commit of miri-py that the page of an unreleased rule comes from.
+NEXT_COMMIT = "352b6cdd2406297f1a5b308ee54d1436a322e396"
+# complex-function has no page in miri-py, because the runner counts it. Its page here is written by hand.
+NEXT_PAGES = ["tuple-record"]
+
 # The drawings' fixed colours, as classes that style.css gives a light and a dark value.
 BOXES = {"#b9852a": "finding", "#d3d5dc": "step", "#c8102e": "bug", "#2d7a4f": "fix"}
 TEXTS = {"#1d1d1f": "", "#7a5410": "finding", "#4a4f5c": "step", "#6b7080": "step", "#c8102e": "bug", "#2d7a4f": "fix"}
 
 
 def source(tag: str) -> Path:
-    """The release's files, cloned once into the ignored .generated folder."""
+    """The files of a release or a commit, fetched once into the ignored .generated folder."""
     folder = ROOT / ".generated" / tag
     if not (folder / DOCS).is_dir():
-        subprocess.run(["git", "-c", "advice.detachedHead=false", "clone", "-q", "--depth", "1", "--branch", tag,
-                        f"{REPO}.git", str(folder)], check=True)
+        git = ["git", "-c", "advice.detachedHead=false", "-C", str(folder)]
+        folder.mkdir(parents=True, exist_ok=True)
+        subprocess.run([*git, "init", "-q"], check=True)
+        subprocess.run([*git, "fetch", "-q", "--depth", "1", f"{REPO}.git", tag], check=True)
+        subprocess.run([*git, "checkout", "-q", "FETCH_HEAD"], check=True)
     return folder / DOCS
 
 
@@ -134,6 +152,40 @@ description: {html.escape(about)}
 """
 
 
+# A line to end a page with, for a rule that one of our lessons is about.
+LESSONS = {
+    "tuple-record": '<p>Our lesson <a href="../../../../lessons/named-values/index.html">Name the values you return</a> tests '
+                    "which fixes stop a swap. A frozen dataclass needs <code>kw_only=True</code> to stop one where it is built.</p>\n",
+}
+
+
+def write_rule(rule: str, ref: str, release: str, where: str, near: list[tuple[str, str]], lesson: str = "") -> None:
+    """One rule's page, from its page and drawing in miri-py at a tag or a commit."""
+    docs = source(ref)
+    text = (docs / f"rules/{rule}.md").read_text()
+    severity, revision = re.search(r"\*\*Severity\*\* (\w+) · \*\*Revision\*\* (\d+)", text).groups()
+    finds = re.search(r"^\*\*Finds:\*\* (.*?)\n\n", text, re.S | re.M)[1]
+    rest = text[text.index("ast-grep prints this message"):]
+    links = "\n".join(f'<a href="../{r}/index.html">{label}: <code>{r}</code></a>' for r, label in near)
+    content = f"""<h1><code>{rule}</code></h1>
+<p class="lede">{inline(finds, ref)}</p>
+<p>Severity: {severity}. Revision: {revision}. {release}</p>
+{body(rest, (docs / f"rules/{rule}.svg").read_text(), rule, ref)}
+{lesson}<nav class="near" aria-label="Other rules">
+{links}
+</nav>
+<section class="sources">
+<h2 id="sources">Sources</h2>
+<ul>
+<li>This page is generated from <a href="{REPO}/blob/{ref}/{DOCS}/rules/{rule}.md"><code>{rule}.md</code></a> and its drawing, {where}.</li>
+</ul>
+</section>"""
+    about = f"The house rule {rule}: why it exists, a drawing of the bug it stops, the code it flags and leaves alone, and how to fix a finding."
+    out = SECTION / rule / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(page(f"{rule}: a house rule for Python", about, content))
+
+
 def main() -> None:
     tag = sys.argv[1]
     version = tag.removeprefix("house-rules-v")
@@ -144,30 +196,13 @@ def main() -> None:
         sys.exit(f"GROUPS and the release disagree on: {sorted(set(order) ^ set(rows))}")
 
     for at, rule in enumerate(order):
-        text = (docs / f"rules/{rule}.md").read_text()
-        severity, revision = re.search(r"\*\*Severity\*\* (\w+) · \*\*Revision\*\* (\d+)", text).groups()
-        finds = re.search(r"^\*\*Finds:\*\* (.*?)\n\n", text, re.S | re.M)[1]
-        rest = text[text.index("ast-grep prints this message"):]
         near = [(order[at - 1], "Previous")] if at else []
         near += [(order[at + 1], "Next")] if at + 1 < len(order) else []
-        links = "\n".join(f'<a href="../{r}/index.html">{label}: <code>{r}</code></a>' for r, label in near)
-        content = f"""<h1><code>{rule}</code></h1>
-<p class="lede">{inline(finds, tag)}</p>
-<p>Severity: {severity}. Revision: {revision}. From house-rules {version}.</p>
-{body(rest, (docs / f"rules/{rule}.svg").read_text(), rule, tag)}
-<nav class="near" aria-label="Other rules">
-{links}
-</nav>
-<section class="sources">
-<h2 id="sources">Sources</h2>
-<ul>
-<li>This page is generated from <a href="{REPO}/blob/{tag}/{DOCS}/rules/{rule}.md"><code>{rule}.md</code></a> and its drawing, at the tag <code>{tag}</code>.</li>
-</ul>
-</section>"""
-        about = f"The house rule {rule}: why it exists, a drawing of the bug it stops, the code it flags and leaves alone, and how to fix a finding."
-        out = SECTION / rule / "index.html"
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(page(f"{rule}: a house rule for Python", about, content))
+        write_rule(rule, tag, f"From house-rules {version}.", f"at the tag <code>{tag}</code>", near)
+    for rule in NEXT_PAGES:
+        write_rule(rule, NEXT_COMMIT, "In the next house-rules release.",
+                   f"at commit <code>{NEXT_COMMIT[:7]}</code>, because no release has the rule yet",
+                   [(other, "Next") for other, *_ in NEXT if other != rule], LESSONS.get(rule, ""))
 
     groups = []
     for name, anchor, intro, rules in GROUPS:
@@ -179,6 +214,9 @@ def main() -> None:
         groups.append(f'<h2 id="{anchor}">{name}</h2>\n<p>{intro}</p>\n<div class="scroll">\n<table class="rules">\n'
                       "<thead><tr><th>Rule</th><th>What it finds</th><th>Why it matters</th></tr></thead>\n<tbody>\n"
                       + "\n".join(lines) + "\n</tbody>\n</table>\n</div>")
+    upcoming = "\n".join(f'<tr><td><a href="{rule}/index.html"><code>{rule}</code></a> <!--new {added}--><br>next release</td>'
+                         f"<td>{inline(finds, tag)}</td><td>{inline(why, tag)}</td></tr>"
+                         for rule, added, finds, why in NEXT)
     content = f"""<h1>Python: the rules, explained</h1>
 <p class="lede">Nine rules for Python code that a type checker passes without a word. Each has a page with the reason for it, a drawing of the bug it stops, the code it flags, the code it leaves alone, and the fix.</p>
 <div class="status">
@@ -186,7 +224,16 @@ def main() -> None:
 </div>
 {chr(10).join(groups)}
 <h2 id="next-release">In the next release</h2>
-<p>A tenth rule, <code>tuple-record</code>, is merged in house-rules and not in a release yet. It finds a tuple type with two or more places, such as <code>tuple[int, str]</code>, whose values have no names. It gets a page here once a release has it. Until then, <a href="../../../lessons/named-values/index.html">the lesson on named values</a> shows the bug and the fix.</p>
+<p>These two are merged in house-rules, and miri-py runs them today. No release has them yet, so the tag below does not install them.</p>
+<div class="scroll">
+<table class="rules">
+<thead><tr><th>Rule</th><th>What it finds</th><th>Why it matters</th></tr></thead>
+<tbody>
+{upcoming}
+</tbody>
+</table>
+</div>
+<p><code>complex-function</code> is off until a repository sets a <code>threshold</code> under <code>[complexity]</code>. The runner counts it itself, because ast-grep cannot count complexity.</p>
 <h2 id="use-them">Use them in your repository</h2>
 <ol>
 <li>Install house-rules as a development dependency, pinned to the tag <code>{tag}</code>.</li>

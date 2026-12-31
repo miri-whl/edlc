@@ -8,6 +8,7 @@ Everything in docs/ comes from here. Run it with `make build`. It writes only
 the files that changed, and it fails on a file in docs/ that has no source.
 """
 
+import hashlib
 import re
 import sys
 import tomllib
@@ -25,6 +26,7 @@ STATIC = SRC / "static"
 OUT = ROOT / "docs"
 
 HEAD = re.compile(r"---\ntitle: (?P<title>.+)\ndescription: (?P<description>.+)\n---\n")
+PILL = re.compile(r"<!--(new|updated) (\d{4}-\d\d-\d\d)-->")
 HEADING_ID = re.compile(r"\s*\{ #([\w-]+) \}$")
 
 
@@ -101,12 +103,17 @@ def url(path: str) -> str:
     return f"{path}/index.html" if path else "index.html"
 
 
+def asset(name: str) -> str:
+    """A static file's address, with a mark that changes with its content, so no browser keeps an old copy."""
+    return f"assets/{name}?v={hashlib.sha256((STATIC / 'assets' / name).read_bytes()).hexdigest()[:8]}"
+
+
 def is_under(path: str, parent: str) -> bool:
     """Whether `path` is inside `parent`. Home is nobody's parent here."""
     return bool(parent) and path.startswith(f"{parent}/")
 
 
-def sidebar(nav: list[dict], here: str, parent: str = "") -> list[dict]:
+def sidebar(nav: list[dict], here: str, latest: dict, parent: str = "") -> list[dict]:
     """The entries directly under `parent`; only the open one shows its children."""
     items = []
     for entry in nav:
@@ -114,8 +121,11 @@ def sidebar(nav: list[dict], here: str, parent: str = "") -> list[dict]:
         if path.rpartition("/")[0] != parent or (parent and not path):
             continue
         current = "page" if path == here else "true" if is_under(here, path) else ""
-        children = sidebar(nav, here, path) if current and path else []
-        items.append({"label": entry["label"], "url": url(path), "current": current, "children": children})
+        children = sidebar(nav, here, latest, path) if current and path else []
+        pill = "updated" if path in latest.get("updated", []) else "new" if path in latest["pages"] else ""
+        items.append(
+            {"label": entry["label"], "url": url(path), "current": current, "pill": pill, "children": children}
+        )
     return items
 
 
@@ -129,7 +139,37 @@ def crumbs(nav: list[dict], here: str) -> list[dict]:
     return [{"label": labels.get(path, path.rpartition("/")[2]), "url": url(path)} for path in paths]
 
 
-def content(text: str, source: Path, start: int, md: MarkdownIt) -> str:
+def read_updates() -> list[dict]:
+    """The site's updates from src/changes.toml, newest first."""
+    updates = tomllib.loads((SRC / "changes.toml").read_text())["update"]
+    dates = [update["date"] for update in updates]
+    if dates != sorted(set(dates), reverse=True):
+        sys.exit("src/changes.toml: give each date one update, newest first")
+    listed = [page for update in updates for page in update["pages"]]
+    if twice := sorted({page for page in listed if listed.count(page) > 1}):
+        sys.exit(f"src/changes.toml: these pages were added twice: {twice}")
+    written = {"" if p.parent == PAGES else p.parent.relative_to(PAGES).as_posix() for p in PAGES.rglob("*.md")}
+    if unlisted := sorted(written - set(listed)):
+        sys.exit(f"src/changes.toml: no update lists these pages: {unlisted}")
+    if gone := sorted(set(listed) - written):
+        sys.exit(f"src/changes.toml lists pages that have no source: {gone}")
+    known = written | {p.parent.relative_to(PAGES).as_posix() for p in PAGES.rglob("*.html")}
+    if gone := sorted({page for update in updates for page in update.get("updated", [])} - known):
+        sys.exit(f"src/changes.toml: `updated` names pages that don't exist: {gone}")
+    return updates
+
+
+def pills(html: str, updates: list[dict], shown: str) -> str:
+    """Turn the marks that `new` and `updated` left into pills. A mark from an older update shows nothing."""
+    dates = [update["date"].isoformat() for update in updates]
+    if unknown := sorted({date for _, date in PILL.findall(html)} - set(dates)):
+        sys.exit(f"{shown}: src/changes.toml has no update of {unknown}")
+    return PILL.sub(
+        lambda mark: f'<span class="tag {mark[1]}">{mark[1]}</span>' if mark[2] == dates[0] else "", html
+    )
+
+
+def content(text: str, source: Path, start: int, md: MarkdownIt, updates: list[dict]) -> str:
     """A `.md` page's content as HTML: the macros first, then Markdown.
 
     `start` is the line its content begins on, so that an error names the right line.
@@ -147,7 +187,7 @@ def content(text: str, source: Path, start: int, md: MarkdownIt) -> str:
     macros = {k: v for k, v in vars(env.get_template("macros.html").make_module()).items() if not k.startswith("_")}
     code = env.compile("\n" * start + text, filename=str(source))
     template = env.template_class.from_code(env, code, env.make_globals(None))
-    html = blocks.restore(md.render(template.render(macros)))
+    html = blocks.restore(md.render(template.render(macros, updates=updates)))
     # A macro written inside quotes would reach the reader as it is.
     if "{{" in html and "{% raw %}" not in text:
         at = html.index("{{")
@@ -180,8 +220,10 @@ def render() -> dict[Path, bytes]:
     env = Environment(
         loader=FileSystemLoader(SRC / "templates"), undefined=StrictUndefined, trim_blocks=True, lstrip_blocks=True
     )
+    env.globals["asset"] = asset
     base = env.get_template("base.html")
     md = markdown()
+    updates = read_updates()
 
     files = {path.relative_to(STATIC): path.read_bytes() for path in STATIC.rglob("*") if path.is_file()}
     for source in sorted([*PAGES.rglob("*.md"), *PAGES.rglob("*.html")]):
@@ -196,16 +238,16 @@ def render() -> dict[Path, bytes]:
             sys.exit(f"{shown}: another source already makes this page")
         body = text[head.end():]
         try:
-            html = body if source.suffix == ".html" else content(body, source, head[0].count("\n"), md)
+            html = body if source.suffix == ".html" else content(body, source, head[0].count("\n"), md, updates)
         except Exception as error:
             error.add_note(f"while building {shown}")
             raise
         files[name] = base.render(
             title=head["title"],
             description=head["description"],
-            content=html,
+            content=pills(html, updates, shown),
             root="../" * len(name.parent.parts),
-            nav=sidebar(site["nav"], here),
+            nav=sidebar(site["nav"], here, updates[0]),
             crumbs=crumbs(site["nav"], here),
             contact=site["contact"],
             analytics=site["analytics"],

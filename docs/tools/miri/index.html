@@ -5,30 +5,31 @@
   <title>miri, miri-py and the MIRI Standard</title>
   <meta name="claude:search" content="What the MIRI Standard is, what miri-py does with it, and how scoring a wheel against the standard works as a guardrail. Covers miri score, the dogfood gate and the release gate.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="../../assets/style.css">
-  <script src="../../assets/theme.js"></script>
-  <script src="../../assets/toc.js" defer></script>
+  <link rel="stylesheet" href="../../assets/style.css?v=a0ebe259">
+  <script src="../../assets/theme.js?v=98ef8f9b"></script>
+  <script src="../../assets/toc.js?v=fec358bd" defer></script>
 </head>
 <body>
   <!-- Built from src/pages/tools/miri/index.md. Do not edit: change the source and run `make build`. -->
   <a class="skip" href="#main">Skip to the content</a>
   <header class="site">
-    <a class="brand" href="../../index.html"><img src="../../assets/logo.svg" alt="EDLC home" width="132" height="30"></a>
+    <a class="brand" href="../../index.html"><img src="../../assets/logo.svg?v=a0eb0f45" alt="EDLC home" width="132" height="30"></a>
     <nav aria-label="Sections">
       <ul>
         <li><a href="../../index.html">Home</a></li>
-        <li><a href="../../lifecycle/index.html">Lifecycle</a></li>
-        <li><a href="../../guardrails/index.html">Guardrails</a></li>
+        <li><a href="../../changelog/index.html">Changelog <span class="tag new">new</span></a></li>
+        <li><a href="../../lifecycle/index.html">Lifecycle <span class="tag updated">updated</span></a></li>
+        <li><a href="../../guardrails/index.html">Guardrails <span class="tag updated">updated</span></a></li>
         <li><a href="../../skills/index.html">Skills</a></li>
         <li><a href="../../mcp/index.html">MCP servers</a></li>
         <li><a href="../../testing/index.html">Testing</a></li>
         <li><a href="../../lessons/index.html">Lessons</a></li>
         <li><a href="../../tools/index.html" aria-current="true">Tools</a>
           <ul>
-            <li><a href="../../tools/python/index.html">Python</a></li>
-            <li><a href="../../tools/house-rules/index.html">house-rules</a></li>
-            <li><a href="../../tools/our-checks/index.html">Our checks</a></li>
-            <li><a href="../../tools/miri/index.html" aria-current="page">miri</a></li>
+            <li><a href="../../tools/python/index.html">Python <span class="tag new">new</span></a></li>
+            <li><a href="../../tools/house-rules/index.html">house-rules <span class="tag updated">updated</span></a></li>
+            <li><a href="../../tools/our-checks/index.html">Our checks <span class="tag updated">updated</span></a></li>
+            <li><a href="../../tools/miri/index.html" aria-current="page">miri <span class="tag updated">updated</span></a></li>
             <li><a href="../../tools/arghos/index.html">arghos</a></li>
             <li><a href="../../tools/wayfinder/index.html">wayfinder</a></li>
             <li><a href="../../tools/ast-grep/index.html">ast-grep</a></li>
@@ -85,19 +86,19 @@
 <h2 id="miri-as-a-guardrail">miri as a guardrail</h2>
 <p>miri scores other projects, and it also gates its own repository and its sister tools.</p>
     <dl class="entry">
-      <dt>In miri-py's CI</dt><dd>A dogfood step builds miri-py's wheel and scores it twice. The step asserts a conformance of 98 with 64 points assessed. When examples run, it asserts 99 with 74 points assessed. Both runs must show a health score of 99.8 and no MUST failure. Both runs also report the grade &quot;undetermined&quot;, and the step expects that grade. In the default run, three MUST checks need the package's code to run and go unassessed. In the second run, one MUST check still needs a previous release, and miri-py has not published one.</dd>
+      <dt>In miri-py's CI</dt><dd>A dogfood step builds miri-py's wheel and scores it twice. The step asserts a conformance of 98 with 53 points assessed. When examples run, it asserts 98 with 63 points assessed. Both runs must show a health score of 99.8 and no MUST failure. Both runs also report the grade &quot;undetermined&quot;, and the step expects that grade. In the default run, three MUST checks need the package's code to run and go unassessed. In the second run, one MUST check still needs a previous release, which this step does not give it. A separate step, <code>make compare-release</code>, compares the wheel with the last release.</dd>
       <dt>For house-rules</dt><dd>The house-rules workflow builds the house-rules wheel with miri, scores it with its examples run and fails on any MUST failure or a score below 98.</dd>
       <dt>At release</dt><dd>The release workflow builds with <code>miri build --attest --verify</code>. A MUST failure ends that build. The attestation binds the conformance claim to the wheel's contents, and anyone who installs the wheel can check the claim against it.</dd>
       <dt>For sister tools</dt><dd>arghos and wayfinder each have a <code>make miri</code> target that builds the wheel and scores it as a report, without failing the build. On December 21, 2026, wayfinder recorded a score of 19 and eleven failing MUST checks. Those checks suit a library that agents import, and wayfinder is a tool that people and agents drive.</dd>
     </dl>
 <h2 id="what-is-not-built-yet">What is not built yet</h2>
-<p><span class="tag proposal">proposal</span> The MIRI-MCP family is proposed. According to wayfinder's own notes, miri cannot yet check another tool's command line, and wayfinder's plan to gate on MIRI-CLI waits for that. miri-py is private, and wayfinder's CI cannot install it yet. Until it can, wayfinder's score runs on a developer's machine.</p>
+<p><span class="tag proposal">proposal</span> The MIRI-MCP family is proposed. According to wayfinder's own notes, miri cannot yet check another tool's command line, and wayfinder's plan to gate on MIRI-CLI waits for that. wayfinder's score still runs only on a developer's machine. That choice dates from when miri-py was private and wayfinder's CI could not install it. miri-py is public now, so CI could run the score.</p>
     <section class="sources">
       <h2 id="sources">Sources</h2>
       <ul>
         <li><code>CLAUDE.md</code> (what the project is, the linter side), <code>docs/project/miri-families.md</code>, <code>plugins/miri/README.md</code></li>
         <li><code>make/lint.mk</code> (target <code>sync-checks</code>), <code>src/miri_py/features/score/engine/</code></li>
-        <li><code>.github/workflows/ci.yml</code> (dogfood step), <code>.github/workflows/house-rules.yml</code> (job <code>score</code>), <code>.github/workflows/release.yml</code></li>
+        <li><code>.github/workflows/ci.yml</code> (dogfood step, read on December 30, 2026), <code>.github/workflows/house-rules.yml</code> (job <code>score</code>), <code>.github/workflows/release.yml</code></li>
         <li><code>miri --help</code> and <code>get_registry().active()</code>, run on December 24, 2026</li>
         <li>MIRI Standard: <code>README.md</code>; wayfinder: <code>docs/development/miri-score.md</code>; arghos: <code>Makefile</code></li>
       </ul>
@@ -106,9 +107,9 @@
   </main>
   <footer class="site">
     <p>Questions, corrections or ideas? Reach out at <a href="mailto:miri@patitur.com">miri@patitur.com</a>, or see <a href="../../contribute/index.html">how to contribute</a>.</p>
-    <p>EDLC, a first draft. Every page ends with its sources. Tags: <span class="tag runs">runs</span> today, <span class="tag proposal">proposal</span> not built, <span class="tag convention">convention</span> written but unchecked.</p>
+    <p>EDLC, a first draft. Every page ends with its sources. Tags: <span class="tag runs">runs</span> today, <span class="tag proposal">proposal</span> not built, <span class="tag convention">convention</span> written but unchecked. <span class="tag new">new</span> and <span class="tag updated">updated</span> mark what the <a href="../../changelog/index.html">latest update</a> added or changed.</p>
     <p class="analytics" hidden>We count visits with Google Analytics if you allow it. <button type="button">Change your choice</button></p>
   </footer>
-  <script src="../../assets/analytics.js" data-id="G-1WT5BL504P" data-host="miri-whl.github.io"></script>
+  <script src="../../assets/analytics.js?v=8db92df4" data-id="G-1WT5BL504P" data-host="miri-whl.github.io"></script>
 </body>
 </html>

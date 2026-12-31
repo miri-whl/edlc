@@ -5,30 +5,31 @@
   <title>The tools, and how they fit together</title>
   <meta name="claude:search" content="An overview of the tools behind EDLC: the standard tools we build on and the tools we wrote. It shows how they connect and links a page for each.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="../assets/style.css">
-  <script src="../assets/theme.js"></script>
-  <script src="../assets/toc.js" defer></script>
+  <link rel="stylesheet" href="../assets/style.css?v=a0ebe259">
+  <script src="../assets/theme.js?v=98ef8f9b"></script>
+  <script src="../assets/toc.js?v=fec358bd" defer></script>
 </head>
 <body>
   <!-- Built from src/pages/tools/index.md. Do not edit: change the source and run `make build`. -->
   <a class="skip" href="#main">Skip to the content</a>
   <header class="site">
-    <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="EDLC home" width="132" height="30"></a>
+    <a class="brand" href="../index.html"><img src="../assets/logo.svg?v=a0eb0f45" alt="EDLC home" width="132" height="30"></a>
     <nav aria-label="Sections">
       <ul>
         <li><a href="../index.html">Home</a></li>
-        <li><a href="../lifecycle/index.html">Lifecycle</a></li>
-        <li><a href="../guardrails/index.html">Guardrails</a></li>
+        <li><a href="../changelog/index.html">Changelog <span class="tag new">new</span></a></li>
+        <li><a href="../lifecycle/index.html">Lifecycle <span class="tag updated">updated</span></a></li>
+        <li><a href="../guardrails/index.html">Guardrails <span class="tag updated">updated</span></a></li>
         <li><a href="../skills/index.html">Skills</a></li>
         <li><a href="../mcp/index.html">MCP servers</a></li>
         <li><a href="../testing/index.html">Testing</a></li>
         <li><a href="../lessons/index.html">Lessons</a></li>
         <li><a href="../tools/index.html" aria-current="page">Tools</a>
           <ul>
-            <li><a href="../tools/python/index.html">Python</a></li>
-            <li><a href="../tools/house-rules/index.html">house-rules</a></li>
-            <li><a href="../tools/our-checks/index.html">Our checks</a></li>
-            <li><a href="../tools/miri/index.html">miri</a></li>
+            <li><a href="../tools/python/index.html">Python <span class="tag new">new</span></a></li>
+            <li><a href="../tools/house-rules/index.html">house-rules <span class="tag updated">updated</span></a></li>
+            <li><a href="../tools/our-checks/index.html">Our checks <span class="tag updated">updated</span></a></li>
+            <li><a href="../tools/miri/index.html">miri <span class="tag updated">updated</span></a></li>
             <li><a href="../tools/arghos/index.html">arghos</a></li>
             <li><a href="../tools/wayfinder/index.html">wayfinder</a></li>
             <li><a href="../tools/ast-grep/index.html">ast-grep</a></li>
@@ -48,14 +49,14 @@
 <h2 id="tools-we-wrote">Tools we wrote</h2>
     <ul class="cards">
       <li><a href="house-rules/index.html">house-rules</a>: a small runner that holds ast-grep rules at a ceiling per rule, with hooks for Claude Code. Go straight to its <a href="house-rules/python/index.html">Python rules</a> or the <a href="house-rules/patterns/index.html">code patterns</a>.</li>
-      <li><a href="our-checks/index.html">Checks we wrote for one codebase</a>: the custom checks on a large Python service, and the bugs that led to some of them.</li>
+      <li><a href="our-checks/index.html">Checks we wrote for one codebase</a> <span class="tag updated">updated</span>: the custom checks on a large Python service, and the bugs that led to some of them.</li>
       <li><a href="miri/index.html">miri and the MIRI Standard</a>: a standard for metadata that ships inside a Python wheel, and the tool that generates it and scores a wheel against it.</li>
       <li><a href="arghos/index.html">arghos</a>: free checks for prose that we run on our documentation, plus a paid editorial panel.</li>
       <li><a href="wayfinder/index.html">wayfinder</a>: measures how many clicks and seconds a web app takes to show a user an answer.</li>
     </ul>
 <h2 id="standard-tools-we-build-on">Standard tools we build on</h2>
     <ul class="cards">
-      <li><a href="python/index.html">Python tools</a>: Ruff lints and formats, mypy checks types, and pyright covers what mypy leaves out.</li>
+      <li><a href="python/index.html">Python tools</a> <span class="tag new">new</span>: Ruff lints and formats, mypy checks types, and pyright covers what mypy leaves out.</li>
       <li><a href="ast-grep/index.html">ast-grep</a> matches code by its structure from short YAML rules. It is the engine under house-rules.</li>
       <li><strong>pytest</strong> runs the tests, including the tests that hold the package layout.</li>
       <li><a href="claude-code/index.html">Claude Code</a> is the coding agent. Its hooks run our checks inside the agent's loop, and its skills carry the steps that take judgment.</li>
@@ -133,9 +134,9 @@
   </main>
   <footer class="site">
     <p>Questions, corrections or ideas? Reach out at <a href="mailto:miri@patitur.com">miri@patitur.com</a>, or see <a href="../contribute/index.html">how to contribute</a>.</p>
-    <p>EDLC, a first draft. Every page ends with its sources. Tags: <span class="tag runs">runs</span> today, <span class="tag proposal">proposal</span> not built, <span class="tag convention">convention</span> written but unchecked.</p>
+    <p>EDLC, a first draft. Every page ends with its sources. Tags: <span class="tag runs">runs</span> today, <span class="tag proposal">proposal</span> not built, <span class="tag convention">convention</span> written but unchecked. <span class="tag new">new</span> and <span class="tag updated">updated</span> mark what the <a href="../changelog/index.html">latest update</a> added or changed.</p>
     <p class="analytics" hidden>We count visits with Google Analytics if you allow it. <button type="button">Change your choice</button></p>
   </footer>
-  <script src="../assets/analytics.js" data-id="G-1WT5BL504P" data-host="miri-whl.github.io"></script>
+  <script src="../assets/analytics.js?v=8db92df4" data-id="G-1WT5BL504P" data-host="miri-whl.github.io"></script>
 </body>
 </html>
