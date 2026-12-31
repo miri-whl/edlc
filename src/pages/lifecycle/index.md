@@ -63,11 +63,11 @@ A hook tells the agent that a result is wrong. A [skill](../skills/index.html) h
 
 ## MCP servers in the loop
 
-An [MCP server](../mcp/index.html) gives the agent tools for a step, such as a browser to check a page or the metadata of an installed package. A server that edits files needs care, because the released edit hook watches only the agent's built-in tools. The Stop hook, the commit hook and CI look at the files themselves, so they still catch the change. The [Serena page](../mcp/serena/index.html) shows how miri-py closed that gap.
+An [MCP server](../mcp/index.html) gives the agent tools for a step, such as a browser to check a page or the metadata of an installed package. A server that edits files needs care, because an edit hook watches only the tools its settings name. The Stop hook, the commit hook and CI look at the files themselves, so they still catch the change. The [Serena page](../mcp/serena/index.html) shows how miri-py closed that gap.
 
 ## 1. An edit lands
 
-Claude Code runs `house-rules hook edit` after every `Edit`, `Write` or `MultiEdit` call, and it scans the edited file twice: once as it is now and once as `HEAD` has it. It complains only when a rule's count in that file went up, or when the edit added a bare `# ast-grep-ignore` that names no rule. A file with twelve old findings that gains a thirteenth is reported, and a file whose old findings stay put is left alone.
+Claude Code runs `house-rules hook edit` after every `Edit`, `Write` or `MultiEdit` call. In miri-py it also runs after an edit through Serena. The hook scans the edited file twice: once as it is now and once as `HEAD` has it. It complains only when a rule's count in that file went up, or when the edit added a bare `# ast-grep-ignore` that names no rule. A file with twelve old findings that gains a thirteenth is reported, and a file whose old findings stay put is left alone.
 
 A complaint is exit code 2, and Claude Code hands the message to the model while the edit is still fresh. The edit has already been made when the hook runs. This step gives feedback, and the later steps do the enforcing.
 
@@ -77,7 +77,7 @@ When Claude Code ends a turn, `house-rules hook stop` runs if any file under the
 
 ```
 poetry run basedpyright
-poetry run python scripts/isinstance_audit.py --ceiling 215
+poetry run python scripts/isinstance_audit.py --ceiling 99
 ```
 
 A failure exits 2, and the turn goes on so the agent can fix it. A second failure in a row lets the turn end. A failure the agent cannot fix therefore never holds the session forever. That isinstance ceiling must match the one CI holds, and a test in `tests/unit/test_house_rules_gate.py` fails when the two differ.
@@ -94,20 +94,21 @@ Two make targets repeat CI's gates on the developer's machine. `make audits` run
 
 ## 5. A pull request
 
-The CI workflow runs one job with fifteen gates after the install steps. Each gate is one command, and most hold a number that may only move one way.
+The CI workflow runs one job with sixteen gates after the install steps. Each gate is one command, and most hold a number that may only move one way.
 
 {% call table("Gate", "Command or number") %}
 Lint and format | `ruff format --check` and `ruff check` over `src/` and `miri-framework/src/`
 Tests | pytest in parallel, coverage at least 65 per cent
+Public names | `make compare-release`: none removed since the last release unless accepted
 Dogfood | build miri-py's wheel and score it; the scores are pinned
 Types | mypy at a ceiling of 0 errors
 House rules | `house-rules check --format github`, with `--base` on a pull request
-Index-position literals | ceiling 32
+Index-position literals | ceiling 29
 Tests the types already answer | basedpyright at 0
-isinstance on untyped values | ceiling 215
+isinstance on untyped values | ceiling 99
 File size | every source file under the length the team agreed on; ours is 700 lines
 Constants nobody imports | 0
-Check ids | every literal resolves; 0 in source, ceiling 268 in tests
+Check ids | every literal resolves; 0 in source, ceiling 267 in tests
 Docs | `mkdocs build --strict`
 Declarative rules | a floor of 49, which may only rise
 Import direction | the framework never imports the product

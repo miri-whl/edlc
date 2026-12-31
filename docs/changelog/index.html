@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Changelog: what is new on the site</title>
+  <meta name="claude:search" content="What changed on the EDLC site: new pages, updated facts and moved addresses, newest first. Pills across the site mark what the latest update added or changed.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../assets/style.css?v=a0ebe259">
+  <script src="../assets/theme.js?v=98ef8f9b"></script>
+  <script src="../assets/toc.js?v=fec358bd" defer></script>
+</head>
+<body>
+  <!-- Built from src/pages/changelog/index.md. Do not edit: change the source and run `make build`. -->
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="site">
+    <a class="brand" href="../index.html"><img src="../assets/logo.svg?v=a0eb0f45" alt="EDLC home" width="132" height="30"></a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../changelog/index.html" aria-current="page">Changelog <span class="tag new">new</span></a></li>
+        <li><a href="../lifecycle/index.html">Lifecycle <span class="tag updated">updated</span></a></li>
+        <li><a href="../guardrails/index.html">Guardrails <span class="tag updated">updated</span></a></li>
+        <li><a href="../skills/index.html">Skills</a></li>
+        <li><a href="../mcp/index.html">MCP servers</a></li>
+        <li><a href="../testing/index.html">Testing</a></li>
+        <li><a href="../lessons/index.html">Lessons</a></li>
+        <li><a href="../tools/index.html">Tools</a></li>
+        <li><a href="../contribute/index.html">Contribute</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main">
+<h1>Changelog</h1>
+<p class="lede">The site keeps changing as we measure more and our tools move on. This page lists each update, newest first. Across the site, <span class="tag new">new</span> marks what the latest update added and <span class="tag updated">updated</span> marks what it changed, until the next update.</p>
+<h2 id="december-30-2026">December 30, 2026</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Kind</th><th>What changed</th></tr></thead>
+        <tbody>
+          <tr><td>New page</td><td><a href="../lessons/named-values/index.html">Name the values you return</a>: two swapped counts that strict type checking accepts, and which fixes stop the swap</td></tr>
+          <tr><td>New page</td><td><a href="../lessons/ratchets/index.html">Keep a ratchet honest</a>: how a baseline that covered the wrong code let two checks pass whatever changed</td></tr>
+          <tr><td>New page</td><td><a href="../tools/our-checks/index.html">Checks we wrote for one codebase</a>: the custom checks on a large Python service, and the bugs behind some of them</td></tr>
+          <tr><td>New page</td><td><a href="../tools/python/pyright/index.html">pyright and basedpyright</a>: the type checkers that cover what mypy leaves out</td></tr>
+          <tr><td>New page</td><td>This changelog. Pills mark what the latest update added or changed</td></tr>
+          <tr><td>New guardrail</td><td><a href="../guardrails/index.html#behaviour-and-conformance">No public name removed by accident</a>: CI compares each build with the last release</td></tr>
+          <tr><td>New rules</td><td><a href="../tools/house-rules/python/tuple-record/index.html"><code>tuple-record</code></a> and <a href="../tools/house-rules/python/complex-function/index.html"><code>complex-function</code></a>, which come in the next house-rules release</td></tr>
+          <tr><td>Updated</td><td>The <a href="../tools/house-rules/index.html">house-rules</a>, <a href="../guardrails/index.html">Guardrails</a>, <a href="../lifecycle/index.html">Lifecycle</a>, <a href="../tools/house-rules/patterns/index.html">Patterns</a>, <a href="../tools/miri/index.html">miri</a> and <a href="../mcp/serena/index.html">Serena</a> pages match house-rules 0.3.0 and miri-py as of December 30</td></tr>
+          <tr><td>Updated</td><td>The <a href="../tools/house-rules/python/index.html">Python rules</a> are listed in tables</td></tr>
+          <tr><td>Moved</td><td>Ruff and mypy are now with pyright under <a href="../tools/python/index.html">Python tools</a>. The old addresses still work</td></tr>
+        </tbody>
+      </table>
+    </div>
+<h2 id="december-29-2026">December 29, 2026</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Kind</th><th>What changed</th></tr></thead>
+        <tbody>
+          <tr><td>New page</td><td><a href="../lessons/commonality/index.html">Commonality</a>: how to find copied code, decide what to merge and keep the public API as it is</td></tr>
+          <tr><td>New page</td><td><a href="../lessons/commonality/detector-test/index.html">Testing eight clone detectors</a>, with the copies and a script to run</td></tr>
+          <tr><td>Updated</td><td>The <a href="../lessons/index.html">lessons</a> are split into pages, one theme to a page</td></tr>
+        </tbody>
+      </table>
+    </div>
+<h2 id="december-28-2026">December 28, 2026</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Kind</th><th>What changed</th></tr></thead>
+        <tbody>
+          <tr><td>Updated</td><td>The <a href="../tools/house-rules/patterns/index.html#small-files">file length limit</a> is a number each team picks for itself</td></tr>
+          <tr><td>Site</td><td>Visits are counted with Google Analytics, and only after a reader allows it</td></tr>
+        </tbody>
+      </table>
+    </div>
+<h2 id="december-27-2026">December 27, 2026</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Kind</th><th>What changed</th></tr></thead>
+        <tbody>
+          <tr><td>New page</td><td><a href="../mcp/index.html">MCP servers</a>: the servers our agents call, and how often</td></tr>
+          <tr><td>New page</td><td><a href="../mcp/serena/index.html">Serena</a>: how an agent edits Python by symbol</td></tr>
+          <tr><td>New page</td><td><a href="../contribute/index.html">How to contribute</a></td></tr>
+          <tr><td>Updated</td><td>The <a href="../index.html">home page</a> says what EDLC means</td></tr>
+        </tbody>
+      </table>
+    </div>
+<h2 id="december-26-2026">December 26, 2026</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Kind</th><th>What changed</th></tr></thead>
+        <tbody>
+          <tr><td>New pages</td><td><a href="../skills/index.html">Skills</a>, with a page on <a href="../skills/falsify/index.html">/falsify</a> and one on <a href="../skills/sharing/index.html">sharing skills</a></td></tr>
+          <tr><td>New pages</td><td><a href="../tools/house-rules/python/index.html">One page for each Python rule</a>, with a drawing of the bug it stops</td></tr>
+          <tr><td>Updated</td><td>The pages match house-rules 0.2.0, and every figure is redrawn as a metro map</td></tr>
+          <tr><td>Site</td><td>A light and dark switch, and a list of the sections on each page</td></tr>
+        </tbody>
+      </table>
+    </div>
+<h2 id="december-25-2026">December 25, 2026</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Kind</th><th>What changed</th></tr></thead>
+        <tbody>
+          <tr><td>New site</td><td>The first draft: <a href="../lifecycle/index.html">Lifecycle</a>, <a href="../guardrails/index.html">Guardrails</a>, <a href="../testing/index.html">Testing</a>, <a href="../lessons/index.html">Lessons</a> and <a href="../tools/index.html">Tools</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <section class="sources">
+      <h2 id="sources">Sources</h2>
+      <ul>
+        <li>EDLC: <code>src/changes.toml</code>, and the <a href="https://github.com/miri-whl/edlc/commits/main">git history</a> for the updates before December 30, 2026</li>
+      </ul>
+    </section>
+
+  </main>
+  <footer class="site">
+    <p>Questions, corrections or ideas? Reach out at <a href="mailto:miri@patitur.com">miri@patitur.com</a>, or see <a href="../contribute/index.html">how to contribute</a>.</p>
+    <p>EDLC, a first draft. Every page ends with its sources. Tags: <span class="tag runs">runs</span> today, <span class="tag proposal">proposal</span> not built, <span class="tag convention">convention</span> written but unchecked. <span class="tag new">new</span> and <span class="tag updated">updated</span> mark what the <a href="../changelog/index.html">latest update</a> added or changed.</p>
+    <p class="analytics" hidden>We count visits with Google Analytics if you allow it. <button type="button">Change your choice</button></p>
+  </footer>
+  <script src="../assets/analytics.js?v=8db92df4" data-id="G-1WT5BL504P" data-host="miri-whl.github.io"></script>
+</body>
+</html>

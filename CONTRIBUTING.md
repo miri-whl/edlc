@@ -23,9 +23,26 @@ We edit `src/`, and `make build` renders it into `docs/` with Jinja and Markdown
    repository, put the repository's name first: `wayfinder: README.md`.
 6. Each `##` heading gets an id from its words, and `src/static/assets/toc.js` builds the "On this page" list from
    them. To keep an address when the words change, write the id: `## The loop, and what goes in it { #the-loop }`.
-7. Link the new page from its section's index page, then run `make build`.
+7. Link the new page from its section's index page.
+8. Add it to the changelog, as the next section shows, then run `make build`.
 
 A link in a page's content is relative to that page, `../` per level. `make links` finds the ones that lead nowhere.
+
+## The changelog and the pills
+
+`src/changes.toml` lists every update to the site, newest first. It makes the Changelog page and decides where the
+"New" and "Updated" pills go:
+
+1. Start an `[[update]]` at the top with today's date, or add to today's if there is one.
+2. Put each new page's folder in `pages`. The page then gets a pill in the sidebar. The build fails when a Markdown page is in no
+   update.
+3. Put a page whose content changed enough to read again in `updated`. It gets an "Updated" pill.
+4. Write a line in `changes` for each thing a reader would want to know about.
+5. For something smaller than a page, such as a new entry or table row, write `{{ new("2026-12-30") }}` or
+   `{{ updated("2026-12-30") }}` beside it, with the date of its update.
+
+Only the newest update has pills. When a newer one goes on top, the build drops the old pills, so nobody removes them by
+hand. Fixing a typo needs no entry.
 
 ## Rules for the content
 
@@ -39,7 +56,8 @@ A link in a page's content is relative to that page, `../` per level. `make link
   and `https://github.com/miri-whl/miri-standard`.
   The contact address, set in `src/site.toml`, is the one exception. Use that shared address and never a person's own.
 - Do not copy what can be generated. `make rules` writes the pages under `src/pages/tools/house-rules/python/` from a house-rules
-  release, so edit the rule in miri-py and not the page here. For a new release, change `RULES_TAG` in `make/rules.mk` and run it again.
+  release, so edit the rule in miri-py and not the page here. For a new release, change `RULES_TAG` in `make/rules.mk` and run it again. A rule that no release has yet is listed under
+  `NEXT` in `scripts/python_rules.py`. The page for `complex-function` there is written by hand.
 
 ## Checking a page
 
@@ -77,6 +95,7 @@ works inside each cell:
 | Macro | What it makes |
 |---|---|
 | `tag` | A claim's status |
+| `new`, `updated` | A pill for what the latest update added or changed |
 | `status`, `sources` | The box at the top of a page, and the section that ends it |
 | `table`, `entry`, `cards` | A table, a catalogue entry and a grid of cards |
 | `figure` | The frame of a figure |

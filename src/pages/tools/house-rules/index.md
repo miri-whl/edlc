@@ -1,6 +1,6 @@
 ---
 title: house-rules: ast-grep rules held at a ceiling
-description: How house-rules turns ast-grep rules into a gate with per-rule ceilings that only fall. Covers the ten rules miri-py runs, the hooks, CI and adoption in another repo.
+description: How house-rules turns ast-grep rules into a gate with per-rule ceilings that only fall. Covers the twelve rules miri-py runs, the hooks, CI and adoption in another repo.
 ---
 
 # house-rules: ast-grep rules held at a ceiling
@@ -8,7 +8,7 @@ description: How house-rules turns ast-grep rules into a gate with per-rule ceil
 house-rules is a small runner around ast-grep. It turns a folder of YAML rules into a gate. It counts what each rule finds and holds each count at a ceiling that may only fall. Its verdict is the same after an agent's edit, at a commit and in CI.
 
 {% call status() %}
-{{ tag("runs") }} Measured on December 26, 2026 with house-rules 0.2.0. That release pins ast-grep 0.51.4. miri-py, arghos and wayfinder each have a `house-rules.toml`.
+{{ tag("runs") }} Measured on December 30, 2026. The latest release is house-rules 0.3.0, which pins ast-grep 0.51.4. miri-py runs the newer code on its `main` branch. miri-py, arghos and wayfinder each have a `house-rules.toml`.
 {% endcall %}
 
 ## The rules and the patterns { #rules-and-patterns }
@@ -42,25 +42,29 @@ Before house-rules, miri-py kept one Python script per audit, each with its own 
 `house-rules hook edit|stop` | The two agent hooks, which read Claude Code's event format.
 {% endcall %}
 
-This is `house-rules rules` on miri-py, run on December 26, 2026:
+This is `house-rules rules` on miri-py, run on December 30, 2026:
 
 ```
 RULE                       ORIGIN   STATE  CEILING  COUNT  REVISION
-any-in-annotation          shipped  on     10       10     1
-bare-container-annotation  shipped  on     34       34     1
-enum-no-str-alias          shipped  on     7        7      1
-isinstance-shape-test      shipped  on     108      108    1
-nested-if-in-loop          shipped  on     3        3      1
+any-in-annotation          shipped  on     1        1      1
+bare-container-annotation  shipped  on     0        0      1
+enum-no-str-alias          shipped  on     0        0      1
+isinstance-shape-test      shipped  on     0        0      1
+nested-if-in-loop          shipped  on     0        0      1
 raw-json-dict              shipped  on     0        0      1
-record-spill               shipped  on     72       72     1
-state-compare              shipped  on     8        8      1
+record-spill               shipped  on     0        0      1
+state-compare              shipped  on     0        0      1
 state-write                shipped  on     0        0      1
+tuple-record               shipped  on     91       91     1
+complex-function           shipped  on     0        0      1
 outcome-status-compare     local    on     0        0      1
 ```
 
-Nine rules ship in the wheel, and miri-py adds one of its own from `.house-rules/rules/`. miri-py kept that rule when `state-compare` arrived, because it also catches a bare name compared with `OutcomeStatus`. It is also the repository's working example of a local rule. Each rule exists because a type checker reports success on the code it flags.
+Four days earlier, `isinstance-shape-test` stood at 108 and `record-spill` at 72. Both are now at 0.
 
-Two more groups of commands are on a branch and not in a release yet. `house-rules serena` sets up the Serena MCP server and the hooks around it. `house-rules refactor` lists the uses of a name, shows a class's family tree and moves a file. The [Serena page](../../mcp/serena/index.html) describes both.
+Nine of these rules are in release 0.3.0. `tuple-record` and `complex-function` come in the [next release](python/index.html#next-release). miri-py adds one rule of its own from `.house-rules/rules/`. miri-py kept that rule when `state-compare` arrived, because it also catches a bare name compared with `OutcomeStatus`. It is also the repository's working example of a local rule. Each rule exists because a type checker reports success on the code it flags.
+
+Release 0.3.0 added two more groups of commands, each behind an optional extra. `house-rules serena` sets up the Serena MCP server and the hooks around it. `house-rules refactor` lists the uses of a name, shows a class's family tree and moves a file. The [Serena page](../../mcp/serena/index.html) describes both.
 
 ## Inside one check
 
@@ -94,8 +98,8 @@ A ceiling holds two numbers per rule, both written by `house-rules baseline`:
 
 ```
 [ceilings]
-bare-container-annotation = { count = 34, revision = 1 }
-nested-if-in-loop = { count = 3, revision = 1 }
+any-in-annotation = { count = 1, revision = 1 }
+tuple-record = { count = 91, revision = 1 }
 ```
 
 The count makes the ratchet. When it falls, `check` still passes and prints the command that lowers the ceiling, and the lower number goes into the same pull request. A count that rises fails, whatever the rule's severity.
@@ -115,13 +119,13 @@ Some modules break a rule because breaking it is their job. In miri-py, `[exempt
 
 ## Adopting it in another repository
 
-1. Install it pinned to a release tag: `house-rules @ git+https://github.com/miri-whl/miri-py.git@house-rules-v0.2.0#subdirectory=house-rules`.
+1. Install it pinned to a release tag: `house-rules @ git+https://github.com/miri-whl/miri-py.git@house-rules-v0.3.0#subdirectory=house-rules`.
 2. Write `house-rules.toml` with the repository's `paths`, and `exclude` for generated code.
 3. Record today's counts with `house-rules baseline`, and commit the config file alone so the reviewer sees the starting point.
 4. Gate it in CI with `house-rules check --format github`, adding `--base origin/<target>` on pull requests and a checkout that fetches full history.
 5. If the repository uses Claude Code, add `house-rules hook edit` on `PostToolUse` and `house-rules hook stop` on `Stop`.
 
-arghos and wayfinder followed these steps. Their configs record nine rules each. wayfinder holds seven of them at zero, and arghos holds five at zero. The [lifecycle page](../../lifecycle/index.html) gives the steps for a later upgrade.
+arghos and wayfinder followed these steps. Their configs record nine rules each. wayfinder holds seven of them at zero, and arghos holds six. arghos has moved to 0.3.0, and wayfinder is still on 0.2.0. The [lifecycle page](../../lifecycle/index.html) gives the steps for a later upgrade.
 
 ## What the rules cannot see
 
@@ -131,6 +135,6 @@ ast-grep reads syntax, one file at a time, and that sets the limits. A rule know
 `house-rules/pyproject.toml`, `house-rules/src/house_rules/manifest.json`, `house-rules/src/house_rules/docs/` (`commands.md`, `configuration.md`, `ignore-comments.md`, `claude-code-hooks.md`, `upgrading.md`), `house-rules/CHANGELOG.md`
 `house-rules.toml`, `.house-rules/rules/`, `tests/unit/test_house_rules_gate.py`
 `docs/project/house-rules/explained.md`, sections 2, 6, 7, 8 and 9 (at commit `58d07bd`)
-`house-rules --help` and `house-rules rules`, run on December 26, 2026
-arghos: `house-rules.toml`; wayfinder: `house-rules.toml`
+`house-rules --help` and `house-rules rules`, run on December 30, 2026 on a clean copy of miri-py's `main` (commit `352b6cd`)
+arghos and wayfinder: `house-rules.toml` and `pyproject.toml`, read on December 30, 2026
 {% endcall %}

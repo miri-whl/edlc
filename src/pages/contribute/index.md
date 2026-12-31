@@ -27,8 +27,9 @@ You need git, make, and Python 3.11 or newer. The first command that builds the 
 2. Run `make hooks` once. Git then checks your work at each commit and push.
 3. Run `make site` and open the address it prints.
 4. Edit the page under `src/pages/`. Pages are written in Markdown.
-5. Run `make build` and refresh the browser.
-6. Commit `src/` and `docs/` together, push, and open a pull request.
+5. Say what changed in `src/changes.toml`. That file makes the [changelog](../changelog/index.html) and places the "New" and "Updated" pills.
+6. Run `make build` and refresh the browser.
+7. Commit `src/` and `docs/` together, push, and open a pull request.
 
 For a large change, open an issue first, so that nobody spends a week on a page we can't use.
 

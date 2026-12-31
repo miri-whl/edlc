@@ -1,0 +1,115 @@
+# What changed on the site, newest update first. This file makes the
+# Changelog page and places every "new" and "updated" pill.
+#
+# Start a new [[update]] at the top for each update. Only the newest one gets
+# pills, so the older ones lose theirs at the next build. For a second change
+# on the same day, add to that day's update.
+#
+# `pages` lists the pages the update added, by folder. The build fails when a
+# Markdown page is in no update. `updated` lists the pages whose content
+# changed enough to read again. They get an "updated" pill, also when `pages`
+# has them too. `changes` is what a reader sees: the kind of
+# change, " | " and the words, in Markdown. Links start from the changelog
+# page. To put a pill on something smaller than a page, write
+# {{ new("<date of the update>") }} or {{ updated("<date>") }} beside it.
+
+[[update]]
+date = 2026-12-30
+pages = [
+    "changelog",
+    "lessons/named-values",
+    "lessons/ratchets",
+    "tools/house-rules/python/complex-function",
+    "tools/our-checks",
+    "tools/python",
+    "tools/python/pyright",
+]
+updated = [
+    "guardrails",
+    "lifecycle",
+    "mcp/serena",
+    "tools/house-rules",
+    "tools/house-rules/patterns",
+    "tools/house-rules/python",
+    "tools/miri",
+    "tools/our-checks",
+]
+changes = [
+    "New page | [Name the values you return](../lessons/named-values/index.html): two swapped counts that strict type checking accepts, and which fixes stop the swap",
+    "New page | [Keep a ratchet honest](../lessons/ratchets/index.html): how a baseline that covered the wrong code let two checks pass whatever changed",
+    "New page | [Checks we wrote for one codebase](../tools/our-checks/index.html): the custom checks on a large Python service, and the bugs behind some of them",
+    "New page | [pyright and basedpyright](../tools/python/pyright/index.html): the type checkers that cover what mypy leaves out",
+    "New page | This changelog. Pills mark what the latest update added or changed",
+    "New guardrail | [No public name removed by accident](../guardrails/index.html#behaviour-and-conformance): CI compares each build with the last release",
+    "New rules | [`tuple-record`](../tools/house-rules/python/tuple-record/index.html) and [`complex-function`](../tools/house-rules/python/complex-function/index.html), which come in the next house-rules release",
+    "Updated | The [house-rules](../tools/house-rules/index.html), [Guardrails](../guardrails/index.html), [Lifecycle](../lifecycle/index.html), [Patterns](../tools/house-rules/patterns/index.html), [miri](../tools/miri/index.html) and [Serena](../mcp/serena/index.html) pages match house-rules 0.3.0 and miri-py as of December 30",
+    "Updated | The [Python rules](../tools/house-rules/python/index.html) are listed in tables",
+    "Moved | Ruff and mypy are now with pyright under [Python tools](../tools/python/index.html). The old addresses still work",
+]
+
+[[update]]
+date = 2026-12-29
+pages = [
+    "lessons/one-check",
+    "lessons/checks-that-run",
+    "lessons/writing-rules",
+    "lessons/trusting-results",
+    "lessons/commonality",
+    "lessons/commonality/detector-test",
+]
+changes = [
+    "New page | [Commonality](../lessons/commonality/index.html): how to find copied code, decide what to merge and keep the public API as it is",
+    "New page | [Testing eight clone detectors](../lessons/commonality/detector-test/index.html), with the copies and a script to run",
+    "Updated | The [lessons](../lessons/index.html) are split into pages, one theme to a page",
+]
+
+[[update]]
+date = 2026-12-28
+pages = []
+changes = [
+    "Updated | The [file length limit](../tools/house-rules/patterns/index.html#small-files) is a number each team picks for itself",
+    "Site | Visits are counted with Google Analytics, and only after a reader allows it",
+]
+
+[[update]]
+date = 2026-12-27
+pages = ["mcp", "mcp/serena", "contribute"]
+changes = [
+    "New page | [MCP servers](../mcp/index.html): the servers our agents call, and how often",
+    "New page | [Serena](../mcp/serena/index.html): how an agent edits Python by symbol",
+    "New page | [How to contribute](../contribute/index.html)",
+    "Updated | The [home page](../index.html) says what EDLC means",
+]
+
+[[update]]
+date = 2026-12-26
+pages = ["skills", "skills/falsify", "skills/sharing"]
+changes = [
+    "New pages | [Skills](../skills/index.html), with a page on [/falsify](../skills/falsify/index.html) and one on [sharing skills](../skills/sharing/index.html)",
+    "New pages | [One page for each Python rule](../tools/house-rules/python/index.html), with a drawing of the bug it stops",
+    "Updated | The pages match house-rules 0.2.0, and every figure is redrawn as a metro map",
+    "Site | A light and dark switch, and a list of the sections on each page",
+]
+
+[[update]]
+date = 2026-12-25
+pages = [
+    "",
+    "guardrails",
+    "lessons",
+    "lifecycle",
+    "testing",
+    "tools",
+    "tools/arghos",
+    "tools/ast-grep",
+    "tools/claude-code",
+    "tools/house-rules",
+    "tools/house-rules/patterns",
+    "tools/miri",
+    "tools/python/mypy",
+    "tools/python/ruff",
+    "tools/wayfinder",
+]
+changes = [
+    "New site | The first draft: [Lifecycle](../lifecycle/index.html), [Guardrails](../guardrails/index.html), [Testing](../testing/index.html), [Lessons](../lessons/index.html) and [Tools](../tools/index.html)",
+]

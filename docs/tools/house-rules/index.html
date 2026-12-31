@@ -3,37 +3,38 @@
 <head>
   <meta charset="utf-8">
   <title>house-rules: ast-grep rules held at a ceiling</title>
-  <meta name="claude:search" content="How house-rules turns ast-grep rules into a gate with per-rule ceilings that only fall. Covers the ten rules miri-py runs, the hooks, CI and adoption in another repo.">
+  <meta name="claude:search" content="How house-rules turns ast-grep rules into a gate with per-rule ceilings that only fall. Covers the twelve rules miri-py runs, the hooks, CI and adoption in another repo.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="../../assets/style.css">
-  <script src="../../assets/theme.js"></script>
-  <script src="../../assets/toc.js" defer></script>
+  <link rel="stylesheet" href="../../assets/style.css?v=a0ebe259">
+  <script src="../../assets/theme.js?v=98ef8f9b"></script>
+  <script src="../../assets/toc.js?v=fec358bd" defer></script>
 </head>
 <body>
   <!-- Built from src/pages/tools/house-rules/index.md. Do not edit: change the source and run `make build`. -->
   <a class="skip" href="#main">Skip to the content</a>
   <header class="site">
-    <a class="brand" href="../../index.html"><img src="../../assets/logo.svg" alt="EDLC home" width="132" height="30"></a>
+    <a class="brand" href="../../index.html"><img src="../../assets/logo.svg?v=a0eb0f45" alt="EDLC home" width="132" height="30"></a>
     <nav aria-label="Sections">
       <ul>
         <li><a href="../../index.html">Home</a></li>
-        <li><a href="../../lifecycle/index.html">Lifecycle</a></li>
-        <li><a href="../../guardrails/index.html">Guardrails</a></li>
+        <li><a href="../../changelog/index.html">Changelog <span class="tag new">new</span></a></li>
+        <li><a href="../../lifecycle/index.html">Lifecycle <span class="tag updated">updated</span></a></li>
+        <li><a href="../../guardrails/index.html">Guardrails <span class="tag updated">updated</span></a></li>
         <li><a href="../../skills/index.html">Skills</a></li>
         <li><a href="../../mcp/index.html">MCP servers</a></li>
         <li><a href="../../testing/index.html">Testing</a></li>
         <li><a href="../../lessons/index.html">Lessons</a></li>
         <li><a href="../../tools/index.html" aria-current="true">Tools</a>
           <ul>
-            <li><a href="../../tools/python/index.html">Python</a></li>
-            <li><a href="../../tools/house-rules/index.html" aria-current="page">house-rules</a>
+            <li><a href="../../tools/python/index.html">Python <span class="tag new">new</span></a></li>
+            <li><a href="../../tools/house-rules/index.html" aria-current="page">house-rules <span class="tag updated">updated</span></a>
               <ul>
-                <li><a href="../../tools/house-rules/python/index.html">Python</a></li>
-                <li><a href="../../tools/house-rules/patterns/index.html">Patterns</a></li>
+                <li><a href="../../tools/house-rules/python/index.html">Python <span class="tag updated">updated</span></a></li>
+                <li><a href="../../tools/house-rules/patterns/index.html">Patterns <span class="tag updated">updated</span></a></li>
               </ul>
             </li>
-            <li><a href="../../tools/our-checks/index.html">Our checks</a></li>
-            <li><a href="../../tools/miri/index.html">miri</a></li>
+            <li><a href="../../tools/our-checks/index.html">Our checks <span class="tag updated">updated</span></a></li>
+            <li><a href="../../tools/miri/index.html">miri <span class="tag updated">updated</span></a></li>
             <li><a href="../../tools/arghos/index.html">arghos</a></li>
             <li><a href="../../tools/wayfinder/index.html">wayfinder</a></li>
             <li><a href="../../tools/ast-grep/index.html">ast-grep</a></li>
@@ -49,7 +50,7 @@
 <h1>house-rules: ast-grep rules held at a ceiling</h1>
 <p class="lede">house-rules is a small runner around ast-grep. It turns a folder of YAML rules into a gate. It counts what each rule finds and holds each count at a ceiling that may only fall. Its verdict is the same after an agent's edit, at a commit and in CI.</p>
     <div class="status">
-      <p><span class="tag runs">runs</span> Measured on December 26, 2026 with house-rules 0.2.0. That release pins ast-grep 0.51.4. miri-py, arghos and wayfinder each have a <code>house-rules.toml</code>.</p>
+      <p><span class="tag runs">runs</span> Measured on December 30, 2026. The latest release is house-rules 0.3.0, which pins ast-grep 0.51.4. miri-py runs the newer code on its <code>main</code> branch. miri-py, arghos and wayfinder each have a <code>house-rules.toml</code>.</p>
     </div>
 <h2 id="rules-and-patterns">The rules and the patterns</h2>
     <ul class="cards">
@@ -81,21 +82,24 @@
         </tbody>
       </table>
     </div>
-<p>This is <code>house-rules rules</code> on miri-py, run on December 26, 2026:</p>
+<p>This is <code>house-rules rules</code> on miri-py, run on December 30, 2026:</p>
 <pre><code>RULE                       ORIGIN   STATE  CEILING  COUNT  REVISION
-any-in-annotation          shipped  on     10       10     1
-bare-container-annotation  shipped  on     34       34     1
-enum-no-str-alias          shipped  on     7        7      1
-isinstance-shape-test      shipped  on     108      108    1
-nested-if-in-loop          shipped  on     3        3      1
+any-in-annotation          shipped  on     1        1      1
+bare-container-annotation  shipped  on     0        0      1
+enum-no-str-alias          shipped  on     0        0      1
+isinstance-shape-test      shipped  on     0        0      1
+nested-if-in-loop          shipped  on     0        0      1
 raw-json-dict              shipped  on     0        0      1
-record-spill               shipped  on     72       72     1
-state-compare              shipped  on     8        8      1
+record-spill               shipped  on     0        0      1
+state-compare              shipped  on     0        0      1
 state-write                shipped  on     0        0      1
+tuple-record               shipped  on     91       91     1
+complex-function           shipped  on     0        0      1
 outcome-status-compare     local    on     0        0      1
 </code></pre>
-<p>Nine rules ship in the wheel, and miri-py adds one of its own from <code>.house-rules/rules/</code>. miri-py kept that rule when <code>state-compare</code> arrived, because it also catches a bare name compared with <code>OutcomeStatus</code>. It is also the repository's working example of a local rule. Each rule exists because a type checker reports success on the code it flags.</p>
-<p>Two more groups of commands are on a branch and not in a release yet. <code>house-rules serena</code> sets up the Serena MCP server and the hooks around it. <code>house-rules refactor</code> lists the uses of a name, shows a class's family tree and moves a file. The <a href="../../mcp/serena/index.html">Serena page</a> describes both.</p>
+<p>Four days earlier, <code>isinstance-shape-test</code> stood at 108 and <code>record-spill</code> at 72. Both are now at 0.</p>
+<p>Nine of these rules are in release 0.3.0. <code>tuple-record</code> and <code>complex-function</code> come in the <a href="python/index.html#next-release">next release</a>. miri-py adds one rule of its own from <code>.house-rules/rules/</code>. miri-py kept that rule when <code>state-compare</code> arrived, because it also catches a bare name compared with <code>OutcomeStatus</code>. It is also the repository's working example of a local rule. Each rule exists because a type checker reports success on the code it flags.</p>
+<p>Release 0.3.0 added two more groups of commands, each behind an optional extra. <code>house-rules serena</code> sets up the Serena MCP server and the hooks around it. <code>house-rules refactor</code> lists the uses of a name, shows a class's family tree and moves a file. The <a href="../../mcp/serena/index.html">Serena page</a> describes both.</p>
 <h2 id="inside-one-check">Inside one check</h2>
     <figure>
       <div class="scroll">
@@ -126,8 +130,8 @@ outcome-status-compare     local    on     0        0      1
 <h2 id="ceilings-and-revisions">Ceilings and revisions</h2>
 <p>A ceiling holds two numbers per rule, both written by <code>house-rules baseline</code>:</p>
 <pre><code>[ceilings]
-bare-container-annotation = { count = 34, revision = 1 }
-nested-if-in-loop = { count = 3, revision = 1 }
+any-in-annotation = { count = 1, revision = 1 }
+tuple-record = { count = 91, revision = 1 }
 </code></pre>
 <p>The count makes the ratchet. When it falls, <code>check</code> still passes and prints the command that lowers the ceiling, and the lower number goes into the same pull request. A count that rises fails, whatever the rule's severity.</p>
 <p>The revision keeps an upgrade visible. A release that makes a rule find more raises its revision, and <code>check</code> then fails until someone re-baselines. That re-baseline goes into its own pull request with the version change that caused it.</p>
@@ -146,13 +150,13 @@ nested-if-in-loop = { count = 3, revision = 1 }
 <p>Some modules break a rule because breaking it is their job. In miri-py, <code>[exempt]</code> lists the modules where foreign JSON enters for <code>isinstance-shape-test</code>, and the two modules that declare the JSON aliases for <code>raw-json-dict</code>. A single deliberate line takes a named comment instead, <code># ast-grep-ignore: &lt;rule id&gt;</code>. ast-grep drops a suppressed finding without a word, so house-rules scans the file again with the comment switched off and lists what it hid. A bare comment that names no rule fails the check wherever it is.</p>
 <h2 id="adopting-it-in-another-repository">Adopting it in another repository</h2>
 <ol>
-<li>Install it pinned to a release tag: <code>house-rules @ git+https://github.com/miri-whl/miri-py.git@house-rules-v0.2.0#subdirectory=house-rules</code>.</li>
+<li>Install it pinned to a release tag: <code>house-rules @ git+https://github.com/miri-whl/miri-py.git@house-rules-v0.3.0#subdirectory=house-rules</code>.</li>
 <li>Write <code>house-rules.toml</code> with the repository's <code>paths</code>, and <code>exclude</code> for generated code.</li>
 <li>Record today's counts with <code>house-rules baseline</code>, and commit the config file alone so the reviewer sees the starting point.</li>
 <li>Gate it in CI with <code>house-rules check --format github</code>, adding <code>--base origin/&lt;target&gt;</code> on pull requests and a checkout that fetches full history.</li>
 <li>If the repository uses Claude Code, add <code>house-rules hook edit</code> on <code>PostToolUse</code> and <code>house-rules hook stop</code> on <code>Stop</code>.</li>
 </ol>
-<p>arghos and wayfinder followed these steps. Their configs record nine rules each. wayfinder holds seven of them at zero, and arghos holds five at zero. The <a href="../../lifecycle/index.html">lifecycle page</a> gives the steps for a later upgrade.</p>
+<p>arghos and wayfinder followed these steps. Their configs record nine rules each. wayfinder holds seven of them at zero, and arghos holds six. arghos has moved to 0.3.0, and wayfinder is still on 0.2.0. The <a href="../../lifecycle/index.html">lifecycle page</a> gives the steps for a later upgrade.</p>
 <h2 id="what-the-rules-cannot-see">What the rules cannot see</h2>
 <p>ast-grep reads syntax, one file at a time, and that sets the limits. A rule knows an enum only by its naming style, cannot tell a guard clause from a real decision, and cannot use a fact from another file. A rule that needs any of those belongs in a type checker, a test or an import contract. The <a href="../python/mypy/index.html">mypy page</a> proposes a mypy plugin for the house rules that need real types.</p>
     <section class="sources">
@@ -161,17 +165,17 @@ nested-if-in-loop = { count = 3, revision = 1 }
         <li><code>house-rules/pyproject.toml</code>, <code>house-rules/src/house_rules/manifest.json</code>, <code>house-rules/src/house_rules/docs/</code> (<code>commands.md</code>, <code>configuration.md</code>, <code>ignore-comments.md</code>, <code>claude-code-hooks.md</code>, <code>upgrading.md</code>), <code>house-rules/CHANGELOG.md</code></li>
         <li><code>house-rules.toml</code>, <code>.house-rules/rules/</code>, <code>tests/unit/test_house_rules_gate.py</code></li>
         <li><code>docs/project/house-rules/explained.md</code>, sections 2, 6, 7, 8 and 9 (at commit <code>58d07bd</code>)</li>
-        <li><code>house-rules --help</code> and <code>house-rules rules</code>, run on December 26, 2026</li>
-        <li>arghos: <code>house-rules.toml</code>; wayfinder: <code>house-rules.toml</code></li>
+        <li><code>house-rules --help</code> and <code>house-rules rules</code>, run on December 30, 2026 on a clean copy of miri-py's <code>main</code> (commit <code>352b6cd</code>)</li>
+        <li>arghos and wayfinder: <code>house-rules.toml</code> and <code>pyproject.toml</code>, read on December 30, 2026</li>
       </ul>
     </section>
 
   </main>
   <footer class="site">
     <p>Questions, corrections or ideas? Reach out at <a href="mailto:miri@patitur.com">miri@patitur.com</a>, or see <a href="../../contribute/index.html">how to contribute</a>.</p>
-    <p>EDLC, a first draft. Every page ends with its sources. Tags: <span class="tag runs">runs</span> today, <span class="tag proposal">proposal</span> not built, <span class="tag convention">convention</span> written but unchecked.</p>
+    <p>EDLC, a first draft. Every page ends with its sources. Tags: <span class="tag runs">runs</span> today, <span class="tag proposal">proposal</span> not built, <span class="tag convention">convention</span> written but unchecked. <span class="tag new">new</span> and <span class="tag updated">updated</span> mark what the <a href="../../changelog/index.html">latest update</a> added or changed.</p>
     <p class="analytics" hidden>We count visits with Google Analytics if you allow it. <button type="button">Change your choice</button></p>
   </footer>
-  <script src="../../assets/analytics.js" data-id="G-1WT5BL504P" data-host="miri-whl.github.io"></script>
+  <script src="../../assets/analytics.js?v=8db92df4" data-id="G-1WT5BL504P" data-host="miri-whl.github.io"></script>
 </body>
 </html>

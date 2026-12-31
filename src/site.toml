@@ -6,6 +6,7 @@ contact = "miri@patitur.com"
 
 nav = [
     { path = "", label = "Home" },
+    { path = "changelog", label = "Changelog" },
     { path = "lifecycle", label = "Lifecycle" },
     { path = "guardrails", label = "Guardrails" },
     { path = "skills", label = "Skills" },

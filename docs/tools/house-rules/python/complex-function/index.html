@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>complex-function: a house rule for Python</title>
+  <meta name="claude:search" content="The house rule complex-function: why a linter's complexity limit lets new complex functions in, how the rule counts them instead, how to turn it on, and how to fix a finding.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../../../../assets/style.css?v=a0ebe259">
+  <script src="../../../../assets/theme.js?v=98ef8f9b"></script>
+  <script src="../../../../assets/toc.js?v=fec358bd" defer></script>
+</head>
+<body>
+  <!-- Built from src/pages/tools/house-rules/python/complex-function/index.md. Do not edit: change the source and run `make build`. -->
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="site">
+    <a class="brand" href="../../../../index.html"><img src="../../../../assets/logo.svg?v=a0eb0f45" alt="EDLC home" width="132" height="30"></a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="../../../../index.html">Home</a></li>
+        <li><a href="../../../../changelog/index.html">Changelog <span class="tag new">new</span></a></li>
+        <li><a href="../../../../lifecycle/index.html">Lifecycle <span class="tag updated">updated</span></a></li>
+        <li><a href="../../../../guardrails/index.html">Guardrails <span class="tag updated">updated</span></a></li>
+        <li><a href="../../../../skills/index.html">Skills</a></li>
+        <li><a href="../../../../mcp/index.html">MCP servers</a></li>
+        <li><a href="../../../../testing/index.html">Testing</a></li>
+        <li><a href="../../../../lessons/index.html">Lessons</a></li>
+        <li><a href="../../../../tools/index.html" aria-current="true">Tools</a>
+          <ul>
+            <li><a href="../../../../tools/python/index.html">Python <span class="tag new">new</span></a></li>
+            <li><a href="../../../../tools/house-rules/index.html" aria-current="true">house-rules <span class="tag updated">updated</span></a>
+              <ul>
+                <li><a href="../../../../tools/house-rules/python/index.html" aria-current="true">Python <span class="tag updated">updated</span></a></li>
+                <li><a href="../../../../tools/house-rules/patterns/index.html">Patterns <span class="tag updated">updated</span></a></li>
+              </ul>
+            </li>
+            <li><a href="../../../../tools/our-checks/index.html">Our checks <span class="tag updated">updated</span></a></li>
+            <li><a href="../../../../tools/miri/index.html">miri <span class="tag updated">updated</span></a></li>
+            <li><a href="../../../../tools/arghos/index.html">arghos</a></li>
+            <li><a href="../../../../tools/wayfinder/index.html">wayfinder</a></li>
+            <li><a href="../../../../tools/ast-grep/index.html">ast-grep</a></li>
+            <li><a href="../../../../tools/claude-code/index.html">Claude Code</a></li>
+          </ul>
+        </li>
+        <li><a href="../../../../contribute/index.html">Contribute</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main">
+    <p class="crumbs"><a href="../../../../index.html">Home</a> / <a href="../../../../tools/index.html">Tools</a> / <a href="../../../../tools/house-rules/index.html">house-rules</a> / <a href="../../../../tools/house-rules/python/index.html">Python</a> / <span aria-current="page">complex-function</span></p>
+<h1><code>complex-function</code></h1>
+<p class="lede">A function with more paths through it than the limit the repository sets.</p>
+    <div class="status">
+      <p><span class="tag runs">runs</span> Merged in house-rules and run in miri-py's CI. It comes in the next release, so 0.3.0 does not have it. Severity: warning. Revision: 1.</p>
+    </div>
+<p>house-rules prints this message beside each finding, here for a function named <code>shipping_days</code>:</p>
+<blockquote>
+<p>shipping_days has a complexity of 11, above 10. Give its parts functions of their own.</p>
+</blockquote>
+<h2 id="why-it-s-a-rule">Why it's a rule</h2>
+<p>Complexity is the number of paths through a function. Each path needs a test, and a reader has to hold them all at once.</p>
+<p>Ruff can already limit complexity with its rule C901. That limit has to be as high as the worst function you have, or the build fails on old code. Every new function below the worst one then passes. This rule counts the complex functions and holds the count at a <a href="../../../../guardrails/index.html#how-a-ceiling-works">ceiling</a>, so a new one fails even when a worse one already exists.</p>
+    <figure>
+      <div class="scroll">
+      <svg class="map" viewBox="0 0 736 200" role="img" aria-labelledby="figure-1-title figure-1-desc">
+        <title id="figure-1-title">What each limit lets through</title>
+        <desc id="figure-1-desc">Two bars show the complexity of two functions. The old function reaches 18. The new function reaches 11. A line at 18 marks Ruff's limit, set at the worst function, and neither bar crosses it. A line at 10 marks the house rule's threshold, and both bars cross it, so the count goes from 1 to 2.</desc>
+        <path class="map-axis" d="M430 34V162M654 34V162"/>
+<text class="mid" x="430" y="24">threshold: 10</text>
+<text class="mid" x="654" y="24">Ruff's limit: 18</text>
+<text class="name end" x="136" y="71">Old function</text>
+<rect class="map-chip types" x="150" y="46" width="504" height="40" rx="6"/>
+<text class="name mid" x="290" y="71">complexity 18</text>
+<text class="name end" x="136" y="131">New function</text>
+<rect class="map-chip rules" x="150" y="106" width="308" height="40" rx="6"/>
+<text class="name mid" x="290" y="131">complexity 11</text>
+<text class="mid" x="430" y="186">over 10: two functions, and the ceiling is 1</text>
+      </svg>
+      </div>
+      <figcaption>Figure 1. Ruff's limit sits at the worst function, so the new one passes. The house rule counts two functions above 10 where its ceiling allows one.</figcaption>
+    </figure>
+<p>We ran both tools on this case. Ruff, with its limit at 18, printed &quot;All checks passed!&quot;. <code>house-rules check</code> failed with <code>complex-function: 2 of 1 (over-ceiling)</code>.</p>
+<h2 id="what-it-finds">What it finds</h2>
+<p>It counts complexity as Ruff counts it. A function starts at 1, and each of these adds 1:</p>
+<ul>
+<li>an <code>if</code>, an <code>elif</code>, a <code>for</code>, a <code>while</code> or an <code>except</code></li>
+<li>a <code>case</code>, except a last one that matches anything</li>
+<li>the <code>else</code> of a <code>try</code></li>
+<li>a function defined inside it, which also adds its own branches</li>
+</ul>
+<p>A function counts when its number is above the threshold. One exactly at the threshold does not.</p>
+<p class="verdict bug">Flagged</p>
+<pre><code class="language-python"># Complexity 11: eight countries, two options, and 1 to start.
+def shipping_days(country: str, express: bool, weekend: bool) -&gt; int:
+    if country == &quot;US&quot;:
+        days = 3
+    elif country == &quot;CA&quot;:
+        days = 5
+    elif country == &quot;MX&quot;:
+        days = 6
+    elif country == &quot;GB&quot;:
+        days = 7
+    elif country == &quot;FR&quot;:
+        days = 8
+    elif country == &quot;DE&quot;:
+        days = 8
+    elif country == &quot;JP&quot;:
+        days = 10
+    elif country == &quot;AU&quot;:
+        days = 12
+    else:
+        days = 15
+    if express:
+        days = days // 2
+    if weekend:
+        days += 1
+    return days
+</code></pre>
+<h2 id="turn-it-on">Turn it on</h2>
+<p>The rule is off until a repository sets a threshold:</p>
+<ol>
+<li>
+<p>Add the threshold to <code>house-rules.toml</code>. Ruff's own default is 10.</p>
+<pre><code class="language-toml">[complexity]
+threshold = 10
+</code></pre>
+</li>
+<li>
+<p>Run <code>house-rules baseline complex-function</code>. It records how many functions are above the threshold today.</p>
+</li>
+<li>
+<p>Commit both.</p>
+</li>
+</ol>
+<p>After that, <code>check</code> fails when a change adds a complex function, and it says to lower the ceiling when one is split. If you change the threshold, run <code>baseline</code> again.</p>
+<p>miri-py turned it on with 19 such functions on December 28, 2026. By December 30 it had none.</p>
+<h2 id="how-to-fix-a-finding">How to fix a finding</h2>
+<p>Give each part of the work a function with a name of its own. A chain of <code>if</code> tests on one value can become a table:</p>
+<p class="verdict fix">Left alone</p>
+<pre><code class="language-python"># Complexity 3.
+DAYS = {&quot;US&quot;: 3, &quot;CA&quot;: 5, &quot;MX&quot;: 6, &quot;GB&quot;: 7, &quot;FR&quot;: 8, &quot;DE&quot;: 8, &quot;JP&quot;: 10, &quot;AU&quot;: 12}
+ELSEWHERE = 15
+
+
+def shipping_days(country: str, express: bool, weekend: bool) -&gt; int:
+    days = DAYS.get(country, ELSEWHERE)
+    if express:
+        days = days // 2
+    if weekend:
+        days += 1
+    return days
+</code></pre>
+<p>Both versions gave the same answer for all 36 inputs we tried.</p>
+<h2 id="when-a-finding-is-deliberate">When a finding is deliberate</h2>
+<p>Don't split a function only to lower the number. A <code>match</code> with one short <code>case</code> for each kind can be clearer whole. Mark that function with <code># ast-grep-ignore: complex-function</code> on the line above its <code>def</code>. The finding is then listed and not counted.</p>
+<p>The editor's config from <code>house-rules config</code> leaves this rule out. ast-grep only finds the functions, and the runner does the counting.</p>
+<nav class="near" aria-label="Other rules">
+<a href="../tuple-record/index.html">Previous: <code>tuple-record</code></a>
+</nav>
+    <section class="sources">
+      <h2 id="sources">Sources</h2>
+      <ul>
+        <li>miri-py at commit <code>352b6cd</code>: <a href="https://github.com/miri-whl/miri-py/blob/352b6cdd2406297f1a5b308ee54d1436a322e396/house-rules/src/house_rules/complexity.py"><code>complexity.py</code></a>, <a href="https://github.com/miri-whl/miri-py/blob/352b6cdd2406297f1a5b308ee54d1436a322e396/house-rules/src/house_rules/measured/complex-function.yml"><code>complex-function.yml</code></a>, <a href="https://github.com/miri-whl/miri-py/blob/352b6cdd2406297f1a5b308ee54d1436a322e396/house-rules/src/house_rules/docs/configuration.md#hold-the-number-of-complex-functions"><code>configuration.md</code></a>, and the git history of <code>house-rules.toml</code> for the counts</li>
+        <li>The samples on this page, run with Ruff and house-rules on December 30, 2026</li>
+      </ul>
+    </section>
+
+  </main>
+  <footer class="site">
+    <p>Questions, corrections or ideas? Reach out at <a href="mailto:miri@patitur.com">miri@patitur.com</a>, or see <a href="../../../../contribute/index.html">how to contribute</a>.</p>
+    <p>EDLC, a first draft. Every page ends with its sources. Tags: <span class="tag runs">runs</span> today, <span class="tag proposal">proposal</span> not built, <span class="tag convention">convention</span> written but unchecked. <span class="tag new">new</span> and <span class="tag updated">updated</span> mark what the <a href="../../../../changelog/index.html">latest update</a> added or changed.</p>
+    <p class="analytics" hidden>We count visits with Google Analytics if you allow it. <button type="button">Change your choice</button></p>
+  </footer>
+  <script src="../../../../assets/analytics.js?v=8db92df4" data-id="G-1WT5BL504P" data-host="miri-whl.github.io"></script>
+</body>
+</html>

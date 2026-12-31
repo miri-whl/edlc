@@ -8,7 +8,7 @@ description: The skills and commands our coding agents use, how they pair with h
 A skill is a file of instructions that a coding agent loads when a task fits it. We use skills for the work no script can judge, such as shaping a design or attacking a claim, and we back them with hooks wherever a script can check the result.
 
 {% call status() %}
-{{ tag("runs") }} Every skill and command on this page is checked into one of our repositories, as counted on December 26, 2026. {{ tag("convention") }} applies to all of them in one sense: the agent may skip a skill.
+{{ tag("runs") }} Every skill and command on this page is checked into one of our repositories, as counted on December 30, 2026. {{ tag("convention") }} applies to all of them in one sense: the agent may skip a skill.
 {% endcall %}
 
 ## Skills and hooks work as a pair { #skills-and-hooks }
@@ -46,16 +46,16 @@ Settle a claim | [`/falsify`](falsify/index.html) | Nothing automatic. The repor
 Commit | `/commit-cmd` | The commit hook, then CI
 {% endcall %}
 
-The newest pair is for refactoring, on a branch in miri-py. The `serena-refactor` skill explains when to use Serena, and a guard hook refuses an edit that goes around it. We added the hook because the skill alone was not enough. The [Serena page](../mcp/serena/index.html) tells that story.
+The newest pair is for refactoring, in miri-py and arghos. The `serena-refactor` skill explains when to use Serena, and a guard hook refuses an edit that goes around it. We added the hook because the skill alone was not enough. The [Serena page](../mcp/serena/index.html) tells that story.
 
 The [lifecycle page](../lifecycle/index.html) shows the same steps with every gate, and the [Claude Code page](../tools/claude-code/index.html) explains how the hooks are wired.
 
 ## What the four repositories hold { #what-the-repositories-hold }
 
 {% call table("Repository", "Skills", "In its plugin", "Commands", "Agents", "house-rules hooks") %}
-miri-py | 12 | 2 | 22 | 2 | yes
+miri-py | 13 | 2 | 22 | 2 | yes
 MIRI Standard | 7 | 0 | 1 | 0 | no
-arghos | 1 | 2 | 2 | 0 | yes
+arghos | 2 | 2 | 2 | 0 | yes
 wayfinder | 6 | 2 | 7 | 2 | no
 {% endcall %}
 

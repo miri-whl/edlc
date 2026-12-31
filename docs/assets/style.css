@@ -18,6 +18,9 @@
   --accent: light-dark(#09658B, #10ADED);  /* the logo's L tile (#10ADED), darkened for light mode */
   --run: light-dark(#1a7f37, #3fb950);
   --proposal: light-dark(#9a6700, #d29922);
+  --new: light-dark(#1a7f37, #238636);
+  --updated: light-dark(#09658b, #1b6fb3);
+  --pill-ink: #ffffff;
   --fig-fill: light-dark(#eef3f9, #1b2430);
   --fig-strong: light-dark(#dbe7f5, #23344a);
 
@@ -239,6 +242,30 @@ h3 {
 
 .tag.convention {
   color: var(--muted);
+}
+
+/* What the latest update added or changed: a filled pill, so it doesn't read as a claim's status. */
+
+.tag.new,
+.tag.updated {
+  padding: 0.2em 0.6em;
+  border: 0;
+  border-radius: 999px;
+  background: var(--new);
+  color: var(--pill-ink);
+  font-size: 0.75rem;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: none;
+  vertical-align: 0.1em;
+}
+
+.tag.updated {
+  background: var(--updated);
+}
+
+header.site .tag {
+  font-size: 0.68rem;
 }
 
 code,

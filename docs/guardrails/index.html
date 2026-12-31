@@ -5,20 +5,21 @@
   <title>Guardrails: the catalogue</title>
   <meta name="claude:search" content="A catalogue of the guardrails that run today: the bug or risk each one stops, where it runs, how it is enforced and the evidence that it works. Proposed guardrails are listed apart.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="../assets/style.css">
-  <script src="../assets/theme.js"></script>
-  <script src="../assets/toc.js" defer></script>
+  <link rel="stylesheet" href="../assets/style.css?v=a0ebe259">
+  <script src="../assets/theme.js?v=98ef8f9b"></script>
+  <script src="../assets/toc.js?v=fec358bd" defer></script>
 </head>
 <body>
   <!-- Built from src/pages/guardrails/index.md. Do not edit: change the source and run `make build`. -->
   <a class="skip" href="#main">Skip to the content</a>
   <header class="site">
-    <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="EDLC home" width="132" height="30"></a>
+    <a class="brand" href="../index.html"><img src="../assets/logo.svg?v=a0eb0f45" alt="EDLC home" width="132" height="30"></a>
     <nav aria-label="Sections">
       <ul>
         <li><a href="../index.html">Home</a></li>
-        <li><a href="../lifecycle/index.html">Lifecycle</a></li>
-        <li><a href="../guardrails/index.html" aria-current="page">Guardrails</a></li>
+        <li><a href="../changelog/index.html">Changelog <span class="tag new">new</span></a></li>
+        <li><a href="../lifecycle/index.html">Lifecycle <span class="tag updated">updated</span></a></li>
+        <li><a href="../guardrails/index.html" aria-current="page">Guardrails <span class="tag updated">updated</span></a></li>
         <li><a href="../skills/index.html">Skills</a></li>
         <li><a href="../mcp/index.html">MCP servers</a></li>
         <li><a href="../testing/index.html">Testing</a></li>
@@ -32,7 +33,7 @@
 <h1>Guardrails: the catalogue</h1>
 <p class="lede">Each guardrail on this page runs today. For each one the entry gives the bug or risk it stops, where it runs, how it is enforced and the evidence behind it.</p>
     <div class="status">
-      <p><span class="tag runs">runs</span> Every entry above the last section ran green on miri-py on December 24, 2026. Each one held the number shown. The house rules were measured again on December 26, with house-rules 0.2.0. The last section lists the guardrails that are proposed and not yet built.</p>
+      <p><span class="tag runs">runs</span> Every entry above the last section ran green in miri-py's CI on December 30, 2026. Each one held the number shown. The last section lists the guardrails that are proposed and not yet built.</p>
     </div>
 <h2 id="how-a-ceiling-works">How a ceiling works</h2>
 <p>Most of these guardrails hold a number. Such a number is usually a ceiling: the most findings the check allows. The count may fall below its ceiling and never rise above it. When the count falls, the pull request that earned the drop also lowers the ceiling. With a ceiling, a repo can adopt a rule that its old code breaks hundreds of times. From the day of adoption the number only goes down.</p>
@@ -63,7 +64,7 @@
       <dt>Stops</dt><dd>type errors reaching <code>main</code>.</dd>
       <dt>Runs</dt><dd>the commit hook and CI, over both source trees.</dd>
       <dt>Enforced by</dt><dd>a CI step with a ceiling of 0 errors.</dd>
-      <dt>Evidence</dt><dd>mypy was once switched off at 392 errors &quot;until type errors are fixed&quot;. When it came back on, 209 of its 378 errors turned out to be false, because the Pydantic plugin was not enabled. After the fix the ceiling fell to 0, on September 19, 2026. On December 24 mypy reported no issues in 414 source files.</dd>
+      <dt>Evidence</dt><dd>mypy was once switched off at 392 errors &quot;until type errors are fixed&quot;. When it came back on, 209 of its 378 errors turned out to be false, because the Pydantic plugin was not enabled. After the fix the ceiling fell to 0, on September 19, 2026. On December 30 mypy reported no issues in 390 source files.</dd>
     </dl>
     <h3>Tests the types already answer</h3>
     <dl class="entry">
@@ -76,29 +77,29 @@
     <dl class="entry">
       <dt>Stops</dt><dd>raw JSON walked by hand. Each reader re-checks the shape of a value typed <code>Any</code> or <code>JsonValue</code>.</dd>
       <dt>Runs</dt><dd>the Stop hook, <code>make audits</code> and CI.</dd>
-      <dt>Enforced by</dt><dd><code>scripts/isinstance_audit.py --ceiling 215</code>. The script asks basedpyright for the declared type of every tested value.</dd>
-      <dt>Evidence</dt><dd>the count was 336 at the start of the type sweep on December 23, 2026, and it holds at 215.</dd>
+      <dt>Enforced by</dt><dd><code>scripts/isinstance_audit.py --ceiling 99</code>. The script asks basedpyright for the declared type of every tested value.</dd>
+      <dt>Evidence</dt><dd>the count was 336 at the start of the type sweep on December 23, 2026, and it was down to 99 a week later.</dd>
     </dl>
     <h3>The house rules</h3>
     <dl class="entry">
       <dt>Stops</dt><dd>patterns that type checkers accept without a word, such as a bare <code>dict</code> annotation or a string constant set to an enum member.</dd>
       <dt>Runs</dt><dd>five points: the edit, the end of a turn, the commit, <code>make audits</code> and CI.</dd>
-      <dt>Enforced by</dt><dd><code>house-rules check</code>, ten ast-grep rules, nine shipped and one of miri-py's own, each held at a ceiling in <code>house-rules.toml</code>.</dd>
-      <dt>Evidence</dt><dd>every rule has a test file of code it must accept and code it must flag. The <a href="../tools/house-rules/index.html">house-rules page</a> covers the tool, and the <a href="../tools/house-rules/python/index.html">rule catalogue</a> links to a page for each rule. The next two entries describe the newest rules.</dd>
+      <dt>Enforced by</dt><dd><code>house-rules check</code>, twelve rules, eleven from house-rules and one of miri-py's own, each held at a ceiling in <code>house-rules.toml</code>.</dd>
+      <dt>Evidence</dt><dd>each ast-grep rule has a test file of code it must accept and code it must flag. Ten of the twelve counts are at 0. The <a href="../tools/house-rules/index.html">house-rules page</a> covers the tool, and the <a href="../tools/house-rules/python/index.html">rule catalogue</a> links to a page for each rule. The next two entries describe the state rules.</dd>
     </dl>
     <h3>State compared from outside its holder</h3>
     <dl class="entry">
       <dt>Stops</dt><dd>a new state that old code does not know about. Each outside comparison, such as <code>job.status in {Status.DONE, Status.FAILED}</code>, repeats part of the list of states. A state added later is missed in every copy, and the type checker reports nothing.</dd>
       <dt>Runs</dt><dd>the same five points as the other house rules.</dd>
-      <dt>Enforced by</dt><dd>the house rule <a href="../tools/house-rules/python/state-compare/index.html"><code>state-compare</code></a>, a warning held at a ceiling of 8. It covers fields named <code>status</code>, <code>state</code> or <code>phase</code>. An object that reads its own state is never flagged.</dd>
-      <dt>Evidence</dt><dd>the rule has a test file, and it counted 8 comparisons in miri-py on December 26, 2026.</dd>
+      <dt>Enforced by</dt><dd>the house rule <a href="../tools/house-rules/python/state-compare/index.html"><code>state-compare</code></a>, a warning held at 0. It covers fields named <code>status</code>, <code>state</code> or <code>phase</code>. An object that reads its own state is never flagged.</dd>
+      <dt>Evidence</dt><dd>the rule has a test file, and it counted 8 comparisons in miri-py on December 26, 2026. All 8 were gone by December 30.</dd>
     </dl>
     <h3>State set from outside its holder</h3>
     <dl class="entry">
       <dt>Stops</dt><dd>a write that skips the object's own transition method. Whatever else that method does, such as releasing a lease, then never happens.</dd>
       <dt>Runs</dt><dd>the same five points as the other house rules.</dd>
       <dt>Enforced by</dt><dd>the house rule <a href="../tools/house-rules/python/state-write/index.html"><code>state-write</code></a>, a warning held at 0. It finds a plain assignment, <code>setattr</code>, <code>object.__setattr__</code>, <code>replace</code> and <code>model_copy</code> on the same three field names. An object that sets its own state is never flagged.</dd>
-      <dt>Evidence</dt><dd>the rule has a test file with a case for each of those forms. It counted 0 in miri-py on December 26, 2026.</dd>
+      <dt>Evidence</dt><dd>the rule has a test file with a case for each of those forms. It counted 0 in miri-py on December 30, 2026.</dd>
     </dl>
 <h3>What the house rules leave to review <span class="tag convention">convention</span></h3>
 <p>The two state rules came out of an audit of how objects move between states. That audit also found problems the shipped rules do not cover:</p>
@@ -111,14 +112,14 @@
     <dl class="entry">
       <dt>Stops</dt><dd>a misspelled key, which fails without a sound: the key is absent, the comparison is false and the membership test never matches.</dd>
       <dt>Runs</dt><dd><code>make audits</code> and CI.</dd>
-      <dt>Enforced by</dt><dd><code>scripts/index_literal_audit.py --ceiling 32</code>.</dd>
+      <dt>Enforced by</dt><dd><code>scripts/index_literal_audit.py --ceiling 29</code>.</dd>
       <dt>Evidence</dt><dd>one such literal read <code>&quot;installed_package&quot;</code> where the enum said <code>&quot;installed&quot;</code>. Because of that literal, a 241-line branch of a validator never ran.</dd>
     </dl>
     <h3>Check ids that resolve</h3>
     <dl class="entry">
       <dt>Stops</dt><dd>a check id written wrong. A wrong id makes the lookup miss, and the assertion then passes without testing anything.</dd>
       <dt>Runs</dt><dd><code>make audits</code> and CI.</dd>
-      <dt>Enforced by</dt><dd><code>scripts/check_id_audit.py</code>. The script requires every <code>MIRI-*-NNN</code> literal to exist in the registry. Its ceilings are 0 in source and 268 in tests.</dd>
+      <dt>Enforced by</dt><dd><code>scripts/check_id_audit.py</code>. The script requires every <code>MIRI-*-NNN</code> literal to exist in the registry. Its ceilings are 0 in source and 267 in tests.</dd>
       <dt>Evidence</dt><dd>two ids, SEC-002 and SEC-005, matched nothing for as long as they existed.</dd>
     </dl>
 <h2 id="structure">Structure</h2>
@@ -141,7 +142,7 @@
       <dt>Stops</dt><dd>the shared engine turning into a private module of one product.</dd>
       <dt>Runs</dt><dd><code>make audits</code> and CI.</dd>
       <dt>Enforced by</dt><dd><code>scripts/import_direction_audit.py</code>.</dd>
-      <dt>Evidence</dt><dd>126 framework modules scanned, 0 forbidden imports.</dd>
+      <dt>Evidence</dt><dd>137 framework modules scanned, 0 forbidden imports.</dd>
     </dl>
     <h3>A limit on file length</h3>
     <dl class="entry">
@@ -149,14 +150,14 @@
       <dt>Runs</dt><dd><code>make audits</code> and CI.</dd>
       <dt>The limit</dt><dd>each team picks a number it is comfortable with, and a check holds it. Ours is 700 lines, which is a choice and not a rule for everyone.</dd>
       <dt>Enforced by</dt><dd><code>scripts/file_size_audit.py --cap 700</code>, where the number is a setting.</dd>
-      <dt>Evidence</dt><dd>our limit was written in <code>CLAUDE.md</code> long before anything measured it, and two files drifted to 722 and 713 lines. The largest file today has 692.</dd>
+      <dt>Evidence</dt><dd>our limit was written in <code>CLAUDE.md</code> long before anything measured it, and two files drifted to 722 and 713 lines. The largest file today has 691.</dd>
     </dl>
     <h3>No constant without an importer</h3>
     <dl class="entry">
       <dt>Stops</dt><dd>constants left behind by a rename or a removed feature.</dd>
       <dt>Runs</dt><dd><code>make audits</code> and CI.</dd>
       <dt>Enforced by</dt><dd><code>scripts/dead_constant_audit.py</code>. The script resolves each import to its module instead of matching names.</dd>
-      <dt>Evidence</dt><dd>two constants packages declare many of the same names. A sweep by name called dead constants live. That mistake hid 40 of the 344 constants this audit removed. Today 117 constants all have an importer.</dd>
+      <dt>Evidence</dt><dd>two constants packages declare many of the same names. A sweep by name called dead constants live. That mistake hid 40 of the 344 constants this audit removed. Today 77 constants all have an importer.</dd>
     </dl>
     <h3>Checks stay declarative</h3>
     <dl class="entry">
@@ -191,7 +192,7 @@
     <dl class="entry">
       <dt>Stops</dt><dd>miri-py shipping a wheel that its own standard would fail, and documentation that cites a stale score.</dd>
       <dt>Runs</dt><dd>CI.</dd>
-      <dt>Enforced by</dt><dd>a step that builds miri-py's wheel and scores it twice, then asserts pinned results: 98 with 64 points assessed, and 99 with 74 points assessed when examples run.</dd>
+      <dt>Enforced by</dt><dd>a step that builds miri-py's wheel and scores it twice, then asserts pinned results: 98 with 53 points assessed, and 98 with 63 points assessed when examples run.</dd>
       <dt>Evidence</dt><dd>the step prints its numbers from the pins themselves. The comment above that print records why: a printed line once kept stating old numbers for several commits, because a print cannot fail.</dd>
     </dl>
     <h3>The conformance map</h3>
@@ -199,7 +200,14 @@
       <dt>Stops</dt><dd>a standard check losing its last test while the suite stays green.</dd>
       <dt>Runs</dt><dd><code>make audits</code> and CI.</dd>
       <dt>Enforced by</dt><dd><code>scripts/conformance_map_audit.py</code>. The script pins how many checks in each family a test covers.</dd>
-      <dt>Evidence</dt><dd>it reports 18 of 18 pinned for both the surface family and the consumer family.</dd>
+      <dt>Evidence</dt><dd>every check is pinned: 18 of 18 in the surface family, 18 of 18 in the consumer family and 44 of 44 in the CLI family.</dd>
+    </dl>
+    <h3>No public name removed by accident <span class="tag new">new</span></h3>
+    <dl class="entry">
+      <dt>Stops</dt><dd>a release that drops a public name nobody agreed to drop.</dd>
+      <dt>Runs</dt><dd>CI.</dd>
+      <dt>Enforced by</dt><dd><code>make compare-release</code>. It builds the wheel and compares it with the last release. The step fails on a removed name that is not in <code>scripts/accepted_removals.json</code>.</dd>
+      <dt>Evidence</dt><dd>miri-py dropped names in two releases before this step existed, and nothing said so.</dd>
     </dl>
     <h3>The docs site builds clean</h3>
     <dl class="entry">
@@ -263,9 +271,9 @@
       <ul>
         <li><code>.github/workflows/ci.yml</code> (the comment above each step), <code>.github/workflows/release.yml</code></li>
         <li><code>make/test.mk</code>, <code>pyproject.toml</code> (<code>[tool.mypy]</code>, <code>[tool.basedpyright]</code>), <code>house-rules.toml</code>, <code>.claude/settings.json</code></li>
-        <li><code>scripts/isinstance_audit.py</code>, <code>scripts/index_literal_audit.py</code>, <code>scripts/check_id_audit.py</code>, <code>scripts/import_direction_audit.py</code>, <code>scripts/file_size_audit.py</code>, <code>scripts/dead_constant_audit.py</code>, <code>scripts/declarative_audit.py</code>, <code>scripts/conformance_map_audit.py</code>; each was run on December 24, 2026</li>
+        <li><code>scripts/isinstance_audit.py</code>, <code>scripts/index_literal_audit.py</code>, <code>scripts/check_id_audit.py</code>, <code>scripts/import_direction_audit.py</code>, <code>scripts/file_size_audit.py</code>, <code>scripts/dead_constant_audit.py</code>, <code>scripts/declarative_audit.py</code>, <code>scripts/conformance_map_audit.py</code>, <code>scripts/removed_names_audit.py</code>; results read from the CI run on commit <code>352b6cd</code>, December 30, 2026</li>
         <li><code>tests/unit/test_layers.py</code>, <code>tests/unit/test_layout.py</code>, <code>tests/unit/test_house_rules_gate.py</code></li>
-        <li><code>house-rules/src/house_rules/rules/state-compare.yml</code>, <code>house-rules/src/house_rules/rules/state-write.yml</code>, <code>house-rules/rule-tests/</code>, <code>docs/project/house-rules/plan.md</code> (step H4d); <code>house-rules check</code>, run on December 26, 2026</li>
+        <li><code>house-rules/src/house_rules/rules/state-compare.yml</code>, <code>house-rules/src/house_rules/rules/state-write.yml</code>, <code>house-rules/rule-tests/</code>, <code>docs/project/house-rules/plan.md</code> (step H4d); <code>house-rules check</code>, run on December 26 and December 30, 2026</li>
         <li>The proposed rails come from two internal write-ups, a checks audit and a release coordination proposal, both dated December 22, 2026.</li>
       </ul>
     </section>
@@ -273,9 +281,9 @@
   </main>
   <footer class="site">
     <p>Questions, corrections or ideas? Reach out at <a href="mailto:miri@patitur.com">miri@patitur.com</a>, or see <a href="../contribute/index.html">how to contribute</a>.</p>
-    <p>EDLC, a first draft. Every page ends with its sources. Tags: <span class="tag runs">runs</span> today, <span class="tag proposal">proposal</span> not built, <span class="tag convention">convention</span> written but unchecked.</p>
+    <p>EDLC, a first draft. Every page ends with its sources. Tags: <span class="tag runs">runs</span> today, <span class="tag proposal">proposal</span> not built, <span class="tag convention">convention</span> written but unchecked. <span class="tag new">new</span> and <span class="tag updated">updated</span> mark what the <a href="../changelog/index.html">latest update</a> added or changed.</p>
     <p class="analytics" hidden>We count visits with Google Analytics if you allow it. <button type="button">Change your choice</button></p>
   </footer>
-  <script src="../assets/analytics.js" data-id="G-1WT5BL504P" data-host="miri-whl.github.io"></script>
+  <script src="../assets/analytics.js?v=8db92df4" data-id="G-1WT5BL504P" data-host="miri-whl.github.io"></script>
 </body>
 </html>

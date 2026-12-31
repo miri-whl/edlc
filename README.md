@@ -23,6 +23,7 @@ measurement ID is in `src/site.toml`; while it is empty, the site makes no reque
 edlc/
   src/                         what we edit
     site.toml                  the sidebar, the contact address and the analytics ID
+    changes.toml               the changelog, which also places the pills
     templates/base.html        the frame around every page: head, sidebar, breadcrumbs, footer
     templates/macros.html      small pieces the pages repeat
     pages/                     each page's own content in Markdown, in one folder per page

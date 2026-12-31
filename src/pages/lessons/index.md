@@ -31,7 +31,7 @@ In December 2026 we audited every quality check in four other repositories, and 
 - [Compare a new rule with the checker it replaces](writing-rules/index.html#compare-a-new-rule-with-the-checker-it-replaces)
 - [Fix a false alarm in the rule](writing-rules/index.html#fix-a-false-alarm-in-the-rule)
 
-## [Keep a ratchet honest](ratchets/index.html) { #ratchets }
+## [Keep a ratchet honest](ratchets/index.html) {{ new("2026-12-30") }} { #ratchets }
 
 - [Count the code the baseline covers](ratchets/index.html#count-the-code-the-baseline-covers)
 - [A number that goes up is not a ratchet](ratchets/index.html#a-number-that-goes-up-is-not-a-ratchet)
@@ -39,7 +39,7 @@ In December 2026 we audited every quality check in four other repositories, and 
 - [Leave no slack in a new ratchet](ratchets/index.html#leave-no-slack-in-a-new-ratchet)
 - [Fix the settings along with the number](ratchets/index.html#fix-the-settings-along-with-the-number)
 
-## [Name the values you return](named-values/index.html) { #named-values }
+## [Name the values you return](named-values/index.html) {{ new("2026-12-30") }} { #named-values }
 
 - [A swap the type checker accepts](named-values/index.html#a-swap-the-type-checker-accepts)
 - [Use a class with named fields](named-values/index.html#use-a-class-with-named-fields)

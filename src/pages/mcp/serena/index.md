@@ -8,7 +8,7 @@ description: How we use the Serena MCP server to find, edit and rename Python by
 Serena lets a coding agent find, edit, rename and delete Python by symbol, where a text search sees only words. We set it up in miri-py so that every clone gets the same configuration, proved that it works before trusting it, and built tools for what it cannot do.
 
 {% call status() %}
-{{ tag("runs") }} In miri-py, on a branch that is not merged, as of December 27, 2026. The `serena` and `refactor` commands on this page are not in a house-rules release yet, and no other repository uses them.
+{{ tag("runs") }} In miri-py, as of December 30, 2026. The `serena` commands and the first three `refactor` commands are in house-rules 0.3.0. arghos uses Serena with a guard script of its own, and no other repository uses these commands yet.
 {% endcall %}
 
 ## What Serena is
@@ -73,16 +73,16 @@ The guard allows new files, files that are not Python, and the worktrees that ag
 
 ### The gap we closed { #the-gap-we-closed }
 
-The edit hook in house-rules 0.2.0 does not see a Serena edit. It starts only after `Edit`, `Write` and `MultiEdit`, and it needs the name of the changed file. Serena's default interface runs Python code and names no file.
+The edit hook in house-rules 0.2.0 did not see a Serena edit. It started only after `Edit`, `Write` and `MultiEdit`, and it needed the name of the changed file. Serena's default interface runs Python code and names no file.
 
-On the branch, the hook also starts after Serena's tool. When a call names no file, it checks each file that differs from the last commit and was written in the past minute. We gave both versions the same bad change on a scratch project:
+In 0.3.0 the hook can also judge a tool that names no file. It then checks each file that differs from the last commit and was written in the past minute. The repository adds Serena's tool to the hook's `matcher` in `.claude/settings.json`. We gave both versions the same bad change on a scratch project:
 
 {% call table("Edit hook", "Made with `Edit`", "Made through Serena") %}
 house-rules 0.2.0 | Blocked | Let through
-The branch | Blocked | Blocked
+house-rules 0.3.0 | Blocked | Blocked
 {% endcall %}
 
-We wrote the hook's input by hand for this test. arghos still runs the released hook, so there the Stop hook is the first check to see a Serena edit.
+We wrote the hook's input by hand for this test, on the code that became 0.3.0. arghos has upgraded to 0.3.0, but its settings do not name Serena's tool yet. There the Stop hook is still the first check to see a Serena edit.
 
 ## What Serena cannot see { #what-it-cannot-see }
 
@@ -106,6 +106,9 @@ Serena 2.1.0 has no call that shows a class's family tree with its free language
 `house-rules refactor uses` | Lists every use of a function, class or method, including calls through a protocol
 `house-rules refactor tree` | Lists the classes built on a class
 `house-rules refactor move` | Moves a file and fixes its imports. It only shows the plan until you add `--apply`
+`house-rules refactor unused` | Lists the functions, methods, classes and constants that nothing uses. Next release
+`house-rules refactor report` | Ranks the files to refactor first, with the reasons. Next release
+`house-rules refactor outside` | Lists the data classes whose logic is written outside them. Next release
 {% endcall %}
 
 A skill, `serena-refactor`, tells the agent which tool fits which job. Serena is for renames, deletions and common names such as `failed`. Pyrefly is for moves and family trees. Plain grep is for a unique name, or one in Markdown or a template.
@@ -155,13 +158,13 @@ Highest complexity in the repository | 33 | 23
 
 - **The output did not change.** We rendered 757 real inputs at two widths. All 1,514 outputs matched byte for byte.
 - **The comparison can fail.** We broke one marker on purpose, and 726 outputs changed.
-- **The limit holds the gain.** Ruff now fails on any function with a complexity over 23.
+- **The limit holds the gain.** After this run, Ruff failed on any function with a complexity over 23. Later splits lowered that limit to 18.
 
-This refactor was still waiting for its commit on December 27, 2026.
+The refactor shipped in miri-py 0.14.0. A new house rule, [`complex-function`](../../tools/house-rules/python/complex-function/index.html), now also counts the functions over 10 in the package source, and that count is 0.
 
 ## Set it up
 
-The guard and the health check need the unreleased commands. Serena itself can be installed today, once per person:
+Install house-rules 0.3.0 with its `serena` extra, `house-rules[serena]`. Then run `house-rules serena init` once per repository and commit the files it writes. Serena itself is installed once per person:
 
 ```
 uv tool install -p 3.13 serena-agent
@@ -184,8 +187,8 @@ Serena can change files and run commands, and its documentation says that only a
 - **The paid option.** Serena can use a JetBrains editor through a paid plugin, which promises more kinds of refactoring. We have not tested it.
 
 {% call sources() %}
-`house-rules/src/house_rules/docs/serena/`, `house-rules/src/house_rules/docs/refactor/`, `house-rules/src/house_rules/serena/guard.py`, `house-rules/src/house_rules/hooks.py`, `.claude/settings.json`, `house-rules.toml` (at commit `fb7c22d`, on a branch)
-`docs/project/serena/plan.md`, for the first full run, with changes not yet committed on December 27, 2026
+`house-rules/src/house_rules/docs/serena/`, `house-rules/src/house_rules/docs/refactor/`, `house-rules/src/house_rules/serena/guard.py`, `house-rules/src/house_rules/hooks.py`, `.claude/settings.json`, `house-rules.toml` (at the tag `house-rules-v0.3.0`); the three newest `refactor` commands from `main` at commit `352b6cd`
+`docs/project/serena/plan.md`, for the first full run; `pyproject.toml` for the complexity limit
 The guard, the edit hook, `serena check`, `refactor uses` and `refactor tree` were run for this page on December 27, 2026
 Serena: [README](https://github.com/oraios/serena), [client setup](https://oraios.github.io/serena/02-usage/030_clients.html), [configuration](https://oraios.github.io/serena/02-usage/050_configuration.html) and [security](https://oraios.github.io/serena/02-usage/070_security.html)
 {% endcall %}

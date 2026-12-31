@@ -5,20 +5,21 @@
   <title>The lifecycle: where each guardrail runs</title>
   <meta name="claude:search" content="Walks a change from a coding agent's edit to a tagged release, and names the guardrail at each step. It says which steps can be skipped and which cannot.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="../assets/style.css">
-  <script src="../assets/theme.js"></script>
-  <script src="../assets/toc.js" defer></script>
+  <link rel="stylesheet" href="../assets/style.css?v=a0ebe259">
+  <script src="../assets/theme.js?v=98ef8f9b"></script>
+  <script src="../assets/toc.js?v=fec358bd" defer></script>
 </head>
 <body>
   <!-- Built from src/pages/lifecycle/index.md. Do not edit: change the source and run `make build`. -->
   <a class="skip" href="#main">Skip to the content</a>
   <header class="site">
-    <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="EDLC home" width="132" height="30"></a>
+    <a class="brand" href="../index.html"><img src="../assets/logo.svg?v=a0eb0f45" alt="EDLC home" width="132" height="30"></a>
     <nav aria-label="Sections">
       <ul>
         <li><a href="../index.html">Home</a></li>
-        <li><a href="../lifecycle/index.html" aria-current="page">Lifecycle</a></li>
-        <li><a href="../guardrails/index.html">Guardrails</a></li>
+        <li><a href="../changelog/index.html">Changelog <span class="tag new">new</span></a></li>
+        <li><a href="../lifecycle/index.html" aria-current="page">Lifecycle <span class="tag updated">updated</span></a></li>
+        <li><a href="../guardrails/index.html">Guardrails <span class="tag updated">updated</span></a></li>
         <li><a href="../skills/index.html">Skills</a></li>
         <li><a href="../mcp/index.html">MCP servers</a></li>
         <li><a href="../testing/index.html">Testing</a></li>
@@ -84,14 +85,14 @@
 <h2 id="skills-in-the-loop">Skills in the loop</h2>
 <p>A hook tells the agent that a result is wrong. A <a href="../skills/index.html">skill</a> helps it get the result right, and it covers the steps no script can judge. The agent loads <code>pydantic</code> or <code>testing</code> while it writes, and <code>prose-check</code> before a page is published. When it reports that something is fixed, <a href="../skills/falsify/index.html"><code>/falsify</code></a> sends a fresh agent to prove it wrong. <span class="tag convention">convention</span> None of these runs by itself, so each check that must hold is also a hook or a CI gate.</p>
 <h2 id="mcp-servers-in-the-loop">MCP servers in the loop</h2>
-<p>An <a href="../mcp/index.html">MCP server</a> gives the agent tools for a step, such as a browser to check a page or the metadata of an installed package. A server that edits files needs care, because the released edit hook watches only the agent's built-in tools. The Stop hook, the commit hook and CI look at the files themselves, so they still catch the change. The <a href="../mcp/serena/index.html">Serena page</a> shows how miri-py closed that gap.</p>
+<p>An <a href="../mcp/index.html">MCP server</a> gives the agent tools for a step, such as a browser to check a page or the metadata of an installed package. A server that edits files needs care, because an edit hook watches only the tools its settings name. The Stop hook, the commit hook and CI look at the files themselves, so they still catch the change. The <a href="../mcp/serena/index.html">Serena page</a> shows how miri-py closed that gap.</p>
 <h2 id="an-edit-lands">1. An edit lands</h2>
-<p>Claude Code runs <code>house-rules hook edit</code> after every <code>Edit</code>, <code>Write</code> or <code>MultiEdit</code> call, and it scans the edited file twice: once as it is now and once as <code>HEAD</code> has it. It complains only when a rule's count in that file went up, or when the edit added a bare <code># ast-grep-ignore</code> that names no rule. A file with twelve old findings that gains a thirteenth is reported, and a file whose old findings stay put is left alone.</p>
+<p>Claude Code runs <code>house-rules hook edit</code> after every <code>Edit</code>, <code>Write</code> or <code>MultiEdit</code> call. In miri-py it also runs after an edit through Serena. The hook scans the edited file twice: once as it is now and once as <code>HEAD</code> has it. It complains only when a rule's count in that file went up, or when the edit added a bare <code># ast-grep-ignore</code> that names no rule. A file with twelve old findings that gains a thirteenth is reported, and a file whose old findings stay put is left alone.</p>
 <p>A complaint is exit code 2, and Claude Code hands the message to the model while the edit is still fresh. The edit has already been made when the hook runs. This step gives feedback, and the later steps do the enforcing.</p>
 <h2 id="the-agents-turn-ends">2. The agent's turn ends</h2>
 <p>When Claude Code ends a turn, <code>house-rules hook stop</code> runs if any file under the configured paths differs from <code>HEAD</code>. It runs <code>house-rules check</code> and then each command in the <code>stop-also</code> list of <code>house-rules.toml</code>. In miri-py the <code>stop-also</code> commands are the two type gates that need real types and so stay in Python:</p>
 <pre><code>poetry run basedpyright
-poetry run python scripts/isinstance_audit.py --ceiling 215
+poetry run python scripts/isinstance_audit.py --ceiling 99
 </code></pre>
 <p>A failure exits 2, and the turn goes on so the agent can fix it. A second failure in a row lets the turn end. A failure the agent cannot fix therefore never holds the session forever. That isinstance ceiling must match the one CI holds, and a test in <code>tests/unit/test_house_rules_gate.py</code> fails when the two differ.</p>
 <h2 id="a-commit">3. A commit</h2>
@@ -100,22 +101,23 @@ poetry run python scripts/isinstance_audit.py --ceiling 215
 <h2 id="before-a-push">4. Before a push</h2>
 <p>Two make targets repeat CI's gates on the developer's machine. <code>make audits</code> runs every audit at CI's own ceiling, starting with <code>house-rules check</code>. <code>make test-ci</code> runs CI's exact test job. It includes the slow tests and runs them in parallel and in random order against the coverage floor. When <code>make audits</code> and CI disagree, the comment above the target says which one to trust: the workflow is right, and the make target is the bug. The <a href="../testing/index.html">testing page</a> compares each test run with CI's.</p>
 <h2 id="a-pull-request">5. A pull request</h2>
-<p>The CI workflow runs one job with fifteen gates after the install steps. Each gate is one command, and most hold a number that may only move one way.</p>
+<p>The CI workflow runs one job with sixteen gates after the install steps. Each gate is one command, and most hold a number that may only move one way.</p>
     <div class="scroll">
       <table>
         <thead><tr><th>Gate</th><th>Command or number</th></tr></thead>
         <tbody>
           <tr><td>Lint and format</td><td><code>ruff format --check</code> and <code>ruff check</code> over <code>src/</code> and <code>miri-framework/src/</code></td></tr>
           <tr><td>Tests</td><td>pytest in parallel, coverage at least 65 per cent</td></tr>
+          <tr><td>Public names</td><td><code>make compare-release</code>: none removed since the last release unless accepted</td></tr>
           <tr><td>Dogfood</td><td>build miri-py's wheel and score it; the scores are pinned</td></tr>
           <tr><td>Types</td><td>mypy at a ceiling of 0 errors</td></tr>
           <tr><td>House rules</td><td><code>house-rules check --format github</code>, with <code>--base</code> on a pull request</td></tr>
-          <tr><td>Index-position literals</td><td>ceiling 32</td></tr>
+          <tr><td>Index-position literals</td><td>ceiling 29</td></tr>
           <tr><td>Tests the types already answer</td><td>basedpyright at 0</td></tr>
-          <tr><td>isinstance on untyped values</td><td>ceiling 215</td></tr>
+          <tr><td>isinstance on untyped values</td><td>ceiling 99</td></tr>
           <tr><td>File size</td><td>every source file under the length the team agreed on; ours is 700 lines</td></tr>
           <tr><td>Constants nobody imports</td><td>0</td></tr>
-          <tr><td>Check ids</td><td>every literal resolves; 0 in source, ceiling 268 in tests</td></tr>
+          <tr><td>Check ids</td><td>every literal resolves; 0 in source, ceiling 267 in tests</td></tr>
           <tr><td>Docs</td><td><code>mkdocs build --strict</code></td></tr>
           <tr><td>Declarative rules</td><td>a floor of 49, which may only rise</td></tr>
           <tr><td>Import direction</td><td>the framework never imports the product</td></tr>
@@ -164,9 +166,9 @@ poetry run python scripts/isinstance_audit.py --ceiling 215
   </main>
   <footer class="site">
     <p>Questions, corrections or ideas? Reach out at <a href="mailto:miri@patitur.com">miri@patitur.com</a>, or see <a href="../contribute/index.html">how to contribute</a>.</p>
-    <p>EDLC, a first draft. Every page ends with its sources. Tags: <span class="tag runs">runs</span> today, <span class="tag proposal">proposal</span> not built, <span class="tag convention">convention</span> written but unchecked.</p>
+    <p>EDLC, a first draft. Every page ends with its sources. Tags: <span class="tag runs">runs</span> today, <span class="tag proposal">proposal</span> not built, <span class="tag convention">convention</span> written but unchecked. <span class="tag new">new</span> and <span class="tag updated">updated</span> mark what the <a href="../changelog/index.html">latest update</a> added or changed.</p>
     <p class="analytics" hidden>We count visits with Google Analytics if you allow it. <button type="button">Change your choice</button></p>
   </footer>
-  <script src="../assets/analytics.js" data-id="G-1WT5BL504P" data-host="miri-whl.github.io"></script>
+  <script src="../assets/analytics.js?v=8db92df4" data-id="G-1WT5BL504P" data-host="miri-whl.github.io"></script>
 </body>
 </html>

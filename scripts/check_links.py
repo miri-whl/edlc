@@ -19,6 +19,7 @@ def main() -> None:
             if re.match(r"[a-z]+:", link):
                 continue
             target, _, anchor = link.partition("#")
+            target = target.partition("?")[0]
             file = Path(os.path.normpath(page.parent / target)) if target else page
             if not file.is_file() or not file.is_relative_to(OUT):
                 problems.append(f"{name}: {link} leads to no file")

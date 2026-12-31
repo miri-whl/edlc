@@ -5,20 +5,21 @@
   <title>Skills: the steps that need judgment</title>
   <meta name="claude:search" content="The skills and commands our coding agents use, how they pair with hooks, and where each one came from. Covers miri-py, the MIRI Standard, arghos and wayfinder.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="../assets/style.css">
-  <script src="../assets/theme.js"></script>
-  <script src="../assets/toc.js" defer></script>
+  <link rel="stylesheet" href="../assets/style.css?v=a0ebe259">
+  <script src="../assets/theme.js?v=98ef8f9b"></script>
+  <script src="../assets/toc.js?v=fec358bd" defer></script>
 </head>
 <body>
   <!-- Built from src/pages/skills/index.md. Do not edit: change the source and run `make build`. -->
   <a class="skip" href="#main">Skip to the content</a>
   <header class="site">
-    <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="EDLC home" width="132" height="30"></a>
+    <a class="brand" href="../index.html"><img src="../assets/logo.svg?v=a0eb0f45" alt="EDLC home" width="132" height="30"></a>
     <nav aria-label="Sections">
       <ul>
         <li><a href="../index.html">Home</a></li>
-        <li><a href="../lifecycle/index.html">Lifecycle</a></li>
-        <li><a href="../guardrails/index.html">Guardrails</a></li>
+        <li><a href="../changelog/index.html">Changelog <span class="tag new">new</span></a></li>
+        <li><a href="../lifecycle/index.html">Lifecycle <span class="tag updated">updated</span></a></li>
+        <li><a href="../guardrails/index.html">Guardrails <span class="tag updated">updated</span></a></li>
         <li><a href="../skills/index.html" aria-current="page">Skills</a>
           <ul>
             <li><a href="../skills/falsify/index.html">/falsify</a></li>
@@ -37,7 +38,7 @@
 <h1>Skills: the steps that need judgment</h1>
 <p class="lede">A skill is a file of instructions that a coding agent loads when a task fits it. We use skills for the work no script can judge, such as shaping a design or attacking a claim, and we back them with hooks wherever a script can check the result.</p>
     <div class="status">
-      <p><span class="tag runs">runs</span> Every skill and command on this page is checked into one of our repositories, as counted on December 26, 2026. <span class="tag convention">convention</span> applies to all of them in one sense: the agent may skip a skill.</p>
+      <p><span class="tag runs">runs</span> Every skill and command on this page is checked into one of our repositories, as counted on December 30, 2026. <span class="tag convention">convention</span> applies to all of them in one sense: the agent may skip a skill.</p>
     </div>
 <h2 id="skills-and-hooks">Skills and hooks work as a pair</h2>
     <figure>
@@ -80,16 +81,16 @@
         </tbody>
       </table>
     </div>
-<p>The newest pair is for refactoring, on a branch in miri-py. The <code>serena-refactor</code> skill explains when to use Serena, and a guard hook refuses an edit that goes around it. We added the hook because the skill alone was not enough. The <a href="../mcp/serena/index.html">Serena page</a> tells that story.</p>
+<p>The newest pair is for refactoring, in miri-py and arghos. The <code>serena-refactor</code> skill explains when to use Serena, and a guard hook refuses an edit that goes around it. We added the hook because the skill alone was not enough. The <a href="../mcp/serena/index.html">Serena page</a> tells that story.</p>
 <p>The <a href="../lifecycle/index.html">lifecycle page</a> shows the same steps with every gate, and the <a href="../tools/claude-code/index.html">Claude Code page</a> explains how the hooks are wired.</p>
 <h2 id="what-the-repositories-hold">What the four repositories hold</h2>
     <div class="scroll">
       <table>
         <thead><tr><th>Repository</th><th>Skills</th><th>In its plugin</th><th>Commands</th><th>Agents</th><th>house-rules hooks</th></tr></thead>
         <tbody>
-          <tr><td>miri-py</td><td>12</td><td>2</td><td>22</td><td>2</td><td>yes</td></tr>
+          <tr><td>miri-py</td><td>13</td><td>2</td><td>22</td><td>2</td><td>yes</td></tr>
           <tr><td>MIRI Standard</td><td>7</td><td>0</td><td>1</td><td>0</td><td>no</td></tr>
-          <tr><td>arghos</td><td>1</td><td>2</td><td>2</td><td>0</td><td>yes</td></tr>
+          <tr><td>arghos</td><td>2</td><td>2</td><td>2</td><td>0</td><td>yes</td></tr>
           <tr><td>wayfinder</td><td>6</td><td>2</td><td>7</td><td>2</td><td>no</td></tr>
         </tbody>
       </table>
@@ -188,9 +189,9 @@
   </main>
   <footer class="site">
     <p>Questions, corrections or ideas? Reach out at <a href="mailto:miri@patitur.com">miri@patitur.com</a>, or see <a href="../contribute/index.html">how to contribute</a>.</p>
-    <p>EDLC, a first draft. Every page ends with its sources. Tags: <span class="tag runs">runs</span> today, <span class="tag proposal">proposal</span> not built, <span class="tag convention">convention</span> written but unchecked.</p>
+    <p>EDLC, a first draft. Every page ends with its sources. Tags: <span class="tag runs">runs</span> today, <span class="tag proposal">proposal</span> not built, <span class="tag convention">convention</span> written but unchecked. <span class="tag new">new</span> and <span class="tag updated">updated</span> mark what the <a href="../changelog/index.html">latest update</a> added or changed.</p>
     <p class="analytics" hidden>We count visits with Google Analytics if you allow it. <button type="button">Change your choice</button></p>
   </footer>
-  <script src="../assets/analytics.js" data-id="G-1WT5BL504P" data-host="miri-whl.github.io"></script>
+  <script src="../assets/analytics.js?v=8db92df4" data-id="G-1WT5BL504P" data-host="miri-whl.github.io"></script>
 </body>
 </html>

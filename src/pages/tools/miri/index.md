@@ -57,7 +57,7 @@ The check definitions are never typed into miri-py. They ship in the standard's 
 miri scores other projects, and it also gates its own repository and its sister tools.
 
 {% call entry() %}
-In miri-py's CI | A dogfood step builds miri-py's wheel and scores it twice. The step asserts a conformance of 98 with 64 points assessed. When examples run, it asserts 99 with 74 points assessed. Both runs must show a health score of 99.8 and no MUST failure. Both runs also report the grade "undetermined", and the step expects that grade. In the default run, three MUST checks need the package's code to run and go unassessed. In the second run, one MUST check still needs a previous release, and miri-py has not published one.
+In miri-py's CI | A dogfood step builds miri-py's wheel and scores it twice. The step asserts a conformance of 98 with 53 points assessed. When examples run, it asserts 98 with 63 points assessed. Both runs must show a health score of 99.8 and no MUST failure. Both runs also report the grade "undetermined", and the step expects that grade. In the default run, three MUST checks need the package's code to run and go unassessed. In the second run, one MUST check still needs a previous release, which this step does not give it. A separate step, `make compare-release`, compares the wheel with the last release.
 For house-rules | The house-rules workflow builds the house-rules wheel with miri, scores it with its examples run and fails on any MUST failure or a score below 98.
 At release | The release workflow builds with `miri build --attest --verify`. A MUST failure ends that build. The attestation binds the conformance claim to the wheel's contents, and anyone who installs the wheel can check the claim against it.
 For sister tools | arghos and wayfinder each have a `make miri` target that builds the wheel and scores it as a report, without failing the build. On December 21, 2026, wayfinder recorded a score of 19 and eleven failing MUST checks. Those checks suit a library that agents import, and wayfinder is a tool that people and agents drive.
@@ -65,12 +65,12 @@ For sister tools | arghos and wayfinder each have a `make miri` target that buil
 
 ## What is not built yet
 
-{{ tag("proposal") }} The MIRI-MCP family is proposed. According to wayfinder's own notes, miri cannot yet check another tool's command line, and wayfinder's plan to gate on MIRI-CLI waits for that. miri-py is private, and wayfinder's CI cannot install it yet. Until it can, wayfinder's score runs on a developer's machine.
+{{ tag("proposal") }} The MIRI-MCP family is proposed. According to wayfinder's own notes, miri cannot yet check another tool's command line, and wayfinder's plan to gate on MIRI-CLI waits for that. wayfinder's score still runs only on a developer's machine. That choice dates from when miri-py was private and wayfinder's CI could not install it. miri-py is public now, so CI could run the score.
 
 {% call sources() %}
 `CLAUDE.md` (what the project is, the linter side), `docs/project/miri-families.md`, `plugins/miri/README.md`
 `make/lint.mk` (target `sync-checks`), `src/miri_py/features/score/engine/`
-`.github/workflows/ci.yml` (dogfood step), `.github/workflows/house-rules.yml` (job `score`), `.github/workflows/release.yml`
+`.github/workflows/ci.yml` (dogfood step, read on December 30, 2026), `.github/workflows/house-rules.yml` (job `score`), `.github/workflows/release.yml`
 `miri --help` and `get_registry().active()`, run on December 24, 2026
 MIRI Standard: `README.md`; wayfinder: `docs/development/miri-score.md`; arghos: `Makefile`
 {% endcall %}

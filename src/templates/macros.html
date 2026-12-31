@@ -17,6 +17,17 @@
 <span class="tag {{ status }}">{{ status }}</span>
 {%- endmacro %}
 
+{# A pill for something the latest update added. Give the date of its update in src/changes.toml:
+   the build shows the pill while that update is the newest, and nothing after that. #}
+{% macro new(date) -%}
+<!--new {{ date }}-->
+{%- endmacro %}
+
+{# The same for something the latest update changed. #}
+{% macro updated(date) -%}
+<!--updated {{ date }}-->
+{%- endmacro %}
+
 {# The box at the top of a page: what on it runs today. #}
 {% macro status() %}
 {% filter block %}

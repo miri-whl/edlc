@@ -8,7 +8,7 @@ description: The MCP servers our coding agents use, what each one serves, how of
 An MCP server is a program that offers tools to a coding agent over the Model Context Protocol. We use servers to open a browser, read a package's metadata and check prose. In miri-py we also use Serena, which finds and edits code by symbol.
 
 {% call status() %}
-{{ tag("runs") }} Our own servers and Playwright, as counted on December 27, 2026. Serena runs in miri-py, on a branch that is not merged.
+{{ tag("runs") }} Our own servers and Playwright, as counted on December 27, 2026. Serena runs in miri-py, and its setup is part of house-rules 0.3.0.
 {% endcall %}
 
 ## Where a server fits
@@ -53,7 +53,7 @@ Serena finds, edits and renames Python by symbol. It is the first server we use 
 
 - **A proof.** Serena can miss callers without reporting an error. Our setup asks it for a caller we already know before it turns anything on.
 - **A guard.** A hook refuses a built-in edit of existing Python and names the Serena call to use.
-- **A wider edit hook.** The released hook does not see a Serena edit. The one on miri-py's branch does.
+- **A wider edit hook.** The edit hook in house-rules 0.2.0 did not see a Serena edit. The one in 0.3.0 does, once the settings name Serena's tool.
 
 The [Serena page](serena/index.html) covers the setup, what Serena cannot see, the refactoring cycle and the first full run.
 
@@ -68,7 +68,7 @@ The [Serena page](serena/index.html) covers the setup, what Serena cannot see, t
 - What would make us remove it?
 
 {% call sources() %}
-miri-py: `.claude/settings.json`, `plugins/miri/.mcp.json` (at commit `ea1e019`); the Serena setup is at commit `fb7c22d`, on a branch
+miri-py: `.claude/settings.json`, `plugins/miri/.mcp.json` (at commit `ea1e019`); the Serena setup is at the tag `house-rules-v0.3.0`
 arghos: `.claude/settings.json`, `plugin/.mcp.json` (at commit `1ad7707`); wayfinder: `plugin/.mcp.json` (at commit `1789a35`)
 Tool counts: each server's own `tools/list` answer, from the copies installed on December 27, 2026
 Claude Code: [MCP servers](https://code.claude.com/docs/en/mcp) and [hooks](https://code.claude.com/docs/en/hooks)

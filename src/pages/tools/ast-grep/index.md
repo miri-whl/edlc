@@ -8,7 +8,7 @@ description: What ast-grep is and why we write house rules with it. Walks throug
 ast-grep finds code by its structure. A rule is a short YAML file holding a pattern that looks like the code it bans, and every rule has a test file beside it. We write our house rules this way, and house-rules runs them.
 
 {% call status() %}
-{{ tag("runs") }} ast-grep 0.51.4, pinned by house-rules 0.2.0. The steps below are the ones miri-py follows for its own rule in `.house-rules/`.
+{{ tag("runs") }} ast-grep 0.51.4, pinned by house-rules 0.3.0. The steps below are the ones miri-py follows for its own rule in `.house-rules/`.
 {% endcall %}
 
 ## Why ast-grep

@@ -31,5 +31,5 @@ We built 144 documents before and after a refactor and compared them byte for by
 An internal audit of checks across four repositories, dated December 22, 2026
 An internal release coordination proposal, dated December 22, 2026
 miri-py: `.github/workflows/ci.yml`, `.claude/commands/falsify.md`
-miri-py: `docs/project/serena/plan.md`, on a branch, December 27, 2026
+miri-py: `docs/project/serena/plan.md`, December 27, 2026
 {% endcall %}

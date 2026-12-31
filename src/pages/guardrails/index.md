@@ -8,7 +8,7 @@ description: A catalogue of the guardrails that run today: the bug or risk each 
 Each guardrail on this page runs today. For each one the entry gives the bug or risk it stops, where it runs, how it is enforced and the evidence behind it.
 
 {% call status() %}
-{{ tag("runs") }} Every entry above the last section ran green on miri-py on December 24, 2026. Each one held the number shown. The house rules were measured again on December 26, with house-rules 0.2.0. The last section lists the guardrails that are proposed and not yet built.
+{{ tag("runs") }} Every entry above the last section ran green in miri-py's CI on December 30, 2026. Each one held the number shown. The last section lists the guardrails that are proposed and not yet built.
 {% endcall %}
 
 ## How a ceiling works
@@ -40,7 +40,7 @@ A few checks hold a floor instead. Their counts may only rise. The count of decl
 Stops | type errors reaching `main`.
 Runs | the commit hook and CI, over both source trees.
 Enforced by | a CI step with a ceiling of 0 errors.
-Evidence | mypy was once switched off at 392 errors "until type errors are fixed". When it came back on, 209 of its 378 errors turned out to be false, because the Pydantic plugin was not enabled. After the fix the ceiling fell to 0, on September 19, 2026. On December 24 mypy reported no issues in 414 source files.
+Evidence | mypy was once switched off at 392 errors "until type errors are fixed". When it came back on, 209 of its 378 errors turned out to be false, because the Pydantic plugin was not enabled. After the fix the ceiling fell to 0, on September 19, 2026. On December 30 mypy reported no issues in 390 source files.
 {% endcall %}
 
 {% call entry("Tests the types already answer") %}
@@ -53,29 +53,29 @@ Evidence | it reports 0 errors today; see the [pyright page](../tools/python/pyr
 {% call entry("isinstance on untyped values") %}
 Stops | raw JSON walked by hand. Each reader re-checks the shape of a value typed `Any` or `JsonValue`.
 Runs | the Stop hook, `make audits` and CI.
-Enforced by | `scripts/isinstance_audit.py --ceiling 215`. The script asks basedpyright for the declared type of every tested value.
-Evidence | the count was 336 at the start of the type sweep on December 23, 2026, and it holds at 215.
+Enforced by | `scripts/isinstance_audit.py --ceiling 99`. The script asks basedpyright for the declared type of every tested value.
+Evidence | the count was 336 at the start of the type sweep on December 23, 2026, and it was down to 99 a week later.
 {% endcall %}
 
 {% call entry("The house rules") %}
 Stops | patterns that type checkers accept without a word, such as a bare `dict` annotation or a string constant set to an enum member.
 Runs | five points: the edit, the end of a turn, the commit, `make audits` and CI.
-Enforced by | `house-rules check`, ten ast-grep rules, nine shipped and one of miri-py's own, each held at a ceiling in `house-rules.toml`.
-Evidence | every rule has a test file of code it must accept and code it must flag. The [house-rules page](../tools/house-rules/index.html) covers the tool, and the [rule catalogue](../tools/house-rules/python/index.html) links to a page for each rule. The next two entries describe the newest rules.
+Enforced by | `house-rules check`, twelve rules, eleven from house-rules and one of miri-py's own, each held at a ceiling in `house-rules.toml`.
+Evidence | each ast-grep rule has a test file of code it must accept and code it must flag. Ten of the twelve counts are at 0. The [house-rules page](../tools/house-rules/index.html) covers the tool, and the [rule catalogue](../tools/house-rules/python/index.html) links to a page for each rule. The next two entries describe the state rules.
 {% endcall %}
 
 {% call entry("State compared from outside its holder") %}
 Stops | a new state that old code does not know about. Each outside comparison, such as `job.status in {Status.DONE, Status.FAILED}`, repeats part of the list of states. A state added later is missed in every copy, and the type checker reports nothing.
 Runs | the same five points as the other house rules.
-Enforced by | the house rule [`state-compare`](../tools/house-rules/python/state-compare/index.html), a warning held at a ceiling of 8. It covers fields named `status`, `state` or `phase`. An object that reads its own state is never flagged.
-Evidence | the rule has a test file, and it counted 8 comparisons in miri-py on December 26, 2026.
+Enforced by | the house rule [`state-compare`](../tools/house-rules/python/state-compare/index.html), a warning held at 0. It covers fields named `status`, `state` or `phase`. An object that reads its own state is never flagged.
+Evidence | the rule has a test file, and it counted 8 comparisons in miri-py on December 26, 2026. All 8 were gone by December 30.
 {% endcall %}
 
 {% call entry("State set from outside its holder") %}
 Stops | a write that skips the object's own transition method. Whatever else that method does, such as releasing a lease, then never happens.
 Runs | the same five points as the other house rules.
 Enforced by | the house rule [`state-write`](../tools/house-rules/python/state-write/index.html), a warning held at 0. It finds a plain assignment, `setattr`, `object.__setattr__`, `replace` and `model_copy` on the same three field names. An object that sets its own state is never flagged.
-Evidence | the rule has a test file with a case for each of those forms. It counted 0 in miri-py on December 26, 2026.
+Evidence | the rule has a test file with a case for each of those forms. It counted 0 in miri-py on December 30, 2026.
 {% endcall %}
 
 ### What the house rules leave to review {{ tag("convention") }}
@@ -90,14 +90,14 @@ A clean `house-rules check` therefore does not mean that the state handling is r
 {% call entry("String literals in lookup position") %}
 Stops | a misspelled key, which fails without a sound: the key is absent, the comparison is false and the membership test never matches.
 Runs | `make audits` and CI.
-Enforced by | `scripts/index_literal_audit.py --ceiling 32`.
+Enforced by | `scripts/index_literal_audit.py --ceiling 29`.
 Evidence | one such literal read `"installed_package"` where the enum said `"installed"`. Because of that literal, a 241-line branch of a validator never ran.
 {% endcall %}
 
 {% call entry("Check ids that resolve") %}
 Stops | a check id written wrong. A wrong id makes the lookup miss, and the assertion then passes without testing anything.
 Runs | `make audits` and CI.
-Enforced by | `scripts/check_id_audit.py`. The script requires every `MIRI-*-NNN` literal to exist in the registry. Its ceilings are 0 in source and 268 in tests.
+Enforced by | `scripts/check_id_audit.py`. The script requires every `MIRI-*-NNN` literal to exist in the registry. Its ceilings are 0 in source and 267 in tests.
 Evidence | two ids, SEC-002 and SEC-005, matched nothing for as long as they existed.
 {% endcall %}
 
@@ -121,7 +121,7 @@ Evidence | every known exception is listed by name with the step that removes it
 Stops | the shared engine turning into a private module of one product.
 Runs | `make audits` and CI.
 Enforced by | `scripts/import_direction_audit.py`.
-Evidence | 126 framework modules scanned, 0 forbidden imports.
+Evidence | 137 framework modules scanned, 0 forbidden imports.
 {% endcall %}
 
 {% call entry("A limit on file length") %}
@@ -129,14 +129,14 @@ Stops | a file that has stopped having one responsibility.
 Runs | `make audits` and CI.
 The limit | each team picks a number it is comfortable with, and a check holds it. Ours is 700 lines, which is a choice and not a rule for everyone.
 Enforced by | `scripts/file_size_audit.py --cap 700`, where the number is a setting.
-Evidence | our limit was written in `CLAUDE.md` long before anything measured it, and two files drifted to 722 and 713 lines. The largest file today has 692.
+Evidence | our limit was written in `CLAUDE.md` long before anything measured it, and two files drifted to 722 and 713 lines. The largest file today has 691.
 {% endcall %}
 
 {% call entry("No constant without an importer") %}
 Stops | constants left behind by a rename or a removed feature.
 Runs | `make audits` and CI.
 Enforced by | `scripts/dead_constant_audit.py`. The script resolves each import to its module instead of matching names.
-Evidence | two constants packages declare many of the same names. A sweep by name called dead constants live. That mistake hid 40 of the 344 constants this audit removed. Today 117 constants all have an importer.
+Evidence | two constants packages declare many of the same names. A sweep by name called dead constants live. That mistake hid 40 of the 344 constants this audit removed. Today 77 constants all have an importer.
 {% endcall %}
 
 {% call entry("Checks stay declarative") %}
@@ -172,7 +172,7 @@ Evidence | arghos holds its clarity checks to properties such as "the same text 
 {% call entry("The dogfood score") %}
 Stops | miri-py shipping a wheel that its own standard would fail, and documentation that cites a stale score.
 Runs | CI.
-Enforced by | a step that builds miri-py's wheel and scores it twice, then asserts pinned results: 98 with 64 points assessed, and 99 with 74 points assessed when examples run.
+Enforced by | a step that builds miri-py's wheel and scores it twice, then asserts pinned results: 98 with 53 points assessed, and 98 with 63 points assessed when examples run.
 Evidence | the step prints its numbers from the pins themselves. The comment above that print records why: a printed line once kept stating old numbers for several commits, because a print cannot fail.
 {% endcall %}
 
@@ -180,7 +180,14 @@ Evidence | the step prints its numbers from the pins themselves. The comment abo
 Stops | a standard check losing its last test while the suite stays green.
 Runs | `make audits` and CI.
 Enforced by | `scripts/conformance_map_audit.py`. The script pins how many checks in each family a test covers.
-Evidence | it reports 18 of 18 pinned for both the surface family and the consumer family.
+Evidence | every check is pinned: 18 of 18 in the surface family, 18 of 18 in the consumer family and 44 of 44 in the CLI family.
+{% endcall %}
+
+{% call entry("No public name removed by accident " ~ new("2026-12-30")) %}
+Stops | a release that drops a public name nobody agreed to drop.
+Runs | CI.
+Enforced by | `make compare-release`. It builds the wheel and compares it with the last release. The step fails on a removed name that is not in `scripts/accepted_removals.json`.
+Evidence | miri-py dropped names in two releases before this step existed, and nothing said so.
 {% endcall %}
 
 {% call entry("The docs site builds clean") %}
@@ -247,8 +254,8 @@ Audits of the checks in several other repositories led to a written proposal for
 {% call sources() %}
 `.github/workflows/ci.yml` (the comment above each step), `.github/workflows/release.yml`
 `make/test.mk`, `pyproject.toml` (`[tool.mypy]`, `[tool.basedpyright]`), `house-rules.toml`, `.claude/settings.json`
-`scripts/isinstance_audit.py`, `scripts/index_literal_audit.py`, `scripts/check_id_audit.py`, `scripts/import_direction_audit.py`, `scripts/file_size_audit.py`, `scripts/dead_constant_audit.py`, `scripts/declarative_audit.py`, `scripts/conformance_map_audit.py`; each was run on December 24, 2026
+`scripts/isinstance_audit.py`, `scripts/index_literal_audit.py`, `scripts/check_id_audit.py`, `scripts/import_direction_audit.py`, `scripts/file_size_audit.py`, `scripts/dead_constant_audit.py`, `scripts/declarative_audit.py`, `scripts/conformance_map_audit.py`, `scripts/removed_names_audit.py`; results read from the CI run on commit `352b6cd`, December 30, 2026
 `tests/unit/test_layers.py`, `tests/unit/test_layout.py`, `tests/unit/test_house_rules_gate.py`
-`house-rules/src/house_rules/rules/state-compare.yml`, `house-rules/src/house_rules/rules/state-write.yml`, `house-rules/rule-tests/`, `docs/project/house-rules/plan.md` (step H4d); `house-rules check`, run on December 26, 2026
+`house-rules/src/house_rules/rules/state-compare.yml`, `house-rules/src/house_rules/rules/state-write.yml`, `house-rules/rule-tests/`, `docs/project/house-rules/plan.md` (step H4d); `house-rules check`, run on December 26 and December 30, 2026
 The proposed rails come from two internal write-ups, a checks audit and a release coordination proposal, both dated December 22, 2026.
 {% endcall %}
