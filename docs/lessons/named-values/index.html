@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Name the values you return</title>
+  <meta name="claude:search" content="A lesson on tuple types: how two counts swapped by a caller pass strict type checking, which replacements stop the swap and which do not, and how one repository took on the rule with 96 findings.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script src="../../assets/theme.js"></script>
+  <script src="../../assets/toc.js" defer></script>
+</head>
+<body>
+  <!-- Built from src/pages/lessons/named-values/index.md. Do not edit: change the source and run `make build`. -->
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="site">
+    <a class="brand" href="../../index.html"><img src="../../assets/logo.svg" alt="EDLC home" width="132" height="30"></a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../lifecycle/index.html">Lifecycle</a></li>
+        <li><a href="../../guardrails/index.html">Guardrails</a></li>
+        <li><a href="../../skills/index.html">Skills</a></li>
+        <li><a href="../../mcp/index.html">MCP servers</a></li>
+        <li><a href="../../testing/index.html">Testing</a></li>
+        <li><a href="../../lessons/index.html" aria-current="true">Lessons</a>
+          <ul>
+            <li><a href="../../lessons/one-check/index.html">One copy of a check</a></li>
+            <li><a href="../../lessons/checks-that-run/index.html">Checks that run</a></li>
+            <li><a href="../../lessons/writing-rules/index.html">Writing rules</a></li>
+            <li><a href="../../lessons/ratchets/index.html">Honest ratchets</a></li>
+            <li><a href="../../lessons/named-values/index.html" aria-current="page">Named values</a></li>
+            <li><a href="../../lessons/trusting-results/index.html">Trusting results</a></li>
+            <li><a href="../../lessons/commonality/index.html">Commonality</a></li>
+          </ul>
+        </li>
+        <li><a href="../../tools/index.html">Tools</a></li>
+        <li><a href="../../contribute/index.html">Contribute</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main">
+    <p class="crumbs"><a href="../../index.html">Home</a> / <a href="../../lessons/index.html">Lessons</a> / <span aria-current="page">Named values</span></p>
+<h1>Name the values you return</h1>
+<p class="lede"><code>tuple[int, int]</code> says how many values a function returns and not what they mean. The order lives in the function's body or its docstring, and every caller has to remember it. This lesson shows what happens when one caller remembers it wrong, and which fixes stop that.</p>
+    <div class="status">
+      <p><span class="tag runs">runs</span> The samples ran on December 30, 2026 under mypy 2.5.0 in strict mode and pyright 1.1.414. The rule that finds these types, <code>tuple-record</code>, is merged in house-rules and runs in miri-py's CI. No release has it yet: the latest is 0.3.0.</p>
+    </div>
+<h2 id="a-swap-the-type-checker-accepts">A swap the type checker accepts</h2>
+<p>Here <code>tally</code> returns the passes first. The caller unpacks the failures first:</p>
+<pre><code class="language-python">def tally(results: list[bool]) -&gt; tuple[int, int]:
+    passed = sum(results)
+    return passed, len(results) - passed
+
+
+def report(results: list[bool]) -&gt; str:
+    failed, passed = tally(results)
+    return &quot;clean&quot; if failed == 0 else f&quot;{failed} failed&quot;
+</code></pre>
+    <figure>
+      <div class="scroll">
+      <svg class="map" viewBox="0 0 736 172" role="img" aria-labelledby="figure-1-title figure-1-desc">
+        <title id="figure-1-title">How a swapped pair turns three failures into a clean report</title>
+        <desc id="figure-1-desc">Two columns of two boxes. On the left, what tally returns: passed is 0 in the first place and failed is 3 in the second. On the right, what the caller reads: failed is 0 from the first place and passed is 3 from the second. Lines join the boxes by place, so each value arrives under the other name.</desc>
+        <text class="name mid" x="170" y="26">tally returns</text>
+<text class="name mid" x="566" y="26">the caller reads</text>
+<path class="map-axis" d="M270 66H466M270 126H466"/>
+<rect class="map-chip types" x="70" y="44" width="200" height="44" rx="6"/>
+<rect class="map-chip types" x="70" y="104" width="200" height="44" rx="6"/>
+<rect class="map-chip rules" x="466" y="44" width="200" height="44" rx="6"/>
+<rect class="map-chip rules" x="466" y="104" width="200" height="44" rx="6"/>
+<text class="name mid" x="170" y="71">passed: 0</text>
+<text class="name mid" x="170" y="131">failed: 3</text>
+<text class="name mid" x="566" y="71">failed: 0</text>
+<text class="name mid" x="566" y="131">passed: 3</text>
+<text class="mid" x="368" y="56">first place</text>
+<text class="mid" x="368" y="116">second place</text>
+      </svg>
+      </div>
+      <figcaption>Figure 1. A tuple matches values by place. All three tests failed, and the caller reads 0 failures.</figcaption>
+    </figure>
+<p>We ran <code>report</code> on three failing tests, and it returned &quot;clean&quot;. Both type checkers found nothing wrong, because both values are integers. A swap of an integer and a string would have been an error. The danger is in places that share a type.</p>
+<h2 id="use-a-class-with-named-fields">Use a class with named fields</h2>
+<p>A frozen dataclass gives each value a name. It also gives the question &quot;is this run clean?&quot; one place to live, where a tuple leaves each caller to work it out again:</p>
+<pre><code class="language-python">@dataclass(frozen=True, kw_only=True)
+class Tally:
+    passed: int
+    failed: int
+
+    def is_clean(self) -&gt; bool:
+        return self.failed == 0
+
+
+def tally(results: list[bool]) -&gt; Tally:
+    passed = sum(results)
+    return Tally(passed=passed, failed=len(results) - passed)
+</code></pre>
+<p>The caller now asks <code>tally(results).is_clean()</code> and has no order to remember. Some replacements close less of the gap than they seem to. We tried the same swap on each:</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>What the function returns</th><th>Swapped where the caller unpacks it</th><th>Swapped where it is built</th></tr></thead>
+        <tbody>
+          <tr><td><code>tuple[int, int]</code></td><td>Accepted</td><td>Accepted</td></tr>
+          <tr><td>A <code>NamedTuple</code></td><td>Accepted: it still unpacks by place</td><td>Accepted when built by place</td></tr>
+          <tr><td>A frozen dataclass</td><td>Error: it does not unpack</td><td>Accepted: <code>Tally(3, 0)</code> still works</td></tr>
+          <tr><td>A frozen dataclass with <code>kw_only=True</code></td><td>Error</td><td>Error: the fields must be named</td></tr>
+        </tbody>
+      </table>
+    </div>
+<p>A type alias such as <code>Counts = tuple[int, int]</code> changes nothing, because it names the tuple and not its places.</p>
+<p><strong>The lesson:</strong> return a class with named fields when a function returns more than one thing, and add <code>kw_only=True</code> when two fields share a type.</p>
+<h2 id="take-on-the-rule-without-stopping-work">Take on the rule without stopping work</h2>
+<p><code>tuple-record</code> flags a tuple type with two or more places. It leaves alone a sequence of one type, such as <code>tuple[Path, ...]</code>, and a tuple used as a mapping's key. It reads types only, so it misses a function with no return type that ends in <code>return low, high</code>.</p>
+<p>The rule found 96 of these types in the miri packages on December 29, 2026. Nobody stopped to fix them all. The count became the rule's <a href="../../guardrails/index.html#how-a-ceiling-works">ceiling</a>, and it was down to 91 a day later. The code of house-rules itself was cleared before the rule was merged, so none of the 96 were there.</p>
+<p>The same check runs as an edit hook for Claude Code. An agent that writes a new tuple type is told at that edit, while the function is still in front of it.</p>
+    <section class="sources">
+      <h2 id="sources">Sources</h2>
+      <ul>
+        <li>miri-py: <a href="https://github.com/miri-whl/miri-py/blob/main/house-rules/src/house_rules/docs/rules/tuple-record.md"><code>tuple-record.md</code></a>, the rule's page, with every example it is tested on</li>
+        <li>miri-py: <code>house-rules.toml</code> and its git history for the ceilings, <code>.github/workflows/ci.yml</code>, <code>house-rules/CHANGELOG.md</code>, read on December 30, 2026</li>
+        <li>The samples on this page, run on December 30, 2026 with mypy 2.5.0 (<code>--strict</code>) and pyright 1.1.414</li>
+      </ul>
+    </section>
+
+  </main>
+  <footer class="site">
+    <p>Questions, corrections or ideas? Reach out at <a href="mailto:miri@patitur.com">miri@patitur.com</a>, or see <a href="../../contribute/index.html">how to contribute</a>.</p>
+    <p>EDLC, a first draft. Every page ends with its sources. Tags: <span class="tag runs">runs</span> today, <span class="tag proposal">proposal</span> not built, <span class="tag convention">convention</span> written but unchecked.</p>
+    <p class="analytics" hidden>We count visits with Google Analytics if you allow it. <button type="button">Change your choice</button></p>
+  </footer>
+  <script src="../../assets/analytics.js" data-id="G-1WT5BL504P" data-host="miri-whl.github.io"></script>
+</body>
+</html>

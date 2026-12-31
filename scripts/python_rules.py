@@ -185,6 +185,8 @@ def main() -> None:
 <p><span class="tag runs">runs</span> These rules ship in house-rules {version}. Their pages are generated from that release, and the examples on them are the cases each rule is tested on.</p>
 </div>
 {chr(10).join(groups)}
+<h2 id="next-release">In the next release</h2>
+<p>A tenth rule, <code>tuple-record</code>, is merged in house-rules and not in a release yet. It finds a tuple type with two or more places, such as <code>tuple[int, str]</code>, whose values have no names. It gets a page here once a release has it. Until then, <a href="../../../lessons/named-values/index.html">the lesson on named values</a> shows the bug and the fix.</p>
 <h2 id="use-them">Use them in your repository</h2>
 <ol>
 <li>Install house-rules as a development dependency, pinned to the tag <code>{tag}</code>.</li>

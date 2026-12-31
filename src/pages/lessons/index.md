@@ -1,6 +1,6 @@
 ---
 title: Lessons from auditing our checks
-description: What audits of our quality checks taught us, one theme to a page: keeping one copy of a check, making sure it runs, writing rules that hold, keeping ratchets honest, trusting results, and finding copied code.
+description: What audits of our quality checks taught us, one theme to a page: keeping one copy of a check, making sure it runs, writing rules that hold, keeping ratchets honest, naming returned values, trusting results, and finding copied code.
 ---
 
 # Lessons from auditing our checks
@@ -38,6 +38,12 @@ In December 2026 we audited every quality check in four other repositories, and 
 - [Say who may raise the number](ratchets/index.html#say-who-may-raise-the-number)
 - [Leave no slack in a new ratchet](ratchets/index.html#leave-no-slack-in-a-new-ratchet)
 - [Fix the settings along with the number](ratchets/index.html#fix-the-settings-along-with-the-number)
+
+## [Name the values you return](named-values/index.html) { #named-values }
+
+- [A swap the type checker accepts](named-values/index.html#a-swap-the-type-checker-accepts)
+- [Use a class with named fields](named-values/index.html#use-a-class-with-named-fields)
+- [Take on the rule without stopping work](named-values/index.html#take-on-the-rule-without-stopping-work)
 
 ## [Check the result before you trust it](trusting-results/index.html) { #trusting-results }
 
