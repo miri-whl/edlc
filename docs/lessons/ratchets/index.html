@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Keep a ratchet honest</title>
+  <meta name="claude:search" content="Lessons on holding a count that may only fall: how a baseline that covered the wrong code let two checks pass whatever changed, and what changed once each source tree had its own number.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script src="../../assets/theme.js"></script>
+  <script src="../../assets/toc.js" defer></script>
+</head>
+<body>
+  <!-- Built from src/pages/lessons/ratchets/index.md. Do not edit: change the source and run `make build`. -->
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="site">
+    <a class="brand" href="../../index.html"><img src="../../assets/logo.svg" alt="EDLC home" width="132" height="30"></a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../lifecycle/index.html">Lifecycle</a></li>
+        <li><a href="../../guardrails/index.html">Guardrails</a></li>
+        <li><a href="../../skills/index.html">Skills</a></li>
+        <li><a href="../../mcp/index.html">MCP servers</a></li>
+        <li><a href="../../testing/index.html">Testing</a></li>
+        <li><a href="../../lessons/index.html" aria-current="true">Lessons</a>
+          <ul>
+            <li><a href="../../lessons/one-check/index.html">One copy of a check</a></li>
+            <li><a href="../../lessons/checks-that-run/index.html">Checks that run</a></li>
+            <li><a href="../../lessons/writing-rules/index.html">Writing rules</a></li>
+            <li><a href="../../lessons/ratchets/index.html" aria-current="page">Honest ratchets</a></li>
+            <li><a href="../../lessons/trusting-results/index.html">Trusting results</a></li>
+            <li><a href="../../lessons/commonality/index.html">Commonality</a></li>
+          </ul>
+        </li>
+        <li><a href="../../tools/index.html">Tools</a></li>
+        <li><a href="../../contribute/index.html">Contribute</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main">
+    <p class="crumbs"><a href="../../index.html">Home</a> / <a href="../../lessons/index.html">Lessons</a> / <span aria-current="page">Honest ratchets</span></p>
+<h1>Keep a ratchet honest</h1>
+<p class="lede">A ratchet records how many findings a check has today and fails any change that adds more. The <a href="../../guardrails/index.html#how-a-ceiling-works">guardrails page</a> shows how one works. These lessons are about the number itself: what it counts, who may raise it and how it can stop meaning anything.</p>
+    <div class="status">
+      <p><span class="tag runs">runs</span> The counts come from the git history of one baseline file, read on December 30, 2026. The file belongs to a Python service and its client library. It changed 126 times on the main line between December 20, 2025 and December 29, 2026. The code is private.</p>
+    </div>
+<h2 id="count-the-code-the-baseline-covers">Count the code the baseline covers</h2>
+<p>The service had one baseline per check, measured over two source trees together: the service and its client library. CI ran each check on the service alone. It then compared a count of part of the code with a baseline for all of it.</p>
+    <figure>
+      <div class="scroll">
+      <svg class="map" viewBox="0 0 736 214" role="img" aria-labelledby="figure-1-title figure-1-desc">
+        <title id="figure-1-title">A count of one tree against a baseline for two</title>
+        <desc id="figure-1-desc">Two bars drawn to the same scale. The top bar is the baseline: 547 code smells, made of 442 in the service and 105 in the client library. The bottom bar is what CI counted: 442 in the service only. The missing 105 is marked as the gap that CI reported as fixed.</desc>
+        <text class="name end" x="136" y="53">Baseline</text>
+<rect class="map-chip types" x="150" y="24" width="440" height="48" rx="6"/>
+<rect class="map-chip rules" x="594" y="24" width="105" height="48" rx="6"/>
+<text class="name mid" x="370" y="53">service: 442</text>
+<text class="name mid" x="646" y="53">library: 105</text>
+<text class="name end" x="136" y="125">CI's count</text>
+<rect class="map-chip types" x="150" y="96" width="440" height="48" rx="6"/>
+<text class="name mid" x="370" y="125">service: 442</text>
+<path class="map-axis" d="M594 104V160H699V104"/>
+<text class="mid" x="646" y="184">reported as fixed</text>
+      </svg>
+      </div>
+      <figcaption>Figure 1. Nobody had fixed anything. CI never looked at the client library, and it reported the 105 findings there as an improvement.</figcaption>
+    </figure>
+<p>On every run, CI printed &quot;Fixed 105 code smells!&quot; about code that had not changed. Two other checks were worse off. All 348 docstring findings and all 61 logging findings were in the client library. CI counted zero of each and compared the zeros with 348 and 61. In CI, a change to the service needed more than 348 new docstring findings to fail, and no change to the library could fail either check.</p>
+<p>On September 23, 2026 seven checks got one baseline per tree and a CI step per tree. Two others had been split six days earlier. Each pair of new numbers added up to the old one, so the change forgave nothing. The script now picks the baseline from the folder it scans, and it stops when that folder has no baseline.</p>
+<p><strong>The lesson:</strong> one baseline covers one scope, and the check works out which baseline to use from the scope it was given. Treat an improvement on unchanged code as a bug in the check.</p>
+<h2 id="a-number-that-goes-up-is-not-a-ratchet">A number that goes up is not a ratchet</h2>
+<p>We counted every change to the nine baselines that were split, before and after.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Check</th><th>Before: changes</th><th>Before: raised</th><th>After: changes</th><th>After: raised</th></tr></thead>
+        <tbody>
+          <tr><td>Code smells</td><td>33</td><td>12</td><td>34</td><td>0</td></tr>
+          <tr><td>Loose types</td><td>27</td><td>12</td><td>25</td><td>0</td></tr>
+          <tr><td>Type errors</td><td>26</td><td>11</td><td>11</td><td>1</td></tr>
+          <tr><td>Enum candidates</td><td>28</td><td>10</td><td>17</td><td>0</td></tr>
+          <tr><td>Unnamed strings</td><td>26</td><td>9</td><td>24</td><td>0</td></tr>
+          <tr><td>Docstrings</td><td>26</td><td>7</td><td>7</td><td>0</td></tr>
+          <tr><td>Suppression comments</td><td>19</td><td>7</td><td>18</td><td>0</td></tr>
+          <tr><td>Logging style</td><td>28</td><td>3</td><td>4</td><td>0</td></tr>
+          <tr><td>Pydantic misuse</td><td>5</td><td>1</td><td>2</td><td>0</td></tr>
+          <tr><td><strong>All nine</strong></td><td><strong>218</strong></td><td><strong>72</strong></td><td><strong>142</strong></td><td><strong>1</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+<p>Before the split, one change in three raised a number. After it, one in 142 did. The split may not be the only cause. On October 10 the repository also wrote down who may change a baseline, and we cannot separate the two effects. Some of the 72 rises may also have been fair, such as a checker that had learned to find more. The history records the number and not always the reason.</p>
+<p><strong>The lesson:</strong> read the history of your baselines. If they rise often, they record the debt and do not limit it.</p>
+<h2 id="say-who-may-raise-the-number">Say who may raise the number</h2>
+<p>An agent told to make CI pass has an easy way to do it: edit the baseline. The written rule closes that door, and it is short:</p>
+<ul>
+<li><strong>Lowering is allowed.</strong> Use only a count from the full run, never from one file.</li>
+<li><strong>Everything else needs a yes from the owner.</strong> That covers a higher number, a wider threshold, a narrower folder and a removed check.</li>
+<li><strong>The yes names the change.</strong> &quot;Make CI green&quot; is not permission. The reason goes in the commit message.</li>
+</ul>
+<p>Narrowing the scanned folders counts as loosening, because a smaller scope lowers the count without fixing anything.</p>
+<p>This rule is a convention: a person or a reviewer has to notice the edit. <span class="tag convention">convention</span></p>
+<h2 id="leave-no-slack-in-a-new-ratchet">Leave no slack in a new ratchet</h2>
+<p>The older checks warn at 3 findings over the baseline and block only above 5. A change can therefore add a few findings and still pass. Every check added since then blocks at the first new finding.</p>
+<p><strong>The lesson:</strong> start a new ratchet with no allowance. The baseline already forgives the old code.</p>
+<h2 id="fix-the-settings-along-with-the-number">Fix the settings along with the number</h2>
+<p>A count means something only with the settings that made it. On one folder, the docstring check found 2,798 issues at its low severity setting and none at medium. A baseline measured at one setting and checked at the other is either useless or impossible to pass.</p>
+<p><strong>The lesson:</strong> measure a baseline with the same command that enforces it. <a href="../one-check/index.html">Keep one copy of each check</a> covers how the commands drift apart.</p>
+    <section class="sources">
+      <h2 id="sources">Sources</h2>
+      <ul>
+        <li>The git history of the service's baseline file, main line only, December 20, 2025 to December 29, 2026, counted by a script on December 30, 2026</li>
+        <li>The commit of September 23, 2026 that split the baselines, for the CI message and the docstring counts</li>
+        <li>The service's written rule for baselines, added October 10, 2026</li>
+      </ul>
+    </section>
+
+  </main>
+  <footer class="site">
+    <p>Questions, corrections or ideas? Reach out at <a href="mailto:miri@patitur.com">miri@patitur.com</a>, or see <a href="../../contribute/index.html">how to contribute</a>.</p>
+    <p>EDLC, a first draft. Every page ends with its sources. Tags: <span class="tag runs">runs</span> today, <span class="tag proposal">proposal</span> not built, <span class="tag convention">convention</span> written but unchecked.</p>
+    <p class="analytics" hidden>We count visits with Google Analytics if you allow it. <button type="button">Change your choice</button></p>
+  </footer>
+  <script src="../../assets/analytics.js" data-id="G-1WT5BL504P" data-host="miri-whl.github.io"></script>
+</body>
+</html>

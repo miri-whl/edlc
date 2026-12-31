@@ -58,7 +58,7 @@ poetry run ruff check src/ miri-framework/src/
 
 For fixing, `make ruff-fix` and `make format-fix` apply Ruff's fixes. The house-rules package has its own Ruff configuration with the same ten prefixes and the same pinned version, 0.6.9.
 
-One difference between the callers turned up while writing this page. The make targets scan the test folders as well as the source trees, and on December 24, 2026 `ruff format --check` over that wider scope reported one test file that would be reformatted. The gates do not scan that folder and passed. The fix is small, but the difference itself is a failure from our [lessons](../../lessons/one-check/index.html#one-tool-scored-several-ways): one tool, called with different scopes.
+One difference between the callers turned up while writing this page. The make targets scan the test folders as well as the source trees, and on December 24, 2026 `ruff format --check` over that wider scope reported one test file that would be reformatted. The gates do not scan that folder and passed. The fix is small, but the difference itself is a failure from our [lessons](../../../lessons/one-check/index.html#one-tool-scored-several-ways): one tool, called with different scopes.
 
 ## What the history taught us
 
@@ -70,7 +70,7 @@ Three Ruff mistakes are recorded in miri-py's own config comments, and each one 
 
 ## What Ruff cannot do for us
 
-Ruff has no interface for third-party rules, and a rule specific to our code cannot live inside it. That gap is why our house rules are ast-grep rules, held by house-rules. A rule Ruff already has is always the first choice; the [ast-grep page](../ast-grep/index.html) shows the order in which we look.
+Ruff has no interface for third-party rules, and a rule specific to our code cannot live inside it. That gap is why our house rules are ast-grep rules, held by house-rules. A rule Ruff already has is always the first choice; the [ast-grep page](../../ast-grep/index.html) shows the order in which we look.
 
 {% call sources() %}
 `pyproject.toml` (`[tool.ruff]`, `[tool.ruff.lint]`, `[tool.ruff.lint.per-file-ignores]`), `house-rules/pyproject.toml`

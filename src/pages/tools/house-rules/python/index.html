@@ -10,43 +10,40 @@ description: The nine house rules for Python, each with its own page: why it exi
 </div>
 <h2 id="types">Types that say something</h2>
 <p>Raw data and vague annotations turn type checking off, and no error says so.</p>
-<ul class="rules">
-<li><a href="bare-container-annotation/index.html"><code>bare-container-annotation</code></a>
-<p>A container in an annotation with no parameters, such as <code>-&gt; dict</code>.</p>
-<p class="why">Its contents are typed <code>Any</code> while the annotation looks typed.</p></li>
-<li><a href="any-in-annotation/index.html"><code>any-in-annotation</code></a>
-<p>An annotation that names <code>Any</code> or <code>object</code>.</p>
-<p class="why">Type checking is off for that value and everything it reaches, and no error says so.</p></li>
-<li><a href="raw-json-dict/index.html"><code>raw-json-dict</code></a>
-<p>A <code>dict[str, Any]</code>, <code>dict[str, JsonValue]</code> or str-keyed dict of scalar unions written out.</p>
-<p class="why">A record whose field names are strings nobody checks: a misspelled key reads as missing.</p></li>
-<li><a href="isinstance-shape-test/index.html"><code>isinstance-shape-test</code></a>
-<p><code>isinstance(x, dict)</code> or <code>isinstance(x, list)</code>.</p>
-<p class="why">Raw data walked by hand, so a malformed document fails deep inside or gives a wrong answer.</p></li>
-</ul>
+<div class="scroll">
+<table class="rules">
+<thead><tr><th>Rule</th><th>What it finds</th><th>Why it matters</th></tr></thead>
+<tbody>
+<tr><td><a href="bare-container-annotation/index.html"><code>bare-container-annotation</code></a></td><td>A container in an annotation with no parameters, such as <code>-&gt; dict</code></td><td>Its contents are typed <code>Any</code> while the annotation looks typed</td></tr>
+<tr><td><a href="any-in-annotation/index.html"><code>any-in-annotation</code></a></td><td>An annotation that names <code>Any</code> or <code>object</code></td><td>Type checking is off for that value and everything it reaches, and no error says so</td></tr>
+<tr><td><a href="raw-json-dict/index.html"><code>raw-json-dict</code></a></td><td>A <code>dict[str, Any]</code>, <code>dict[str, JsonValue]</code> or str-keyed dict of scalar unions written out</td><td>A record whose field names are strings nobody checks: a misspelled key reads as missing</td></tr>
+<tr><td><a href="isinstance-shape-test/index.html"><code>isinstance-shape-test</code></a></td><td><code>isinstance(x, dict)</code> or <code>isinstance(x, list)</code></td><td>Raw data walked by hand, so a malformed document fails deep inside or gives a wrong answer</td></tr>
+</tbody>
+</table>
+</div>
 <h2 id="state">Enums and state</h2>
 <p>An enum or the object that holds it answers for its own states. These rules find code that answers for it.</p>
-<ul class="rules">
-<li><a href="enum-no-str-alias/index.html"><code>enum-no-str-alias</code></a>
-<p>A <code>str</code> constant set to an enum member.</p>
-<p class="why">The enum's value spills out as a plain string, and any string is then accepted in its place.</p></li>
-<li><a href="state-compare/index.html"><code>state-compare</code></a>
-<p>A <code>status</code>, <code>state</code> or <code>phase</code> compared with an enum member from outside its holder.</p>
-<p class="why">Each comparison restates the enum's states, so a state added later is missed where nobody looked.</p></li>
-<li><a href="state-write/index.html"><code>state-write</code></a>
-<p>A <code>status</code>, <code>state</code> or <code>phase</code> set from outside its holder.</p>
-<p class="why">The write skips the holder's transition, so whatever goes with the move doesn't happen.</p></li>
-</ul>
+<div class="scroll">
+<table class="rules">
+<thead><tr><th>Rule</th><th>What it finds</th><th>Why it matters</th></tr></thead>
+<tbody>
+<tr><td><a href="enum-no-str-alias/index.html"><code>enum-no-str-alias</code></a></td><td>A <code>str</code> constant set to an enum member</td><td>The enum's value spills out as a plain string, and any string is then accepted in its place</td></tr>
+<tr><td><a href="state-compare/index.html"><code>state-compare</code></a></td><td>A <code>status</code>, <code>state</code> or <code>phase</code> compared with an enum member from outside its holder</td><td>Each comparison restates the enum's states, so a state added later is missed where nobody looked</td></tr>
+<tr><td><a href="state-write/index.html"><code>state-write</code></a></td><td>A <code>status</code>, <code>state</code> or <code>phase</code> set from outside its holder</td><td>The write skips the holder's transition, so whatever goes with the move doesn't happen</td></tr>
+</tbody>
+</table>
+</div>
 <h2 id="shape">The shape of the code</h2>
 <p>These two find code that a reader or a caller can easily get wrong.</p>
-<ul class="rules">
-<li><a href="nested-if-in-loop/index.html"><code>nested-if-in-loop</code></a>
-<p>An <code>if</code> three deep inside a loop.</p>
-<p class="why">Conditions a reader can't hold at once, where a misplaced line changes the logic silently.</p></li>
-<li><a href="record-spill/index.html"><code>record-spill</code></a>
-<p>A call that passes two or more fields of one object as separate arguments.</p>
-<p class="why">Values the record kept together are split at each call, so two of the same type can be swapped unseen.</p></li>
-</ul>
+<div class="scroll">
+<table class="rules">
+<thead><tr><th>Rule</th><th>What it finds</th><th>Why it matters</th></tr></thead>
+<tbody>
+<tr><td><a href="nested-if-in-loop/index.html"><code>nested-if-in-loop</code></a></td><td>An <code>if</code> three deep inside a loop</td><td>Conditions a reader can't hold at once, where a misplaced line changes the logic silently</td></tr>
+<tr><td><a href="record-spill/index.html"><code>record-spill</code></a></td><td>A call that passes two or more fields of one object as separate arguments</td><td>Values the record kept together are split at each call, so two of the same type can be swapped unseen</td></tr>
+</tbody>
+</table>
+</div>
 <h2 id="use-them">Use them in your repository</h2>
 <ol>
 <li>Install house-rules as a development dependency, pinned to the tag <code>house-rules-v0.2.0</code>.</li>

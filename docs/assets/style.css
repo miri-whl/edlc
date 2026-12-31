@@ -630,31 +630,17 @@ figure svg .map-cross {
 /* The Python section: a list of rules, and a page and a drawing for each.
    A drawing's box is amber for the finding, red for the bug, green for the fix. */
 
-.rules {
-  list-style: none;
-  margin: 1rem 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
-  gap: 1rem;
+/* The rule tables: the same column widths in each, so they line up down the page. */
+.rules th:first-child {
+  width: 30%;
 }
 
-.rules li {
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
-  padding: 1rem 1.1rem;
+.rules th:nth-child(2) {
+  width: 32%;
 }
 
-.rules a {
-  font-weight: 700;
-}
-
-.rules p {
-  margin: 0.5rem 0 0;
-}
-
-.rules .why {
-  color: var(--muted);
+.rules td:first-child {
+  white-space: nowrap;
 }
 
 blockquote {

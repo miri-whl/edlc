@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Checks we wrote for one codebase</title>
+  <meta name="claude:search" content="The custom quality checks that run on a large Python service, what each one catches that Ruff, mypy and pyright do not, and the bugs that led to some of them.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script src="../../assets/theme.js"></script>
+  <script src="../../assets/toc.js" defer></script>
+</head>
+<body>
+  <!-- Built from src/pages/tools/our-checks/index.md. Do not edit: change the source and run `make build`. -->
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="site">
+    <a class="brand" href="../../index.html"><img src="../../assets/logo.svg" alt="EDLC home" width="132" height="30"></a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../lifecycle/index.html">Lifecycle</a></li>
+        <li><a href="../../guardrails/index.html">Guardrails</a></li>
+        <li><a href="../../skills/index.html">Skills</a></li>
+        <li><a href="../../mcp/index.html">MCP servers</a></li>
+        <li><a href="../../testing/index.html">Testing</a></li>
+        <li><a href="../../lessons/index.html">Lessons</a></li>
+        <li><a href="../../tools/index.html" aria-current="true">Tools</a>
+          <ul>
+            <li><a href="../../tools/python/index.html">Python</a></li>
+            <li><a href="../../tools/house-rules/index.html">house-rules</a></li>
+            <li><a href="../../tools/our-checks/index.html" aria-current="page">Our checks</a></li>
+            <li><a href="../../tools/miri/index.html">miri</a></li>
+            <li><a href="../../tools/arghos/index.html">arghos</a></li>
+            <li><a href="../../tools/wayfinder/index.html">wayfinder</a></li>
+            <li><a href="../../tools/ast-grep/index.html">ast-grep</a></li>
+            <li><a href="../../tools/claude-code/index.html">Claude Code</a></li>
+          </ul>
+        </li>
+        <li><a href="../../contribute/index.html">Contribute</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main">
+    <p class="crumbs"><a href="../../index.html">Home</a> / <a href="../../tools/index.html">Tools</a> / <span aria-current="page">Our checks</span></p>
+<h1>Checks we wrote for one codebase</h1>
+<p class="lede">Ruff, mypy, pyright and Bandit run on this codebase, and they miss some things we care about. These are the checks we added. Most of them are short Python scripts that read the syntax tree. Agents write much of the code here, and many of these checks stop habits that agents repeat.</p>
+    <div class="status">
+      <p><span class="tag runs">runs</span> Read from the hooks, CI steps and config of one Python service and its client library on December 30, 2026. We read the files and did not run the checks for this page. The code is private and these scripts are not published. The <a href="../house-rules/index.html">house-rules</a> package holds the rules that we share.</p>
+    </div>
+<h2 id="types-and-data">Types and data</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Check</th><th>What it catches</th><th>Why the standard tools miss it</th></tr></thead>
+        <tbody>
+          <tr><td>Loose types</td><td><code>Any</code> in an annotation, and the <code>hasattr</code> and <code>getattr</code> probes that follow from it</td><td>A type checker accepts <code>Any</code> everywhere</td></tr>
+          <tr><td>Data shapes</td><td>A bare <code>dict</code> or <code>list</code> stored where a named type belongs</td><td><code>dict[str, int]</code> is fully typed, so a type checker accepts it</td></tr>
+          <tr><td>Records taken apart</td><td>Two or more fields of one record passed to a call one by one</td><td>Two swapped fields of the same type still type-check</td></tr>
+          <tr><td>None as a value</td><td>Each comparison with <code>None</code> and each optional annotation, as two counts</td><td>Both are legal, and each one adds a branch for every caller</td></tr>
+          <tr><td>Pydantic misuse</td><td><code>hasattr</code> or <code>getattr</code> on a model that declares its fields</td><td>The code runs, and a misspelled field name gives a default</td></tr>
+        </tbody>
+      </table>
+    </div>
+<p>The third check has a shared version, the house rule <a href="../house-rules/python/record-spill/index.html">record-spill</a>.</p>
+<h2 id="strings-and-names">Strings and names</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Check</th><th>What it catches</th></tr></thead>
+        <tbody>
+          <tr><td>Unnamed strings</td><td>A string constant written inline that should have a name</td></tr>
+          <tr><td>Enum candidates</td><td>Constants that share a prefix, or an <code>if</code> chain that compares one variable with several strings</td></tr>
+          <tr><td>Repeated value strings</td><td>The same literal used as a value three or more times across two or more files</td></tr>
+        </tbody>
+      </table>
+    </div>
+<p>We added the third because the first two missed a common case. Neither saw a literal passed as a keyword argument, such as <code>action=&quot;create&quot;</code>, or one compared with <code>==</code>. A typing mistake there gives a wrong message or a branch that never runs, and no error.</p>
+<h2 id="size-and-noise">Size and noise</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Check</th><th>What it catches</th></tr></thead>
+        <tbody>
+          <tr><td>Code smells</td><td>Functions over 50 lines, more than 5 parameters, nesting deeper than 4 levels, and files over 700 lines</td></tr>
+          <tr><td>Suppression comments</td><td>A function with three or more comments that switch a checker off</td></tr>
+          <tr><td>Docstrings</td><td>A missing or incomplete docstring</td></tr>
+          <tr><td>Logging style</td><td>An f-string or <code>%</code> formatting in a log call</td></tr>
+        </tbody>
+      </table>
+    </div>
+<p>The suppression check guards the others. An agent that cannot satisfy a checker may silence it, and three silenced lines in one function usually mean the design needs another look.</p>
+<p>The limits are this team's choice. Pick your own, and then <a href="../../lessons/checks-that-run/index.html#a-rule-nobody-checks-is-a-wish">measure them</a>.</p>
+<h2 id="structure">Structure</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Check</th><th>What it catches</th></tr></thead>
+        <tbody>
+          <tr><td>Import contracts</td><td>An import that crosses a layer the wrong way, held by import-linter with eight contracts</td></tr>
+          <tr><td>API and database boundary</td><td>Database code in the API layer, including calls on a session that no import shows</td></tr>
+          <tr><td>Client drift</td><td>A parameter the API gained that the hand-written client does not pass on</td></tr>
+          <tr><td>Model version</td><td>A change to a prediction model without a new version number, which would serve old results as current</td></tr>
+        </tbody>
+      </table>
+    </div>
+<h2 id="checks-that-came-from-one-bug">Checks that came from one bug</h2>
+<p>Each of these three was written after a bug that every other check had passed.</p>
+    <h3>Filters that never reached the query</h3>
+    <dl class="entry">
+      <dt>The bug</dt><dd>Seven search methods built a filtered query and then called the paginator without it. Each returned the full list.</dd>
+      <dt>Why tests missed it</dt><dd>Most of the methods had no test. A lost filter also returns more rows, so a test that looks for the row it added still finds it.</dd>
+      <dt>The check</dt><dd>It flags a function that filters a query and calls the paginator without passing that query.</dd>
+    </dl>
+    <h3>Two logging setups</h3>
+    <dl class="entry">
+      <dt>The bug</dt><dd>A second module replaced the logging configuration at every startup. Log levels set for each component were lost.</dd>
+      <dt>Why it went unnoticed</dt><dd>No error was raised. The logs came out in another module's format.</dd>
+      <dt>The check</dt><dd>Only one named module may configure the root logger.</dd>
+    </dl>
+    <h3>Imports outside the main folder</h3>
+    <dl class="entry">
+      <dt>The bug</dt><dd>A refactor moved 42 modules. Startup scripts in another folder still imported the old paths, and two hotfixes in a row shipped broken.</dd>
+      <dt>Why checks passed</dt><dd>Every hook that understood imports looked only at the main folders.</dd>
+      <dt>The check</dt><dd>Every import of the service's own code, in any script, shell file or YAML file, must name a file that exists.</dd>
+    </dl>
+<p><strong>The lesson:</strong> when a bug passes every check, ask what the checks could not see, and write the smallest check that sees it. A test for the one bug would not have found the other six search methods.</p>
+<h2 id="where-they-run">Where they run</h2>
+<p>Most of these checks hold a count that may only fall, with one number for the service and one for its client library. <a href="../../lessons/ratchets/index.html">Keep a ratchet honest</a> explains why there are two.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Where</th><th>Checks</th></tr></thead>
+        <tbody>
+          <tr><td>Commit hook and CI</td><td>Loose types, records taken apart, None as a value, Pydantic misuse, all strings and names, all size and noise, import contracts, the API boundary and the model version</td></tr>
+          <tr><td>CI only</td><td>Client drift</td></tr>
+          <tr><td>Commit hook only</td><td>Data shapes, and the three checks that came from one bug</td></tr>
+        </tbody>
+      </table>
+    </div>
+<p>The last row is a gap. A commit hook can be skipped, and <a href="../../lessons/checks-that-run/index.html#a-check-that-runs-only-as-a-commit-hook-can-be-skipped">our own lesson</a> says CI should repeat every check that matters.</p>
+<h2 id="standard-tools-beside-them">Standard tools beside them</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Tool</th><th>What it does here</th><th>Where it runs</th></tr></thead>
+        <tbody>
+          <tr><td>Bandit</td><td>Finds common security mistakes, held at zero</td><td>Commit hook and CI</td></tr>
+          <tr><td>import-linter</td><td>Holds the layer contracts</td><td>Commit hook and CI</td></tr>
+          <tr><td>yamllint and yamlfix</td><td>Check and format YAML</td><td>Commit hook</td></tr>
+          <tr><td>osv-scanner</td><td>Finds dependencies with known vulnerabilities</td><td>CI</td></tr>
+          <tr><td>jscpd</td><td>Finds copied code for a report; see <a href="../../lessons/commonality/index.html">Commonality</a></td><td>By hand</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <section class="sources">
+      <h2 id="sources">Sources</h2>
+      <ul>
+        <li>The service's commit-hook config, CI workflows, baseline file and check scripts, read on December 30, 2026</li>
+        <li>The notes at the top of each check script, for the three bugs and the reasons</li>
+      </ul>
+    </section>
+
+  </main>
+  <footer class="site">
+    <p>Questions, corrections or ideas? Reach out at <a href="mailto:miri@patitur.com">miri@patitur.com</a>, or see <a href="../../contribute/index.html">how to contribute</a>.</p>
+    <p>EDLC, a first draft. Every page ends with its sources. Tags: <span class="tag runs">runs</span> today, <span class="tag proposal">proposal</span> not built, <span class="tag convention">convention</span> written but unchecked.</p>
+    <p class="analytics" hidden>We count visits with Google Analytics if you allow it. <button type="button">Change your choice</button></p>
+  </footer>
+  <script src="../../assets/analytics.js" data-id="G-1WT5BL504P" data-host="miri-whl.github.io"></script>
+</body>
+</html>
