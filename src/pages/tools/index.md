@@ -15,6 +15,7 @@ EDLC rests on a few standard tools and four of our own. We wrote a tool of our o
 
 {% call cards() %}
 [house-rules](house-rules/index.html): a small runner that holds ast-grep rules at a ceiling per rule, with hooks for Claude Code. Go straight to its [Python rules](house-rules/python/index.html) or the [code patterns](house-rules/patterns/index.html).
+[Checks we wrote for one codebase](our-checks/index.html): the custom checks on a large Python service, and the bugs that led to some of them.
 [miri and the MIRI Standard](miri/index.html): a standard for metadata that ships inside a Python wheel, and the tool that generates it and scores a wheel against it.
 [arghos](arghos/index.html): free checks for prose that we run on our documentation, plus a paid editorial panel.
 [wayfinder](wayfinder/index.html): measures how many clicks and seconds a web app takes to show a user an answer.
@@ -23,8 +24,7 @@ EDLC rests on a few standard tools and four of our own. We wrote a tool of our o
 ## Standard tools we build on
 
 {% call cards() %}
-[Ruff](ruff/index.html) lints and formats the code. Its rules and their exceptions live in `pyproject.toml`.
-[mypy](mypy/index.html) is the type checker, held at zero errors. basedpyright runs beside it with three rules only, and the mypy page explains both and a proposed mypy plugin.
+[Python tools](python/index.html): Ruff lints and formats, mypy checks types, and pyright covers what mypy leaves out.
 [ast-grep](ast-grep/index.html) matches code by its structure from short YAML rules. It is the engine under house-rules.
 **pytest** runs the tests, including the tests that hold the package layout.
 [Claude Code](claude-code/index.html) is the coding agent. Its hooks run our checks inside the agent's loop, and its skills carry the steps that take judgment.

@@ -171,12 +171,14 @@ def main() -> None:
 
     groups = []
     for name, anchor, intro, rules in GROUPS:
-        cells = []
+        lines = []
         for rule in rules:
             severity, finds, why = rows[rule].split(" | ")
-            cells.append(f'<li><a href="{rule}/index.html"><code>{rule}</code></a>\n'
-                         f"<p>{inline(finds, tag)}.</p>\n<p class=\"why\">{inline(why, tag)}.</p></li>")
-        groups.append(f'<h2 id="{anchor}">{name}</h2>\n<p>{intro}</p>\n<ul class="rules">\n' + "\n".join(cells) + "\n</ul>")
+            lines.append(f'<tr><td><a href="{rule}/index.html"><code>{rule}</code></a></td>'
+                         f"<td>{inline(finds, tag)}</td><td>{inline(why, tag)}</td></tr>")
+        groups.append(f'<h2 id="{anchor}">{name}</h2>\n<p>{intro}</p>\n<div class="scroll">\n<table class="rules">\n'
+                      "<thead><tr><th>Rule</th><th>What it finds</th><th>Why it matters</th></tr></thead>\n<tbody>\n"
+                      + "\n".join(lines) + "\n</tbody>\n</table>\n</div>")
     content = f"""<h1>Python: the rules, explained</h1>
 <p class="lede">Nine rules for Python code that a type checker passes without a word. Each has a page with the reason for it, a drawing of the bug it stops, the code it flags, the code it leaves alone, and the fix.</p>
 <div class="status">

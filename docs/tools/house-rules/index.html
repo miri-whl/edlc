@@ -25,18 +25,18 @@
         <li><a href="../../lessons/index.html">Lessons</a></li>
         <li><a href="../../tools/index.html" aria-current="true">Tools</a>
           <ul>
+            <li><a href="../../tools/python/index.html">Python</a></li>
             <li><a href="../../tools/house-rules/index.html" aria-current="page">house-rules</a>
               <ul>
                 <li><a href="../../tools/house-rules/python/index.html">Python</a></li>
                 <li><a href="../../tools/house-rules/patterns/index.html">Patterns</a></li>
               </ul>
             </li>
+            <li><a href="../../tools/our-checks/index.html">Our checks</a></li>
             <li><a href="../../tools/miri/index.html">miri</a></li>
             <li><a href="../../tools/arghos/index.html">arghos</a></li>
             <li><a href="../../tools/wayfinder/index.html">wayfinder</a></li>
             <li><a href="../../tools/ast-grep/index.html">ast-grep</a></li>
-            <li><a href="../../tools/ruff/index.html">Ruff</a></li>
-            <li><a href="../../tools/mypy/index.html">mypy</a></li>
             <li><a href="../../tools/claude-code/index.html">Claude Code</a></li>
           </ul>
         </li>
@@ -154,7 +154,7 @@ nested-if-in-loop = { count = 3, revision = 1 }
 </ol>
 <p>arghos and wayfinder followed these steps. Their configs record nine rules each. wayfinder holds seven of them at zero, and arghos holds five at zero. The <a href="../../lifecycle/index.html">lifecycle page</a> gives the steps for a later upgrade.</p>
 <h2 id="what-the-rules-cannot-see">What the rules cannot see</h2>
-<p>ast-grep reads syntax, one file at a time, and that sets the limits. A rule knows an enum only by its naming style, cannot tell a guard clause from a real decision, and cannot use a fact from another file. A rule that needs any of those belongs in a type checker, a test or an import contract. The <a href="../mypy/index.html">mypy page</a> proposes a mypy plugin for the house rules that need real types.</p>
+<p>ast-grep reads syntax, one file at a time, and that sets the limits. A rule knows an enum only by its naming style, cannot tell a guard clause from a real decision, and cannot use a fact from another file. A rule that needs any of those belongs in a type checker, a test or an import contract. The <a href="../python/mypy/index.html">mypy page</a> proposes a mypy plugin for the house rules that need real types.</p>
     <section class="sources">
       <h2 id="sources">Sources</h2>
       <ul>

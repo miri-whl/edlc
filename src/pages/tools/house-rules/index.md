@@ -125,7 +125,7 @@ arghos and wayfinder followed these steps. Their configs record nine rules each.
 
 ## What the rules cannot see
 
-ast-grep reads syntax, one file at a time, and that sets the limits. A rule knows an enum only by its naming style, cannot tell a guard clause from a real decision, and cannot use a fact from another file. A rule that needs any of those belongs in a type checker, a test or an import contract. The [mypy page](../mypy/index.html) proposes a mypy plugin for the house rules that need real types.
+ast-grep reads syntax, one file at a time, and that sets the limits. A rule knows an enum only by its naming style, cannot tell a guard clause from a real decision, and cannot use a fact from another file. A rule that needs any of those belongs in a type checker, a test or an import contract. The [mypy page](../python/mypy/index.html) proposes a mypy plugin for the house rules that need real types.
 
 {% call sources() %}
 `house-rules/pyproject.toml`, `house-rules/src/house_rules/manifest.json`, `house-rules/src/house_rules/docs/` (`commands.md`, `configuration.md`, `ignore-comments.md`, `claude-code-hooks.md`, `upgrading.md`), `house-rules/CHANGELOG.md`

@@ -47,7 +47,7 @@ Evidence | mypy was once switched off at 392 errors "until type errors are fixed
 Stops | an `isinstance`, comparison or `in` test that the declared types already answer. Such a test marks code that does not trust its own types.
 Runs | the Stop hook and CI.
 Enforced by | basedpyright with every rule off except three: `reportUnnecessaryIsInstance`, `reportUnnecessaryComparison` and `reportUnnecessaryContains`.
-Evidence | it reports 0 errors today; see the [mypy page](../tools/mypy/index.html) for why it sits beside mypy.
+Evidence | it reports 0 errors today; see the [pyright page](../tools/python/pyright/index.html) for why it sits beside mypy.
 {% endcall %}
 
 {% call entry("isinstance on untyped values") %}

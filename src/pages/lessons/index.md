@@ -1,6 +1,6 @@
 ---
 title: Lessons from auditing our checks
-description: What audits of our quality checks taught us, one theme to a page: keeping one copy of a check, making sure it runs, writing rules that hold, trusting results, and finding copied code.
+description: What audits of our quality checks taught us, one theme to a page: keeping one copy of a check, making sure it runs, writing rules that hold, keeping ratchets honest, trusting results, and finding copied code.
 ---
 
 # Lessons from auditing our checks
@@ -30,6 +30,14 @@ In December 2026 we audited every quality check in four other repositories, and 
 - [A finding seen twice becomes a check](writing-rules/index.html#a-finding-seen-twice-becomes-a-check)
 - [Compare a new rule with the checker it replaces](writing-rules/index.html#compare-a-new-rule-with-the-checker-it-replaces)
 - [Fix a false alarm in the rule](writing-rules/index.html#fix-a-false-alarm-in-the-rule)
+
+## [Keep a ratchet honest](ratchets/index.html) { #ratchets }
+
+- [Count the code the baseline covers](ratchets/index.html#count-the-code-the-baseline-covers)
+- [A number that goes up is not a ratchet](ratchets/index.html#a-number-that-goes-up-is-not-a-ratchet)
+- [Say who may raise the number](ratchets/index.html#say-who-may-raise-the-number)
+- [Leave no slack in a new ratchet](ratchets/index.html#leave-no-slack-in-a-new-ratchet)
+- [Fix the settings along with the number](ratchets/index.html#fix-the-settings-along-with-the-number)
 
 ## [Check the result before you trust it](trusting-results/index.html) { #trusting-results }
 

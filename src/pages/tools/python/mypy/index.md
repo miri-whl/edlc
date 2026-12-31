@@ -1,14 +1,14 @@
 ---
-title: mypy, basedpyright and the plugin interface
-description: Our mypy configuration and why each part is there, the narrow job basedpyright does beside it, and a proposal for a mypy plugin that checks house rules needing real types.
+title: mypy and its plugin interface
+description: Our mypy configuration and why each part is there, and a proposal for a mypy plugin that checks house rules needing real types.
 ---
 
-# mypy, basedpyright and the plugin interface
+# mypy and its plugin interface
 
-mypy is miri-py's type checker, and CI holds it at zero errors. basedpyright runs beside it with three rules only. This page explains the configuration of both, then proposes a mypy plugin for the house rules that need real types.
+mypy is miri-py's type checker, and CI holds it at zero errors. This page explains its configuration, then proposes a mypy plugin for the house rules that need real types.
 
 {% call status() %}
-{{ tag("runs") }} mypy 1.14.1 and basedpyright, run on December 24, 2026. mypy reported no issues in 414 source files, and basedpyright reported 0 errors. {{ tag("proposal") }} The plugin in the last sections is not built in miri-py.
+{{ tag("runs") }} mypy 1.14.1, run on December 24, 2026, reported no issues in 414 source files. {{ tag("proposal") }} The plugin in the last sections is not built in miri-py.
 {% endcall %}
 
 ## The mypy configuration, and why each part is there
@@ -25,17 +25,7 @@ The rest of the configuration is strict. Untyped and partly typed functions are 
 
 The commit hook runs `make mypy-check` over both source trees, and CI runs mypy with a ceiling of 0. The CI step also fails if mypy crashes, because a crashed run reports no error count at all.
 
-## Why basedpyright runs beside it
-
-basedpyright is a second type checker, and miri-py switches almost all of it off on purpose. Its config says it is "not a second type checker: mypy is that". In that config, `typeCheckingMode` is off, and only three rules are on:
-
-- `reportUnnecessaryIsInstance`, an `isinstance` the declared type already answers;
-- `reportUnnecessaryComparison`, a comparison whose result the types already fix;
-- `reportUnnecessaryContains`, an `in` test the types already decide.
-
-mypy cannot report any of these. Each one marks code that re-checks a value instead of trusting its type, and CI holds the count at 0.
-
-basedpyright also powers the isinstance audit. The audit copies the sources to a temporary folder, wraps the first argument of every `isinstance` call in `reveal_type(...)`, type-checks the copy and sorts the calls by the type it reports. That is a house rule that needs real types, and it shows the idea behind the plugin proposal below.
+The [pyright page](../pyright/index.html) explains the second type checker that runs beside mypy.
 
 ## The plugin interface {{ tag("proposal") }}
 
@@ -120,9 +110,8 @@ An internal proposal tried the same technique on another codebase. In that trial
 - Which rule goes first? The model-attribute rule is the smallest, and the enum rule would replace a name heuristic.
 
 {% call sources() %}
-`pyproject.toml` (`[tool.mypy]`, `[tool.basedpyright]`), `poetry.lock`, `make/lint.mk` (target `mypy-check`), `.github/workflows/ci.yml` (step "Types")
-`scripts/isinstance_audit.py` (module docstring)
-mypy and basedpyright, run on December 24, 2026; the plugin sketch, run on a sample file the same day
+`pyproject.toml` (`[tool.mypy]`), `poetry.lock`, `make/lint.mk` (target `mypy-check`), `.github/workflows/ci.yml` (step "Types")
+mypy, run on December 24, 2026; the plugin sketch, run on a sample file the same day
 An internal proposal for house rules with ast-grep and a mypy plugin, December 23, 2026, with its prototypes
 [Extending and integrating mypy](https://mypy.readthedocs.io/en/stable/extending_mypy.html), the mypy documentation
 {% endcall %}

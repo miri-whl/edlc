@@ -18,21 +18,31 @@ nav = [
     { path = "lessons/one-check", label = "One copy of a check" },
     { path = "lessons/checks-that-run", label = "Checks that run" },
     { path = "lessons/writing-rules", label = "Writing rules" },
+    { path = "lessons/ratchets", label = "Honest ratchets" },
     { path = "lessons/trusting-results", label = "Trusting results" },
     { path = "lessons/commonality", label = "Commonality" },
     { path = "lessons/commonality/detector-test", label = "Detector test" },
     { path = "tools", label = "Tools" },
+    { path = "tools/python", label = "Python" },
+    { path = "tools/python/ruff", label = "Ruff" },
+    { path = "tools/python/mypy", label = "mypy" },
+    { path = "tools/python/pyright", label = "pyright" },
     { path = "tools/house-rules", label = "house-rules" },
     { path = "tools/house-rules/python", label = "Python" },
     { path = "tools/house-rules/patterns", label = "Patterns" },
+    { path = "tools/our-checks", label = "Our checks" },
     { path = "tools/miri", label = "miri" },
     { path = "tools/arghos", label = "arghos" },
     { path = "tools/wayfinder", label = "wayfinder" },
     { path = "tools/ast-grep", label = "ast-grep" },
-    { path = "tools/ruff", label = "Ruff" },
-    { path = "tools/mypy", label = "mypy" },
     { path = "tools/claude-code", label = "Claude Code" },
     { path = "contribute", label = "Contribute" },
+]
+
+# Pages that moved. The old address sends a reader to the new one.
+moved = [
+    { from = "tools/ruff", to = "tools/python/ruff" },
+    { from = "tools/mypy", to = "tools/python/mypy" },
 ]
 
 # Google Analytics, on the live site only and after a reader allows it. An empty

@@ -155,6 +155,22 @@ def content(text: str, source: Path, start: int, md: MarkdownIt) -> str:
     return html
 
 
+def moved(target: str) -> str:
+    """The page left at an old address: it sends the reader on, and links there too."""
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>This page has moved</title>
+  <meta http-equiv="refresh" content="0; url={target}">
+</head>
+<body>
+  <p>This page has moved. <a href="{target}">Open the new page</a>.</p>
+</body>
+</html>
+"""
+
+
 def render() -> dict[Path, bytes]:
     """Every file the site holds, by its path in docs/."""
     site = tomllib.loads((SRC / "site.toml").read_text())
@@ -195,6 +211,11 @@ def render() -> dict[Path, bytes]:
             analytics=site["analytics"],
             source=shown,
         ).encode()
+    for move in site.get("moved", []):
+        name = Path(url(move["from"]))
+        if name in files or Path(url(move["to"])) not in files:
+            sys.exit(f"src/site.toml: {move['from']} still has a page, or {move['to']} has none")
+        files[name] = moved("../" * len(name.parent.parts) + url(move["to"])).encode()
     missing = [entry["path"] for entry in site["nav"] if Path(url(entry["path"])) not in files]
     if missing:
         sys.exit(f"src/site.toml lists pages that have no source: {missing}")
