@@ -5,6 +5,9 @@ How to add or change a page. The [README](README.md) covers what the site is, it
 EDLC is open source, and help is welcome. For a question, a mistake you found or a lesson from your own team, open an
 issue. For a large change, open an issue before you start. A maintainer reviews every pull request.
 
+Never put a security problem in a public issue: [SECURITY.md](SECURITY.md) says how to report it privately. Everyone who
+takes part follows the [Code of Conduct](CODE_OF_CONDUCT.md).
+
 We edit `src/`, and `make build` renders it into `docs/` with Jinja and Markdown. Commit both together. Never edit
 `docs/` by hand: the next build overwrites it.
 
@@ -60,6 +63,16 @@ hand. Fixing a typo needs no entry.
   `NEXT` in `scripts/python_rules.py`. The page for `complex-function` there is written by hand.
 
 ## Checking a page
+
+CI runs two commands on every pull request, and both must pass:
+
+```bash
+make check-docs   # docs/ matches src/
+make links        # every link inside the site leads somewhere
+```
+
+Stage your changes before `make check-docs`, because it compares the build with what git has staged. Both commands need
+Python 3.11 or newer, and the first run installs the rest into `.venv`.
 
 `make site` serves the site at `http://localhost:8010/`; pass `PORT=` for another port. `make lint` runs the checks
 below, and the push hook runs them again. Turn the hooks on once with `make hooks`.

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security problem
+    url: https://github.com/miri-whl/edlc/security/policy
+    about: Report it privately. The security policy says how.
+  - name: Report a problem in miri-py or one of its house rules
+    url: https://github.com/miri-whl/miri-py/issues
+    about: The tool and the text of the house-rule pages come from that repository.
