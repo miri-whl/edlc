@@ -1,0 +1,23 @@
+name: Suggest a page or a lesson
+description: Something the site should cover or explain better
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What you were trying to do or learn, and what the site does not tell you today.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you would like
+      description: The page, lesson or change you have in mind. Name no company, person or private repository.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What you measured
+      description: For a lesson from your own team, what you ran, when, and what came out.

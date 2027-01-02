@@ -36,6 +36,7 @@ edlc/
   scripts/python_rules.py      writes the Python rule pages from a house-rules release, for `make rules`
   .pre-commit-config.yaml      the commit and push hooks, for `make hooks`
   .github/workflows/site.yml   the build and link checks in CI
+  .github/                     also the issue forms and the pull request template
   Makefile, make/              local commands; `make` lists them
 ```
 
@@ -61,7 +62,8 @@ EDLC is open source, and help is welcome: a mistake you found, a lesson from you
 an issue, or email the address below.
 
 [CONTRIBUTING.md](CONTRIBUTING.md) explains how to add a page, the rules for the content, the checks each page must
-pass, and how the figures, stylesheet and logo work.
+pass, and how the figures, stylesheet and logo work. Everyone who takes part follows the
+[Code of Conduct](CODE_OF_CONDUCT.md). Report a security problem privately, as [SECURITY.md](SECURITY.md) explains.
 
 ## Contact
 

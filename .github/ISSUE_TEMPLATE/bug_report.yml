@@ -1,0 +1,36 @@
+name: Mistake or broken page
+description: A page is wrong, out of date or broken, or a build command or example failed
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For a security problem, or a private detail published by mistake, stop here and follow the
+        [security policy](https://github.com/miri-whl/edlc/security/policy).
+  - type: input
+    id: where
+    attributes:
+      label: Where it is
+      description: The page's address, or the command or example you ran.
+      placeholder: https://miri-whl.github.io/edlc/guardrails/index.html
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong
+      description: Quote the sentence or paste the output. Remove anything private first.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+      description: For a wrong fact, say how you know, with a link or a command we can run.
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Your setup
+      description: For a display problem, your browser and device. For a failed command, your Python version and operating system.
